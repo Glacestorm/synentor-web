@@ -8,6 +8,8 @@
   --syn-oro-legible: #8b6500;
   --syn-tinta: #17233f;
   --syn-azul: #3f7dff;
+  /* Azul para texto pequeño sobre lo oscuro: 6:1 sobre las tarjetas (#1a1e2c); el de marca da 4,4:1 (WCAG AA pide 4,5). */
+  --syn-azul-sobre-oscuro: #6699ff;
   --syn-violeta: #a443ee;
   --syn-hielo: #91ddfc;
   --syn-blanco: #ffffff;
