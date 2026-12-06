@@ -105,7 +105,6 @@ export const de: Textos = {
       mas: 'Mehr erfahren',
     },
     rrhh: {
-      antetitulo: 'Personalwesen',
       titulo: 'Personalwesen für Andorra, wirklich.',
       texto:
         'Personalakte, Verträge, Anmeldung bei der CASS, Lohnabrechnung und andorranische Einkommensteuer (IRPF), Urlaub, Arbeitszeiten, Zeiterfassung mit Mitarbeiterportal und Abschlussabrechnungen. Alles mit der Buchhaltung verbunden.',
@@ -125,14 +124,12 @@ export const de: Textos = {
       },
     },
     multiempresa: {
-      antetitulo: 'Mehrere Unternehmen',
       titulo: 'Viele Unternehmen. Eine einzige Installation.',
       texto:
         'Jedes Unternehmen ist von den anderen getrennt, mit eigenen Nutzern und Berechtigungen. Ideal für Unternehmensgruppen und Kanzleien: Sie wechseln im Handumdrehen zwischen den Unternehmen.',
       puntos: ['Sie zahlen pro Unternehmen, nicht pro Person.', '{usuarios} Nutzer inklusive.', 'Zusätzliches Unternehmen: {empresaAdicional} pro Monat.'],
     },
     ia: {
-      antetitulo: 'Private KI',
       titulo: 'Ihre KI, bei Ihnen zu Hause.',
       texto:
         'Lieferantenrechnungen und Dokumente der Mitarbeitenden werden von einer KI gelesen, die auf einem Rechner in Ihrem Unternehmen läuft. Diese Dokumente gelangen nicht in die Cloud.',
@@ -154,7 +151,6 @@ export const de: Textos = {
         'Überwachung des BOPA, amtliche Verfahren mit ihren Fristen, Gesellschaftsbeschlussbuch und Geldwäscheprävention für Verpflichtete.',
     },
     historia: {
-      antetitulo: 'Wie es entstand',
       titulo: 'Entstanden in einem echten Unternehmen.',
       texto:
         'Synentor ist kein Modell: Es entstand, indem es jeden Tag ein andorranisches Unternehmen verwaltete, eine Backstube mit Filialen. Jeder Bildschirm wurde gebaut, um ein echtes Problem zu lösen.',

@@ -60,10 +60,12 @@ const pilares = [
       {
         pilares.map((p) => (
           <article class="tarjeta">
-            <span class={`icono-caja${p.ia ? ' ia' : ''}`}>
-              <Icono nombre={p.icono} />
-            </span>
-            <h3>{tx.pilares[p.k].titulo}</h3>
+            <div class="fila-icono">
+              <span class={`icono-caja${p.ia ? ' ia' : ''}`}>
+                <Icono nombre={p.icono} />
+              </span>
+              <h3>{tx.pilares[p.k].titulo}</h3>
+            </div>
             <p>{tx.pilares[p.k].texto}</p>
             <a class="enlace" href={`${servicios}#${p.k}`}>{tx.pilares.mas} →</a>
           </article>
@@ -76,7 +78,6 @@ const pilares = [
 <section class="bloque claro">
   <div class="contenedor dos-col">
     <div>
-      <p class="antetitulo">{tx.rrhh.antetitulo}</p>
       <h2>{tx.rrhh.titulo}</h2>
       <p>{tx.rrhh.texto}</p>
       <ul class="lista-ok">{tx.rrhh.puntos.map((p) => <li>{p}</li>)}</ul>
@@ -89,9 +90,10 @@ const pilares = [
 <section class="bloque">
   <div class="contenedor dos-col">
     <div>
-      <span class="icono-caja"><Icono nombre="multiempresa" /></span>
-      <p class="antetitulo">{tx.multiempresa.antetitulo}</p>
-      <h2>{tx.multiempresa.titulo}</h2>
+      <div class="fila-icono">
+        <span class="icono-caja"><Icono nombre="multiempresa" /></span>
+        <h2>{tx.multiempresa.titulo}</h2>
+      </div>
       <p>{tx.multiempresa.texto}</p>
     </div>
     <ul class="lista-ok">
@@ -108,20 +110,26 @@ const pilares = [
   <div class="contenedor">
     <div class="rejilla-3">
       <article class="tarjeta">
-        <span class="icono-caja"><Icono nombre="compras" /></span>
-        <h3>{tx.compras.titulo}</h3>
+        <div class="fila-icono">
+          <span class="icono-caja"><Icono nombre="compras" /></span>
+          <h3>{tx.compras.titulo}</h3>
+        </div>
         <p>{tx.compras.texto}</p>
         <Flujo pasos={tx.compras.pasos} iconos={['correo', 'ia', 'compras', 'check']} />
       </article>
       <article class="tarjeta">
-        <span class="icono-caja"><Icono nombre="bancos" /></span>
-        <h3>{tx.bancos.titulo}</h3>
+        <div class="fila-icono">
+          <span class="icono-caja"><Icono nombre="bancos" /></span>
+          <h3>{tx.bancos.titulo}</h3>
+        </div>
         <p>{tx.bancos.texto}</p>
         <Flujo pasos={tx.bancos.pasos} iconos={['bancos', 'migracion', 'ia', 'check']} />
       </article>
       <article class="tarjeta">
-        <span class="icono-caja"><Icono nombre="juridico" /></span>
-        <h3>{tx.juridico.titulo}</h3>
+        <div class="fila-icono">
+          <span class="icono-caja"><Icono nombre="juridico" /></span>
+          <h3>{tx.juridico.titulo}</h3>
+        </div>
         <p>{tx.juridico.texto}</p>
       </article>
     </div>
@@ -130,9 +138,10 @@ const pilares = [
 
 <section class="bloque">
   <div class="contenedor estrecho centrado">
-    <span class="icono-caja ia"><Icono nombre="ia" /></span>
-    <p class="antetitulo">{tx.ia.antetitulo}</p>
-    <h2>{tx.ia.titulo}</h2>
+    <div class="fila-icono">
+      <span class="icono-caja ia"><Icono nombre="ia" /></span>
+      <h2>{tx.ia.titulo}</h2>
+    </div>
     <p class="subtitulo">{tx.ia.texto}</p>
   </div>
 </section>
@@ -140,7 +149,6 @@ const pilares = [
 <section class="bloque claro">
   <div class="contenedor dos-col">
     <div>
-      <p class="antetitulo">{tx.historia.antetitulo}</p>
       <h2>{tx.historia.titulo}</h2>
       <p>{tx.historia.texto}</p>
     </div>
