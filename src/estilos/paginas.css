@@ -97,13 +97,24 @@ th, td { text-align: left; padding: 14px; border-bottom: 1px solid var(--syn-cri
     radial-gradient(farthest-side at 0 50%, var(--syn-sombra-desplaza), transparent) left center / 16px 100% no-repeat scroll,
     radial-gradient(farthest-side at 100% 50%, var(--syn-sombra-desplaza), transparent) right center / 16px 100% no-repeat scroll,
     var(--syn-blanco); }
-.tabla-modulos th[scope='row'] { font-weight: normal; min-width: 280px; }
-.tabla-modulos thead th { vertical-align: bottom; }
-/* La última columna nombra cuatro países: en dos líneas, no en cinco. */
-.tabla-modulos thead th:last-child { min-width: 12rem; }
-.tabla-modulos .modulo-cabeza { display: flex; gap: 12px; align-items: center; margin-bottom: 6px; }
-.tabla-modulos .modulo-cabeza .icono { color: var(--syn-oro); }
-.tabla-modulos th[scope='row'] .pequeno { display: block; }
+/* Los módulos de la Suite en tarjetas (6/12/2026; antes, una tabla con el precio en una columna estrecha). */
+.modulos { list-style: none; margin: 28px 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.modulo { display: flex; flex-direction: column; padding: 24px; }
+.modulo .modulo-cabeza { margin-bottom: 10px; }
+.modulo .modulo-cabeza .icono { color: var(--syn-oro); }
+.claro .modulo .modulo-cabeza .icono { color: var(--syn-oro-legible); }
+.modulo-precio { margin: 0 0 10px; }
+.modulo-precio .precio { display: block; font: 700 1.3rem/1.25 var(--syn-fuente-titulos); }
+.modulo-extra { display: block; font-size: 0.9rem; font-weight: 700; color: var(--syn-tenue); }
+.claro .modulo-extra { color: var(--syn-tinta-2); }
+.modulo > .pequeno { margin: 0; }
+.modulo > .requiere { margin: 8px 0 0; }
+.modulo-paises { margin: auto 0 0; padding-top: 16px; display: grid; gap: 8px; }
+.modulo-paises > div { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 8px; border-top: 1px solid var(--syn-cristal-borde); }
+.claro .modulo-paises > div { border-top-color: var(--syn-borde-claro); }
+.modulo-paises dt { font-size: 0.88rem; color: var(--syn-tenue); }
+.claro .modulo-paises dt { color: var(--syn-tinta-2); }
+.modulo-paises dd { margin: 0; flex: none; }
 .requiere { display: inline-block; margin-top: 8px; font-size: 0.82rem; color: var(--syn-tenue); }
 .claro .requiere { color: var(--syn-tinta-2); }
 

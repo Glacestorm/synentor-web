@@ -26,7 +26,8 @@ const eur = (n: number) => euros(n, idioma);
 const contacto = ruta('contacto', idioma);
 const fechaLocal = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString(idioma, { timeZone: 'UTC' });
 
-const filas: { id: Producto; nombre: string; texto: string; precio: string; requiere?: string }[] = [
+// Una tarjeta por módulo (6/12/2026): el precio en una línea, el suplemento por persona debajo y el estado por país al pie.
+const filas: { id: Producto; nombre: string; texto: string; precio: string; extra?: string; requiere?: string }[] = [
   {
     id: 'base',
     nombre: tx.modulos.base.nombre,
@@ -39,9 +40,8 @@ const filas: { id: Producto; nombre: string; texto: string; precio: string; requ
       id: m,
       nombre: tx.modulos[m].nombre,
       texto: tx.modulos[m].texto,
-      precio:
-        rellena(tt.alMes, { precio: eur(def.cuota) }) +
-        (def.porPersona ? ` ${rellena(tt.porPersona, { precio: eur(def.porPersona) })}` : ''),
+      precio: rellena(tt.alMes, { precio: eur(def.cuota) }),
+      extra: def.porPersona ? rellena(tt.porPersona, { precio: eur(def.porPersona) }) : undefined,
       requiere: def.requiere ? rellena(tx.suite.requiere, { modulo: tx.modulos[def.requiere].nombre }) : undefined,
     };
   }),
@@ -76,42 +76,37 @@ const iconoCategoria: Record<Categoria, NombreIcono> = {
   <div class="contenedor">
     <h2>{tx.suite.titulo}</h2>
     <p>{tx.suite.texto}</p>
-    <div class="tabla-envoltura" tabindex="0" role="region" aria-label={tx.suite.titulo}>
-      <table class="tabla-modulos">
-        <thead>
-          <tr>
-            <th scope="col">{tt.concepto}</th>
-            <th scope="col">{tt.precio}</th>
-            {columnas.map((c) => <th scope="col">{c.titulo}</th>)}
-          </tr>
-        </thead>
-        <tbody>
-          {
-            filas.map((f) => (
-              <tr id={f.id === 'electrica' ? 'electrica' : undefined}>
-                <th scope="row">
-                  <span class="modulo-cabeza">
-                    <Icono nombre={f.id as NombreIcono} />
-                    <strong>{f.nombre}</strong>
-                  </span>
-                  <span class="pequeno">{f.texto}</span>
-                  {f.requiere && <span class="requiere">{f.requiere}</span>}
-                </th>
-                <td class="precio">{f.precio}</td>
-                {columnas.map((c) => {
-                  const e = estadoModulo(c.pais, f.id);
-                  return (
-                    <td>
+    <ul class="modulos" aria-label={tx.suite.titulo}>
+      {
+        filas.map((f) => (
+          <li class="tarjeta modulo" id={f.id === 'electrica' ? 'electrica' : undefined}>
+            <div class="fila-icono modulo-cabeza">
+              <Icono nombre={f.id as NombreIcono} />
+              <h3>{f.nombre}</h3>
+            </div>
+            <p class="modulo-precio">
+              <span class="precio">{f.precio}</span>
+              {f.extra && <span class="modulo-extra">{f.extra}</span>}
+            </p>
+            <p class="pequeno">{f.texto}</p>
+            {f.requiere && <p class="requiere">{f.requiere}</p>}
+            <dl class="modulo-paises">
+              {columnas.map((c) => {
+                const e = estadoModulo(c.pais, f.id);
+                return (
+                  <div>
+                    <dt>{c.titulo}</dt>
+                    <dd>
                       <span class={`conf-estado estado-${e}`}>{estados[e]}</span>
-                    </td>
-                  );
-                })}
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
-    </div>
+                    </dd>
+                  </div>
+                );
+              })}
+            </dl>
+          </li>
+        ))
+      }
+    </ul>
     <p class="pequeno">{tx.suite.idiomaPrograma}</p>
     <div class="dos-col bloque-costes">
       <div id="costes">
