@@ -7,7 +7,10 @@
 .bloque.final { padding: 112px 0; background: var(--syn-noche); overflow: hidden; }
 .cabecera-pagina { position: relative; padding: 96px 0 32px; background: var(--syn-noche); overflow: hidden; }
 .cabecera-pagina h1 { font-size: clamp(2.5rem, 3.8vw + 0.8rem, 4.25rem); font-weight: 800; line-height: 1.04; margin: 0 0 18px; }
-.portada h1 { font-size: clamp(2.75rem, 4.6vw + 1rem, 5.25rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1; margin: 0 0 22px; }
+/* El tamaño también sigue a su columna (12cqi): «Votre entreprise, / connectée.» cabe en dos líneas en los siete idiomas
+   y en cualquier ancho; antes ca, de y fr pasaban a tres (aviso oversized-h1 de Impeccable, 6/12/2026). */
+.portada-dentro > :first-child { container-type: inline-size; }
+.portada h1 { font-size: clamp(2.75rem, min(4.6vw + 1rem, 12cqi), 5.25rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1; margin: 0 0 22px; }
 h2 { font-size: clamp(1.9rem, 2.4vw + 1rem, 3rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; margin: 0 0 18px; max-width: 20ch; }
 .centrado h2 { margin-left: auto; margin-right: auto; }
 h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; margin: 0 0 8px; }
@@ -18,7 +21,7 @@ p, li { text-wrap: pretty; }
 .estrecho { max-width: 860px; }
 .centrado { text-align: center; }
 .centrado .subtitulo { margin-left: auto; margin-right: auto; }
-.subtitulo { font-size: 1.25rem; color: var(--syn-tenue-2); max-width: 720px; }
+.subtitulo { font-size: 1.25rem; color: var(--syn-tenue-2); max-width: min(720px, 56ch); }
 .antetitulo { display: flex; align-items: center; gap: 10px; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.82rem; font-weight: 700; color: var(--syn-oro); margin: 0 0 14px; }
 .antetitulo::before { content: ''; flex: none; width: 24px; height: 2px; background: currentColor; }
 /* El antetítulo de la portada vive dentro del H1: la letra y el interlineado del texto, no los del titular. */
@@ -292,7 +295,7 @@ th, td { text-align: left; padding: 14px; border-bottom: 1px solid var(--syn-cri
 /* ---------- Legales ---------- */
 .texto-legal h2 { font-size: 1.3rem; margin-top: 36px; }
 .texto-legal ul { padding-left: 1.2em; margin: 8px 0 16px; }
-.texto-legal li { margin: 7px 0; line-height: 1.6; }
+.texto-legal li { margin: 7px 0; line-height: 1.6; max-width: 64ch; }
 .texto-legal .tabla-envoltura { margin: 16px 0 24px; }
 .tabla-legal { font-size: 0.92rem; }
 .tabla-legal th[scope='row'] { font-weight: normal; }
@@ -331,6 +334,7 @@ th, td { text-align: left; padding: 14px; border-bottom: 1px solid var(--syn-cri
 .claro .texto-oro { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--syn-oro-legible); }
 .cabecera-pagina .contenedor.estrecho { max-width: var(--syn-ancho); }
 .cabecera-pagina .contenedor.estrecho > * { max-width: 860px; }
+.cabecera-pagina .contenedor.estrecho > .subtitulo { max-width: min(720px, 56ch); }
 .conf-modulo .conf-precio { white-space: nowrap; }
 
 /* ---------- El cerebro sináptico (CerebroSinaptico.astro): los valores de RRHHPulsingBrain del ERP, sin tocar ---------- */
@@ -360,6 +364,8 @@ th, td { text-align: left; padding: 14px; border-bottom: 1px solid var(--syn-cri
 .contenedor.estrecho > * { max-width: 760px; }
 /* Los párrafos no pasan de 64 caracteres por línea aunque el contenedor sea más ancho (6/12/2026, Impeccable). */
 .contenedor.estrecho > p:not(.subtitulo) { max-width: 64ch; }
+/* La celda de texto de una tabla de dos columnas no pasa de 64 caracteres por línea: el espacio sobrante va a la etiqueta. */
+@media (min-width: 900px) { .tabla-simple td { width: 64ch; } }
 .contenedor.estrecho.centrado > * { margin-left: auto; margin-right: auto; }
 figure { margin: 0; }
 .dos-col:has(> * > h2):has(> * + * > h2) { align-items: start; }
@@ -393,7 +399,7 @@ figure { margin: 0; }
 .cookies-aviso { position: fixed; z-index: 40; left: 12px; right: 12px; bottom: 12px; margin: 0 auto; max-width: 760px; padding: 20px 22px;
   border-radius: 18px; background: var(--syn-noche-2); border: 1px solid var(--syn-borde-control); box-shadow: var(--syn-sombra-oscura); }
 .cookies-aviso h2 { font-size: 1.15rem; margin: 0 0 8px; max-width: none; }
-.cookies-aviso p { margin: 0 0 12px; font-size: 0.95rem; max-width: none; }
+.cookies-aviso p { margin: 0 0 12px; font-size: 0.95rem; max-width: 68ch; }
 .cookies-aviso a { color: var(--syn-blanco); text-decoration: underline; }
 .cookies-config { display: grid; gap: 12px; max-height: 45vh; overflow-y: auto; margin-bottom: 12px; }
 .cookies-cat { border-top: 1px solid var(--syn-linea); padding-top: 10px; }
