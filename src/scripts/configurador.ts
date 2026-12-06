@@ -205,7 +205,7 @@ export function montaConfigurador(raiz: HTMLElement, idioma: Idioma, paisInicial
     const cta = p.requierePropuesta ? c.botonPropuesta : c.botonDemo;
     const asunto = p.requierePropuesta ? 'precios' : 'demostracion';
     const pedido = `${contacto}?asunto=pedido&seleccion=${encodeURIComponent(textoPedido())}`;
-    return `<h3>${esc(c.resumen)}</h3>
+    return `<h2>${esc(c.resumen)}</h2>
       <ul class="conf-lineas">${lineas}</ul>
       <dl class="conf-totales">
         <div><dt>${esc(c.cuota)} <small>(${esc(c.sinImpuestos)})</small></dt><dd>${esc(eur(p.cuotaMensual))}</dd></div>
