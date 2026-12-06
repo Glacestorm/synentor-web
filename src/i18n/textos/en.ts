@@ -105,7 +105,6 @@ export const en: Textos = {
       mas: 'Find out more',
     },
     rrhh: {
-      antetitulo: 'Human resources',
       titulo: 'Genuine Andorran HR.',
       texto:
         'Employee record, contracts, CASS registration, payroll and Andorran IRPF, holidays, schedules, clocking in through the employee portal, and final settlements. All connected to accounting.',
@@ -125,14 +124,12 @@ export const en: Textos = {
       },
     },
     multiempresa: {
-      antetitulo: 'Multi-company',
       titulo: 'Many companies. One installation.',
       texto:
         'Each company is kept separate from the others, with its own users and permissions. Ideal for groups and accountancy firms: switch company in a moment.',
       puntos: ['You pay per company, not per person.', '{usuarios} users included.', 'Additional company: {empresaAdicional} a month.'],
     },
     ia: {
-      antetitulo: 'Private AI',
       titulo: 'Your AI, under your own roof.',
       texto:
         'Supplier invoices and employee documents are read by an AI that runs on a machine in your company. Those documents never leave for the cloud.',
@@ -154,7 +151,6 @@ export const en: Textos = {
         'BOPA monitoring, official procedures with their deadlines, a corporate acts register and anti-money-laundering compliance for obliged entities.',
     },
     historia: {
-      antetitulo: 'How it began',
       titulo: 'Born inside a real business.',
       texto:
         'Synentor is not a mock-up: it began by running an Andorran business every day, a bakery with shops. Every screen was built by solving a real problem.',

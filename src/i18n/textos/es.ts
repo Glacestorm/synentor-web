@@ -105,7 +105,6 @@ export const es: Textos = {
       mas: 'Descúbrelo',
     },
     rrhh: {
-      antetitulo: 'Recursos humanos',
       titulo: 'Recursos humanos de Andorra, de verdad.',
       texto:
         'Ficha, contratos, alta en la CASS, nómina e IRPF andorrano, vacaciones, horarios, fichaje con portal del empleado y finiquitos. Todo conectado con la contabilidad.',
@@ -125,14 +124,12 @@ export const es: Textos = {
       },
     },
     multiempresa: {
-      antetitulo: 'Multiempresa',
       titulo: 'Muchas empresas. Una sola instalación.',
       texto:
         'Cada empresa, aislada de las demás, con sus usuarios y permisos. Ideal para grupos y gestorías: cambias de empresa en un momento.',
       puntos: ['Pagas por empresa, no por cada persona.', '{usuarios} usuarios incluidos.', 'Empresa adicional: {empresaAdicional} al mes.'],
     },
     ia: {
-      antetitulo: 'IA privada',
       titulo: 'Tu IA, en tu casa.',
       texto:
         'Las facturas de los proveedores y los documentos de las personas se leen con una IA que funciona en un equipo de tu empresa. Esos documentos no salen a la nube.',
@@ -154,7 +151,6 @@ export const es: Textos = {
         'Vigilancia del BOPA, trámites oficiales con sus plazos, libro de actos societarios y prevención del blanqueo para sujetos obligados.',
     },
     historia: {
-      antetitulo: 'Cómo nació',
       titulo: 'Nace dentro de una empresa real.',
       texto:
         'Synentor no es una maqueta: nació gestionando cada día una empresa andorrana, un obrador con tiendas. Cada pantalla se ha hecho resolviendo un problema de verdad.',

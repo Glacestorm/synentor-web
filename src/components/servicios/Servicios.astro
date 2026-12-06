@@ -115,8 +115,10 @@ const iconoCategoria: Record<Categoria, NombreIcono> = {
     <p class="pequeno">{tx.suite.idiomaPrograma}</p>
     <div class="dos-col bloque-costes">
       <div id="costes">
-        <span class="icono-caja"><Icono nombre="costes" /></span>
-        <h3>{tx.costes.titulo}</h3>
+        <div class="fila-icono">
+          <span class="icono-caja"><Icono nombre="costes" /></span>
+          <h3>{tx.costes.titulo}</h3>
+        </div>
         <p>{rellena(tx.costes.texto, { precio: eur(TARIFA.modulos.costes.cuota) })}</p>
         <ul class="lista-ok">
           {tx.costes.puntos.map((p) => <li>{p}</li>)}
@@ -136,8 +138,10 @@ const iconoCategoria: Record<Categoria, NombreIcono> = {
 <section class="bloque" id="muv">
   <div class="contenedor dos-col">
     <div>
-      <span class="icono-caja ia"><Icono nombre="muv" /></span>
-      <h2>{tx.muv.titulo}</h2>
+      <div class="fila-icono">
+        <span class="icono-caja ia"><Icono nombre="muv" /></span>
+        <h2>{tx.muv.titulo}</h2>
+      </div>
       <p>{tx.muv.texto}</p>
       <p>{tx.muv.plazos}</p>
       <p>{tx.muv.familyOffices}</p>
@@ -152,15 +156,19 @@ const iconoCategoria: Record<Categoria, NombreIcono> = {
 
 <section class="bloque claro" id="consultoria">
   <div class="contenedor">
-    <span class="icono-caja ia"><Icono nombre="consultoria" /></span>
+    <div class="fila-icono">
+      <span class="icono-caja ia"><Icono nombre="consultoria" /></span>
       <h2>{tx.consultoria.titulo}</h2>
+    </div>
     <p>{tx.consultoria.texto}</p>
     <div class="rejilla-3">
       {
         porCategoria().map((g) => (
           <article class="tarjeta">
-            <span class="icono-caja ia"><Icono nombre={iconoCategoria[g.clave]} /></span>
-            <h3>{tx.consultoria.categorias[g.clave]}</h3>
+            <div class="fila-icono">
+              <span class="icono-caja ia"><Icono nombre={iconoCategoria[g.clave]} /></span>
+              <h3>{tx.consultoria.categorias[g.clave]}</h3>
+            </div>
             <p class="precio">
               {rellena(tx.consultoria.desde, { precio: eur(g.desde) })}
               {g.cuotaDesde !== null && ` ${rellena(tx.consultoria.cuota, { cuota: eur(g.cuotaDesde) })}`}
@@ -176,8 +184,10 @@ const iconoCategoria: Record<Categoria, NombreIcono> = {
 
 <section class="bloque" id="energia">
   <div class="contenedor">
-    <span class="icono-caja"><Icono nombre="energia" /></span>
+    <div class="fila-icono">
+      <span class="icono-caja"><Icono nombre="energia" /></span>
       <h2>{tx.energia.titulo}</h2>
+    </div>
     <p>{tx.energia.texto}</p>
     <div class="rejilla-2">
       <article class="tarjeta">
@@ -226,8 +236,10 @@ const iconoCategoria: Record<Categoria, NombreIcono> = {
 
 <section class="bloque claro" id="migracion">
   <div class="contenedor">
-    <span class="icono-caja"><Icono nombre="migracion" /></span>
+    <div class="fila-icono">
+      <span class="icono-caja"><Icono nombre="migracion" /></span>
       <h2>{tx.migracion.titulo}</h2>
+    </div>
     <p>{tx.migracion.texto}</p>
     <div class="rejilla-3">
       <article class="tarjeta">
@@ -272,8 +284,10 @@ const iconoCategoria: Record<Categoria, NombreIcono> = {
 <section class="bloque" id="portal">
   <div class="contenedor dos-col">
     <div>
-      <span class="icono-caja"><Icono nombre="portal" /></span>
-      <h2>{tx.portal.titulo}</h2>
+      <div class="fila-icono">
+        <span class="icono-caja"><Icono nombre="portal" /></span>
+        <h2>{tx.portal.titulo}</h2>
+      </div>
       <p>{tx.portal.texto}</p>
       <p>
         {
@@ -296,8 +310,10 @@ const iconoCategoria: Record<Categoria, NombreIcono> = {
 
 <section class="bloque claro" id="webs">
   <div class="contenedor">
-    <span class="icono-caja"><Icono nombre="webs" /></span>
+    <div class="fila-icono">
+      <span class="icono-caja"><Icono nombre="webs" /></span>
       <h2>{tx.webs.titulo}</h2>
+    </div>
     <p>{tx.webs.texto}</p>
     <div class="rejilla-3">
       <article class="tarjeta">
@@ -340,8 +356,10 @@ const iconoCategoria: Record<Categoria, NombreIcono> = {
 
 <section class="bloque claro" id="implantacion">
   <div class="contenedor estrecho">
-    <span class="icono-caja"><Icono nombre="implantacion" /></span>
+    <div class="fila-icono">
+      <span class="icono-caja"><Icono nombre="implantacion" /></span>
       <h2>{tx.implantacion.titulo}</h2>
+    </div>
     <p>{rellena(tx.implantacion.texto, { jornada: eur(TARIFA.implantacion.jornada), minimo: TARIFA.implantacion.minimoSuite })}</p>
     <p>{tx.implantacion.soporte}</p>
   </div>

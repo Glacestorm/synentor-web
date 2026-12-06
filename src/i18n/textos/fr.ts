@@ -105,7 +105,6 @@ export const fr: Textos = {
       mas: 'Découvrir',
     },
     rrhh: {
-      antetitulo: 'Ressources humaines',
       titulo: 'Les ressources humaines de l’Andorre, pour de vrai.',
       texto:
         'Dossier du salarié, contrats, affiliation à la CASS, paie et IRPF andorran, congés, horaires, pointage avec portail du salarié et soldes de tout compte. Le tout relié à la comptabilité.',
@@ -125,14 +124,12 @@ export const fr: Textos = {
       },
     },
     multiempresa: {
-      antetitulo: 'Multi-entreprises',
       titulo: 'Beaucoup d’entreprises. Une seule installation.',
       texto:
         'Chaque entreprise est isolée des autres, avec ses utilisateurs et ses droits. Idéal pour les groupes et les cabinets : vous changez d’entreprise en un instant.',
       puntos: ['Vous payez par entreprise, pas par personne.', '{usuarios} utilisateurs inclus.', 'Entreprise supplémentaire : {empresaAdicional} par mois.'],
     },
     ia: {
-      antetitulo: 'IA privée',
       titulo: 'Votre IA, chez vous.',
       texto:
         'Les factures des fournisseurs et les documents des personnes sont lus par une IA qui fonctionne sur un équipement de votre entreprise. Ces documents ne partent pas dans le cloud.',
@@ -154,7 +151,6 @@ export const fr: Textos = {
         'Veille du BOPA, démarches officielles avec leurs délais, registre des actes de société et prévention du blanchiment pour les assujettis.',
     },
     historia: {
-      antetitulo: 'Comment tout a commencé',
       titulo: 'Né au cœur d’une entreprise réelle.',
       texto:
         'Synentor n’est pas une maquette : il est né en gérant chaque jour une entreprise andorrane, un atelier avec des boutiques. Chaque écran a été conçu pour résoudre un vrai problème.',

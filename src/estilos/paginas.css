@@ -114,7 +114,10 @@ th, td { text-align: left; padding: 14px; border-bottom: 1px solid var(--syn-cri
 .claro .estado-a_medida { color: var(--syn-tinta-2); }
 .etiqueta-proximamente { display: inline-block; margin: 0; background: var(--syn-noche-2); color: var(--syn-blanco); font-weight: 700; padding: 5px 14px; border-radius: 999px; font-size: 0.85rem; box-shadow: inset 0 0 0 1.5px var(--syn-violeta); }
 .fila-icono { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
-.fila-icono .icono-caja { margin: 0; }
+.fila-icono .icono-caja { margin: 0; flex: none; }
+/* El icono va al lado del título, no encima (6/12/2026). */
+.fila-icono > h2, .fila-icono > h3 { margin: 0; }
+.centrado .fila-icono { justify-content: center; }
 
 /* ---------- Cifra destacada (dato medido del portal) ---------- */
 .cifra { border-radius: 18px; padding: 26px; background: var(--syn-cristal); border: 1px solid var(--syn-cristal-borde); }

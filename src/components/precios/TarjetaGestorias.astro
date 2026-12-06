@@ -28,8 +28,10 @@ const ejemplo = cuotaGestoria(EJEMPLO_GESTORIA.empresas, EJEMPLO_GESTORIA.person
 ---
 
 <article class="tarjeta tarjeta-gestorias" id="gestorias">
-  <span class="icono-caja"><Icono nombre="multiempresa" /></span>
-  <h3>{tx.titulo}</h3>
+  <div class="fila-icono">
+    <span class="icono-caja"><Icono nombre="multiempresa" /></span>
+    <h3>{tx.titulo}</h3>
+  </div>
   <p><span class="conf-estado estado-inminente">{tx.estado}</span></p>
   <p>{tx.texto}</p>
   <p class="precio-grande">{rellena(tx.precio, { precio: eur(g.cuota) })}</p>
