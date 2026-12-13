@@ -533,6 +533,7 @@ export const en: Textos = {
       titulo: 'Terms',
       puntos: [
         'Annual licence, with no commitment of more than 12 months and 30 days’ notice.',
+        'At each annual renewal, the fee is updated by Andorra’s CPI for the previous 12 months, capped at {ipc}.',
         'Support and updates included.',
         'When you finish, we hand over the archive with your company’s data.',
         'Prices in euros, excluding taxes. In Andorra, IGI at {igi}.',

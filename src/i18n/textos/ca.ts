@@ -535,6 +535,7 @@ export const ca = {
       titulo: 'Condicions',
       puntos: [
         'Llicència anual, sense permanència de més de 12 mesos i amb preavís de 30 dies.',
+        'A cada renovació anual, la quota s’actualitza amb l’IPC d’Andorra dels 12 mesos anteriors, amb un màxim del {ipc}.',
         'Suport i actualitzacions inclosos.',
         'En acabar, et lliurem l’arxiu amb les dades de la teva empresa.',
         'Preus en euros, sense impostos. A Andorra, IGI del {igi}.',

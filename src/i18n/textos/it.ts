@@ -533,6 +533,7 @@ export const it: Textos = {
       titulo: 'Condizioni',
       puntos: [
         'Licenza annuale, senza vincolo superiore a 12 mesi e con preavviso di 30 giorni.',
+        'A ogni rinnovo annuale, il canone si aggiorna con l’indice dei prezzi al consumo di Andorra dei 12 mesi precedenti, fino a un massimo del {ipc}.',
         'Supporto e aggiornamenti inclusi.',
         'Al termine, Le consegniamo l’archivio con i dati della Sua azienda.',
         'Prezzi in euro, imposte escluse. In Andorra, IGI del {igi}.',

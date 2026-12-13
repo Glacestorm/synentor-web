@@ -533,6 +533,7 @@ export const de: Textos = {
       titulo: 'Bedingungen',
       puntos: [
         'Jahreslizenz, ohne Bindung über 12 Monate hinaus und mit 30 Tagen Kündigungsfrist.',
+        'Bei jeder jährlichen Verlängerung wird die Gebühr an den Verbraucherpreisindex Andorras der letzten 12 Monate angepasst, höchstens um {ipc}.',
         'Support und Updates inklusive.',
         'Zum Vertragsende übergeben wir Ihnen das Archiv mit den Daten Ihres Unternehmens.',
         'Preise in Euro, zzgl. Steuern. In Andorra IGI von {igi}.',

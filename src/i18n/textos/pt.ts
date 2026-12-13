@@ -533,6 +533,7 @@ export const pt: Textos = {
       titulo: 'Condições',
       puntos: [
         'Licença anual, sem fidelização superior a 12 meses e com pré-aviso de 30 dias.',
+        'Em cada renovação anual, a mensalidade é atualizada com o IPC de Andorra dos 12 meses anteriores, até um máximo de {ipc}.',
         'Suporte e atualizações incluídos.',
         'No final, entregamos-lhe o arquivo com os dados da sua empresa.',
         'Preços em euros, sem impostos. Em Andorra, IGI de {igi}.',
