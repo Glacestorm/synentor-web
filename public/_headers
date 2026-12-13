@@ -7,3 +7,8 @@
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Strict-Transport-Security: max-age=31536000
+
+# Lo que Astro genera en /_astro/ lleva una huella en el nombre (cambia el contenido, cambia el nombre): el navegador lo
+# guarda un año sin volver a preguntar. Lo demás (páginas, /marca/, /imagenes/) sigue con la caché por defecto.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

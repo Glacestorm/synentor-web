@@ -62,6 +62,10 @@ const opcionesCookies = hayCookies
     <meta property="og:description" content={descripcion} />
     <meta property="og:url" content={url(pagina, idioma)} />
     <meta property="og:image" content={new URL('/marca/portada.png', EMPRESA.dominio).toString()} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1600" />
+    <meta property="og:image:height" content="900" />
+    <meta property="og:image:alt" content={`${EMPRESA.marca}. ${tx.meta.lema}`} />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" is:inline set:html={datosEstructurados} />
     <slot name="cabeza" />
@@ -69,13 +73,13 @@ const opcionesCookies = hayCookies
   <body>
     <a class="saltar solo-lector" href="#contenido">{tx.nav.saltar}</a>
 
-    <div class="franja" id="franja-idioma" hidden>
+    <aside class="franja" id="franja-idioma" aria-label={tx.nav.idioma} hidden>
       <div class="contenedor franja-fila">
         <span id="franja-texto"></span>
         <a class="boton boton-oro boton-pequeno" id="franja-aceptar" href="#">{tx.franjaIdioma.aceptar}</a>
         <button type="button" class="franja-cerrar" id="franja-cerrar">{tx.franjaIdioma.cerrar}</button>
       </div>
-    </div>
+    </aside>
 
     <header class="cabecera">
       <div class="contenedor cabecera-fila">
@@ -105,7 +109,7 @@ const opcionesCookies = hayCookies
         </nav>
         <div class="cabecera-acciones">
           <details class="idiomas">
-            <summary aria-label={tx.nav.idioma}>{idioma.toUpperCase()}</summary>
+            <summary><span class="solo-lector">{tx.nav.idioma}: </span>{idioma.toUpperCase()}</summary>
             <ul>
               {idiomasConTextos.map((i) => (
                 <li>
