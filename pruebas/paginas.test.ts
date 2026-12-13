@@ -173,6 +173,20 @@ describe('páginas construidas', () => {
     }
   });
 
+  it('el logotipo de la cabecera es la versión reducida en WebP (≤ 10 KB cada una), no el PNG de 780 px del kit', () => {
+    for (const n of ['or-fosc-sense-descriptor-336.webp', 'or-fosc-sense-descriptor-504.webp']) {
+      const webp = readFileSync(join(DIST, 'marca', n));
+      expect(webp.subarray(8, 12).toString('latin1'), n).toBe('WEBP');
+      expect(webp.length, n).toBeLessThanOrEqual(10 * 1024);
+    }
+    for (const html of [...idiomas.map((i) => fichero(ruta('inicio', i))), join(DIST, '404.html')].map((f) => readFileSync(f, 'utf8'))) {
+      const logo = html.match(/<a href="[^"]*"[^>]*>\s*<img([^>]*)>/)![1]!;
+      expect(logo).toContain('src="/marca/or-fosc-sense-descriptor-336.webp"');
+      expect(logo).toContain('/marca/or-fosc-sense-descriptor-504.webp 504w');
+      expect(logo).not.toContain('.png');
+    }
+  });
+
   it('el selector de idioma se nombra con el texto que se ve (WCAG 2.5.3) y la franja de idioma es una zona con nombre', () => {
     for (const idioma of idiomas) {
       const html = readFileSync(fichero(ruta('inicio', idioma)), 'utf8');
