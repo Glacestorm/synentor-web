@@ -154,6 +154,35 @@ describe('páginas construidas', () => {
       expect(cab).toContain(`  ${linea}`);
   });
 
+  it('lo que Astro genera en /_astro/ (nombre con huella) se guarda un año en el navegador; las páginas, no', () => {
+    const cab = readFileSync(join(DIST, '_headers'), 'utf8');
+    const bloque = cab.split(/^(?=\/)/m).find((b) => b.startsWith('/_astro/*\n'));
+    expect(bloque).toContain('  Cache-Control: public, max-age=31536000, immutable');
+    expect(cab.match(/immutable/g)).toHaveLength(1);
+  });
+
+  it('la imagen para redes (og:image) declara su tipo, su tamaño real y un texto alternativo en cada idioma', () => {
+    const png = readFileSync(join(DIST, 'marca', 'portada.png'));
+    const [ancho, alto] = [png.readUInt32BE(16), png.readUInt32BE(20)];
+    for (const idioma of idiomas) {
+      const html = readFileSync(fichero(ruta('inicio', idioma)), 'utf8');
+      expect(html, idioma).toContain('<meta property="og:image:type" content="image/png">');
+      expect(html, idioma).toContain(`<meta property="og:image:width" content="${ancho}">`);
+      expect(html, idioma).toContain(`<meta property="og:image:height" content="${alto}">`);
+      expect(html, idioma).toMatch(/<meta property="og:image:alt" content="Synentor\. [^"]+">/);
+    }
+  });
+
+  it('el selector de idioma se nombra con el texto que se ve (WCAG 2.5.3) y la franja de idioma es una zona con nombre', () => {
+    for (const idioma of idiomas) {
+      const html = readFileSync(fichero(ruta('inicio', idioma)), 'utf8');
+      const resumen = html.match(/<details class="idiomas"[^>]*>\s*<summary([^>]*)>([\s\S]*?)<\/summary>/)!;
+      expect(resumen[1], idioma).not.toContain('aria-label');
+      expect(resumen[2], idioma).toContain(idioma.toUpperCase());
+      expect(html, idioma).toMatch(/<aside class="franja" id="franja-idioma" aria-label="[^"]+"/);
+    }
+  });
+
   it('Contacto lleva el widget de Turnstile con la clave del sitio (pública) en todos los idiomas', () => {
     expect(TURNSTILE_SITEKEY).toMatch(/^0x4[A-Za-z0-9_-]{18,}$/);
     for (const idioma of idiomas) {
