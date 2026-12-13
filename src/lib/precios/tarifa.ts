@@ -56,6 +56,11 @@ export const TARIFA = {
   /** Modalidad B: alojado por Synentor en Andorra (en desarrollo inminente), por instalación. */
   modalidadB: 50,
   recargoMensual: 0.2,
+  /**
+   * Actualización anual (gerencia, 13/12/2026; auditoría de precios, recomendación 3): en cada renovación, la cuota se
+   * actualiza con el IPC de Andorra de los 12 meses anteriores, como mucho este tope.
+   */
+  actualizacionAnual: { tope: 0.05 },
   igiAndorra: 0.045,
   /**
    * La jornada la comparten la Suite y MUV (gerencia, 22/11/2026: de 720 a 790 €; los mínimos no cambian). Los precios

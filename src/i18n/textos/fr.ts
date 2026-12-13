@@ -533,6 +533,7 @@ export const fr: Textos = {
       titulo: 'Conditions',
       puntos: [
         'Licence annuelle, sans engagement de plus de 12 mois et avec un préavis de 30 jours.',
+        'À chaque renouvellement annuel, l’abonnement est actualisé selon l’IPC d’Andorre des 12 mois précédents, dans la limite de {ipc}.',
         'Support et mises à jour inclus.',
         'À la fin, nous vous remettons l’archive contenant les données de votre entreprise.',
         'Prix en euros, hors taxes. En Andorre, IGI de {igi}.',

@@ -45,7 +45,7 @@ export function llms(): string {
     '',
     ...filasTarifa(IDIOMA).map((f) => `- ${f.concepto}: ${f.precio}`),
     '',
-    ...t.precios.condiciones.puntos.map((p) => `- ${rellena(p, { igi: pct(TARIFA.igiAndorra), recargo: pct(TARIFA.recargoMensual) })}`),
+    ...t.precios.condiciones.puntos.map((p) => `- ${rellena(p, { igi: pct(TARIFA.igiAndorra), recargo: pct(TARIFA.recargoMensual), ipc: pct(TARIFA.actualizacionAnual.tope) })}`),
     '',
     `Calculadora con el total al momento: ${absoluta(ruta('precios', IDIOMA))}`,
     '',
