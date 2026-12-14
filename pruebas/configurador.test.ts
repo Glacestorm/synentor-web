@@ -27,7 +27,7 @@ function marca(el: HTMLInputElement) {
 }
 
 /** Elige un paquete en el grupo de opciones. */
-function elige(raiz: HTMLElement, valor: 'ninguno' | 'completo' | 'obrador') {
+function elige(raiz: HTMLElement, valor: 'ninguno' | 'gestion' | 'completo' | 'obrador') {
   const op = raiz.querySelector<HTMLInputElement>(`input[name="conf-paquete"][value="${valor}"]`)!;
   op.checked = true;
   op.dispatchEvent(new Event('change', { bubbles: true }));
@@ -112,10 +112,10 @@ describe('configurador', () => {
     expect(c.closest('label')!.textContent).toContain('Incluido en el paquete');
   });
 
-  it('el paquete es una elección de tres: sin paquete (al principio), Completo u Obrador', () => {
+  it('el paquete es una elección: sin paquete (al principio), Gestión, Completo u Obrador', () => {
     const raiz = monta();
     const opciones = [...raiz.querySelectorAll<HTMLInputElement>('input[name="conf-paquete"]')];
-    expect(opciones.map((o) => o.value)).toEqual(['ninguno', 'completo', 'obrador']);
+    expect(opciones.map((o) => o.value)).toEqual(['ninguno', 'gestion', 'completo', 'obrador']);
     expect(opciones.find((o) => o.checked)!.value).toBe('ninguno');
   });
 
@@ -149,6 +149,25 @@ describe('configurador', () => {
     marca(casilla(raiz, 0, 'costes'));
     expect(casilla(raiz, 0, 'compras').checked).toBe(true);
     expect(casilla(raiz, 0, 'compras').disabled).toBe(true);
+  });
+
+  // AP7 (14/12/2026): el paquete Gestión, sin MUV.
+  it('Gestión: incluye Compras, Ventas y CRM y Fiscal, MUV sigue aparte y el total es 259 €', () => {
+    const raiz = monta();
+    elige(raiz, 'gestion');
+    for (const m of ['compras', 'ventas_crm', 'fiscal']) {
+      expect(casilla(raiz, 0, m).checked, m).toBe(true);
+      expect(casilla(raiz, 0, m).disabled, m).toBe(true);
+    }
+    expect(casilla(raiz, 0, 'productos').checked).toBe(false);
+    expect(raiz.querySelector('input[data-k="muv"]')).not.toBeNull();
+    expect(raiz.querySelector('.conf-lineas')!.textContent).toContain('Paquete Gestión');
+    expect(raiz.querySelector('[data-k="total"]')!.textContent).toBe(euros(calcula({
+      pais: 'AD', modalidad: 'A', pago: 'anual', suite: true, paquete: 'gestion',
+      empresas: [{ modulos: [], personas: 0 }], usuarios: 5, muvUsuarios: 0,
+    }).totalMensual, 'es'));
+    const enlace = raiz.querySelector<HTMLAnchorElement>('[data-k="pedido"]')!;
+    expect(decodeURIComponent(enlace.getAttribute('href')!.split('seleccion=')[1])).toContain('Paquete: Paquete Gestión');
   });
 
   it('el resumen que va al formulario dice el paquete elegido', () => {

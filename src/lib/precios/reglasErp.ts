@@ -49,6 +49,8 @@ export function reglasErp(): ReglaErp[] {
   implantacion('SYN-PAQ-GESTION');
   incluye('SYN-PAQ-GESTION', TARIFA.paquete.incluye);
   exige('SYN-PAQ-GESTION-USUARIO', 'SYN-PAQ-GESTION');
+  implantacion('SYN-PAQ-SUITE-GESTION');
+  incluye('SYN-PAQ-SUITE-GESTION', TARIFA.paqueteGestion.incluye);
   implantacion('SYN-PAQ-OBRADOR');
   incluye('SYN-PAQ-OBRADOR', TARIFA.paqueteObrador.incluye);
   implantacion('SYN-PAQ-OBRADOR-COSTES');

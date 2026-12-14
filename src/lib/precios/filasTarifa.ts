@@ -75,6 +75,13 @@ export function filasTarifa(idioma: Idioma): FilaTarifa[] {
       })} ${rellena(tt.paqueteUsuario, { precio: eur(TARIFA.paquete.usuarioAdicional) })}`,
     },
     {
+      concepto: tt.paqueteGestion,
+      precio: rellena(todo.precios.configurador.paqueteGestionTexto, {
+        usuarios: TARIFA.paqueteGestion.usuariosIncluidos,
+        precio: eur(TARIFA.paqueteGestion.cuota),
+      }),
+    },
+    {
       concepto: tt.paqueteObrador,
       precio: rellena(todo.precios.configurador.paqueteObradorTexto, {
         usuarios: TARIFA.paqueteObrador.usuariosIncluidos,

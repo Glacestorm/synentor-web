@@ -121,6 +121,14 @@ describe('Control de costes de compra', () => {
   });
 });
 
+describe('Paquete Gestión (AP7, 14/12/2026)', () => {
+  it('259 €: la Base, Compras, Ventas y CRM y Fiscal con 5 usuarios, sin MUV; por separado serían 316 €', () => {
+    expect(TARIFA.paqueteGestion).toEqual({ cuota: 259, incluye: ['compras', 'ventas_crm', 'fiscal'], usuariosIncluidos: 5 });
+    const suelto = TARIFA.base.cuota + TARIFA.paqueteGestion.incluye.reduce((s, m) => s + TARIFA.modulos[m].cuota, 0);
+    expect(suelto).toBe(316);
+  });
+});
+
 describe('Paquete Obrador', () => {
   it('299 €; con el control de costes, 329 €; Compras, Productos, TPV y RRHH con 5 usuarios', () => {
     expect(TARIFA.paqueteObrador).toEqual({

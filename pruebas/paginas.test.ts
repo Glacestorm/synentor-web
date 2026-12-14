@@ -242,6 +242,7 @@ describe('páginas construidas', () => {
       const html = readFileSync(fichero(ruta('precios', idioma)), 'utf8');
       const t = TEXTOS[idioma]!;
       expect(html, idioma).toContain(t.precios.tablas.paqueteObrador);
+      expect(html, idioma).toContain(t.precios.tablas.paqueteGestion);
       expect(html, idioma).toContain(t.precios.tablas.gestorias);
       expect(html, idioma).toContain('id="gestorias"');
       expect(html, idioma).toContain(`${ruta('contacto', idioma)}?asunto=gestorias`);
