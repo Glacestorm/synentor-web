@@ -12,7 +12,9 @@ const ESPANA: Record<Producto, Estado> = {
   // La Base lleva la contabilidad con el plan del país: en España, el PGC español está en desarrollo inminente.
   base: 'inminente',
   compras: 'inminente',
-  ventas_crm: 'disponible',
+  // Gerencia (AE6, 14/12/2026): hasta tener VeriFactu y la factura electrónica, las ventas en España están en desarrollo
+  // inminente (en Andorra, disponibles).
+  ventas_crm: 'inminente',
   rrhh: 'inminente',
   fiscal: 'inminente',
   juridico: 'a_medida',
