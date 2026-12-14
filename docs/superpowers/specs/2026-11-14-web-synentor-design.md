@@ -143,7 +143,7 @@ Portugal · France · Italia · Deutschland · otro país). Los precios son los 
 | Tesorería y conciliación (Norma 43, OFX, QIF, MT940, CAMT.053, CSV, Excel) | Disponible | Disponible | Disponible |
 | Contabilidad con el plan del país | Disponible (PGC andorrano) | En desarrollo inminente (PGC español) | A medida |
 | Compras inteligentes | Disponible | En desarrollo inminente (NIF e IVA) | A medida |
-| Ventas y CRM (clientes, proyectos, contactos, mapa comercial) | Disponible | Disponible (el registro de facturas con IVA: en desarrollo inminente) | Disponible (el registro de facturas: a medida) |
+| Ventas y CRM (clientes, proyectos, contactos, mapa comercial) | Disponible | En desarrollo inminente hasta tener VeriFactu y la factura electrónica (gerencia, 14/12/2026, AE6) | Disponible (el registro de facturas: a medida) |
 | RRHH y nóminas | Disponible | En desarrollo inminente (nómina española y convenios colectivos del REGCON y el BOE) | A medida |
 | Fiscal | Disponible (IGI, IS, DTF) | En desarrollo inminente (IVA y modelos) | A medida |
 | Jurídico y trámites | Disponible (ley andorrana) | A medida | A medida |

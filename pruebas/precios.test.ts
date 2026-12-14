@@ -224,7 +224,9 @@ describe('disponibilidad por país (diseño §7.0)', () => {
     expect(estadoModulo('ES', 'compras')).toBe('inminente');
     expect(estadoModulo('ES', 'fiscal')).toBe('inminente');
     expect(estadoModulo('ES', 'base')).toBe('inminente');
-    expect(estadoModulo('ES', 'ventas_crm')).toBe('disponible');
+    // AE6 (14/12/2026): sin VeriFactu ni factura electrónica, las ventas en España no se anuncian como disponibles.
+    expect(estadoModulo('ES', 'ventas_crm')).toBe('inminente');
+    expect(estadoModulo('AD', 'ventas_crm')).toBe('disponible');
     expect(estadoModulo('ES', 'juridico')).toBe('a_medida');
   });
 
