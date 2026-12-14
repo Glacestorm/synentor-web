@@ -287,6 +287,21 @@ describe('control de costes, paquete Obrador y gestorías (diseño §18)', () =>
     expect(p.lineas.find((l) => l.clave === 'muv-usuarios')?.importe).toBe(584);
   });
 
+  // AP7 (14/12/2026): Gestión = Base + Compras + Ventas y CRM + Fiscal, sin MUV: 259 € frente a 316 € por separado.
+  it('Gestión: 259 € con sus tres módulos incluidos, frente a 316 € por separado', () => {
+    const p = calcula({ ...ad, paquete: 'gestion' });
+    expect(p.lineas.map((l) => [l.clave, l.importe])).toEqual([['paquete-gestion', 259]]);
+    const suelto = calcula({ ...ad, empresas: [{ modulos: ['compras', 'ventas_crm', 'fiscal'], personas: 0 }] });
+    expect(suelto.cuotaMensual).toBe(316);
+  });
+
+  it('Gestión: 5 usuarios incluidos, el 6.º a 15 €; MUV y otros módulos, aparte', () => {
+    const p = calcula({ ...ad, paquete: 'gestion', usuarios: 6, muvUsuarios: 2, empresas: [{ modulos: ['tpv'], personas: 0 }] });
+    expect(p.lineas.map((l) => [l.clave, l.importe])).toEqual([
+      ['paquete-gestion', 259], ['modulo:tpv', 39], ['usuarios-adicionales', 15], ['muv-usuarios', 198],
+    ]);
+  });
+
   it('gestorías: 249 € hasta 10 empresas; 9 € por empresa más y 5 € por nómina', () => {
     expect(cuotaGestoria(10, 0)).toBe(249);
     expect(cuotaGestoria(1, 0)).toBe(249);

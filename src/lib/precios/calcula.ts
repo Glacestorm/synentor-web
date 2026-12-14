@@ -11,8 +11,8 @@ export interface EmpresaSeleccion {
   personas: number;
 }
 
-/** El paquete elegido: ninguno, «Synentor Completo» o «Obrador» (diseño §7.3 y §18). */
-export type Paquete = 'ninguno' | 'completo' | 'obrador';
+/** El paquete elegido: ninguno, «Gestión» (AP7), «Synentor Completo» u «Obrador» (diseño §7.3 y §18). */
+export type Paquete = 'ninguno' | 'gestion' | 'completo' | 'obrador';
 
 export interface Seleccion {
   pais: Pais;
@@ -127,6 +127,7 @@ export function calcula(sel: Seleccion): Presupuesto {
   const paquete: Paquete = sel.suite ? sel.paquete : 'ninguno';
   const completo = paquete === 'completo';
   const obrador = paquete === 'obrador';
+  const gestion = paquete === 'gestion';
 
   if (sel.suite) {
     const empresas = sel.empresas.length > 0 ? sel.empresas : [{ modulos: [], personas: 0 }];
@@ -143,7 +144,9 @@ export function calcula(sel: Seleccion): Presupuesto {
           ? TARIFA.paquete.incluye
           : obrador
             ? [...TARIFA.paqueteObrador.incluye, ...(obradorConCostes ? (['costes'] as const) : [])]
-            : [];
+            : gestion
+              ? TARIFA.paqueteGestion.incluye
+              : [];
       const pedidos = [...new Set([...empresa.modulos, ...incluidos])];
       const resuelto = resuelveDependencias(pedidos);
       resuelto.anadidos.forEach((m) => anadidos.add(m));
@@ -152,6 +155,7 @@ export function calcula(sel: Seleccion): Presupuesto {
         if (completo) linea('paquete', 0, 1, cent(TARIFA.paquete.cuota));
         else if (obradorConCostes) linea('paquete-obrador-costes', 0, 1, cent(TARIFA.paqueteObrador.conCostes));
         else if (obrador) linea('paquete-obrador', 0, 1, cent(TARIFA.paqueteObrador.cuota));
+        else if (gestion) linea('paquete-gestion', 0, 1, cent(TARIFA.paqueteGestion.cuota));
         else linea('base', 0, 1, cent(TARIFA.base.cuota));
       } else {
         linea('empresa-adicional', i, 1, cent(TARIFA.empresaAdicional.cuota));
@@ -182,7 +186,11 @@ export function calcula(sel: Seleccion): Presupuesto {
       const extra = Math.max(0, usuarios - TARIFA.paquete.usuariosIncluidos);
       if (extra > 0) linea('paquete-usuarios', null, extra, extra * cent(TARIFA.paquete.usuarioAdicional));
     } else {
-      const incluidos = obrador ? TARIFA.paqueteObrador.usuariosIncluidos : TARIFA.base.usuariosIncluidos;
+      const incluidos = obrador
+        ? TARIFA.paqueteObrador.usuariosIncluidos
+        : gestion
+          ? TARIFA.paqueteGestion.usuariosIncluidos
+          : TARIFA.base.usuariosIncluidos;
       const extra = Math.max(0, usuarios - incluidos);
       if (extra > 0) linea('usuarios-adicionales', null, extra, extra * cent(TARIFA.usuarioAdicional));
     }

@@ -79,6 +79,16 @@ export const TARIFA = {
     usuarioAdicional: 85,
   },
   /**
+   * Paquete Gestión (auditoría de precios, AP7; 14/12/2026): la Base con sus 5 usuarios, Compras, Ventas y CRM y Fiscal,
+   * sin MUV. Por separado serían 316 € (149 + 69 + 59 + 39); el paquete, unos 18 % menos. Usuarios más allá de los
+   * incluidos, a la tarifa normal; MUV aparte.
+   */
+  paqueteGestion: {
+    cuota: 259,
+    incluye: ['compras', 'ventas_crm', 'fiscal'] as const satisfies readonly ModuloId[],
+    usuariosIncluidos: 5,
+  },
+  /**
    * Paquete Obrador (gerencia, 14/11/2026; diseño §18): la Base con sus 5 usuarios y estos módulos. Con el control de
    * costes, `conCostes`. Usuarios y personas en plantilla, a la tarifa normal; MUV no va incluido.
    */

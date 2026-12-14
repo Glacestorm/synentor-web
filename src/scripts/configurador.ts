@@ -45,11 +45,20 @@ export function montaConfigurador(raiz: HTMLElement, idioma: Idioma, paisInicial
 
   const conCompleto = () => estado.suite && estado.paquete === 'completo';
   const conObrador = () => estado.suite && estado.paquete === 'obrador';
+  const conGestion = () => estado.suite && estado.paquete === 'gestion';
 
   /** Los módulos de cada empresa: los que la persona marcó, los del paquete y los que se añaden por dependencia. */
   function resuelto(i: number) {
     const incluidos: readonly ModuloId[] =
-      i !== 0 ? [] : conCompleto() ? TARIFA.paquete.incluye : conObrador() ? TARIFA.paqueteObrador.incluye : [];
+      i !== 0
+        ? []
+        : conCompleto()
+          ? TARIFA.paquete.incluye
+          : conObrador()
+            ? TARIFA.paqueteObrador.incluye
+            : conGestion()
+              ? TARIFA.paqueteGestion.incluye
+              : [];
     const pedidos = estado.empresas[i].modulos;
     const r = resuelveDependencias([...new Set([...pedidos, ...incluidos])]);
     return { modulos: r.modulos, incluidos, anadidos: r.modulos.filter((m) => !pedidos.includes(m) && !incluidos.includes(m)) };
@@ -97,6 +106,7 @@ export function montaConfigurador(raiz: HTMLElement, idioma: Idioma, paisInicial
       html +=
         `<fieldset class="conf-grupo conf-paquetes"><legend>${esc(c.paqueteTitulo)}</legend>
           ${opcion('ninguno', c.sinPaquete, '')}
+          ${opcion('gestion', c.paqueteGestion, rellena(c.paqueteGestionTexto, { usuarios: TARIFA.paqueteGestion.usuariosIncluidos, precio: eur(TARIFA.paqueteGestion.cuota) }))}
           ${opcion('completo', c.paquete, rellena(c.paqueteTexto, { usuarios: TARIFA.paquete.usuariosIncluidos, precio: eur(TARIFA.paquete.cuota) }))}
           ${opcion('obrador', c.paqueteObrador, rellena(c.paqueteObradorTexto, { usuarios: o.usuariosIncluidos, precio: eur(o.cuota), conCostes: eur(o.conCostes) }))}
         </fieldset>` + numeroConPasos('usuarios', c.usuarios, estado.usuarios, 1);
@@ -169,7 +179,8 @@ export function montaConfigurador(raiz: HTMLElement, idioma: Idioma, paisInicial
     if (estado.suite) {
       filas.push(`${c.modalidad}: ${estado.modalidad === 'A' ? c.modalidadA : rellena(c.modalidadB, { precio: eur(TARIFA.modalidadB) })}`);
       if (estado.paquete !== 'ninguno') {
-        filas.push(`${c.paqueteTitulo}: ${estado.paquete === 'completo' ? c.paquete : c.paqueteObrador}`);
+        const nombres = { completo: c.paquete, obrador: c.paqueteObrador, gestion: c.paqueteGestion } as const;
+        filas.push(`${c.paqueteTitulo}: ${nombres[estado.paquete]}`);
       }
       filas.push(`${c.usuarios}: ${estado.usuarios}`);
       estado.empresas.forEach((e, i) => {
