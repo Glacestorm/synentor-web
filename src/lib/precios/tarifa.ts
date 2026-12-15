@@ -211,5 +211,26 @@ export const TARIFA = {
     ],
     maxSinPropuesta: 100,
     equipos: { basico: 2190, completo: 6490 },
+    /**
+     * AP4 (gerencia, 15/12/2026): prueba del precio. El ERP mide las primeras `propuestas` propuestas con MUV enviadas
+     * desde el 22/11/2026; si se cierran menos de `cierres`, avisa a gerencia con esta bajada de los tramos (5/15/100
+     * usuarios). La bajada NO se publica ni se aplica sin un sí de gerencia; las dos cifras se cambian en el ERP.
+     */
+    rebajaPrevista: { precios: [79, 69, 59], propuestas: 5, cierres: 1 },
+  },
+  /**
+   * AP13 (gerencia, 15/12/2026): precio por resultado, SOLO en propuestas (no se publica en la web). Modalidad opcional
+   * del Control de costes de compra y de la monitorización de energía: la parte fija es `parteFija` de la cuota, más
+   * `ahorro` del ahorro medido por el ERP, con un tope de `topeVeces` la cuota. Se liquida cada `liquidacionMeses`
+   * meses con el informe del ERP. En Compras, el ahorro se mide contra el precio medio por artículo de los
+   * `referenciaMeses` meses anteriores.
+   */
+  porResultado: {
+    aplicaA: ['costes', 'monitorizacion'],
+    parteFija: 0.5,
+    ahorro: 0.15,
+    topeVeces: 2,
+    liquidacionMeses: 3,
+    referenciaMeses: 3,
   },
 } as const;
