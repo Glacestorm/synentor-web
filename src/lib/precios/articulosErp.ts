@@ -85,8 +85,15 @@ export function articulosErp(): ArticuloErp[] {
       const requiere = def.requiere ? `Requiere ${nombreModulo(def.requiere)}. ` : '';
       return articulo(codigoModulo(m), `Módulo ${nombreModulo(m)}`, def.cuota, 'mes', `${requiere}${SUITE}`);
     }),
-    articulo('SYN-MOD-RRHH-PERSONA', `Módulo ${nombreModulo('rrhh')}: por persona en plantilla`,
-      TARIFA.modulos.rrhh.porPersona, 'persona/mes', SUITE),
+    ...TARIFA.modulos.rrhh.porPersona.map((tramo, n, tramos) => {
+      const desde = n === 0 ? 1 : tramos[n - 1].hasta! + 1;
+      const rango = tramo.hasta === null ? `desde la persona ${desde}` : `de la persona ${desde} a la ${tramo.hasta}`;
+      return articulo(n === 0 ? 'SYN-MOD-RRHH-PERSONA' : `SYN-MOD-RRHH-PERSONA-${desde}`,
+        `Módulo ${nombreModulo('rrhh')}: por persona en plantilla, ${rango}`, tramo.precio, 'persona/mes',
+        `Cada persona paga el precio de su tramo. ${SUITE}`);
+    }),
+    articulo('SYN-MOD-TPV-TIENDA', `Módulo ${nombreModulo('tpv')}: tienda adicional`, TARIFA.modulos.tpv.tiendaAdicional,
+      'tienda/mes', `A partir de la segunda tienda: la cuota del módulo incluye una. ${SUITE}`),
     articulo('SYN-PAQ-GESTION', tt.paquete, TARIFA.paquete.cuota, 'mes',
       `${mod.base.nombre} · ${TARIFA.paquete.incluye.map(nombreModulo).join(' · ')} · ${t.servicios.muv.titulo}; ${TARIFA.paquete.usuariosIncluidos} usuarios incluidos. ${SUITE}`),
     articulo('SYN-PAQ-GESTION-USUARIO', `${tt.paquete}: usuario adicional`, TARIFA.paquete.usuarioAdicional,

@@ -27,29 +27,44 @@ export const MODULOS: readonly ModuloId[] = [
   'electrica',
 ];
 
+/** Un tramo de precio por persona: hasta esa persona (incluida); `null`, sin límite. */
+export interface TramoPersona {
+  hasta: number | null;
+  precio: number;
+}
+
 export interface DefModulo {
   cuota: number;
-  porPersona?: number;
+  /** Por persona en plantilla, por tramos: cada persona paga el precio de su tramo (AP5). */
+  porPersona?: readonly TramoPersona[];
+  /** TPV: cada tienda a partir de la segunda (AP6). */
+  tiendaAdicional?: number;
   requiere?: ModuloId;
 }
 
 export const TARIFA = {
   base: { cuota: 149, usuariosIncluidos: 5 },
-  usuarioAdicional: 15,
+  /** AP8 (gerencia, 15/12/2026): de 15 a 19 €, solo en contratos nuevos (los firmados siguen a 15 € más el IPC). */
+  usuarioAdicional: 19,
   empresaAdicional: { cuota: 39, factorModulos: 0.5 },
   /** Con más empresas que estas, la tarifa es por volumen (bajo propuesta). */
   maxEmpresasSinPropuesta: 10,
   modulos: {
     compras: { cuota: 69 },
     ventas_crm: { cuota: 59 },
-    rrhh: { cuota: 59, porPersona: 18 },
+    /**
+     * AP5 (gerencia, 15/12/2026): por tramos, como MUV. Las primeras 25 personas a 18 €, de la 26.ª a la 100.ª a 15 € y
+     * desde la 101.ª a 12 €. Hasta 25 personas no cambia nada.
+     */
+    rrhh: { cuota: 59, porPersona: [{ hasta: 25, precio: 18 }, { hasta: 100, precio: 15 }, { hasta: null, precio: 12 }] },
     fiscal: { cuota: 39 },
     juridico: { cuota: 79, requiere: 'rrhh' },
     pbc: { cuota: 49, requiere: 'juridico' },
     productos: { cuota: 39, requiere: 'compras' },
     /** Control de costes de compra (gerencia, 14/11/2026; diseño §18): complemento de Compras. */
     costes: { cuota: 59, requiere: 'compras' },
-    tpv: { cuota: 39 },
+    /** AP6 (gerencia, 15/12/2026): la cuota incluye una tienda; cada tienda más, 19 € (Holded cobra 25 €). */
+    tpv: { cuota: 39, tiendaAdicional: 19 },
     /** C. Eléctrica para asesores energéticos: solo España (gerencia, 14/11/2026). */
     electrica: { cuota: 79 },
   } satisfies Record<ModuloId, DefModulo>,

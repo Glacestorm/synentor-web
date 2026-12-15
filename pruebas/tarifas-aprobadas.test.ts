@@ -195,3 +195,22 @@ describe('MUV, jornada de implantación y paquete Completo (gerencia, 22/11/2026
     expect(TARIFA.igiAndorra).toBe(0.045);
   });
 });
+
+// AP5, AP6 y AP8 (gerencia, 15/12/2026; comparativa con la competencia). Escritos a mano a propósito.
+describe('RRHH por tramos, tiendas del TPV y usuario adicional (AP5, AP6 y AP8)', () => {
+  it('RRHH: 59 € y por persona 18 € hasta la 25.ª, 15 € hasta la 100.ª y 12 € desde la 101.ª', () => {
+    expect(TARIFA.modulos.rrhh).toEqual({
+      cuota: 59,
+      porPersona: [{ hasta: 25, precio: 18 }, { hasta: 100, precio: 15 }, { hasta: null, precio: 12 }],
+    });
+  });
+
+  it('TPV: 39 € con una tienda; 19 € cada tienda más', () => {
+    expect(TARIFA.modulos.tpv).toEqual({ cuota: 39, tiendaAdicional: 19 });
+  });
+
+  it('usuario adicional de la Base: 19 € (el del paquete Completo, con MUV, sigue en 85 €)', () => {
+    expect(TARIFA.usuarioAdicional).toBe(19);
+    expect(TARIFA.paquete.usuarioAdicional).toBe(85);
+  });
+});
