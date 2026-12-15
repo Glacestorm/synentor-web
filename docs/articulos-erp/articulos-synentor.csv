@@ -27,7 +27,7 @@ SYN-GESTORIAS-NOMINA,Paquete Despachos y gestorías: por nómina,"Al mes, con pa
 SYN-PORTAL,Portal del empleado (sin la Base),"10 personas incluidas. Al mes, con pago anual (con pago mensual, +20 %). Sin impuestos.",mes,59,,true,service,IGI_GEN,mensual
 SYN-PORTAL-PERSONA,Portal del empleado: persona adicional,"Al mes, con pago anual (con pago mensual, +20 %). Sin impuestos.",persona/mes,4,,true,service,IGI_GEN,mensual
 SYN-PORTAL-IMPLANTACION,Portal del empleado: implantación,Pago único. Sin impuestos.,ud,720,,true,service,IGI_GEN,unica
-SYN-MODALIDAD-B,Modalidad alojada por Synentor en Andorra,"En desarrollo inminente: desactivado hasta que se pueda vender. Al mes, con pago anual (con pago mensual, +20 %). Sin impuestos.",instalación/mes,50,,false,service,IGI_GEN,mensual
+SYN-MODALIDAD-B,Modalidad alojada por Synentor en Andorra,"En desarrollo inminente: desactivado hasta que se pueda vender. Al mes, con pago anual (con pago mensual, +20 %). Sin impuestos.",instalación/mes,89,,false,service,IGI_GEN,mensual
 SYN-IMPLANTACION,Implantación y soporte: jornada,"La Suite, desde 2 jornadas; MUV, de 1 a 4. Sin impuestos.",jornada,790,,true,service,IGI_GEN,unica
 SYN-MUV-TRAMO-1,"MUV: licencia por usuario, del 1.º al 5.º","La licencia se paga desde el primer usuario; cada usuario, al precio de su tramo. Al mes, con pago anual (con pago mensual, +20 %). Sin impuestos.",usuario/mes,99,,true,service,IGI_GEN,mensual
 SYN-MUV-TRAMO-2,"MUV: licencia por usuario, del 6.º al 15.º","La licencia se paga desde el primer usuario; cada usuario, al precio de su tramo. Al mes, con pago anual (con pago mensual, +20 %). Sin impuestos.",usuario/mes,89,,true,service,IGI_GEN,mensual

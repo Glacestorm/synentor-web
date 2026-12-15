@@ -184,9 +184,9 @@ describe('motor de precios', () => {
     expect(calcula({ ...base, suite: false, muvUsuarios: 100 }).requierePropuesta).toBe(false);
   });
 
-  it('la modalidad B suma 50 € y pide propuesta (en desarrollo inminente)', () => {
+  it('la modalidad B suma 89 € y pide propuesta (en desarrollo inminente)', () => {
     const p = calcula({ ...base, modalidad: 'B' });
-    expect(p.cuotaMensual).toBe(199);
+    expect(p.cuotaMensual).toBe(238);
     expect(p.requierePropuesta).toBe(true);
   });
 

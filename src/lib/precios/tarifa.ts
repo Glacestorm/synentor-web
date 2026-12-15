@@ -77,8 +77,12 @@ export const TARIFA = {
     /** C. Eléctrica para asesores energéticos: solo España (gerencia, 14/11/2026). */
     electrica: { cuota: 79 },
   } satisfies Record<ModuloId, DefModulo>,
-  /** Modalidad B: alojado por Synentor en Andorra (en desarrollo inminente), por instalación. */
-  modalidadB: 50,
+  /**
+   * Modalidad B: alojado por Synentor en Andorra (en desarrollo inminente), por instalación. AP9 (gerencia, 15/12/2026):
+   * de 50 a 89 € antes de lanzarla; 50 € no cubre servidor, copias y soporte en Andorra. Se revisa con el presupuesto
+   * del alojamiento: si el coste por instalación pasa de 53 € (60 % del precio), se vuelve a mirar.
+   */
+  modalidadB: 89,
   recargoMensual: 0.2,
   /**
    * Actualización anual (gerencia, 13/12/2026; auditoría de precios, recomendación 3): en cada renovación, la cuota se
