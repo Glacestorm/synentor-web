@@ -89,6 +89,30 @@ describe('configurador', () => {
     expect(raiz.querySelector('[data-k="total"]')!.textContent).toBe(euros(esperado.totalMensual, 'es'));
   });
 
+  // AP6 (15/12/2026): con el TPV, el campo de tiendas; la primera va en la cuota y cada una más, 19 €.
+  it('TPV: el campo de tiendas sale solo con el módulo, empieza en 1 y cada tienda más suma su línea', () => {
+    const raiz = monta();
+    expect(raiz.querySelector('input[data-k="tiendas-0"]')).toBeNull();
+    marca(casilla(raiz, 0, 'tpv'));
+    const tiendas = raiz.querySelector<HTMLInputElement>('input[data-k="tiendas-0"]')!;
+    expect(tiendas.value).toBe('1');
+    expect(raiz.querySelector('.conf-lineas')!.textContent).not.toContain('Tiendas adicionales del TPV');
+    tiendas.value = '3';
+    tiendas.dispatchEvent(new Event('change', { bubbles: true }));
+    expect(raiz.querySelector('.conf-lineas')!.textContent).toContain('Tiendas adicionales del TPV');
+    expect(raiz.querySelector('[data-k="total"]')!.textContent).toBe(euros(calcula({
+      pais: 'AD', modalidad: 'A', pago: 'anual', suite: true, paquete: 'ninguno',
+      empresas: [{ modulos: ['tpv'], personas: 0, tiendas: 3 }], usuarios: 5, muvUsuarios: 0,
+    }).totalMensual, 'es'));
+    const enlace = raiz.querySelector<HTMLAnchorElement>('[data-k="pedido"]')!;
+    expect(decodeURIComponent(enlace.getAttribute('href')!.split('seleccion=')[1])).toContain('Tiendas con TPV: 3');
+    // por debajo de 1, se queda en 1
+    const t2 = raiz.querySelector<HTMLInputElement>('input[data-k="tiendas-0"]')!;
+    t2.value = '0';
+    t2.dispatchEvent(new Event('change', { bubbles: true }));
+    expect(raiz.querySelector<HTMLInputElement>('input[data-k="tiendas-0"]')!.value).toBe('1');
+  });
+
   it('«Envía mi selección» lleva al formulario con el resumen y sin datos de nadie', () => {
     const raiz = monta();
     marca(casilla(raiz, 0, 'compras'));

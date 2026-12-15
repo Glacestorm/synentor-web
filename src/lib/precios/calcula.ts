@@ -1,5 +1,5 @@
 // El cálculo del presupuesto: lo usan el configurador, las tablas y las pruebas. Todo en céntimos enteros por dentro.
-import { TARIFA, type ModuloId } from './tarifa';
+import { TARIFA, type ModuloId, type TramoPersona } from './tarifa';
 import { estadoModulo, type Pais } from './disponibilidad';
 
 export type { Pais } from './disponibilidad';
@@ -9,6 +9,8 @@ export interface EmpresaSeleccion {
   modulos: ModuloId[];
   /** Personas en plantilla: solo se cobran con RRHH. */
   personas: number;
+  /** Tiendas con TPV (1 si falta): la primera va en la cuota del módulo, las demás se cobran aparte (AP6). */
+  tiendas?: number;
 }
 
 /** El paquete elegido: ninguno, «Gestión» (AP7), «Synentor Completo» u «Obrador» (diseño §7.3 y §18). */
@@ -91,6 +93,35 @@ function cuotaMuv(usuarios: number): number {
   return total;
 }
 
+/**
+ * Céntimos de las personas en plantilla con RRHH (AP5): cada persona paga el precio de su tramo, como en MUV, sin
+ * límite por arriba.
+ */
+function cuotaPersonas(personas: number, tramos: readonly TramoPersona[] = TARIFA.modulos.rrhh.porPersona): number {
+  let total = 0;
+  let desde = 0;
+  for (const tramo of tramos) {
+    const hasta = tramo.hasta ?? Infinity;
+    total += Math.max(0, Math.min(personas, hasta) - desde) * cent(tramo.precio);
+    desde = hasta;
+  }
+  return total;
+}
+
+/** Cuota mensual, en euros, de las personas en plantilla con RRHH (para las tablas y las pruebas). */
+export function cuotaPersonasRrhh(personas: number): number {
+  return eur(cuotaPersonas(entero(personas)));
+}
+
+/**
+ * Los valores de los tramos por persona para el texto de las tablas: {p1} las primeras {h1}, {p2} hasta {h2} y {p3} a
+ * partir de ahí. Precios en euros, sin formato.
+ */
+export function valoresTramosPersona(): { p1: number; h1: number; p2: number; h2: number; p3: number } {
+  const [t1, t2, t3] = TARIFA.modulos.rrhh.porPersona;
+  return { p1: t1.precio, h1: t1.hasta!, p2: t2.precio, h2: t2.hasta!, p3: t3.precio };
+}
+
 /** Cuota mensual, en euros, de solo el portal del empleado (sin la Base): las primeras personas incluidas, después por persona. */
 export function cuotaPortal(personas: number): number {
   const p = TARIFA.portalEmpleado;
@@ -170,9 +201,13 @@ export function calcula(sel: Seleccion): Presupuesto {
 
       if (resuelto.modulos.includes('rrhh')) {
         const personas = entero(empresa.personas);
-        if (personas > 0) linea('personas', i, personas, personas * cent(TARIFA.modulos.rrhh.porPersona));
+        if (personas > 0) linea('personas', i, personas, cuotaPersonas(personas));
       }
-      if (resuelto.modulos.includes('tpv')) empresasConTpv++;
+      if (resuelto.modulos.includes('tpv')) {
+        empresasConTpv++;
+        const extra = Math.max(0, (empresa.tiendas === undefined ? 1 : entero(empresa.tiendas)) - 1);
+        if (extra > 0) linea('tpv-tiendas', i, extra, extra * cent(TARIFA.modulos.tpv.tiendaAdicional));
+      }
     });
 
     if (empresasConTpv > 1) avisos.add('cashdro-una-empresa');

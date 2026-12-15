@@ -19,6 +19,8 @@ const esc = (s: string) =>
 interface EmpresaEstado {
   modulos: ModuloId[];
   personas: number;
+  /** Tiendas con TPV (AP6): la primera va en la cuota del módulo. */
+  tiendas: number;
 }
 
 export function montaConfigurador(raiz: HTMLElement, idioma: Idioma, paisInicial: Pais): void {
@@ -33,7 +35,7 @@ export function montaConfigurador(raiz: HTMLElement, idioma: Idioma, paisInicial
     pago: 'anual',
     suite: true,
     paquete: 'ninguno',
-    empresas: [{ modulos: [], personas: 0 }],
+    empresas: [{ modulos: [], personas: 0, tiendas: 1 }],
     usuarios: TARIFA.base.usuariosIncluidos,
     muvUsuarios: 0,
   };
@@ -141,12 +143,13 @@ export function montaConfigurador(raiz: HTMLElement, idioma: Idioma, paisInicial
             </label>`;
         }).join('');
         const personas = r.modulos.includes('rrhh') ? numeroConPasos(`personas-${i}`, c.personas, empresa.personas, 0) : '';
+        const tiendas = r.modulos.includes('tpv') ? numeroConPasos(`tiendas-${i}`, c.tiendas, empresa.tiendas, 1) : '';
         const quitar = i > 0 ? `<button type="button" class="conf-quitar" data-k="quitar-${i}">${esc(c.quitarEmpresa)}</button>` : '';
         const estBase = estadoModulo(estado.pais, 'base');
         html += `<fieldset class="conf-empresa"><legend>${esc(nombreEmpresa(i))}</legend>
             <div class="conf-base">${svgIcono('base', 22)}<span class="conf-nombre">${esc(tx.base)}</span>
               <span class="conf-estado estado-${estBase}">${esc(c.estados[estBase])}</span></div>
-            <div class="conf-modulos">${casillas}</div>${personas}${quitar}</fieldset>`;
+            <div class="conf-modulos">${casillas}</div>${personas}${tiendas}${quitar}</fieldset>`;
       });
       if (estado.empresas.length < MAX_EMPRESAS) {
         html += `<button type="button" class="boton boton-contorno" data-k="anadir">+ ${esc(c.anadirEmpresa)}</button>`;
@@ -160,7 +163,7 @@ export function montaConfigurador(raiz: HTMLElement, idioma: Idioma, paisInicial
   }
 
   function seleccion(): Seleccion {
-    return { ...estado, empresas: estado.empresas.map((e) => ({ modulos: [...e.modulos], personas: e.personas })) };
+    return { ...estado, empresas: estado.empresas.map((e) => ({ modulos: [...e.modulos], personas: e.personas, tiendas: e.tiendas })) };
   }
 
   function etiquetaLinea(clave: string, empresa: number | null): string {
@@ -186,7 +189,7 @@ export function montaConfigurador(raiz: HTMLElement, idioma: Idioma, paisInicial
       estado.empresas.forEach((e, i) => {
         const r = resuelto(i);
         const mods = [tx.base, ...r.modulos.map((m) => tx.modulos[m])].join(', ');
-        filas.push(`${nombreEmpresa(i)}: ${mods}${r.modulos.includes('rrhh') ? ` · ${c.personas}: ${e.personas}` : ''}`);
+        filas.push(`${nombreEmpresa(i)}: ${mods}${r.modulos.includes('rrhh') ? ` · ${c.personas}: ${e.personas}` : ''}${r.modulos.includes('tpv') ? ` · ${c.tiendas}: ${e.tiendas}` : ''}`);
       });
     }
     if (!conCompleto() && estado.muvUsuarios > 0) filas.push(`${c.muvUsuarios}: ${estado.muvUsuarios}`);
@@ -277,6 +280,7 @@ export function montaConfigurador(raiz: HTMLElement, idioma: Idioma, paisInicial
     else if (k === 'usuarios') estado.usuarios = Math.max(1, numero(input.value));
     else if (k === 'muv') estado.muvUsuarios = numero(input.value);
     else if (k.startsWith('personas-')) estado.empresas[Number(k.split('-')[1])].personas = numero(input.value);
+    else if (k.startsWith('tiendas-')) estado.empresas[Number(k.split('-')[1])].tiendas = Math.max(1, numero(input.value));
     else if (k.startsWith('modulo-')) {
       const [, i, m] = k.split('-') as [string, string, ModuloId];
       const e = estado.empresas[Number(i)];
@@ -312,7 +316,7 @@ export function montaConfigurador(raiz: HTMLElement, idioma: Idioma, paisInicial
         pinta(true);
       }
     } else if (k === 'anadir' && estado.empresas.length < MAX_EMPRESAS) {
-      estado.empresas.push({ modulos: [], personas: 0 });
+      estado.empresas.push({ modulos: [], personas: 0, tiendas: 1 });
       cuentaUso();
       pinta(true);
     } else if (k.startsWith('quitar-')) {

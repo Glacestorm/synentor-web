@@ -52,7 +52,10 @@ describe('artículos de la tarifa para el ERP', () => {
     for (const [id, def] of Object.entries(TARIFA.modulos)) {
       expect(precio(`SYN-MOD-${id.toUpperCase().replace('_', '-')}`)).toBe(def.cuota);
     }
-    expect(precio('SYN-MOD-RRHH-PERSONA')).toBe(TARIFA.modulos.rrhh.porPersona);
+    expect(precio('SYN-MOD-RRHH-PERSONA')).toBe(TARIFA.modulos.rrhh.porPersona[0].precio);
+    expect(precio('SYN-MOD-RRHH-PERSONA-26')).toBe(TARIFA.modulos.rrhh.porPersona[1].precio);
+    expect(precio('SYN-MOD-RRHH-PERSONA-101')).toBe(TARIFA.modulos.rrhh.porPersona[2].precio);
+    expect(precio('SYN-MOD-TPV-TIENDA')).toBe(TARIFA.modulos.tpv.tiendaAdicional);
     expect(precio('SYN-PAQ-GESTION')).toBe(TARIFA.paquete.cuota);
     expect(precio('SYN-PAQ-GESTION-USUARIO')).toBe(TARIFA.paquete.usuarioAdicional);
     expect(precio('SYN-PAQ-SUITE-GESTION')).toBe(TARIFA.paqueteGestion.cuota);

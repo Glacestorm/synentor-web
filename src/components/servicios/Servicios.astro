@@ -3,9 +3,9 @@
 // categorías, energía, migraciones, portal, webs, la centralita (próximamente) e implantación. Precios de la tarifa.
 import { textos, rellena } from '../../i18n/t';
 import { ruta, type Idioma } from '../../i18n/idiomas';
-import { MODULOS, TARIFA, type ModuloId } from '../../lib/precios/tarifa';
+import { MODULOS, TARIFA, type DefModulo, type ModuloId } from '../../lib/precios/tarifa';
 import { estadoModulo, type Producto } from '../../lib/precios/disponibilidad';
-import { equiposMuv, licenciaMuv } from '../../lib/precios/filasTarifa';
+import { equiposMuv, extraModulo, licenciaMuv } from '../../lib/precios/filasTarifa';
 import { porCategoria, FECHA_CATALOGO } from '../../lib/consultoria';
 import { euros, porcentaje } from '../../lib/formato';
 import Icono from '../Icono.astro';
@@ -35,13 +35,13 @@ const filas: { id: Producto; nombre: string; texto: string; precio: string; extr
     precio: rellena(tt.alMes, { precio: eur(TARIFA.base.cuota) }),
   },
   ...MODULOS.map((m: ModuloId) => {
-    const def = TARIFA.modulos[m] as { cuota: number; porPersona?: number; requiere?: ModuloId };
+    const def: DefModulo = TARIFA.modulos[m];
     return {
       id: m,
       nombre: tx.modulos[m].nombre,
       texto: tx.modulos[m].texto,
       precio: rellena(tt.alMes, { precio: eur(def.cuota) }),
-      extra: def.porPersona ? rellena(tt.porPersona, { precio: eur(def.porPersona) }) : undefined,
+      extra: extraModulo(def, tt, eur).trim() || undefined,
       requiere: def.requiere ? rellena(tx.suite.requiere, { modulo: tx.modulos[def.requiere].nombre }) : undefined,
     };
   }),

@@ -43,7 +43,9 @@ export function reglasErp(): ReglaErp[] {
     const requiere = (TARIFA.modulos[m] as { requiere?: ModuloId }).requiere;
     exige(codigoDeModulo(m), 'SYN-BASE', ...(requiere ? [codigoDeModulo(requiere)] : []));
   }
-  exige('SYN-MOD-RRHH-PERSONA', codigoDeModulo('rrhh'));
+  TARIFA.modulos.rrhh.porPersona.forEach((_t, n, tramos) =>
+    exige(n === 0 ? 'SYN-MOD-RRHH-PERSONA' : `SYN-MOD-RRHH-PERSONA-${tramos[n - 1].hasta! + 1}`, codigoDeModulo('rrhh')));
+  exige('SYN-MOD-TPV-TIENDA', codigoDeModulo('tpv'));
 
   // Paquetes.
   implantacion('SYN-PAQ-GESTION');

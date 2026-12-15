@@ -4,7 +4,8 @@ import { textos, rellena } from '../../i18n/t';
 import type { Idioma } from '../../i18n/idiomas';
 import { euros, porcentaje } from '../formato';
 import { porCategoria } from '../consultoria';
-import { TARIFA } from './tarifa';
+import { TARIFA, type DefModulo } from './tarifa';
+import { valoresTramosPersona } from './calcula';
 
 export interface FilaTarifa {
   concepto: string;
@@ -61,10 +62,10 @@ export function filasTarifa(idioma: Idioma): FilaTarifa[] {
       }),
     },
     ...(Object.keys(TARIFA.modulos) as (keyof typeof TARIFA.modulos)[]).map((m) => {
-      const def = TARIFA.modulos[m] as { cuota: number; porPersona?: number };
+      const def: DefModulo = TARIFA.modulos[m];
       return {
         concepto: todo.servicios.modulos[m].nombre,
-        precio: alMes(def.cuota) + (def.porPersona ? ` ${rellena(tt.porPersona, { precio: eur(def.porPersona) })}` : ''),
+        precio: alMes(def.cuota) + extraModulo(def, tt, eur),
       };
     }),
     {
@@ -105,4 +106,21 @@ export function filasTarifa(idioma: Idioma): FilaTarifa[] {
     { concepto: tt.consultoria, precio: rellena(todo.servicios.consultoria.desde, { precio: eur(consultoriaDesde) }) },
     { concepto: todo.servicios.implantacion.titulo, precio: rellena(tt.implantacion, { precio: eur(TARIFA.implantacion.jornada) }) },
   ];
+}
+
+/**
+ * Lo que un módulo cobra además de su cuota, en el texto de las tablas: las personas en plantilla por tramos (AP5) y las
+ * tiendas del TPV a partir de la segunda (AP6). Vacío si no cobra nada más.
+ */
+export function extraModulo(
+  def: DefModulo,
+  tt: { porPersona: string; porTienda: string },
+  eur: (n: number) => string,
+): string {
+  if (def.porPersona) {
+    const v = valoresTramosPersona();
+    return ` ${rellena(tt.porPersona, { p1: eur(v.p1), h1: v.h1, p2: eur(v.p2), h2: v.h2, p3: eur(v.p3) })}`;
+  }
+  if (def.tiendaAdicional) return ` ${rellena(tt.porTienda, { precio: eur(def.tiendaAdicional) })}`;
+  return '';
 }
