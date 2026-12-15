@@ -396,6 +396,8 @@ export const es: Textos = {
       },
       aMedida:
         'Lo demás (clientes, cobros y pagos pendientes, stock inicial, inmovilizado, conexión directa con otros programas): a medida.',
+      garantia:
+        'Garantía: si la migración contratada no está en marcha en {dias} días desde que nos das todos tus datos, el primer mes de cuota es gratis.',
       convivencia: {
         titulo: 'Convivencia con tu programa',
         texto:

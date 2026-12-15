@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { TEXTOS } from '../src/i18n/t';
+import { TARIFA } from '../src/lib/precios/tarifa';
 import { PAGINAS, ruta, type Idioma } from '../src/i18n/idiomas';
 import { TURNSTILE_SITEKEY } from '../src/datos/turnstile';
 import { HERRAMIENTAS } from '../src/datos/analitica';
@@ -216,6 +217,15 @@ describe('páginas construidas', () => {
       // El principio de cada punto (hasta un apóstrofo o un «&», que Astro escribe como entidad).
       for (const punto of t.costes.puntos) expect(visible(html), idioma).toContain(punto.split(/['’&]/)[0].slice(0, 25));
       expect(html, idioma).toContain(`${ruta('contacto', idioma)}?asunto=gestorias`);
+    }
+  });
+
+  // AP14 (gerencia, 15/12/2026): la garantía de migración sale en Servicios, en cada idioma, con los días de la tarifa.
+  it('Servicios: la garantía de migración, con los días de la tarifa y el primer mes gratis', () => {
+    for (const idioma of idiomas) {
+      const html = desescapa(readFileSync(fichero(ruta('servicios', idioma)), 'utf8'));
+      const t = TEXTOS[idioma]!.servicios.migracion.garantia;
+      expect(html, idioma).toContain(t.replace('{dias}', String(TARIFA.garantiaMigracion.dias)));
     }
   });
 

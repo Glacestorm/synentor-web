@@ -263,6 +263,7 @@ const iconoCategoria: Record<Categoria, NombreIcono> = {
       </article>
     </div>
     <p class="pequeno">{tx.migracion.aMedida}</p>
+    <p><strong>{rellena(tx.migracion.garantia, { dias: TARIFA.garantiaMigracion.dias })}</strong></p>
     <h3>{tx.migracion.convivencia.titulo}</h3>
     <p>
       {

@@ -396,6 +396,8 @@ export const en: Textos = {
       },
       aMedida:
         'Everything else (customers, outstanding receipts and payments, opening stock, fixed assets, direct connection to other programs): bespoke.',
+      garantia:
+        'Guarantee: if the migration you contracted is not up and running within {dias} days of you giving us all your data, the first month\'s fee is free.',
       convivencia: {
         titulo: 'Running alongside your program',
         texto:

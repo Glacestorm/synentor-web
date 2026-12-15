@@ -396,6 +396,8 @@ export const fr: Textos = {
       },
       aMedida:
         'Le reste (clients, encaissements et paiements en attente, stock initial, immobilisations, connexion directe avec d’autres programmes) : sur mesure.',
+      garantia:
+        'Garantie : si la migration souscrite n’est pas opérationnelle dans les {dias} jours suivant la remise de toutes vos données, le premier mois d’abonnement est gratuit.',
       convivencia: {
         titulo: 'Cohabitation avec votre programme',
         texto:

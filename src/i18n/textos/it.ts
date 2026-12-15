@@ -396,6 +396,8 @@ export const it: Textos = {
       },
       aMedida:
         'Il resto (clienti, incassi e pagamenti in sospeso, magazzino iniziale, immobilizzazioni, collegamento diretto con altri programmi): su misura.',
+      garantia:
+        'Garanzia: se la migrazione contrattata non è operativa entro {dias} giorni da quando ci fornisci tutti i tuoi dati, il primo mese di canone è gratis.',
       convivencia: {
         titulo: 'Convivenza con il Suo programma',
         texto:
