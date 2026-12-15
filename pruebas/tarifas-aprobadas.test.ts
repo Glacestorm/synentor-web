@@ -166,7 +166,7 @@ describe('MUV, jornada de implantación y paquete Completo (gerencia, 22/11/2026
   });
 
   it('nada gratis: la tarifa de MUV no lleva usuarios gratis ni ningún precio a cero', () => {
-    expect(Object.keys(TARIFA.muv).sort()).toEqual(['equipos', 'maxSinPropuesta', 'tramos']);
+    expect(Object.keys(TARIFA.muv).sort()).toEqual(['equipos', 'maxSinPropuesta', 'rebajaPrevista', 'tramos']);
     expect(JSON.stringify(TARIFA.muv)).not.toMatch(/gratis/i);
     for (const tramo of TARIFA.muv.tramos) expect(tramo.precio).toBeGreaterThan(0);
     const muv = (muvUsuarios: number) => calcula({ ...base, suite: false, muvUsuarios }).cuotaMensual;
@@ -223,5 +223,31 @@ describe('Prevención del blanqueo y garantía de migración (AP10 y AP14)', () 
 
   it('garantía de migración: si no está en marcha en 30 días, el primer mes gratis', () => {
     expect(TARIFA.garantiaMigracion).toEqual({ dias: 30, mesesGratis: 1 });
+  });
+});
+
+// AP9 (gerencia, 15/12/2026). Escrito a mano a propósito.
+describe('Modalidad B (AP9)', () => {
+  it('alojado por Synentor en Andorra: 89 € por instalación y mes', () => {
+    expect(TARIFA.modalidadB).toBe(89);
+  });
+});
+
+// AP4 y AP13 (gerencia, 15/12/2026). Ninguna de las dos se enseña en la web. Escritos a mano a propósito.
+describe('Prueba del precio de MUV y precio por resultado (AP4 y AP13)', () => {
+  it('MUV: con menos de 1 cierre en las 5 primeras propuestas, se propone bajar a 79/69/59 €', () => {
+    expect(TARIFA.muv.rebajaPrevista).toEqual({ precios: [79, 69, 59], propuestas: 5, cierres: 1 });
+    expect(TARIFA.muv.rebajaPrevista.precios).toHaveLength(TARIFA.muv.tramos.length);
+  });
+
+  it('por resultado: la mitad de la cuota, el 15 % del ahorro medido y un tope del doble de la cuota', () => {
+    expect(TARIFA.porResultado).toEqual({
+      aplicaA: ['costes', 'monitorizacion'],
+      parteFija: 0.5,
+      ahorro: 0.15,
+      topeVeces: 2,
+      liquidacionMeses: 3,
+      referenciaMeses: 3,
+    });
   });
 });

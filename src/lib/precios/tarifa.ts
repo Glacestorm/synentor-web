@@ -77,8 +77,12 @@ export const TARIFA = {
     /** C. Eléctrica para asesores energéticos: solo España (gerencia, 14/11/2026). */
     electrica: { cuota: 79 },
   } satisfies Record<ModuloId, DefModulo>,
-  /** Modalidad B: alojado por Synentor en Andorra (en desarrollo inminente), por instalación. */
-  modalidadB: 50,
+  /**
+   * Modalidad B: alojado por Synentor en Andorra (en desarrollo inminente), por instalación. AP9 (gerencia, 15/12/2026):
+   * de 50 a 89 € antes de lanzarla; 50 € no cubre servidor, copias y soporte en Andorra. Se revisa con el presupuesto
+   * del alojamiento: si el coste por instalación pasa de 53 € (60 % del precio), se vuelve a mirar.
+   */
+  modalidadB: 89,
   recargoMensual: 0.2,
   /**
    * Actualización anual (gerencia, 13/12/2026; auditoría de precios, recomendación 3): en cada renovación, la cuota se
@@ -207,5 +211,26 @@ export const TARIFA = {
     ],
     maxSinPropuesta: 100,
     equipos: { basico: 2190, completo: 6490 },
+    /**
+     * AP4 (gerencia, 15/12/2026): prueba del precio. El ERP mide las primeras `propuestas` propuestas con MUV enviadas
+     * desde el 22/11/2026; si se cierran menos de `cierres`, avisa a gerencia con esta bajada de los tramos (5/15/100
+     * usuarios). La bajada NO se publica ni se aplica sin un sí de gerencia; las dos cifras se cambian en el ERP.
+     */
+    rebajaPrevista: { precios: [79, 69, 59], propuestas: 5, cierres: 1 },
+  },
+  /**
+   * AP13 (gerencia, 15/12/2026): precio por resultado, SOLO en propuestas (no se publica en la web). Modalidad opcional
+   * del Control de costes de compra y de la monitorización de energía: la parte fija es `parteFija` de la cuota, más
+   * `ahorro` del ahorro medido por el ERP, con un tope de `topeVeces` la cuota. Se liquida cada `liquidacionMeses`
+   * meses con el informe del ERP. En Compras, el ahorro se mide contra el precio medio por artículo de los
+   * `referenciaMeses` meses anteriores.
+   */
+  porResultado: {
+    aplicaA: ['costes', 'monitorizacion'],
+    parteFija: 0.5,
+    ahorro: 0.15,
+    topeVeces: 2,
+    liquidacionMeses: 3,
+    referenciaMeses: 3,
   },
 } as const;
