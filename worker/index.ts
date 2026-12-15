@@ -6,6 +6,7 @@ import { atiendeContacto } from './contacto';
 import { atiendeEvento } from './evento';
 import { atiendeConsentimiento, borraAntiguos } from './consentimiento';
 import { ruta } from '../src/i18n/idiomas';
+import { conCabeceras } from './cabeceras';
 
 export interface Env {
   ASSETS: Fetcher;
@@ -28,40 +29,9 @@ function paisDe(request: Request): string | null {
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
-
-    if (url.pathname === '/') {
-      const idioma = elegirIdioma({
-        cookie: request.headers.get('Cookie'),
-        acceptLanguage: request.headers.get('Accept-Language'),
-        pais: paisDe(request),
-      });
-      // Los parámetros de la dirección se conservan tal cual (un enlace con campaña a la portada no pierde sus utm_*).
-      const destino = new URL(ruta('inicio', idioma), url);
-      destino.search = url.search;
-      return new Response(null, {
-        status: 302,
-        headers: {
-          Location: destino.toString(),
-          Vary: 'Accept-Language, Cookie',
-          'Cache-Control': 'no-store',
-        },
-      });
-    }
-
-    if (url.pathname === '/api/pais') {
-      return Response.json(
-        { pais: paisConfigurador(paisDe(request)) },
-        { headers: { 'Cache-Control': 'no-store' } },
-      );
-    }
-
-    if (url.pathname === '/api/contacto') return atiendeContacto(request, env);
-
-    if (url.pathname === '/api/consentimiento') return atiendeConsentimiento(request, env);
-
-    if (url.pathname === '/api/evento') return atiendeEvento(request, env);
-
-    return env.ASSETS.fetch(request);
+    // Lo estático ya lleva las cabeceras de public/_headers; lo que responde el Worker, las de worker/cabeceras.ts.
+    if (!(url.pathname === '/' || url.pathname.startsWith('/api/'))) return env.ASSETS.fetch(request);
+    return conCabeceras(await atiende(request, env, url));
   },
 
   /** Cada día: borra las pruebas de consentimiento de más de 12 meses. */
@@ -69,3 +39,39 @@ export default {
     ctx.waitUntil(borraAntiguos(env, new Date()));
   },
 } satisfies ExportedHandler<Env>;
+
+async function atiende(request: Request, env: Env, url: URL): Promise<Response> {
+  if (url.pathname === '/') {
+    const idioma = elegirIdioma({
+      cookie: request.headers.get('Cookie'),
+      acceptLanguage: request.headers.get('Accept-Language'),
+      pais: paisDe(request),
+    });
+    // Los parámetros de la dirección se conservan tal cual (un enlace con campaña a la portada no pierde sus utm_*).
+    const destino = new URL(ruta('inicio', idioma), url);
+    destino.search = url.search;
+    return new Response(null, {
+      status: 302,
+      headers: {
+        Location: destino.toString(),
+        Vary: 'Accept-Language, Cookie',
+        'Cache-Control': 'no-store',
+      },
+    });
+  }
+
+  if (url.pathname === '/api/pais') {
+    return Response.json(
+      { pais: paisConfigurador(paisDe(request)) },
+      { headers: { 'Cache-Control': 'no-store' } },
+    );
+  }
+
+  if (url.pathname === '/api/contacto') return atiendeContacto(request, env);
+
+  if (url.pathname === '/api/consentimiento') return atiendeConsentimiento(request, env);
+
+  if (url.pathname === '/api/evento') return atiendeEvento(request, env);
+
+  return env.ASSETS.fetch(request);
+}
