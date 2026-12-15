@@ -214,3 +214,14 @@ describe('RRHH por tramos, tiendas del TPV y usuario adicional (AP5, AP6 y AP8)'
     expect(TARIFA.paquete.usuarioAdicional).toBe(85);
   });
 });
+
+// AP10 y AP14 (gerencia, 15/12/2026). Escritos a mano a propósito.
+describe('Prevención del blanqueo y garantía de migración (AP10 y AP14)', () => {
+  it('Prevención del blanqueo: 49 € hoy; pasa a 69 € cuando haya 3 clientes (la subida no se publica antes)', () => {
+    expect(TARIFA.modulos.pbc).toEqual({ cuota: 49, requiere: 'juridico', subidaPrevista: { cuota: 69, clientes: 3 } });
+  });
+
+  it('garantía de migración: si no está en marcha en 30 días, el primer mes gratis', () => {
+    expect(TARIFA.garantiaMigracion).toEqual({ dias: 30, mesesGratis: 1 });
+  });
+});

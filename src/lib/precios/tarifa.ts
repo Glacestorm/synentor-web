@@ -39,6 +39,11 @@ export interface DefModulo {
   porPersona?: readonly TramoPersona[];
   /** TPV: cada tienda a partir de la segunda (AP6). */
   tiendaAdicional?: number;
+  /**
+   * Una subida ya aprobada que espera una condición (AP10): no se publica ni se cobra hasta que se cumple. Entonces se
+   * cambia `cuota` y se quita esto.
+   */
+  subidaPrevista?: { cuota: number; clientes: number };
   requiere?: ModuloId;
 }
 
@@ -59,7 +64,11 @@ export const TARIFA = {
     rrhh: { cuota: 59, porPersona: [{ hasta: 25, precio: 18 }, { hasta: 100, precio: 15 }, { hasta: null, precio: 12 }] },
     fiscal: { cuota: 39 },
     juridico: { cuota: 79, requiere: 'rrhh' },
-    pbc: { cuota: 49, requiere: 'juridico' },
+    /**
+     * AP10 (gerencia, 15/12/2026): pasa a 69 € cuando haya 3 clientes que la usen. Hasta entonces, 49 €; la web no
+     * anuncia la subida. El día que firme el tercero, `cuota: 69` y fuera `subidaPrevista`.
+     */
+    pbc: { cuota: 49, requiere: 'juridico', subidaPrevista: { cuota: 69, clientes: 3 } },
     productos: { cuota: 39, requiere: 'compras' },
     /** Control de costes de compra (gerencia, 14/11/2026; diseño §18): complemento de Compras. */
     costes: { cuota: 59, requiere: 'compras' },
@@ -162,6 +171,12 @@ export const TARIFA = {
     personal: 1440,
     personalHasta: 25,
   },
+  /**
+   * Garantía de migración (AP14, gerencia, 15/12/2026): si la migración contratada no está en marcha (los datos
+   * cargados y comprobados en el Synentor del cliente) en estos días naturales desde que el cliente nos da todos sus
+   * datos, el primer mes de cuota es gratis. La herramienta es la migración desde otro ERP (EX7).
+   */
+  garantiaMigracion: { dias: 30, mesesGratis: 1 },
   /** Convivencia con el programa actual del cliente, por ficheros: puesta en marcha y cuota con hasta 4 cargas al mes. */
   convivencia: { puestaEnMarcha: 720, cuota: 99, cargasAlMes: 4 },
   /** Solo el portal del empleado, sin la Base. */

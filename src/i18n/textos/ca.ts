@@ -398,6 +398,8 @@ export const ca = {
       },
       aMedida:
         'La resta (clients, cobraments i pagaments pendents, estoc inicial, immobilitzat, connexió directa amb altres programes): a mida.',
+      garantia:
+        'Garantia: si la migració contractada no està en marxa en {dias} dies des que ens dones totes les teves dades, el primer mes de quota és gratis.',
       convivencia: {
         titulo: 'Convivència amb el teu programa',
         texto:

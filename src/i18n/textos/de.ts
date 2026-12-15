@@ -396,6 +396,8 @@ export const de: Textos = {
       },
       aMedida:
         'Alles Weitere (Kunden, offene Forderungen und Verbindlichkeiten, Anfangsbestand, Anlagevermögen, direkte Anbindung an andere Programme): individuell.',
+      garantia:
+        'Garantie: Ist die vereinbarte Migration nicht innerhalb von {dias} Tagen, nachdem Sie uns alle Daten gegeben haben, in Betrieb, ist der erste Monat kostenlos.',
       convivencia: {
         titulo: 'Parallelbetrieb mit Ihrem Programm',
         texto:

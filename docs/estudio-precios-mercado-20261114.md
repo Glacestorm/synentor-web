@@ -3,8 +3,8 @@
 (Informe del agente de investigación; todo por resultados de búsqueda, sin abrir las páginas de los fabricantes.)
 
 ## ERP
-- Odoo Standard 24,90 €/usuario/mes anual (31,10 mensual); Custom 44,90 € anual (56,90 mensual; +20 % el 21/10/2026). Multiempresa solo con Custom. [Softabase] [ERP-Pilot] [docs Odoo]
-- Business Central Essentials 80 €/usuario/mes (oficial); Premium 110 € (o 95,30 € ⚠); Team Members 8 €.
+- Odoo Standard 24,90 €/usuario/mes anual (31,10 mensual); **Custom 35,90 € anual desde el 24/09/2026** (corregido el 15/12/2026 en la auditoría de precios, AP12; antes ponía 44,90 € anual y 56,90 mensual). Multiempresa solo con Custom. [Softabase] [ERP-Pilot] [docs Odoo]
+- Business Central **Essentials 69,30 €/usuario/mes** (corregido el 15/12/2026, AP12; antes ponía 80 €); Premium 110 € (o 95,30 € ⚠); Team Members 8 €.
 - SAP B1: 91/47/38 €/usuario/mes, contrato 3 años; perpetua 2.700/1.400/1.140 €.
 - Sage 50 Essential 45 €/empresa/mes; Sage 200 50–235 €/mes; Sage Active desde 25 € (+5/10 € usuario).
 - Holded 29/59/99/199 €/empresa/mes (−50 % anual promo); nóminas +5 €/empleado; inventario +25 €/mes.
