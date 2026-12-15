@@ -149,7 +149,7 @@ describe('páginas construidas', () => {
       'Referrer-Policy: strict-origin-when-cross-origin',
       'X-Frame-Options: DENY',
       'Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()',
-      'Strict-Transport-Security: max-age=31536000',
+      'Strict-Transport-Security: max-age=31536000; includeSubDomains; preload',
     ])
       expect(cab).toContain(`  ${linea}`);
   });

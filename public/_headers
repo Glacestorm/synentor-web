@@ -1,12 +1,14 @@
-# Cabeceras de seguridad para todo lo que sirve el almacén de ficheros estáticos (las respuestas del Worker, «/» y
-# «/api/*», no pasan por aquí). Sin política de contenido (CSP) a propósito: hasta tener los identificadores de las
-# herramientas de cookies, una lista cerrada de orígenes rompería Turnstile, la baliza de Cloudflare o las herramientas al activarlas.
+# Cabeceras de seguridad para todo lo que sirve el almacén de ficheros estáticos. Las respuestas del Worker («/» y
+# «/api/*») no pasan por aquí: llevan las mismas desde worker/cabeceras.ts. Sin política de contenido (CSP) a propósito:
+# hasta tener los identificadores de las herramientas de cookies, una lista cerrada de orígenes rompería Turnstile, la
+# baliza de Cloudflare o las herramientas al activarlas. HSTS con includeSubDomains y preload (AS15): «preload» solo
+# permite pedir la lista de precarga de los navegadores; pedirla (hstspreload.org) es una decisión aparte.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
-  Strict-Transport-Security: max-age=31536000
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
 
 # Lo que Astro genera en /_astro/ lleva una huella en el nombre (cambia el contenido, cambia el nombre): el navegador lo
 # guarda un año sin volver a preguntar. Lo demás (páginas, /marca/, /imagenes/) sigue con la caché por defecto.
