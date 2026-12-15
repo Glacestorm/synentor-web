@@ -25,10 +25,10 @@ function d1() {
 const env = (extra: Partial<Env> = {}): Env =>
   ({ ASSETS: { fetch: vi.fn() } as unknown as Fetcher, PUBLIC_TURNSTILE_SITEKEY: '', ...extra }) as Env;
 
-const post = (cuerpo: unknown, crudo?: string) =>
+const post = (cuerpo: unknown, crudo?: string, cabeceras: Record<string, string> = { Origin: 'https://synentor.com' }) =>
   new Request('https://synentor.com/api/consentimiento', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '203.0.113.9', 'User-Agent': 'Navegador-Sintetico-Zq' },
+    headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '203.0.113.9', 'User-Agent': 'Navegador-Sintetico-Zq', ...cabeceras },
     body: crudo ?? JSON.stringify(cuerpo),
   });
 
@@ -69,6 +69,20 @@ describe('/api/consentimiento', () => {
     expect((await llama(post(null, '{roto'), e)).status).toBe(400);
     expect((await llama(post(null, 'x'.repeat(2000)), e)).status).toBe(400);
     expect((await llama(new Request('https://synentor.com/api/consentimiento'), e)).status).toBe(405);
+    expect(llamadas).toHaveLength(0);
+  });
+});
+
+describe('AS13: solo desde la propia web', () => {
+  it.each([
+    ['otro origen', { Origin: 'https://otra-web.example' }],
+    ['sin Origin ni Referer', {}],
+    ['Referer de otra web', { Referer: 'https://otra-web.example/' }],
+  ])('%s → 403 y no se guarda nada', async (_n, cab) => {
+    const { base, llamadas } = d1();
+    const r = await llama(post(BUENO, undefined, cab as Record<string, string>), env({ CONSENTIMIENTOS: base }));
+    expect(r.status).toBe(403);
+    expect(await r.json()).toEqual({ ok: false, error: 'origen' });
     expect(llamadas).toHaveLength(0);
   });
 });

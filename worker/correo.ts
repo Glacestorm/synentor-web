@@ -1,4 +1,5 @@
 // El correo del formulario (Resend) y la comprobación antirrobot (Turnstile). Ninguna función registra los datos.
+import { DOMINIOS_PRODUCCION } from '../src/datos/analitica';
 import { EMPRESA } from '../src/datos/empresa';
 import { textos } from '../src/i18n/t';
 import type { Idioma } from '../src/i18n/idiomas';
@@ -101,8 +102,9 @@ export async function verificaTurnstile(secreto: string, token: string, ip: stri
     cuerpo.append('response', token);
     if (ip) cuerpo.append('remoteip', ip);
     const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: cuerpo });
-    const d = (await r.json()) as { success?: unknown };
-    return d.success === true;
+    const d = (await r.json()) as { success?: unknown; hostname?: unknown };
+    // El testigo tiene que haberse resuelto en NUESTRA web (AS13): uno sacado en otro sitio con la misma clave pública no vale.
+    return d.success === true && typeof d.hostname === 'string' && (DOMINIOS_PRODUCCION as readonly string[]).includes(d.hostname);
   } catch {
     return false;
   }

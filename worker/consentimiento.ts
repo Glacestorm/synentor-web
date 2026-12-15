@@ -2,6 +2,7 @@
 // Solo un identificador al azar (lo genera el navegador para cada decisión), la versión de la política, las dos marcas y la
 // fecha. Nunca la IP, el navegador ni nada que identifique a la persona. Se conserva 12 meses.
 import type { Env } from './index';
+import { origenPermitido } from '../src/lib/eventos';
 
 const ID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const VERSION = /^\d{4}-\d{2}-\d{2}$/;
@@ -13,6 +14,8 @@ const json = (cuerpo: unknown, status: number) =>
 
 export async function atiendeConsentimiento(request: Request, env: Env): Promise<Response> {
   if (request.method !== 'POST') return json({ ok: false, error: 'metodo' }, 405);
+  // Solo desde la propia web (AS13): otra página no puede llenar la base de pruebas de consentimiento.
+  if (!origenPermitido(request.headers.get('Origin'), request.headers.get('Referer'))) return json({ ok: false, error: 'origen' }, 403);
   const texto = await request.text();
   if (texto.length > MAXIMO) return json({ ok: false, error: 'datos' }, 400);
   let d: Record<string, unknown>;

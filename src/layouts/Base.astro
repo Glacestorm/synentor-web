@@ -188,61 +188,19 @@ const opcionesCookies = hayCookies
     </script>
 
     <script
+      type="application/json"
+      id="datos-cabecera"
       is:inline
-      define:vars={{
+      set:html={jsonParaScript({
         idiomaPagina: idioma,
         disponibles: idiomasConTextos,
         enlaces: Object.fromEntries(idiomasConTextos.map((i) => [i, ruta(pagina, i)])),
         franjas: Object.fromEntries(idiomasConTextos.map((i) => [i, TEXTOS[i]?.franjaIdioma ?? null])),
-      }}
-    >
-      // La cabecera se compacta (y gana sombra) al desplazarse más de 8 px.
-      (function () {
-        var cab = document.querySelector('.cabecera');
-        if (!cab) return;
-        var mira = function () { cab.classList.toggle('compacta', window.scrollY > 8); };
-        window.addEventListener('scroll', mira, { passive: true });
-        mira();
-      })();
-      // Escape cierra el menú del móvil y el de idiomas.
-      document.addEventListener('keydown', function (e) {
-        if (e.key !== 'Escape') return;
-        document.querySelectorAll('details.menu-movil[open], details.idiomas[open]').forEach(function (d) { d.removeAttribute('open'); });
-      });
-      // Guarda la elección de idioma (cookie técnica «lang», un año) al usar el selector.
-      document.querySelectorAll('[data-idioma]').forEach(function (a) {
-        a.addEventListener('click', function () {
-          document.cookie = 'lang=' + a.getAttribute('data-idioma') + '; Max-Age=31536000; Path=/; SameSite=Lax; Secure';
-        });
-      });
-      // La franja sugiere UNA vez el idioma del navegador si es otro y la web lo tiene.
-      (function () {
-        var vista = null;
-        try { vista = localStorage.getItem('synentor-franja-idioma'); } catch (e) {}
-        if (vista) return;
-        var pedido = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase().split('-')[0];
-        if (!pedido || pedido === idiomaPagina || disponibles.indexOf(pedido) < 0) return;
-        var franja = document.getElementById('franja-idioma');
-        var texto = document.getElementById('franja-texto');
-        var aceptar = document.getElementById('franja-aceptar');
-        var cerrar = document.getElementById('franja-cerrar');
-        // Toda la franja en el idioma que se propone (texto y botones), con su atributo lang.
-        var f = franjas[pedido];
-        if (!f) return;
-        texto.textContent = f.texto.replace('{idioma}', f.idioma);
-        aceptar.textContent = f.aceptar;
-        cerrar.textContent = f.cerrar;
-        franja.setAttribute('lang', pedido);
-        aceptar.setAttribute('href', enlaces[pedido]);
-        aceptar.setAttribute('lang', pedido);
-        var recuerda = function () { try { localStorage.setItem('synentor-franja-idioma', '1'); } catch (e) {} };
-        aceptar.addEventListener('click', function () {
-          recuerda();
-          document.cookie = 'lang=' + pedido + '; Max-Age=31536000; Path=/; SameSite=Lax; Secure';
-        });
-        cerrar.addEventListener('click', function () { recuerda(); franja.hidden = true; });
-        franja.hidden = false;
-      })();
+      })}
+    />
+    <script>
+      import { montaCabecera } from '../scripts/cabecera';
+      montaCabecera(document, window, navigator);
     </script>
   </body>
 </html>

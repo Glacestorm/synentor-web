@@ -1,0 +1,36 @@
+# Actualizaciones automáticas (AS14, auditoría de seguridad W4): una propuesta de cambios por semana con las dependencias
+# de npm agrupadas (las de seguridad llegan aparte en cuanto salen) y otra con las acciones de la CI, que siguen fijadas
+# por huella (Dependabot cambia la huella y la versión del comentario). Las subidas de versión mayor de Astro se hacen a
+# mano con su plan (docs/PLAN-SUBIDA-ASTRO.md): cambian el HTML que se genera.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: Europe/Andorra
+    open-pull-requests-limit: 5
+    versioning-strategy: increase
+    ignore:
+      - dependency-name: astro
+        update-types: ['version-update:semver-major']
+    groups:
+      dependencias:
+        patterns: ['*']
+        update-types: [minor, patch]
+    commit-message:
+      prefix: 'Dependencias'
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: Europe/Andorra
+    groups:
+      acciones:
+        patterns: ['*']
+    commit-message:
+      prefix: 'CI'

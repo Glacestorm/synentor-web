@@ -38,6 +38,12 @@ entrada) y `/api/*` (formulario); lo demás lo sirve el almacén de ficheros est
   `public/marca/` (logotipos, símbolo, iconos, portada y colores): nada de firmas ni papelería, que llevan datos de una
   persona. Los logotipos son raster: como mucho 325 px de ancho en pantalla.
 
+- **Política de contenido (CSP)**: en modo informe; su origen único es `worker/csp.ts` (y la misma línea en
+  `public/_headers`). **Ningún script en línea** (`is:inline` que ejecute código, `define:vars`, `onclick=`): los datos van
+  en un bloque `<script type="application/json">` y el código en `src/scripts/`. Una herramienta de fuera nueva lleva su
+  origen en `worker/csp.ts`. Los `/api/*` que escriben exigen el origen de la web y tienen límite por IP
+  (`docs/SEGURIDAD-CSP.md`).
+
 ## Órdenes
 
 - Instalar: `npm ci` (el `.npmrc` lleva `legacy-peer-deps=true`: npm 10 se rompe resolviendo las dependencias de vitest 4

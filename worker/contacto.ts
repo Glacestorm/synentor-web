@@ -4,6 +4,7 @@
 import { esIdioma } from '../src/i18n/idiomas';
 import { ASUNTOS, enviaCorreo, verificaTurnstile, type Mensaje } from './correo';
 import { cuentaEvento } from './evento';
+import { origenPermitido } from '../src/lib/eventos';
 import type { Env } from './index';
 
 export interface Dependencias {
@@ -15,7 +16,7 @@ const MAX_CUERPO = 20 * 1024;
 const CORREO = /^[^\s@<>"]{1,64}@[^\s@<>"]+\.[^\s@<>"]{2,}$/;
 const TELEFONO = /^[0-9+().\s-]{0,40}$/;
 
-const responde = (status: number, cuerpo: { ok: true } | { ok: false; error: 'datos' | 'robot' | 'envio' | 'metodo' }) =>
+const responde = (status: number, cuerpo: { ok: true } | { ok: false; error: 'datos' | 'robot' | 'envio' | 'metodo' | 'origen' }) =>
   Response.json(cuerpo, { status, headers: { 'Cache-Control': 'no-store' } });
 const texto = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
 
@@ -50,6 +51,8 @@ export async function atiendeContacto(
   deps: Dependencias = { verificaTurnstile, enviaCorreo },
 ): Promise<Response> {
   if (request.method !== 'POST') return responde(405, { ok: false, error: 'metodo' });
+  // Solo desde la propia web (AS13): otra página no puede usar el formulario para mandar correos en nuestro nombre.
+  if (!origenPermitido(request.headers.get('Origin'), request.headers.get('Referer'))) return responde(403, { ok: false, error: 'origen' });
 
   const declarado = Number(request.headers.get('Content-Length') ?? '0');
   if (declarado > MAX_CUERPO) return responde(400, { ok: false, error: 'datos' });
