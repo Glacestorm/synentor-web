@@ -199,13 +199,13 @@ describe('MUV, jornada de implantación y paquete Completo (gerencia, 22/11/2026
     expect(TARIFA.implantacion).toEqual({ jornada: 790, minimoSuite: 2, minimoMuv: 1, maximoMuv: 4 });
   });
 
-  it('paquete Synentor Completo: 234 € más 85 € por usuario, mínimo 5 (16/12/2026); Compras, Ventas y CRM y Fiscal', () => {
+  it('paquete Synentor Completo: 234 € más 99 € por usuario desde el primero (16/12/2026, 02:19); Compras, Ventas y CRM y Fiscal', () => {
     expect(TARIFA.paquete).toEqual({
       cuota: 234,
       incluye: ['compras', 'ventas_crm', 'fiscal'],
       usuariosIncluidos: 0,
-      usuarioAdicional: 85,
-      usuariosMinimos: 5,
+      usuarioAdicional: 99,
+      usuariosMinimos: 1,
     });
   });
 
@@ -234,9 +234,9 @@ describe('RRHH por tramos, tiendas del TPV y usuario adicional (AP5, AP6 y AP8)'
     expect(TARIFA.modulos.tpv).toEqual({ cuota: 39, tiendaAdicional: 19 });
   });
 
-  it('usuario adicional de la Base: 19 € (el del paquete Completo, con MUV, sigue en 85 €)', () => {
+  it('usuario adicional de la Base: 19 € (el del paquete Completo, con MUV, 99 €)', () => {
     expect(TARIFA.usuarioAdicional).toBe(19);
-    expect(TARIFA.paquete.usuarioAdicional).toBe(85);
+    expect(TARIFA.paquete.usuarioAdicional).toBe(99);
   });
 });
 

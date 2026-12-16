@@ -77,19 +77,21 @@ describe('motor de precios', () => {
   });
 
   // Gerencia, 22/11/2026: el paquete pasa de 469 a 1.069 € y su usuario adicional de 45 a 85 € (MUV sigue dentro).
-  // Precio por usuario (16/12/2026): 234 € más 85 € por usuario, con un mínimo de 5 usuarios.
-  it('el paquete «Synentor Completo»: 234 € más 85 € por usuario (mínimo 5); con 10, 1.084 €', () => {
+  // Precio por usuario (16/12/2026): 234 € más 85 € por usuario, con un mínimo de 5 usuarios. Gerencia (tarjeta,
+  // 16/12/2026 02:19): 234 € más 99 € por usuario desde el primero.
+  it('el paquete «Synentor Completo»: 234 € más 99 € por usuario desde el primero; con 10, 1.224 €', () => {
     const paquete = { ...base, paquete: 'completo' as const, usuarios: 10 };
-    expect(calcula(paquete).cuotaMensual).toBe(1084);
+    expect(calcula(paquete).cuotaMensual).toBe(1224);
     expect(calcula(paquete).lineas.map((l) => l.clave)).toEqual(['paquete', 'paquete-usuarios']);
-    expect(calcula({ ...paquete, usuarios: 12 }).cuotaMensual).toBe(234 + 12 * 85);
-    expect(calcula({ ...paquete, usuarios: 3 }).cuotaMensual).toBe(234 + 5 * 85);
+    expect(calcula({ ...paquete, usuarios: 12 }).cuotaMensual).toBe(234 + 12 * 99);
+    expect(calcula({ ...paquete, usuarios: 3 }).cuotaMensual).toBe(234 + 3 * 99);
+    expect(calcula({ ...paquete, usuarios: 1 }).cuotaMensual).toBe(333);
   });
 
   // Gerencia, 22/11/2026: 391 € del ERP-CRM + 940 € de MUV (antes, 391 + 195 = 586 €). AP8 (15/12/2026): con el
   // usuario a 19 €, 411 € + 940 €. Revisión por módulo (16/12/2026): Fiscal a 49 €, 421 € + 940 €; el paquete no cambia
-  // y el descuento pasa a algo más del 21 %.
-  it('lo mismo que el paquete, por separado: 1.376 €; el paquete vale alrededor de un 21 % menos', () => {
+  // y el descuento pasa a algo más del 21 %. Con el usuario del paquete a 99 € (16/12/2026), un 11 % menos.
+  it('lo mismo que el paquete, por separado: 1.376 €; el paquete vale alrededor de un 11 % menos', () => {
     const separado: Seleccion = {
       ...base,
       empresas: [{ modulos: ['compras', 'ventas_crm', 'fiscal'], personas: 0 }],
@@ -102,16 +104,16 @@ describe('motor de precios', () => {
     expect(p.cuotaMensual).toBe(1376);
     const paquete = calcula({ ...base, paquete: 'completo', usuarios: 10 }).cuotaMensual;
     const descuento = 1 - paquete / p.cuotaMensual;
-    expect(descuento).toBeGreaterThan(0.21);
-    expect(descuento).toBeLessThan(0.22);
-    // El usuario 11.º: 85 € en el paquete; suelto, 19 € del ERP-CRM y 89 € de MUV.
+    expect(descuento).toBeGreaterThan(0.11);
+    expect(descuento).toBeLessThan(0.12);
+    // El usuario 11.º: 99 € en el paquete; suelto, 19 € del ERP-CRM y 89 € de MUV.
     expect(calcula({ ...separado, usuarios: 11, muvUsuarios: 11 }).cuotaMensual).toBe(1376 + 19 + 89);
-    expect(calcula({ ...base, paquete: 'completo', usuarios: 11 }).cuotaMensual).toBe(1084 + 85);
+    expect(calcula({ ...base, paquete: 'completo', usuarios: 11 }).cuotaMensual).toBe(1224 + 99);
   });
 
   it('con el paquete, un módulo que requiere compras no la añade otra vez', () => {
     const p = calcula({ ...base, paquete: 'completo', usuarios: 10, empresas: [{ modulos: ['productos'], personas: 0 }] });
-    expect(p.cuotaMensual).toBe(1084 + 39);
+    expect(p.cuotaMensual).toBe(1224 + 39);
     expect(p.anadidos).toEqual([]);
   });
 

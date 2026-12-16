@@ -458,7 +458,7 @@ export const ca = {
       mensual: 'Mensual (+{porcentaje})',
       suite: 'Synentor Suite ERP-CRM',
       paquete: 'Paquet Synentor Complet',
-      paqueteTexto: 'Base, Compres, Vendes i CRM, Fiscal i MUV: {precio} al mes més {usuario} per usuari, amb un mínim de {usuarios}.',
+      paqueteTexto: 'Base, Compres, Vendes i CRM, Fiscal i MUV: {precio} al mes més {usuario} per usuari, des del primer.',
       paqueteTitulo: 'Paquet',
       sinPaquete: 'Sense paquet: mòduls a la carta',
       paqueteGestion: 'Paquet Gestió',

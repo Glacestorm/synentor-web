@@ -133,12 +133,15 @@ export const TARIFA = {
    * que el paquete siga valiendo alrededor de un 20 % menos que sus piezas por separado (la prueba lo vigila).
    */
   paquete: {
-    /** Precio por usuario (16/12/2026): 234 € más 85 € por usuario (ERP-CRM y MUV), con un mínimo de 5 usuarios. */
+    /**
+     * Precio por usuario (16/12/2026): 234 € más 99 € por usuario (ERP-CRM y MUV) desde el primero (gerencia, tarjeta de
+     * las 02:19; antes 85 € con un mínimo de 5). Siempre por debajo de las piezas sueltas hasta unos 60 usuarios.
+     */
     cuota: 234,
     incluye: ['compras', 'ventas_crm', 'fiscal'] as const satisfies readonly ModuloId[],
     usuariosIncluidos: 0,
-    usuarioAdicional: 85,
-    usuariosMinimos: 5,
+    usuarioAdicional: 99,
+    usuariosMinimos: 1,
   },
   /**
    * Paquete Gestión (auditoría de precios, AP7; 14/12/2026): la Base con sus 5 usuarios, Compras, Ventas y CRM y Fiscal,
