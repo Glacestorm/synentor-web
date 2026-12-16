@@ -44,6 +44,17 @@ const fechaLocal = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateStr
   </div>
 </section>
 
+<section class="bloque" id="pago" data-textos-pago={JSON.stringify(tx.pago)} data-idioma={idioma}>
+  <div class="contenedor estrecho">
+    <p class="pago-vuelta" role="status" hidden></p>
+    <div class="pago-seccion" hidden>
+      <h2>{tx.pago.encargoTitulo}</h2>
+      <p>{tx.pago.encargoTexto}</p>
+      <div class="pago-encargo"></div>
+    </div>
+  </div>
+</section>
+
 <section class="bloque claro">
   <div class="contenedor">
     <h2>{tt.titulo}</h2>
@@ -113,17 +124,7 @@ const fechaLocal = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateStr
 </section>
 
 <script>
-  import { montaConfigurador } from '../../scripts/configurador';
-  import type { Idioma } from '../../i18n/idiomas';
-  import type { Pais } from '../../lib/precios/calcula';
+  import { arrancaPrecios } from '../../scripts/precios';
 
-  const raiz = document.getElementById('configurador');
-  if (raiz) {
-    const idioma = raiz.dataset.idioma as Idioma;
-    // El país inicial lo dice el Worker; si no contesta, «otro país» (nunca se adivina).
-    fetch('/api/pais')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d: { pais?: Pais } | null) => montaConfigurador(raiz, idioma, d?.pais ?? 'OTRO'))
-      .catch(() => montaConfigurador(raiz, idioma, 'OTRO'));
-  }
+  void arrancaPrecios(document, new URLSearchParams(location.search));
 </script>

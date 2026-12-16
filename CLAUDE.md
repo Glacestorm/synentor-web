@@ -38,6 +38,12 @@ entrada) y `/api/*` (formulario); lo demás lo sirve el almacén de ficheros est
   `public/marca/` (logotipos, símbolo, iconos, portada y colores): nada de firmas ni papelería, que llevan datos de una
   persona. Los logotipos son raster: como mucho 325 px de ancho en pantalla.
 
+- **Pago con tarjeta** (TPV virtual de Creand, que es Redsys; `worker/pago.ts`, `docs/PAGO-CON-TARJETA.md`): apagado
+  mientras no estén los secretos `REDSYS_COMERCIO`, `REDSYS_TERMINAL` y `REDSYS_CLAVE`. **El importe de la tarifa lo
+  calcula el Worker** (`src/lib/precios/pagable.ts`, la misma cuenta que enseña la página): nunca se firma un importe que
+  mande el navegador. Solo la cuota; la implantación y lo que pide propuesta, no. Fuera de Andorra, solo empresas con
+  número de IVA y sin impuesto. `worker/redsys.ts` es una copia literal de la pieza del ERP: un cambio va en los dos. El
+  aviso del banco llega por correo con la marca `pago/1` (cabecera `X-Synentor-Pago`).
 - **Política de contenido (CSP)**: en modo informe; su origen único es `worker/csp.ts` (y la misma línea en
   `public/_headers`). **Ningún script en línea** (`is:inline` que ejecute código, `define:vars`, `onclick=`): los datos van
   en un bloque `<script type="application/json">` y el código en `src/scripts/`. Una herramienta de fuera nueva lleva su

@@ -41,7 +41,8 @@ const DIRECTIVAS: ReadonlyArray<readonly [string, readonly string[]]> = [
   ['frame-src', ['https://challenges.cloudflare.com']],
   ['frame-ancestors', ["'none'"]],
   ['base-uri', ["'self'"]],
-  ['form-action', ["'self'"]],
+  // El pago con tarjeta (worker/pago.ts) envía el formulario firmado a la página del banco: Redsys real y de pruebas.
+  ['form-action', ["'self'", 'https://sis.redsys.es', 'https://sis-t.redsys.es:25443']],
   ['object-src', ["'none'"]],
   ['report-uri', ['/api/csp']],
   ['report-to', ['csp']],

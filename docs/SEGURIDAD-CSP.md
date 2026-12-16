@@ -41,6 +41,11 @@ Workers → synentor-web → Logs): `csp: <directiva> <origen bloqueado> <ruta d
 
 - Enlace «Rate Limiting» de Cloudflare (`ratelimits` en `wrangler.jsonc`; `worker/limite.ts`): el formulario, 5
   peticiones por minuto e IP (`LIMITE_FORMULARIO`); consentimiento, contador y avisos, 60 por minuto (`LIMITE_API`).
+  El pago con tarjeta (`/api/pago/tarifa` y `/api/pago/encargo`) usa el contador del formulario con su propia clave
+  (`pago:<ip>`); el aviso del banco (`/api/pago/aviso`) no tiene límite ni pide el origen de la web: lo manda el servidor de
+  Redsys y vale por su firma.
+- `form-action` deja enviar formularios a la propia web y a Redsys (`https://sis.redsys.es` y el entorno de pruebas
+  `https://sis-t.redsys.es:25443`): el pago con tarjeta lleva al cliente a la página del banco (`docs/PAGO-CON-TARJETA.md`).
   Pasado el cupo, 429 con `Retry-After: 60`. Solo cuentan los POST.
 - La IP solo es la clave del contador; no se escribe en los registros.
 - Sin el enlace (vistas previas, pruebas) o si el contador de Cloudflare falla, se deja pasar: el formulario sigue

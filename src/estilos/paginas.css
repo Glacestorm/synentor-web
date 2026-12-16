@@ -260,6 +260,18 @@ th, td { text-align: left; padding: 14px; border-bottom: 1px solid var(--syn-cri
 .conf-avisos { margin: 0; padding: 12px 0 0 20px; color: var(--syn-gris); font-size: 0.9rem; border-top: 1px solid var(--syn-cristal-borde); }
 .conf-nota-pedido, .conf-implantacion { font-size: 0.86rem; color: var(--syn-tenue); margin: 0; }
 .conf-resumen .boton { width: 100%; }
+.conf-resumen-cuerpo, .conf-pago, .pago-form { display: grid; gap: 14px; }
+.conf-pago:empty { display: none; }
+
+/* Pago con tarjeta (src/scripts/pago.ts): solo aparece si el TPV virtual está encendido. Los campos son los del configurador. */
+.pago-nota { font-size: 0.86rem; color: var(--syn-tenue); margin: 0; }
+.pago-titulo { margin: 0; }
+.pago-check { display: flex; gap: 8px; align-items: flex-start; font-size: 0.9rem; }
+.pago-estado { margin: 0; font-weight: 700; }
+.pago-estado:empty { display: none; }
+.pago-encargo { max-width: 34rem; }
+.pago-vuelta { padding: 14px 18px; border-radius: 14px; font-weight: 700; margin: 0 0 18px; background: var(--syn-oro-suave); }
+.pago-vuelta.pago-ko { color: var(--syn-oro-final); }
 
 /* Barra fija del total en móvil */
 .conf-barra { display: none; }

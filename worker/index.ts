@@ -1,7 +1,8 @@
 // Worker de la web: atiende solo «/» (idioma de entrada) y «/api/*»; lo demás lo sirve el almacén de ficheros estáticos
 // (wrangler.jsonc, run_worker_first). /api/contacto: el formulario (worker/contacto.ts); /api/consentimiento: la prueba
 // del consentimiento de cookies (worker/consentimiento.ts); /api/evento: el contador de acciones (worker/evento.ts);
-// /api/csp: los avisos de la política de contenido (worker/informeCsp.ts). Todo /api/* con límite por IP (worker/limite.ts).
+// /api/csp: los avisos de la política de contenido (worker/informeCsp.ts); /api/pago/*: el pago con tarjeta del TPV
+// virtual de Creand (Redsys, worker/pago.ts), apagado sin sus secretos. Todo /api/* con límite por IP (worker/limite.ts).
 import { elegirIdioma, paisConfigurador } from './idioma';
 import { atiendeContacto } from './contacto';
 import { atiendeEvento } from './evento';
@@ -10,6 +11,7 @@ import { ruta } from '../src/i18n/idiomas';
 import { conCabeceras } from './cabeceras';
 import { atiendeInformeCsp } from './informeCsp';
 import { demasiadas, dentroDelLimite, type Cubo } from './limite';
+import { atiendePago } from './pago';
 
 export interface Env {
   ASSETS: Fetcher;
@@ -24,6 +26,12 @@ export interface Env {
   /** Límite de peticiones por IP (Cloudflare Rate Limiting, AS13): el formulario y el resto de /api/*. Sin ellos, no se limita. */
   LIMITE_FORMULARIO?: RateLimit;
   LIMITE_API?: RateLimit;
+  /** TPV virtual de Creand (Redsys): número de comercio, terminal y clave SHA-256 del comercio, secretos de Cloudflare.
+   *  Sin los tres, el pago está apagado. REDSYS_ENTORNO = «produccion»; cualquier otro valor, el entorno de pruebas. */
+  REDSYS_COMERCIO?: string;
+  REDSYS_TERMINAL?: string;
+  REDSYS_CLAVE?: string;
+  REDSYS_ENTORNO?: string;
 }
 
 const CUBOS: Readonly<Record<string, Cubo>> = {
@@ -90,6 +98,13 @@ async function atiende(request: Request, env: Env, url: URL): Promise<Response> 
   if (url.pathname === '/api/evento') return atiendeEvento(request, env);
 
   if (url.pathname === '/api/csp') return atiendeInformeCsp(request);
+
+  if (url.pathname.startsWith('/api/pago/')) {
+    // El aviso lo manda el servidor de Redsys (sin origen de la web y con su propia firma): sin límite por IP.
+    const conLimite = request.method === 'POST' && url.pathname !== '/api/pago/aviso';
+    if (conLimite && !(await dentroDelLimite(request, env, 'pago'))) return demasiadas();
+    return atiendePago(request, env, url);
+  }
 
   return env.ASSETS.fetch(request);
 }

@@ -1,6 +1,7 @@
 // El configurador de Precios (diseño §8, plan tarea 4). Pinta los controles y el presupuesto, y recalcula con cada cambio.
 // Toda cuenta es la de `calcula`: aquí no se suma nada. Los textos llegan en `data-textos` (solo los de su idioma) y la
-// dirección del formulario en `data-contacto`. «Envía mi selección» lleva al formulario con el resumen: sin pago.
+// dirección del formulario en `data-contacto`. «Envía mi selección» lleva al formulario con el resumen, sin pago. Si el pago
+// con tarjeta está encendido, `alPintar` recibe la selección cada vez que se pinta (src/scripts/pago.ts).
 import { calcula, resuelveDependencias, type ModuloId, type Paquete, type Pais, type Seleccion } from '../lib/precios/calcula';
 import { estadoModulo, PAISES } from '../lib/precios/disponibilidad';
 import { MODULOS, TARIFA } from '../lib/precios/tarifa';
@@ -23,7 +24,12 @@ interface EmpresaEstado {
   tiendas: number;
 }
 
-export function montaConfigurador(raiz: HTMLElement, idioma: Idioma, paisInicial: Pais): void {
+export function montaConfigurador(
+  raiz: HTMLElement,
+  idioma: Idioma,
+  paisInicial: Pais,
+  alPintar?: (sel: Seleccion, zona: HTMLElement) => void,
+): void {
   const tx = JSON.parse(raiz.dataset.textos ?? '{}') as TextosConfigurador;
   const c = tx.conf;
   const contacto = raiz.dataset.contacto ?? '#';
@@ -234,10 +240,12 @@ export function montaConfigurador(raiz: HTMLElement, idioma: Idioma, paisInicial
   }
 
   raiz.innerHTML =
-    '<div class="conf-controles"></div><aside class="conf-resumen" id="resumen-configurador" aria-live="polite"></aside>' +
+    '<div class="conf-controles"></div><aside class="conf-resumen" id="resumen-configurador">' +
+    '<div class="conf-resumen-cuerpo" aria-live="polite"></div><div class="conf-pago"></div></aside>' +
     '<div class="conf-barra" aria-hidden="true"></div>';
   const zonaControles = raiz.querySelector<HTMLElement>('.conf-controles')!;
-  const zonaResumen = raiz.querySelector<HTMLElement>('.conf-resumen')!;
+  const zonaResumen = raiz.querySelector<HTMLElement>('.conf-resumen-cuerpo')!;
+  const zonaPago = raiz.querySelector<HTMLElement>('.conf-pago')!;
   const barra = raiz.querySelector<HTMLElement>('.conf-barra')!;
   let totalAnterior: number | null = null;
 
@@ -248,6 +256,7 @@ export function montaConfigurador(raiz: HTMLElement, idioma: Idioma, paisInicial
       if (foco) zonaControles.querySelector<HTMLElement>(`[data-k="${foco}"]`)?.focus();
     }
     zonaResumen.innerHTML = resumen();
+    alPintar?.(seleccion(), zonaPago);
     const total = calcula(seleccion()).totalMensual;
     // En móvil, el total siempre a la vista (repite lo del resumen: por eso no se anuncia a los lectores de pantalla).
     barra.innerHTML = `<div><small>${esc(c.total)}</small><strong>${esc(eur(total))}</strong></div>
