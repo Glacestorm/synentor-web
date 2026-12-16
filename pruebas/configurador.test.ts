@@ -351,6 +351,24 @@ describe('qué incluye tu selección', () => {
     expect(det.querySelector('summary')!.textContent).toBe(textosConfigurador('es').modulos.compras);
   });
 
+  // Carlos (16/12/2026, 02:50): con España, lo que incluye cada módulo habla de España.
+  it('el detalle cambia con el país: España con el PGC español, Andorra con el plan andorrano', () => {
+    const raiz = monta('ES');
+    const base = () => raiz.querySelector('details[data-incluye="base"]')!.textContent!;
+    const fiscal = () => raiz.querySelector('details[data-incluye="fiscal"]')!.textContent!;
+    expect(base()).toContain('Plan General de Contabilidad de pymes español');
+    expect(fiscal()).toContain('303');
+    const pais = raiz.querySelector<HTMLInputElement>('select[data-k="pais"]')!;
+    pais.value = 'AD';
+    pais.dispatchEvent(new Event('change', { bubbles: true }));
+    expect(base()).toContain('plan contable andorrano');
+    expect(fiscal()).toContain('Model 900');
+    const pais2 = raiz.querySelector<HTMLInputElement>('select[data-k="pais"]')!;
+    pais2.value = 'FR';
+    pais2.dispatchEvent(new Event('change', { bubbles: true }));
+    expect(base()).toContain('plan contable de tu país');
+  });
+
   it('el paquete Completo enseña sus módulos y MUV', () => {
     const raiz = monta();
     elige(raiz, 'completo');

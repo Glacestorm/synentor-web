@@ -13,6 +13,7 @@ import type { ClaveIncluye } from '../i18n/incluye';
 import { svgIcono, type NombreIcono } from '../lib/iconos';
 import { enviaEvento } from './eventos';
 import { lineasCondiciones } from '../lib/precios/textoCondiciones';
+import { aplicaCambiosPais } from '../lib/precios/incluyePorPais';
 import { condicionesDe } from '../lib/precios/condicionesPais';
 
 const MAX_EMPRESAS = 20;
@@ -303,7 +304,7 @@ export function montaConfigurador(
   function incluye(claves: ClaveIncluye[]): string {
     const inc = tx.incluye;
     const bloque = (k: ClaveIncluye, grupo: 'sel' | 'otros') =>
-      `<details data-incluye="${k}" data-grupo="${grupo}"><summary>${esc(nombreIncluye(k))}</summary><ul>${inc.puntos[k]
+      `<details data-incluye="${k}" data-grupo="${grupo}"><summary>${esc(nombreIncluye(k))}</summary><ul>${aplicaCambiosPais(inc.puntos[k], tx.incluyePais, estado.pais, k)
         .map((p) => `<li>${esc(p)}</li>`)
         .join('')}</ul></details>`;
     const resto = TODAS_INCLUYE.filter((k) => !claves.includes(k));
@@ -336,7 +337,7 @@ export function montaConfigurador(
     // Solo se vuelve a pintar si cambian las opciones. Cada bloque sale abierto (gerencia, 16/12/2026: el detalle de
     // cada módulo tiene que verse sin buscarlo); lo que la persona haya cerrado sigue cerrado.
     const claves = clavesIncluye();
-    if (claves.join() !== incluyeAnterior) {
+    if (`${estado.pais}|${claves.join()}` !== incluyeAnterior) {
       // Lo elegido sale abierto y lo demás cerrado; si un bloque sigue en el mismo grupo, se queda como la persona lo dejó.
       const antes = new Map(
         [...zonaIncluye.querySelectorAll<HTMLDetailsElement>('details')].map((d) => [`${d.dataset.grupo}:${d.dataset.incluye}`, d.open]),
@@ -345,7 +346,7 @@ export function montaConfigurador(
       zonaIncluye
         .querySelectorAll<HTMLDetailsElement>('details')
         .forEach((d) => (d.open = antes.get(`${d.dataset.grupo}:${d.dataset.incluye}`) ?? d.dataset.grupo === 'sel'));
-      incluyeAnterior = claves.join();
+      incluyeAnterior = `${estado.pais}|${claves.join()}`;
     }
     const total = calcula(seleccion()).totalMensual;
     // En móvil, el total siempre a la vista (repite lo del resumen: por eso no se anuncia a los lectores de pantalla).
