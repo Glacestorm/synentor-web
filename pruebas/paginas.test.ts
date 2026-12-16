@@ -296,7 +296,25 @@ describe('páginas construidas', () => {
       const aviso = readFileSync(fichero(ruta('aviso-legal', idioma)), 'utf8');
       expect(aviso, idioma).toContain(`href="${ruta('privacidad', idioma)}"`);
       expect(visible(aviso), idioma).not.toMatch(/\{[a-zA-Z]+\}/);
+      // El NRT (gerencia, 16/12/2026) en el aviso legal y en la privacidad, con la dirección nueva; nada «en trámite».
+      for (const [nombre, html] of [['aviso', aviso], ['privacidad', privacidad]] as const) {
+        const texto = desescapa(visible(html));
+        expect(texto, `${idioma} ${nombre}`).toContain(EMPRESA.nrt);
+        expect(texto, `${idioma} ${nombre}`).toContain(EMPRESA.direccion.linea);
+        expect(texto, `${idioma} ${nombre}`).not.toMatch(/NRT[^.<]{0,45}(tr[aà]mit|pending|en cours|em curso|in corso|Bearbeitung)|Carlemany/i);
+      }
     }
+  });
+
+  it('el pie de todas las páginas lleva la razón social, el NRT y la dirección nueva (gerencia, 16/12/2026)', () => {
+    for (const idioma of idiomas)
+      for (const pagina of PAGINAS) {
+        const texto = desescapa(visible(readFileSync(fichero(ruta(pagina, idioma)), 'utf8')));
+        const pie = texto.match(/<footer[\s\S]*?<\/footer>/)![0];
+        expect(pie, `${idioma} ${pagina}`).toContain(`${EMPRESA.razonSocial} · NRT ${EMPRESA.nrt}`);
+        expect(pie, `${idioma} ${pagina}`).toContain(EMPRESA.direccion.linea);
+        expect(pie, `${idioma} ${pagina}`).not.toMatch(/NRT (en|in|em) |pending|Carlemany/i);
+      }
   });
 
   it('Precios lleva el configurador con sus textos', () => {

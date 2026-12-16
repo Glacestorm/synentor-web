@@ -30,7 +30,6 @@ export const de: Textos = {
     avisoLegal: 'Impressum',
     privacidad: 'Datenschutz',
     cookies: 'Cookies',
-    nrt: 'NRT in Bearbeitung',
     estadisticas: 'Besucherstatistik ohne Cookies (Cloudflare Web Analytics).',
     linkedin: 'Synentor auf LinkedIn (öffnet sich in einem neuen Tab)',
   },
@@ -649,7 +648,7 @@ export const de: Textos = {
         {
           t: 'Wem diese Website gehört',
           p: [
-            'Diese Website, {web}, gehört {razon}, einer andorranischen Gesellschaft mit Sitz unter der Anschrift {direccion}. NRT (andorranische Steuernummer): in Bearbeitung.',
+            'Diese Website, {web}, gehört {razon}, einer andorranischen Gesellschaft mit Sitz unter der Anschrift {direccion}. NRT (andorranische Steuernummer): {nrt}.',
             'Bei Fragen schreiben Sie uns an {correo} oder rufen Sie uns unter {telefono} an.',
           ],
         },
@@ -726,7 +725,7 @@ export const de: Textos = {
         {
           t: 'Wer Ihre Daten verarbeitet',
           p: [
-            'Verantwortlich ist {razon}, eine andorranische Gesellschaft mit Sitz unter der Anschrift {direccion}. NRT (andorranische Steuernummer): in Bearbeitung. E-Mail: {correo}. Telefon: {telefono}.',
+            'Verantwortlich ist {razon}, eine andorranische Gesellschaft mit Sitz unter der Anschrift {direccion}. NRT (andorranische Steuernummer): {nrt}. E-Mail: {correo}. Telefon: {telefono}.',
             'Wir haben keinen Datenschutzbeauftragten benannt: Bei Fragen zu Ihren Daten schreiben Sie uns an {correo}.',
           ],
         },

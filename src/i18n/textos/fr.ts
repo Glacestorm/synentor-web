@@ -30,7 +30,6 @@ export const fr: Textos = {
     avisoLegal: 'Mentions légales',
     privacidad: 'Confidentialité',
     cookies: 'Cookies',
-    nrt: 'NRT en cours',
     estadisticas: 'Statistiques de visites sans cookies (Cloudflare Web Analytics).',
     linkedin: 'Synentor sur LinkedIn (s’ouvre dans un nouvel onglet)',
   },
@@ -649,7 +648,7 @@ export const fr: Textos = {
         {
           t: 'Qui est le titulaire du site',
           p: [
-            'Ce site, {web}, appartient à {razon}, société andorrane domiciliée {direccion}. NRT (numéro fiscal andorran) : en cours.',
+            'Ce site, {web}, appartient à {razon}, société andorrane domiciliée {direccion}. NRT (numéro fiscal andorran) : {nrt}.',
             'Pour toute question, écrivez-nous à {correo} ou appelez-nous au {telefono}.',
           ],
         },
@@ -726,7 +725,7 @@ export const fr: Textos = {
         {
           t: 'Qui traite vos données',
           p: [
-            'Le responsable du traitement est {razon}, société andorrane domiciliée {direccion}. NRT (numéro fiscal andorran) : en cours. E-mail : {correo}. Téléphone : {telefono}.',
+            'Le responsable du traitement est {razon}, société andorrane domiciliée {direccion}. NRT (numéro fiscal andorran) : {nrt}. E-mail : {correo}. Téléphone : {telefono}.',
             'Nous n’avons pas désigné de délégué à la protection des données : pour toute question concernant vos données, écrivez-nous à {correo}.',
           ],
         },

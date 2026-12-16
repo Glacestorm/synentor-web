@@ -1,6 +1,6 @@
 // Datos estructurados (schema.org, JSON-LD) de cada página: quién es la empresa, qué página es y, donde la página lo
 // enseña, sus servicios, sus precios y sus preguntas frecuentes. Regla (guía SEO, 15/11/2026): solo lo que la página
-// muestra y es verdad. Nada de NRT mientras no lo haya, valoraciones, reseñas ni horario de oficina.
+// muestra y es verdad. El NRT (taxID) sí, desde que gerencia lo dio (16/12/2026); nada de valoraciones, reseñas ni horario de oficina.
 import { EMPRESA } from '../datos/empresa';
 import { TEXTOS, textos } from '../i18n/t';
 import { IDIOMAS, ruta, type Idioma, type Pagina } from '../i18n/idiomas';
@@ -43,6 +43,7 @@ export function grafoPagina({ idioma, pagina, titulo, descripcion }: Entrada): {
     '@id': ID_EMPRESA,
     name: EMPRESA.marca,
     legalName: EMPRESA.razonSocial,
+    taxID: EMPRESA.nrt,
     url: absoluta('/'),
     logo: absoluta('/marca/icona-512.png'),
     image: absoluta('/marca/portada.png'),

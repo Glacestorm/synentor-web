@@ -42,8 +42,8 @@ fichero y se captura a 4200 × 700 con el navegador (`?idioma=es` o `?idioma=ca`
 | Sector | **Servicios y consultoría empresarial** |
 | Tamaño de la empresa | el real |
 | Tipo de empresa | Empresa privada |
-| Año de fundación | 2026 (la sociedad está constituida; el NRT, en trámite) |
-| Ubicación | Avgda. Carlemany, 117, 3-1 · AD700 Les Escaldes-Engordany · Andorra (la dirección que publica la web) |
+| Año de fundación | 2026 (la sociedad está constituida; NRT L-722993-T) |
+| Ubicación | C/ Prat del Rogetó, 3 · AD700 Les Escaldes-Engordany · Andorra (la dirección que publica la web) |
 | Botón | «Contactar» → `https://synentor.com/es/contacto/` |
 
 ### Eslogan (máximo 120 caracteres)

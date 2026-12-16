@@ -48,7 +48,7 @@ de MUV más allá de su ficha comercial, las secciones de la web actual que no e
   de apoyo: Arial / Arial Bold (el nombre del logotipo es imagen). Los logotipos son raster (los SVG llevan una imagen
   dentro): **ancho máximo recomendado 325 px**; marge libre del 15 % de su alto. Voz: «precisa, propera, segura i
   contemporània»; «frases clares, beneficis concrets i llenguatge sense exageracions».
-- **Legal**: SYNENTOR, S.L.U. (**constituida**: gerencia, 14/11/2026; antes «en constitución»), NRT e inscripción **en trámite** hasta que gerencia los dé (nunca un NRT de relleno); domicilio
+- **Legal**: SYNENTOR, S.L.U. (**constituida**: gerencia, 14/11/2026; antes «en constitución»), NRT **L-722993-T** (gerencia, 16/12/2026) e inscripción **en trámite** hasta que gerencia la dé (nunca un dato de relleno); domicilio
   y datos de contacto de la empresa (§9); ley aplicable la andorrana (Llei 29/2021, LQPD; APDA) y el RGPD para personas de
   la UE. **Los textos legales son un borrador pendiente del asesor jurídico**: se publican solo con el visto bueno de
   gerencia.
@@ -320,7 +320,7 @@ más adelante y con datos de ejemplo.
 
 ## 9. Datos de la empresa en la web
 
-Razón social «SYNENTOR, S.L.U.» (constituida; gerencia, 14/11/2026); NRT «en trámite»; dirección la que dio gerencia el 14/11/2026 (en
+Razón social «SYNENTOR, S.L.U.» (constituida; gerencia, 14/11/2026); NRT L-722993-T (gerencia, 16/12/2026); dirección C/ Prat del Rogetó, 3 (gerencia, 16/12/2026; antes la del 14/11/2026) (en
 `src/datos/empresa.ts`); correo admin@synentor.com (desde el 15/11/2026, alias del buzón de administracion@synentor.com); teléfono de la empresa confirmado por gerencia el 14/11/2026.
 **Ningún nombre de persona.** WhatsApp no (el kit lo trae desactivado). Redes sociales: ninguna hasta que existan las
 cuentas (el kit las trae vacías).
