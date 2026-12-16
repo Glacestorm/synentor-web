@@ -415,8 +415,8 @@ export const it: Textos = {
     webs: {
       titulo: 'Siti web',
       texto: 'Siti veloci, in più lingue, con un modulo che invia davvero e statistiche senza cookie. Anche questo sito è stato realizzato così.',
-      esencial: { nombre: 'Web Esencial', texto: 'Una pagina di presentazione, in 1 o 2 lingue.' },
-      profesional: { nombre: 'Web Profesional', texto: 'Fino a 6 pagine, 3 lingue e posizionamento di base.' },
+      esencial: { nombre: 'Web Essenziale', texto: 'Una pagina di presentazione, in 1 o 2 lingue.' },
+      profesional: { nombre: 'Web Professionale', texto: 'Fino a 6 pagine, 3 lingue e posizionamento di base.' },
       premium: {
         nombre: 'Web Premium',
         texto: 'Fino a 12 pagine, fino a 7 lingue, design di marca e un calcolatore o configuratore su misura.',
