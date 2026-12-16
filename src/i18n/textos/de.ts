@@ -648,7 +648,7 @@ export const de: Textos = {
         {
           t: 'Wem diese Website gehört',
           p: [
-            'Diese Website, {web}, gehört {razon}, einer andorranischen Gesellschaft mit Sitz unter der Anschrift {direccion}. NRT (andorranische Steuernummer): {nrt}.',
+            'Diese Website, {web}, gehört {razon}, einer andorranischen Gesellschaft mit Sitz unter der Anschrift {direccion}. NRT (andorranische Steuernummer): {nrt}.',
             'Bei Fragen schreiben Sie uns an {correo} oder rufen Sie uns unter {telefono} an.',
           ],
         },
@@ -725,7 +725,7 @@ export const de: Textos = {
         {
           t: 'Wer Ihre Daten verarbeitet',
           p: [
-            'Verantwortlich ist {razon}, eine andorranische Gesellschaft mit Sitz unter der Anschrift {direccion}. NRT (andorranische Steuernummer): {nrt}. E-Mail: {correo}. Telefon: {telefono}.',
+            'Verantwortlich ist {razon}, eine andorranische Gesellschaft mit Sitz unter der Anschrift {direccion}. NRT (andorranische Steuernummer): {nrt}. E-Mail: {correo}. Telefon: {telefono}.',
             'Wir haben keinen Datenschutzbeauftragten benannt: Bei Fragen zu Ihren Daten schreiben Sie uns an {correo}.',
           ],
         },

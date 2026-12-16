@@ -648,7 +648,7 @@ export const it: Textos = {
         {
           t: 'Chi è il titolare',
           p: [
-            'Questo sito, {web}, appartiene a {razon}, società andorrana con sede in {direccion}. NRT (codice fiscale andorrano): {nrt}.',
+            'Questo sito, {web}, appartiene a {razon}, società andorrana con sede in {direccion}. NRT (codice fiscale andorrano): {nrt}.',
             'Per qualsiasi questione, ci scriva a {correo} o ci chiami al {telefono}.',
           ],
         },
@@ -725,7 +725,7 @@ export const it: Textos = {
         {
           t: 'Chi tratta i Suoi dati',
           p: [
-            'Il titolare del trattamento è {razon}, società andorrana con sede in {direccion}. NRT (codice fiscale andorrano): {nrt}. E-mail: {correo}. Telefono: {telefono}.',
+            'Il titolare del trattamento è {razon}, società andorrana con sede in {direccion}. NRT (codice fiscale andorrano): {nrt}. E-mail: {correo}. Telefono: {telefono}.',
             'Non abbiamo nominato un responsabile della protezione dei dati: per qualsiasi questione sui Suoi dati, ci scriva a {correo}.',
           ],
         },

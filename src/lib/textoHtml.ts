@@ -11,7 +11,13 @@ export interface Enlace {
 const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
-export function rellenaHtml(texto: string, valores: Record<string, string | number>, enlaces: Record<string, Enlace> = {}): string {
+/** `sinCorte`: los valores que no se pueden partir en dos líneas (el NRT, que lleva guiones): van en `<span class="sin-corte">`. */
+export function rellenaHtml(
+  texto: string,
+  valores: Record<string, string | number>,
+  enlaces: Record<string, Enlace> = {},
+  sinCorte: readonly string[] = [],
+): string {
   return texto
     .split(/(\{[a-zA-Z0-9]+\})/)
     .map((trozo) => {
@@ -23,7 +29,10 @@ export function rellenaHtml(texto: string, valores: Record<string, string | numb
         const fuera = enlace.externo ? ' target="_blank" rel="noopener noreferrer"' : '';
         return `<a class="enlace" href="${esc(enlace.href)}"${fuera}>${esc(enlace.texto)}</a>`;
       }
-      if (clave in valores) return esc(String(valores[clave]));
+      if (clave in valores) {
+        const v = esc(String(valores[clave]));
+        return sinCorte.includes(clave) ? `<span class="sin-corte">${v}</span>` : v;
+      }
       throw new Error(`Falta el valor de {${clave}} en «${texto}»`);
     })
     .join('');

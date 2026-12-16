@@ -648,7 +648,7 @@ export const pt: Textos = {
         {
           t: 'Quem é o titular',
           p: [
-            'Este site, {web}, pertence à {razon}, sociedade andorrana com sede em {direccion}. NRT (número fiscal andorrano): {nrt}.',
+            'Este site, {web}, pertence à {razon}, sociedade andorrana com sede em {direccion}. NRT (número fiscal andorrano): {nrt}.',
             'Para qualquer questão, escreva-nos para {correo} ou ligue-nos para o {telefono}.',
           ],
         },
@@ -725,7 +725,7 @@ export const pt: Textos = {
         {
           t: 'Quem trata os seus dados',
           p: [
-            'O responsável é a {razon}, sociedade andorrana com sede em {direccion}. NRT (número fiscal andorrano): {nrt}. Correio eletrónico: {correo}. Telefone: {telefono}.',
+            'O responsável é a {razon}, sociedade andorrana com sede em {direccion}. NRT (número fiscal andorrano): {nrt}. Correio eletrónico: {correo}. Telefone: {telefono}.',
             'Não designámos encarregado da proteção de dados: para qualquer questão sobre os seus dados, escreva-nos para {correo}.',
           ],
         },
