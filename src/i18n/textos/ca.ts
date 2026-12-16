@@ -469,6 +469,7 @@ export const ca = {
       paqueteObradorTexto: 'Base, Compres, Productes, TPV i Recursos humans: {precio} al mes més {usuario} per usuari; amb el control de costos, {conCostes}.',
       conObrador: 'Amb el paquet Obrador',
       usuarios: 'Usuaris del programa',
+      usuariosMinimo: 'Mínim {n} al paquet Complet.',
       empresa: 'Empresa {n}',
       principal: 'Empresa principal',
       personas: 'Persones en plantilla',

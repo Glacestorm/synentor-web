@@ -467,6 +467,7 @@ export const fr: Textos = {
       paqueteObradorTexto: 'Base, Achats, Produits, TPV et Ressources humaines : {precio} par mois plus {usuario} par utilisateur ; avec le contrôle des coûts, {conCostes}.',
       conObrador: 'Avec le pack Obrador',
       usuarios: 'Utilisateurs du programme',
+      usuariosMinimo: 'Minimum {n} avec le pack Complet.',
       empresa: 'Entreprise {n}',
       principal: 'Entreprise principale',
       personas: 'Personnes dans l’effectif',

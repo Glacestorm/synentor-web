@@ -36,8 +36,12 @@ export function reglasErp(): ReglaErp[] {
     ['SYN-BASE', ...modulos.map(codigoDeModulo), ...extra].forEach((d) => regla(a, 'incluye', [d]));
 
   // La Base y lo que cuelga de ella.
+  // Precio por usuario (16/12/2026): la Base y cada paquete exigen sus usuarios (al menos 1; el Completo, 5), y el
+  // usuario ya no exige la Base: lo usan también los paquetes, y la base de datos no admite ciclos de exige e incluye.
+  const usuarios = (a: string, codigo = 'SYN-USUARIO', minimo: number = TARIFA.usuariosMinimos) =>
+    regla(a, 'exige', [codigo], minimo);
   implantacion('SYN-BASE');
-  exige('SYN-USUARIO', 'SYN-BASE');
+  usuarios('SYN-BASE');
   exige('SYN-EMPRESA', 'SYN-BASE');
   for (const m of Object.keys(TARIFA.modulos) as ModuloId[]) {
     const requiere = (TARIFA.modulos[m] as { requiere?: ModuloId }).requiere;
@@ -50,17 +54,22 @@ export function reglasErp(): ReglaErp[] {
   // Paquetes.
   implantacion('SYN-PAQ-GESTION');
   incluye('SYN-PAQ-GESTION', TARIFA.paquete.incluye);
-  exige('SYN-PAQ-GESTION-USUARIO', 'SYN-PAQ-GESTION');
+  usuarios('SYN-PAQ-GESTION', 'SYN-PAQ-GESTION-USUARIO', TARIFA.paquete.usuariosMinimos);
   implantacion('SYN-PAQ-MICRO');
   incluye('SYN-PAQ-MICRO', TARIFA.paqueteMicro.incluye);
+  usuarios('SYN-PAQ-MICRO');
   implantacion('SYN-PAQ-SUITE-GESTION');
   incluye('SYN-PAQ-SUITE-GESTION', TARIFA.paqueteGestion.incluye);
+  usuarios('SYN-PAQ-SUITE-GESTION');
   implantacion('SYN-PAQ-OBRADOR');
   incluye('SYN-PAQ-OBRADOR', TARIFA.paqueteObrador.incluye);
+  usuarios('SYN-PAQ-OBRADOR');
   implantacion('SYN-PAQ-OBRADOR-COSTES');
   incluye('SYN-PAQ-OBRADOR-COSTES', TARIFA.paqueteObrador.incluye, [codigoDeModulo('costes')]);
+  usuarios('SYN-PAQ-OBRADOR-COSTES');
   implantacion('SYN-GESTORIAS');
   incluye('SYN-GESTORIAS', TARIFA.gestorias.incluye);
+  usuarios('SYN-GESTORIAS');
   exige('SYN-GESTORIAS-EMPRESA', 'SYN-GESTORIAS');
   exige('SYN-GESTORIAS-NOMINA', 'SYN-GESTORIAS');
 

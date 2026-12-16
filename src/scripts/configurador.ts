@@ -59,6 +59,9 @@ export function montaConfigurador(
   const conObrador = () => estado.suite && estado.paquete === 'obrador';
   const conGestion = () => estado.suite && estado.paquete === 'gestion';
   const conMicro = () => estado.suite && estado.paquete === 'micro';
+  /** Usuarios del programa: desde 1; con el Completo, su mínimo (5). */
+  const minimoUsuarios = () => (conCompleto() ? TARIFA.paquete.usuariosMinimos : TARIFA.usuariosMinimos);
+  let usuariosAntesDelCompleto: number | null = null;
 
   /** Los módulos de cada empresa: los que la persona marcó, los del paquete y los que se añaden por dependencia. */
   function resuelto(i: number) {
@@ -125,7 +128,9 @@ export function montaConfigurador(
           ${opcion('gestion', c.paqueteGestion, rellena(c.paqueteGestionTexto, { usuario: eur(TARIFA.usuarioAdicional),  precio: eur(TARIFA.paqueteGestion.cuota) }))}
           ${opcion('completo', c.paquete, rellena(c.paqueteTexto, { usuarios: TARIFA.paquete.usuariosMinimos, usuario: eur(TARIFA.paquete.usuarioAdicional), precio: eur(TARIFA.paquete.cuota) }))}
           ${opcion('obrador', c.paqueteObrador, rellena(c.paqueteObradorTexto, { usuario: eur(TARIFA.usuarioAdicional),  precio: eur(o.cuota), conCostes: eur(o.conCostes) }))}
-        </fieldset>` + numeroConPasos('usuarios', c.usuarios, estado.usuarios, 1);
+        </fieldset>` +
+      numeroConPasos('usuarios', c.usuarios, estado.usuarios, minimoUsuarios()) +
+      (conCompleto() ? `<p class="conf-nota-usuarios" data-k="minimo-usuarios">${esc(rellena(c.usuariosMinimo, { n: TARIFA.paquete.usuariosMinimos }))}</p>` : '');
     }
     html += '</div>';
 
@@ -335,11 +340,22 @@ export function montaConfigurador(
     else if (k === 'suite') estado.suite = input.checked;
     else if (k.startsWith('paquete-')) {
       // Precio por usuario (16/12/2026): el Completo cobra al menos sus usuarios mínimos; se ponen a la vista al elegirlo.
+      // Al salir del Completo, si la persona no había tocado los usuarios, vuelven a los que tenía (Carlos, 16/12/2026).
       const nuevo = input.value as Paquete;
-      if (nuevo === 'completo' && estado.usuarios < TARIFA.paquete.usuariosMinimos) estado.usuarios = TARIFA.paquete.usuariosMinimos;
+      if (nuevo === 'completo' && estado.paquete !== 'completo' && estado.usuarios < TARIFA.paquete.usuariosMinimos) {
+        usuariosAntesDelCompleto = estado.usuarios;
+        estado.usuarios = TARIFA.paquete.usuariosMinimos;
+      } else if (nuevo !== 'completo' && estado.paquete === 'completo' && usuariosAntesDelCompleto !== null) {
+        if (estado.usuarios === TARIFA.paquete.usuariosMinimos) estado.usuarios = usuariosAntesDelCompleto;
+        usuariosAntesDelCompleto = null;
+      }
       estado.paquete = nuevo;
     }
-    else if (k === 'usuarios') estado.usuarios = Math.max(1, numero(input.value));
+    else if (k === 'usuarios') {
+      const nuevos = Math.max(minimoUsuarios(), numero(input.value));
+      if (nuevos !== estado.usuarios) usuariosAntesDelCompleto = null;
+      estado.usuarios = nuevos;
+    }
     else if (k === 'muv') estado.muvUsuarios = numero(input.value);
     else if (k.startsWith('personas-')) estado.empresas[Number(k.split('-')[1])].personas = numero(input.value);
     else if (k.startsWith('tiendas-')) estado.empresas[Number(k.split('-')[1])].tiendas = Math.max(1, numero(input.value));
@@ -384,6 +400,7 @@ export function montaConfigurador(
     } else if (k === 'reiniciar') {
       // Vuelve a los valores de partida, como al abrir la página (sin recargarla ni contar otro uso).
       Object.assign(estado, inicial());
+      usuariosAntesDelCompleto = null;
       pinta(true);
       zonaControles.querySelector<HTMLElement>('[data-k="pais"]')?.focus();
     } else if (k.startsWith('quitar-')) {

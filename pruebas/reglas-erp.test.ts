@@ -41,8 +41,21 @@ describe('reglas de los artículos de la tarifa para el ERP', () => {
     expect(destinos('SYN-MOD-RRHH-PERSONA', 'exige')).toEqual([['SYN-MOD-RRHH']]);
   });
 
-  it('usuario, empresa y modalidad alojada exigen la Base', () => {
-    for (const a of ['SYN-USUARIO', 'SYN-EMPRESA', 'SYN-MODALIDAD-B']) expect(destinos(a, 'exige')).toEqual([['SYN-BASE']]);
+  it('empresa y modalidad alojada exigen la Base', () => {
+    for (const a of ['SYN-EMPRESA', 'SYN-MODALIDAD-B']) expect(destinos(a, 'exige')).toEqual([['SYN-BASE']]);
+  });
+
+  // Precio por usuario (16/12/2026): la Base y cada paquete exigen sus usuarios; el usuario ya no exige nada (sin ciclos).
+  it('la Base y los paquetes exigen al menos 1 usuario; el Completo, 5 de los suyos', () => {
+    for (const a of ['SYN-BASE', 'SYN-PAQ-MICRO', 'SYN-PAQ-SUITE-GESTION', 'SYN-PAQ-OBRADOR', 'SYN-PAQ-OBRADOR-COSTES', 'SYN-GESTORIAS']) {
+      const r = de(a, 'exige').find((x) => x.destinos[0] === 'SYN-USUARIO');
+      expect(r?.cantidad, a).toBe(1);
+    }
+    const c = de('SYN-PAQ-GESTION', 'exige').find((x) => x.destinos[0] === 'SYN-PAQ-GESTION-USUARIO');
+    expect(c?.cantidad).toBe(5);
+    expect(de('SYN-PAQ-GESTION', 'exige').some((x) => x.destinos[0] === 'SYN-USUARIO')).toBe(false);
+    expect(de('SYN-USUARIO', 'exige')).toEqual([]);
+    expect(de('SYN-PAQ-GESTION-USUARIO', 'exige')).toEqual([]);
   });
 
   it('la Base y los paquetes exigen la implantación con el mínimo de jornadas de la tarifa', () => {
@@ -79,7 +92,6 @@ describe('reglas de los artículos de la tarifa para el ERP', () => {
   });
 
   it('los artículos adicionales exigen su principal', () => {
-    exige('SYN-PAQ-GESTION-USUARIO', 'SYN-PAQ-GESTION');
     exige('SYN-GESTORIAS-EMPRESA', 'SYN-GESTORIAS');
     exige('SYN-GESTORIAS-NOMINA', 'SYN-GESTORIAS');
     exige('SYN-PORTAL-PERSONA', 'SYN-PORTAL');

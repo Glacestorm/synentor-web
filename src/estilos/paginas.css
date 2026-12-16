@@ -262,6 +262,7 @@ th, td { text-align: left; padding: 14px; border-bottom: 1px solid var(--syn-cri
 .conf-resumen .boton { width: 100%; }
 .conf-resumen-cuerpo, .conf-pago, .pago-form { display: grid; gap: 14px; }
 .conf-pago:empty { display: none; }
+.conf-nota-usuarios { margin: 6px 0 0; font-size: 0.86rem; color: var(--syn-tenue); }
 /* «Qué incluye tu selección» (16/12/2026): un desplegable por opción elegida. */
 .conf-incluye { display: grid; gap: 6px; padding: 22px 26px; border-radius: 22px; border: 1px solid var(--syn-cristal-borde); }
 .conf-incluye:empty { display: none; }
