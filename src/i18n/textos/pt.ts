@@ -515,6 +515,7 @@ export const pt: Textos = {
       botonPropuesta: 'Peça a sua proposta',
       botonPedido: 'Enviar a minha seleção',
       pedidoNota: 'Sem pagamento no site: respondemos com a proposta e o contrato por escrito.',
+      reiniciar: 'Recomeçar',
       pedidoAsunto: 'Pedido de encomenda a partir da calculadora',
       sinJs: 'A calculadora precisa de JavaScript. Veja as tabelas abaixo ou escreva-nos.',
     },

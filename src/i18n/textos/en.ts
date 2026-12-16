@@ -515,6 +515,7 @@ export const en: Textos = {
       botonPropuesta: 'Request your proposal',
       botonPedido: 'Send my selection',
       pedidoNota: 'No payment on the website: we reply with the proposal and the contract in writing.',
+      reiniciar: 'Start again',
       pedidoAsunto: 'Order request from the calculator',
       sinJs: 'The calculator needs JavaScript. See the tables below or write to us.',
     },

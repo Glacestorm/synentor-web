@@ -515,6 +515,7 @@ export const es: Textos = {
       botonPropuesta: 'Pide tu propuesta',
       botonPedido: 'Envía mi selección',
       pedidoNota: 'Sin pago en la web: te respondemos con la propuesta y el contrato por escrito.',
+      reiniciar: 'Empezar de nuevo',
       pedidoAsunto: 'Solicitud de pedido desde la calculadora',
       sinJs: 'La calculadora necesita JavaScript. Mira las tablas de abajo o escríbenos.',
     },

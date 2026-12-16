@@ -35,7 +35,9 @@ export function montaConfigurador(
   const contacto = raiz.dataset.contacto ?? '#';
   const eur = (n: number) => euros(n, idioma);
 
-  const estado: Omit<Seleccion, 'empresas'> & { empresas: EmpresaEstado[] } = {
+  type Estado = Omit<Seleccion, 'empresas'> & { empresas: EmpresaEstado[] };
+  /** El punto de partida: el mismo al abrir la página y al pulsar «Empezar de nuevo». */
+  const inicial = (): Estado => ({
     pais: (PAISES as readonly string[]).includes(paisInicial) ? paisInicial : 'OTRO',
     modalidad: 'A',
     pago: 'anual',
@@ -44,7 +46,8 @@ export function montaConfigurador(
     empresas: [{ modulos: [], personas: 0, tiendas: 1 }],
     usuarios: TARIFA.base.usuariosIncluidos,
     muvUsuarios: 0,
-  };
+  });
+  const estado: Estado = inicial();
 
   const numero = (v: string) => {
     const n = Number(v);
@@ -240,7 +243,8 @@ export function montaConfigurador(
       ${avisos ? `<ul class="conf-avisos">${avisos}</ul>` : ''}
       <a class="boton boton-oro" data-k="cta"${asunto === 'demostracion' ? ' data-evento="demostracion"' : ''} href="${esc(`${contacto}?asunto=${asunto}`)}">${esc(cta)}</a>
       <a class="boton boton-contorno" data-k="pedido" data-evento="pedido-calculadora" href="${esc(pedido)}">${esc(c.botonPedido)}</a>
-      <p class="conf-nota-pedido">${esc(c.pedidoNota)}</p>`;
+      <p class="conf-nota-pedido">${esc(c.pedidoNota)}</p>
+      <button type="button" class="conf-reiniciar" data-k="reiniciar">${esc(c.reiniciar)}</button>`;
   }
 
   raiz.innerHTML =
@@ -341,6 +345,11 @@ export function montaConfigurador(
       estado.empresas.push({ modulos: [], personas: 0, tiendas: 1 });
       cuentaUso();
       pinta(true);
+    } else if (k === 'reiniciar') {
+      // Vuelve a los valores de partida, como al abrir la página (sin recargarla ni contar otro uso).
+      Object.assign(estado, inicial());
+      pinta(true);
+      zonaControles.querySelector<HTMLElement>('[data-k="pais"]')?.focus();
     } else if (k.startsWith('quitar-')) {
       estado.empresas.splice(Number(k.split('-')[1]), 1);
       cuentaUso();

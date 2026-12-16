@@ -240,7 +240,7 @@ th, td { text-align: left; padding: 14px; border-bottom: 1px solid var(--syn-cri
 .conf-modulo.marcado .conf-check { background: var(--syn-degradado-oro); border-color: transparent; color: var(--syn-noche); }
 .conf-modulo:has(input:focus-visible) { outline: 3px solid var(--syn-hielo); outline-offset: 2px; }
 .conf-modulo:has(input:disabled) { cursor: default; }
-.conf-quitar { margin-top: 14px; background: none; border: none; color: var(--syn-tenue); text-decoration: underline; cursor: pointer; font: inherit; padding: 0; }
+.conf-quitar, .conf-reiniciar { margin-top: 14px; background: none; border: none; color: var(--syn-tenue); text-decoration: underline; cursor: pointer; font: inherit; padding: 0; }
 
 .conf-resumen { position: sticky; top: 92px; border-radius: 22px; padding: 26px; display: grid; gap: 14px;
   background: var(--syn-degradado-resumen);
