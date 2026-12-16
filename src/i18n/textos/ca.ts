@@ -517,6 +517,7 @@ export const ca = {
       botonPropuesta: 'Demana la teva proposta',
       botonPedido: 'Envia la meva selecció',
       pedidoNota: 'Sense pagament a la web: et responem amb la proposta i el contracte per escrit.',
+      reiniciar: 'Torna a començar',
       pedidoAsunto: 'Sol·licitud de comanda des del calculador',
       sinJs: 'El calculador necessita JavaScript. Mira les taules de sota o escriu-nos.',
     },

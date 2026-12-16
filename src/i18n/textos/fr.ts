@@ -515,6 +515,7 @@ export const fr: Textos = {
       botonPropuesta: 'Demandez votre proposition',
       botonPedido: 'Envoyer ma sélection',
       pedidoNota: 'Pas de paiement sur le site : nous vous répondons avec la proposition et le contrat par écrit.',
+      reiniciar: 'Recommencer',
       pedidoAsunto: 'Demande de commande depuis le calculateur',
       sinJs: 'Le calculateur nécessite JavaScript. Consultez les tableaux ci-dessous ou écrivez-nous.',
     },

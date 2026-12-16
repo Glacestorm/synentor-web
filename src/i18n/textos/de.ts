@@ -515,6 +515,7 @@ export const de: Textos = {
       botonPropuesta: 'Angebot anfordern',
       botonPedido: 'Meine Auswahl senden',
       pedidoNota: 'Keine Zahlung auf der Webseite: Wir antworten Ihnen mit dem Angebot und dem Vertrag in Schriftform.',
+      reiniciar: 'Neu beginnen',
       pedidoAsunto: 'Bestellanfrage über den Rechner',
       sinJs: 'Der Rechner benötigt JavaScript. Sehen Sie sich die Tabellen unten an oder schreiben Sie uns.',
     },

@@ -515,6 +515,7 @@ export const it: Textos = {
       botonPropuesta: 'Richieda la sua proposta',
       botonPedido: 'Invii la mia selezione',
       pedidoNota: 'Nessun pagamento sul sito: Le rispondiamo con la proposta e il contratto per iscritto.',
+      reiniciar: 'Ricominci da capo',
       pedidoAsunto: 'Richiesta d’ordine dal calcolatore',
       sinJs: 'Il calcolatore richiede JavaScript. Consulti le tabelle qui sotto oppure ci scriva.',
     },

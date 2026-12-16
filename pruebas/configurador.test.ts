@@ -278,4 +278,37 @@ describe('configurador', () => {
       expect(raiz.querySelector('[data-k="pedido"]')!.getAttribute('data-evento')).toBe('pedido-calculadora');
     });
   });
+
+  it('«Empezar de nuevo» vuelve a la selección de partida, con el país de la página', () => {
+    const raiz = monta('ES');
+    const totalInicial = raiz.querySelector('[data-k="total"]')!.textContent;
+    const pais = raiz.querySelector<HTMLInputElement>('select[data-k="pais"]')!;
+    pais.value = 'AD';
+    pais.dispatchEvent(new Event('change', { bubbles: true }));
+    elige(raiz, 'completo');
+    marca(casilla(raiz, 0, 'rrhh'));
+    raiz.querySelector<HTMLButtonElement>('[data-k="anadir"]')!.click();
+    const muv = raiz.querySelector<HTMLInputElement>('input[data-k="muv"]');
+    expect(muv).toBeNull();
+    expect(raiz.querySelector('[data-k="total"]')!.textContent).not.toBe(totalInicial);
+
+    const boton = raiz.querySelector<HTMLButtonElement>('[data-k="reiniciar"]')!;
+    expect(boton.textContent).toBe('Empezar de nuevo');
+    boton.click();
+
+    expect(raiz.querySelector('[data-k="total"]')!.textContent).toBe(totalInicial);
+    expect(raiz.querySelector<HTMLInputElement>('select[data-k="pais"]')!.value).toBe('ES');
+    expect(raiz.querySelector<HTMLInputElement>('input[name="conf-paquete"][value="ninguno"]')!.checked).toBe(true);
+    expect(casilla(raiz, 0, 'rrhh').checked).toBe(false);
+    expect(raiz.querySelectorAll('fieldset.conf-empresa')).toHaveLength(1);
+    expect(raiz.querySelector<HTMLInputElement>('input[data-k="usuarios"]')!.value).toBe('5');
+    expect(raiz.querySelector<HTMLInputElement>('input[data-k="muv"]')!.value).toBe('0');
+    expect(document.activeElement).toBe(raiz.querySelector('select[data-k="pais"]'));
+  });
+
+  it('«Empezar de nuevo» está en los siete idiomas', async () => {
+    for (const idioma of ['es', 'ca', 'en', 'fr', 'pt', 'it', 'de'] as const) {
+      expect(textosConfigurador(idioma).conf.reiniciar).toMatch(/\S/);
+    }
+  });
 });
