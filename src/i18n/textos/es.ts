@@ -447,7 +447,7 @@ export const es: Textos = {
     entrada: 'Elige el país, los módulos y las personas. El total sale al momento, sin impuestos; en Andorra, también con el IGI.',
     configurador: {
       pais: 'País',
-      paises: { AD: 'Andorra', ES: 'España', PT: 'Portugal', FR: 'Francia', IT: 'Italia', DE: 'Alemania', OTRO: 'Otro país' },
+      paises: { AD: 'Andorra', ES: 'España', PT: 'Portugal', FR: 'Francia', IT: 'Italia', DE: 'Alemania', BE: 'Bélgica', LU: 'Luxemburgo', CH: 'Suiza', UE: 'Otro país de la UE', OTRO: 'Fuera de la UE y de Suiza' },
       modalidad: 'Dónde lo quieres',
       modalidadA: 'Instalado en tu empresa',
       modalidadB: 'Alojado por Synentor en Andorra (+{precio} al mes)',
@@ -497,6 +497,7 @@ export const es: Textos = {
         'modalidad-b': 'Alojamiento por Synentor',
         'muv-usuarios': 'MUV',
         'recargo-mensual': 'Pago mensual',
+        'ajuste-pais': 'Ajuste por país',
       },
       resumen: 'Tu presupuesto',
       cuota: 'Cuota al mes',
@@ -511,6 +512,7 @@ export const es: Textos = {
         'modalidad-b-inminente': 'El alojamiento por Synentor está en desarrollo inminente.',
         'muv-a-medida': 'Con más de {max} usuarios de MUV, a medida.',
         'requiere-adaptacion': 'Algún módulo no está disponible hoy en tu país: en desarrollo inminente o a medida.',
+        'pais-propuesta': 'Fuera de la UE y de Suiza, te hacemos la propuesta con el contrato y el impuesto de tu país.',
       },
       botonDemo: 'Pide una demostración',
       botonPropuesta: 'Pide tu propuesta',
@@ -592,7 +594,7 @@ export const es: Textos = {
     condiciones: {
       titulo: 'Condiciones',
       puntos: [
-        'Licencia anual, sin permanencia de más de 12 meses y con preaviso de 30 días.',
+        'Pago anual: compromiso de 12 meses, que se renueva solo cada año; para darse de baja, aviso 60 días antes de la renovación. Pago mensual (+{recargo}): sin permanencia, baja con 30 días de aviso.',
         'En cada renovación anual, la cuota se actualiza con el IPC de Andorra de los 12 meses anteriores, con un máximo del {ipc}.',
         'Soporte y actualizaciones incluidos.',
         'Al terminar, te entregamos el archivo con los datos de tu empresa.',
@@ -629,7 +631,7 @@ export const es: Textos = {
           r: 'Las facturas de los proveedores y los documentos de las personas se leen con una IA que funciona en un equipo de tu empresa. Si alguna función usa un servicio externo, te lo decimos en la propuesta.',
         },
         { p: '¿Funciona en España?', r: 'Sí. Hay módulos disponibles hoy y otros en desarrollo inminente: la calculadora te lo dice módulo a módulo.' },
-        { p: '¿Hay permanencia?', r: 'Licencia anual, sin permanencia de más de 12 meses y con preaviso de 30 días.' },
+        { p: '¿Hay permanencia?', r: 'Pago anual: compromiso de 12 meses, que se renueva solo cada año; para darse de baja, aviso 60 días antes de la renovación. Pago mensual (+20 %): sin permanencia, baja con 30 días de aviso.' },
         { p: '¿Quién usa Synentor?', r: 'Nació gestionando cada día un obrador con tiendas de Andorra. Y es el programa con el que trabaja Synentor.' },
       ],
     },

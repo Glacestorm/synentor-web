@@ -1,6 +1,7 @@
 // El cálculo del presupuesto: lo usan el configurador, las tablas y las pruebas. Todo en céntimos enteros por dentro.
 import { TARIFA, type ModuloId, type TramoPersona } from './tarifa';
 import { estadoModulo, type Pais } from './disponibilidad';
+import { ajusteDe, condicionesDe } from './condicionesPais';
 
 export type { Pais } from './disponibilidad';
 export type { ModuloId } from './tarifa';
@@ -44,7 +45,8 @@ export type Aviso =
   | 'volumen-empresas'
   | 'modalidad-b-inminente'
   | 'muv-a-medida'
-  | 'requiere-adaptacion';
+  | 'requiere-adaptacion'
+  | 'pais-propuesta';
 
 export interface Presupuesto {
   lineas: Linea[];
@@ -257,7 +259,16 @@ export function calcula(sel: Seleccion): Presupuesto {
     }
   }
 
-  const subtotal = lineas.reduce((t, l) => t + l.importe, 0);
+  // Fuera de la UE y de Suiza no se vende por la web: impuesto y condiciones van en la propuesta.
+  if (!condicionesDe(sel.pais).ventaWeb) {
+    requierePropuesta = true;
+    avisos.add('pais-propuesta');
+  }
+
+  const sinAjuste = lineas.reduce((t, l) => t + l.importe, 0);
+  const ajuste = Math.round(sinAjuste * ajusteDe(sel.pais));
+  if (ajuste !== 0) linea('ajuste-pais', null, 1, ajuste);
+  const subtotal = sinAjuste + ajuste;
   const recargo = sel.pago === 'mensual' ? Math.round(subtotal * TARIFA.recargoMensual) : 0;
   if (recargo > 0) linea('recargo-mensual', null, 1, recargo);
   const cuota = subtotal + recargo;

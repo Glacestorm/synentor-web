@@ -447,7 +447,7 @@ export const de: Textos = {
     entrada: 'Wählen Sie Land, Module und Personen. Die Summe erscheint sofort, zzgl. Steuern; in Andorra auch inklusive IGI.',
     configurador: {
       pais: 'Land',
-      paises: { AD: 'Andorra', ES: 'Spanien', PT: 'Portugal', FR: 'Frankreich', IT: 'Italien', DE: 'Deutschland', OTRO: 'Anderes Land' },
+      paises: { AD: 'Andorra', ES: 'Spanien', PT: 'Portugal', FR: 'Frankreich', IT: 'Italien', DE: 'Deutschland', BE: 'Belgien', LU: 'Luxemburg', CH: 'Schweiz', UE: 'Anderes EU-Land', OTRO: 'Außerhalb der EU und der Schweiz' },
       modalidad: 'Wo Sie es haben möchten',
       modalidadA: 'Bei Ihnen im Unternehmen installiert',
       modalidadB: 'Von Synentor in Andorra gehostet (+{precio} pro Monat)',
@@ -497,6 +497,7 @@ export const de: Textos = {
         'modalidad-b': 'Hosting durch Synentor',
         'muv-usuarios': 'MUV',
         'recargo-mensual': 'Monatliche Zahlung',
+        'ajuste-pais': 'Länderanpassung',
       },
       resumen: 'Ihr Angebot',
       cuota: 'Gebühr pro Monat',
@@ -511,6 +512,7 @@ export const de: Textos = {
         'modalidad-b-inminente': 'Das Hosting durch Synentor steht kurz vor der Entwicklung.',
         'muv-a-medida': 'Bei mehr als {max} MUV-Nutzern: individuell.',
         'requiere-adaptacion': 'Ein Modul ist heute in Ihrem Land nicht verfügbar: Entwicklung steht unmittelbar bevor oder individuell.',
+        'pais-propuesta': 'Außerhalb der EU und der Schweiz erstellen wir Ihnen ein Angebot mit dem Vertrag und der Steuer Ihres Landes.',
       },
       botonDemo: 'Demo anfragen',
       botonPropuesta: 'Angebot anfordern',
@@ -592,7 +594,7 @@ export const de: Textos = {
     condiciones: {
       titulo: 'Bedingungen',
       puntos: [
-        'Jahreslizenz, ohne Bindung über 12 Monate hinaus und mit 30 Tagen Kündigungsfrist.',
+        'Jährliche Zahlung: 12 Monate Laufzeit, die sich jedes Jahr automatisch verlängert; Kündigung 60 Tage vor der Verlängerung. Monatliche Zahlung (+{recargo}): ohne Mindestlaufzeit, Kündigung mit 30 Tagen Frist.',
         'Bei jeder jährlichen Verlängerung wird die Gebühr an den Verbraucherpreisindex Andorras der letzten 12 Monate angepasst, höchstens um {ipc}.',
         'Support und Updates inklusive.',
         'Zum Vertragsende übergeben wir Ihnen das Archiv mit den Daten Ihres Unternehmens.',
@@ -629,7 +631,7 @@ export const de: Textos = {
           r: 'Lieferantenrechnungen und Dokumente der Mitarbeitenden werden von einer KI gelesen, die auf einem Rechner in Ihrem Unternehmen läuft. Falls eine Funktion einen externen Dienst nutzt, sagen wir es Ihnen im Angebot.',
         },
         { p: 'Funktioniert es in Spanien?', r: 'Ja. Einige Module sind heute verfügbar, bei anderen steht die Entwicklung unmittelbar bevor: Der Rechner sagt es Ihnen Modul für Modul.' },
-        { p: 'Gibt es eine Vertragsbindung?', r: 'Jahreslizenz, ohne Bindung über 12 Monate hinaus und mit 30 Tagen Kündigungsfrist.' },
+        { p: 'Gibt es eine Vertragsbindung?', r: 'Jährliche Zahlung: 12 Monate Laufzeit, die sich jedes Jahr automatisch verlängert; Kündigung 60 Tage vor der Verlängerung. Monatliche Zahlung (+20 %): ohne Mindestlaufzeit, Kündigung mit 30 Tagen Frist.' },
         { p: 'Wer nutzt Synentor?', r: 'Es entstand, indem es jeden Tag eine Backstube mit Filialen in Andorra verwaltete. Und es ist das Programm, mit dem Synentor selbst arbeitet.' },
       ],
     },

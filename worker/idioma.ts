@@ -1,7 +1,7 @@
 // El idioma con el que se entra en la web por «/» (diseño §10): la preferencia guardada, el navegador, el país de la
 // conexión y, por defecto, el catalán. No se guarda nada del visitante.
 import { IDIOMA_PRINCIPAL, esIdioma, type Idioma } from '../src/i18n/idiomas';
-import type { Pais } from '../src/lib/precios/disponibilidad';
+import { OTROS_UE, type Pais } from '../src/lib/precios/disponibilidad';
 
 const IDIOMA_POR_PAIS: Record<string, Idioma> = {
   AD: 'ca',
@@ -15,7 +15,7 @@ const IDIOMA_POR_PAIS: Record<string, Idioma> = {
   CH: 'de',
 };
 
-const PAISES_TARIFA: readonly Pais[] = ['AD', 'ES', 'PT', 'FR', 'IT', 'DE'];
+const PAISES_TARIFA: readonly Pais[] = ['AD', 'ES', 'PT', 'FR', 'IT', 'DE', 'BE', 'LU', 'CH'];
 
 function idiomaDeCookie(cookie: string | null): Idioma | null {
   if (!cookie) return null;
@@ -53,5 +53,6 @@ export function elegirIdioma(e: { cookie: string | null; acceptLanguage: string 
 
 export function paisConfigurador(pais: string | null | undefined): Pais {
   const p = (pais ?? '').toUpperCase();
-  return (PAISES_TARIFA as readonly string[]).includes(p) ? (p as Pais) : 'OTRO';
+  if ((PAISES_TARIFA as readonly string[]).includes(p)) return p as Pais;
+  return OTROS_UE.includes(p) ? 'UE' : 'OTRO';
 }

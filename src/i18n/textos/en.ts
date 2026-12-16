@@ -447,7 +447,7 @@ export const en: Textos = {
     entrada: 'Choose the country, the modules and the number of people. The total appears instantly, excluding taxes; in Andorra, also with IGI.',
     configurador: {
       pais: 'Country',
-      paises: { AD: 'Andorra', ES: 'Spain', PT: 'Portugal', FR: 'France', IT: 'Italy', DE: 'Germany', OTRO: 'Another country' },
+      paises: { AD: 'Andorra', ES: 'Spain', PT: 'Portugal', FR: 'France', IT: 'Italy', DE: 'Germany', BE: 'Belgium', LU: 'Luxembourg', CH: 'Switzerland', UE: 'Another EU country', OTRO: 'Outside the EU and Switzerland' },
       modalidad: 'Where you want it',
       modalidadA: 'Installed at your company',
       modalidadB: 'Hosted by Synentor in Andorra (+{precio} a month)',
@@ -497,6 +497,7 @@ export const en: Textos = {
         'modalidad-b': 'Hosting by Synentor',
         'muv-usuarios': 'MUV',
         'recargo-mensual': 'Monthly payment',
+        'ajuste-pais': 'Country adjustment',
       },
       resumen: 'Your quotation',
       cuota: 'Monthly fee',
@@ -511,6 +512,7 @@ export const en: Textos = {
         'modalidad-b-inminente': 'Hosting by Synentor is coming very soon.',
         'muv-a-medida': 'With more than {max} MUV users, bespoke.',
         'requiere-adaptacion': 'Some modules are not available today in your country: coming very soon or bespoke.',
+        'pais-propuesta': 'Outside the EU and Switzerland, we send you a proposal with the contract and tax of your country.',
       },
       botonDemo: 'Request a demo',
       botonPropuesta: 'Request your proposal',
@@ -592,7 +594,7 @@ export const en: Textos = {
     condiciones: {
       titulo: 'Terms',
       puntos: [
-        'Annual licence, with no commitment of more than 12 months and 30 days’ notice.',
+        'Annual payment: a 12-month commitment that renews automatically each year; to cancel, give notice 60 days before renewal. Monthly payment (+{recargo}): no minimum term, cancel with 30 days’ notice.',
         'At each annual renewal, the fee is updated by Andorra’s CPI for the previous 12 months, capped at {ipc}.',
         'Support and updates included.',
         'When you finish, we hand over the archive with your company’s data.',
@@ -629,7 +631,7 @@ export const en: Textos = {
           r: 'Supplier invoices and employee documents are read by an AI that runs on a machine in your company. If any feature uses an external service, we tell you in the proposal.',
         },
         { p: 'Does it work in Spain?', r: 'Yes. Some modules are available today and others are coming very soon: the calculator tells you module by module.' },
-        { p: 'Is there a minimum term?', r: 'Annual licence, with no commitment of more than 12 months and 30 days’ notice.' },
+        { p: 'Is there a minimum term?', r: 'Annual payment: a 12-month commitment that renews automatically each year; to cancel, give notice 60 days before renewal. Monthly payment (+20%): no minimum term, cancel with 30 days’ notice.' },
         { p: 'Who uses Synentor?', r: 'It began by running a bakery with shops in Andorra every day. And it is the program Synentor itself works with.' },
       ],
     },

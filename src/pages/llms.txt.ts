@@ -17,7 +17,7 @@ export function llms(): string {
   const s = t.servicios;
   const pct = (n: number) => porcentaje(n, IDIOMA);
   const paises = Object.entries(t.precios.configurador.paises)
-    .filter(([codigo]) => codigo !== 'OTRO')
+    .filter(([codigo]) => codigo !== 'OTRO' && codigo !== 'UE')
     .map(([, nombre]) => nombre);
   const d = EMPRESA.direccion;
 

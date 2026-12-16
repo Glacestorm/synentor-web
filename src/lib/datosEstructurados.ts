@@ -36,7 +36,7 @@ const alMes = (nombre: string, precio: number): Nodo => ({
 export function grafoPagina({ idioma, pagina, titulo, descripcion }: Entrada): { '@context': string; '@graph': Nodo[] } {
   const todo = textos(idioma);
   const url = absoluta(ruta(pagina, idioma));
-  const paises = PAISES.filter((p) => p !== 'OTRO').map((p) => ({ '@type': 'Country', name: todo.precios.configurador.paises[p] }));
+  const paises = PAISES.filter((p) => p !== 'OTRO' && p !== 'UE').map((p) => ({ '@type': 'Country', name: todo.precios.configurador.paises[p] }));
 
   const empresa: Nodo = {
     '@type': ['Organization', 'ProfessionalService'],
