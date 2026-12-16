@@ -96,7 +96,7 @@ export function articulosErp(): ArticuloErp[] {
     articulo('SYN-MOD-TPV-TIENDA', `Módulo ${nombreModulo('tpv')}: tienda adicional`, TARIFA.modulos.tpv.tiendaAdicional,
       'tienda/mes', `A partir de la segunda tienda: la cuota del módulo incluye una. ${SUITE}`),
     articulo('SYN-PAQ-GESTION', tt.paquete, TARIFA.paquete.cuota, 'mes',
-      `${mod.base.nombre} · ${TARIFA.paquete.incluye.map(nombreModulo).join(' · ')} · ${t.servicios.muv.titulo}; más cada usuario (SYN-PAQ-GESTION-USUARIO), con un mínimo de ${TARIFA.paquete.usuariosMinimos}. ${SUITE}`),
+      `${mod.base.nombre} · ${TARIFA.paquete.incluye.map(nombreModulo).join(' · ')} · ${t.servicios.muv.titulo}; más cada usuario (SYN-PAQ-GESTION-USUARIO)${TARIFA.paquete.usuariosMinimos > 1 ? `, con un mínimo de ${TARIFA.paquete.usuariosMinimos}` : ', desde el primero'}. ${SUITE}`),
     articulo('SYN-PAQ-GESTION-USUARIO', `${tt.paquete}: por usuario (ERP-CRM y MUV)`, TARIFA.paquete.usuarioAdicional,
       'usuario/mes', SUITE),
     articulo('SYN-PAQ-MICRO', tt.paqueteMicro, TARIFA.paqueteMicro.cuota, 'mes',

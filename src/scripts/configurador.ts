@@ -130,7 +130,7 @@ export function montaConfigurador(
           ${opcion('obrador', c.paqueteObrador, rellena(c.paqueteObradorTexto, { usuario: eur(TARIFA.usuarioAdicional),  precio: eur(o.cuota), conCostes: eur(o.conCostes) }))}
         </fieldset>` +
       numeroConPasos('usuarios', c.usuarios, estado.usuarios, minimoUsuarios()) +
-      (conCompleto() ? `<p class="conf-nota-usuarios" data-k="minimo-usuarios">${esc(rellena(c.usuariosMinimo, { n: TARIFA.paquete.usuariosMinimos }))}</p>` : '');
+      (conCompleto() && TARIFA.paquete.usuariosMinimos > TARIFA.usuariosMinimos ? `<p class="conf-nota-usuarios" data-k="minimo-usuarios">${esc(rellena(c.usuariosMinimo, { n: TARIFA.paquete.usuariosMinimos }))}</p>` : '');
     }
     html += '</div>';
 
