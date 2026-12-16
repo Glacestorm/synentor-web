@@ -258,6 +258,10 @@ th, td { text-align: left; padding: 14px; border-bottom: 1px solid var(--syn-cri
 .conf-total.cambia dd { animation: pulso 0.5s ease; }
 @keyframes pulso { 0% { transform: scale(1); } 40% { transform: scale(1.06); } 100% { transform: scale(1); } }
 .conf-avisos { margin: 0; padding: 12px 0 0 20px; color: var(--syn-gris); font-size: 0.9rem; border-top: 1px solid var(--syn-cristal-borde); }
+.conf-condiciones { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--syn-cristal-borde); font-size: 0.9rem; }
+.conf-condiciones h3 { font-size: 1rem; margin: 0 0 6px; }
+.conf-condiciones ul { margin: 0; padding-left: 20px; }
+.conf-condiciones li + li { margin-top: 4px; }
 .conf-nota-pedido, .conf-implantacion { font-size: 0.86rem; color: var(--syn-tenue); margin: 0; }
 .conf-resumen .boton { width: 100%; }
 .conf-resumen-cuerpo, .conf-pago, .pago-form { display: grid; gap: 14px; }

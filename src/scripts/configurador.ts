@@ -12,6 +12,7 @@ import type { TextosConfigurador } from '../lib/textosConfigurador';
 import type { ClaveIncluye } from '../i18n/incluye';
 import { svgIcono, type NombreIcono } from '../lib/iconos';
 import { enviaEvento } from './eventos';
+import { lineasCondiciones } from '../lib/precios/textoCondiciones';
 
 const MAX_EMPRESAS = 20;
 
@@ -247,10 +248,22 @@ export function montaConfigurador(
       </dl>
       ${p.implantacionDesde > 0 ? `<p class="conf-implantacion">${esc(rellena(c.implantacion, { precio: eur(p.implantacionDesde) }))}</p>` : ''}
       ${avisos ? `<ul class="conf-avisos">${avisos}</ul>` : ''}
+      ${condiciones()}
       <a class="boton boton-oro" data-k="cta"${asunto === 'demostracion' ? ' data-evento="demostracion"' : ''} href="${esc(`${contacto}?asunto=${asunto}`)}">${esc(cta)}</a>
       <a class="boton boton-contorno" data-k="pedido" data-evento="pedido-calculadora" href="${esc(pedido)}">${esc(c.botonPedido)}</a>
       <p class="conf-nota-pedido">${esc(c.pedidoNota)}</p>
       <button type="button" class="conf-reiniciar" data-k="reiniciar">${esc(c.reiniciar)}</button>`;
+  }
+
+  /** Las condiciones del país elegido (estudio de jurisdicciones, 16/12/2026): permanencia, revisión, impuesto. */
+  function condiciones(): string {
+    const k = lineasCondiciones(
+      { pais: estado.pais, pago: estado.pago, modalidad: estado.modalidad, nombrePais: c.paises[estado.pais] },
+      tx.condiciones,
+      idioma,
+    );
+    return `<div class="conf-condiciones" data-k="condiciones"><h3>${esc(k.titulo)}</h3>
+      <ul>${k.lineas.map((l) => `<li>${esc(l)}</li>`).join('')}</ul><p class="pequeno">${esc(k.nota)}</p></div>`;
   }
 
   /** Lo que cubre la selección (gerencia, 16/12/2026): la Base, cada módulo de cualquier empresa y MUV, en ese orden. */

@@ -117,6 +117,13 @@ export const TARIFA = {
   vigilancia: { cuota: 49, avisoHoras: 1, respuestaHoras: 4, arregloIncluidoMin: 30 },
   recargoMensual: 0.2,
   /**
+   * Ajuste del precio por país (estudio de jurisdicciones, 16/12/2026; MUESTRA sin publicar): sobre la cuota, antes del
+   * recargo mensual, en una línea propia. En la UE, el mismo precio neto en todos los países (Reglamento 2018/302 de
+   * geobloqueo: a una empresa que compra para su uso no se le cambian las condiciones generales por su país). Suiza no está
+   * en la UE y sus precios son un 71 % más altos que la media europea (Eurostat 2025, índice 171,3).
+   */
+  ajustePais: { CH: 0.1 },
+  /**
    * Actualización anual (gerencia, 13/12/2026; auditoría de precios, recomendación 3): en cada renovación, la cuota se
    * actualiza con el IPC de Andorra de los 12 meses anteriores, como mucho este tope.
    */

@@ -2,11 +2,17 @@
 // pero la web lo dice y pide una propuesta.
 import type { ModuloId } from './tarifa';
 
-export type Pais = 'AD' | 'ES' | 'PT' | 'FR' | 'IT' | 'DE' | 'OTRO';
+/** UE = otro país de la Unión; OTRO = fuera de la UE y de Suiza (estudio de jurisdicciones, 16/12/2026). */
+export type Pais = 'AD' | 'ES' | 'PT' | 'FR' | 'IT' | 'DE' | 'BE' | 'LU' | 'CH' | 'UE' | 'OTRO';
 export type Estado = 'disponible' | 'inminente' | 'a_medida';
 export type Producto = ModuloId | 'base' | 'muv';
 
-export const PAISES: readonly Pais[] = ['AD', 'ES', 'PT', 'FR', 'IT', 'DE', 'OTRO'];
+export const PAISES: readonly Pais[] = ['AD', 'ES', 'PT', 'FR', 'IT', 'DE', 'BE', 'LU', 'CH', 'UE', 'OTRO'];
+
+/** Los Estados de la UE (códigos ISO) que no tienen entrada propia en el selector: van como «UE». */
+export const OTROS_UE: readonly string[] = [
+  'AT', 'BG', 'CY', 'CZ', 'DK', 'EE', 'FI', 'GR', 'HR', 'HU', 'IE', 'LT', 'LV', 'MT', 'NL', 'PL', 'RO', 'SE', 'SI', 'SK',
+];
 
 const ESPANA: Record<Producto, Estado> = {
   // La Base lleva la contabilidad con el plan del país: en España, el PGC español está en desarrollo inminente.

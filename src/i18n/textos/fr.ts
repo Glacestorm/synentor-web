@@ -447,7 +447,7 @@ export const fr: Textos = {
     entrada: 'Choisissez le pays, les modules et le nombre de personnes. Le total s’affiche à l’instant, hors taxes ; en Andorre, également avec l’IGI.',
     configurador: {
       pais: 'Pays',
-      paises: { AD: 'Andorre', ES: 'Espagne', PT: 'Portugal', FR: 'France', IT: 'Italie', DE: 'Allemagne', OTRO: 'Autre pays' },
+      paises: { AD: 'Andorre', ES: 'Espagne', PT: 'Portugal', FR: 'France', IT: 'Italie', DE: 'Allemagne', BE: 'Belgique', LU: 'Luxembourg', CH: 'Suisse', UE: 'Autre pays de l’UE', OTRO: 'Hors UE et Suisse' },
       modalidad: 'Où le souhaitez-vous',
       modalidadA: 'Installé dans votre entreprise',
       modalidadB: 'Hébergé par Synentor en Andorre (+{precio} par mois)',
@@ -497,6 +497,7 @@ export const fr: Textos = {
         'modalidad-b': 'Hébergement par Synentor',
         'muv-usuarios': 'MUV',
         'recargo-mensual': 'Paiement mensuel',
+        'ajuste-pais': 'Ajustement pays',
       },
       resumen: 'Votre devis',
       cuota: 'Mensualité',
@@ -511,6 +512,7 @@ export const fr: Textos = {
         'modalidad-b-inminente': 'L’hébergement par Synentor est en développement imminent.',
         'muv-a-medida': 'Au-delà de {max} utilisateurs de MUV, sur mesure.',
         'requiere-adaptacion': 'Un module n’est pas disponible aujourd’hui dans votre pays : en développement imminent ou sur mesure.',
+        'pais-propuesta': 'Hors de l’UE et de la Suisse, nous vous faisons une proposition avec le contrat et la taxe de votre pays.',
       },
       botonDemo: 'Demandez une démonstration',
       botonPropuesta: 'Demandez votre proposition',
@@ -592,7 +594,7 @@ export const fr: Textos = {
     condiciones: {
       titulo: 'Conditions',
       puntos: [
-        'Licence annuelle, sans engagement de plus de 12 mois et avec un préavis de 30 jours.',
+        'Paiement annuel : engagement de 12 mois, renouvelé automatiquement chaque année ; pour résilier, préavis de 60 jours avant le renouvellement. Paiement mensuel (+{recargo}) : sans engagement, résiliation avec 30 jours de préavis.',
         'À chaque renouvellement annuel, l’abonnement est actualisé selon l’IPC d’Andorre des 12 mois précédents, dans la limite de {ipc}.',
         'Support et mises à jour inclus.',
         'À la fin, nous vous remettons l’archive contenant les données de votre entreprise.',
@@ -629,7 +631,7 @@ export const fr: Textos = {
           r: 'Les factures des fournisseurs et les documents des personnes sont lus par une IA qui fonctionne sur un équipement de votre entreprise. Si une fonction utilise un service externe, nous vous l’indiquons dans la proposition.',
         },
         { p: 'Fonctionne-t-il en Espagne ?', r: 'Oui. Certains modules sont disponibles aujourd’hui et d’autres en développement imminent : le calculateur vous l’indique module par module.' },
-        { p: 'Y a-t-il un engagement ?', r: 'Licence annuelle, sans engagement de plus de 12 mois et avec un préavis de 30 jours.' },
+        { p: 'Y a-t-il un engagement ?', r: 'Paiement annuel : engagement de 12 mois, renouvelé automatiquement chaque année ; pour résilier, préavis de 60 jours avant le renouvellement. Paiement mensuel (+20 %) : sans engagement, résiliation avec 30 jours de préavis.' },
         { p: 'Qui utilise Synentor ?', r: 'Il est né en gérant chaque jour un atelier avec des boutiques d’Andorre. Et c’est le programme avec lequel travaille Synentor.' },
       ],
     },

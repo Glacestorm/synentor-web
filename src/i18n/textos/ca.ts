@@ -449,7 +449,7 @@ export const ca = {
     entrada: 'Tria el país, els mòduls i les persones. El total surt al moment, sense impostos; a Andorra, també amb l’IGI.',
     configurador: {
       pais: 'País',
-      paises: { AD: 'Andorra', ES: 'Espanya', PT: 'Portugal', FR: 'França', IT: 'Itàlia', DE: 'Alemanya', OTRO: 'Un altre país' },
+      paises: { AD: 'Andorra', ES: 'Espanya', PT: 'Portugal', FR: 'França', IT: 'Itàlia', DE: 'Alemanya', BE: 'Bèlgica', LU: 'Luxemburg', CH: 'Suïssa', UE: 'Un altre país de la UE', OTRO: 'Fora de la UE i de Suïssa' },
       modalidad: 'On el vols',
       modalidadA: 'Instal·lat a la teva empresa',
       modalidadB: 'Allotjat per Synentor a Andorra (+{precio} al mes)',
@@ -499,6 +499,7 @@ export const ca = {
         'modalidad-b': 'Allotjament per Synentor',
         'muv-usuarios': 'MUV',
         'recargo-mensual': 'Pagament mensual',
+        'ajuste-pais': 'Ajust per país',
       },
       resumen: 'El teu pressupost',
       cuota: 'Quota al mes',
@@ -513,6 +514,7 @@ export const ca = {
         'modalidad-b-inminente': 'L’allotjament per Synentor està en desenvolupament imminent.',
         'muv-a-medida': 'Amb més de {max} usuaris de MUV, a mida.',
         'requiere-adaptacion': 'Algun mòdul no està disponible avui al teu país: en desenvolupament imminent o a mida.',
+        'pais-propuesta': 'Fora de la UE i de Suïssa, et fem la proposta amb el contracte i l’impost del teu país.',
       },
       botonDemo: 'Demana una demostració',
       botonPropuesta: 'Demana la teva proposta',
@@ -594,7 +596,7 @@ export const ca = {
     condiciones: {
       titulo: 'Condicions',
       puntos: [
-        'Llicència anual, sense permanència de més de 12 mesos i amb preavís de 30 dies.',
+        'Pagament anual: compromís de 12 mesos, que es renova sol cada any; per donar-se de baixa, avís 60 dies abans de la renovació. Pagament mensual (+{recargo}): sense permanència, baixa amb 30 dies d’avís.',
         'A cada renovació anual, la quota s’actualitza amb l’IPC d’Andorra dels 12 mesos anteriors, amb un màxim del {ipc}.',
         'Suport i actualitzacions inclosos.',
         'En acabar, et lliurem l’arxiu amb les dades de la teva empresa.',
@@ -631,7 +633,7 @@ export const ca = {
           r: 'Les factures dels proveïdors i els documents de les persones es llegeixen amb una IA que funciona en un equip de la teva empresa. Si alguna funció fa servir un servei extern, t’ho diem a la proposta.',
         },
         { p: 'Funciona a Espanya?', r: 'Sí. Hi ha mòduls disponibles avui i d’altres en desenvolupament imminent: el calculador t’ho diu mòdul a mòdul.' },
-        { p: 'Hi ha permanència?', r: 'Llicència anual, sense permanència de més de 12 mesos i amb preavís de 30 dies.' },
+        { p: 'Hi ha permanència?', r: 'Pagament anual: compromís de 12 mesos, que es renova sol cada any; per donar-se de baixa, avís 60 dies abans de la renovació. Pagament mensual (+20 %): sense permanència, baixa amb 30 dies d’avís.' },
         { p: 'Qui fa servir Synentor?', r: 'Va néixer gestionant cada dia un obrador amb botigues d’Andorra. I és el programa amb què treballa Synentor.' },
       ],
     },

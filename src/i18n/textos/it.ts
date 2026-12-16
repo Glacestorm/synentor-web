@@ -447,7 +447,7 @@ export const it: Textos = {
     entrada: 'Scelga il Paese, i moduli e le persone. Il totale appare subito, imposte escluse; in Andorra anche con l’IGI.',
     configurador: {
       pais: 'Paese',
-      paises: { AD: 'Andorra', ES: 'Spagna', PT: 'Portogallo', FR: 'Francia', IT: 'Italia', DE: 'Germania', OTRO: 'Altro Paese' },
+      paises: { AD: 'Andorra', ES: 'Spagna', PT: 'Portogallo', FR: 'Francia', IT: 'Italia', DE: 'Germania', BE: 'Belgio', LU: 'Lussemburgo', CH: 'Svizzera', UE: 'Altro Paese dell’UE', OTRO: 'Fuori dall’UE e dalla Svizzera' },
       modalidad: 'Dove lo desidera',
       modalidadA: 'Installato nella Sua azienda',
       modalidadB: 'Ospitato da Synentor in Andorra (+{precio} al mese)',
@@ -497,6 +497,7 @@ export const it: Textos = {
         'modalidad-b': 'Hosting da parte di Synentor',
         'muv-usuarios': 'MUV',
         'recargo-mensual': 'Pagamento mensile',
+        'ajuste-pais': 'Adeguamento per Paese',
       },
       resumen: 'Il Suo preventivo',
       cuota: 'Canone al mese',
@@ -511,6 +512,7 @@ export const it: Textos = {
         'modalidad-b-inminente': 'L’hosting da parte di Synentor è in sviluppo imminente.',
         'muv-a-medida': 'Con più di {max} utenti di MUV, su misura.',
         'requiere-adaptacion': 'Qualche modulo oggi non è disponibile nel Suo Paese: in sviluppo imminente o su misura.',
+        'pais-propuesta': 'Fuori dall’UE e dalla Svizzera, Le facciamo la proposta con il contratto e l’imposta del Suo Paese.',
       },
       botonDemo: 'Richieda una demo',
       botonPropuesta: 'Richieda la sua proposta',
@@ -592,7 +594,7 @@ export const it: Textos = {
     condiciones: {
       titulo: 'Condizioni',
       puntos: [
-        'Licenza annuale, senza vincolo superiore a 12 mesi e con preavviso di 30 giorni.',
+        'Pagamento annuale: impegno di 12 mesi, rinnovato automaticamente ogni anno; per disdire, preavviso di 60 giorni prima del rinnovo. Pagamento mensile (+{recargo}): senza vincolo, disdetta con 30 giorni di preavviso.',
         'A ogni rinnovo annuale, il canone si aggiorna con l’indice dei prezzi al consumo di Andorra dei 12 mesi precedenti, fino a un massimo del {ipc}.',
         'Supporto e aggiornamenti inclusi.',
         'Al termine, Le consegniamo l’archivio con i dati della Sua azienda.',
@@ -629,7 +631,7 @@ export const it: Textos = {
           r: 'Le fatture dei fornitori e i documenti delle persone vengono letti da un’IA che funziona su un computer della Sua azienda. Se qualche funzione usa un servizio esterno, Glielo diciamo nella proposta.',
         },
         { p: 'Funziona in Spagna?', r: 'Sì. Ci sono moduli disponibili oggi e altri in sviluppo imminente: il calcolatore Glielo indica modulo per modulo.' },
-        { p: 'C’è un vincolo contrattuale?', r: 'Licenza annuale, senza vincolo superiore a 12 mesi e con preavviso di 30 giorni.' },
+        { p: 'C’è un vincolo contrattuale?', r: 'Pagamento annuale: impegno di 12 mesi, rinnovato automaticamente ogni anno; per disdire, preavviso di 60 giorni prima del rinnovo. Pagamento mensile (+20 %): senza vincolo, disdetta con 30 giorni di preavviso.' },
         { p: 'Chi usa Synentor?', r: 'È nato gestendo ogni giorno un laboratorio con negozi in Andorra. Ed è il programma con cui lavora Synentor.' },
       ],
     },
