@@ -266,11 +266,11 @@ describe('disponibilidad por país (diseño §7.0)', () => {
     }
   });
 
-  it('España: RRHH, compras, fiscal y la contabilidad de la Base, en desarrollo inminente', () => {
+  it('España: RRHH y compras en desarrollo inminente; fiscal (borradores de la AEAT) y la contabilidad de la Base, disponibles', () => {
     expect(estadoModulo('ES', 'rrhh')).toBe('inminente');
     expect(estadoModulo('ES', 'compras')).toBe('inminente');
-    expect(estadoModulo('ES', 'fiscal')).toBe('inminente');
-    expect(estadoModulo('ES', 'base')).toBe('inminente');
+    expect(estadoModulo('ES', 'fiscal')).toBe('disponible');
+    expect(estadoModulo('ES', 'base')).toBe('disponible');
     // AE6 (14/12/2026): sin VeriFactu ni factura electrónica, las ventas en España no se anuncian como disponibles.
     expect(estadoModulo('ES', 'ventas_crm')).toBe('inminente');
     expect(estadoModulo('AD', 'ventas_crm')).toBe('disponible');

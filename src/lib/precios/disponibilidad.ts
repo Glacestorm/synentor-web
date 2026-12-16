@@ -15,14 +15,15 @@ export const OTROS_UE: readonly string[] = [
 ];
 
 const ESPANA: Record<Producto, Estado> = {
-  // La Base lleva la contabilidad con el plan del país: en España, el PGC español está en desarrollo inminente.
-  base: 'inminente',
+  // La Base lleva la contabilidad con el plan del país: en España, el PGC de pymes (AM19, ERP 5.10.0, desplegada).
+  base: 'disponible',
   compras: 'inminente',
   // Gerencia (AE6, 14/12/2026): hasta tener VeriFactu y la factura electrónica, las ventas en España están en desarrollo
   // inminente (en Andorra, disponibles).
   ventas_crm: 'inminente',
   rrhh: 'inminente',
-  fiscal: 'inminente',
+  // Borradores de los modelos de la AEAT y calendario fiscal (FI3 y FI5, ERP 5.9.0, desplegada). Borradores, no presentación.
+  fiscal: 'disponible',
   juridico: 'a_medida',
   pbc: 'a_medida',
   productos: 'disponible',

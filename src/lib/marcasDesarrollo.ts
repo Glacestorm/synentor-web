@@ -37,7 +37,8 @@ export const MARCAS: readonly Marca[] = [
   {
     id: 'es-base-pgc',
     titulo: 'España · Base: contabilidad con el PGC de pymes',
-    estado: 'en_desarrollo',
+    estado: 'disponible',
+    quitada: { fecha: '2026-12-16', motivo: 'PGC de pymes con «Completar el plan» por país (AM19, migraciones 20261224k y 20270115a) en la 5.10.0, desplegada en la 3050 el 15/12/2026.' },
     espana: ['base'],
     condiciones: [{ tipo: 'erp', capacidad: 'es.pgc-pymes' }],
     donde: ['src/lib/precios/disponibilidad.ts (ESPANA.base)', 'src/i18n/incluyePais.ts (ES.base 1)'],
@@ -46,7 +47,8 @@ export const MARCAS: readonly Marca[] = [
   {
     id: 'es-fiscal-aeat',
     titulo: 'España · Fiscal: borradores 303/390, 111/115/200, 347/349 y calendario de la AEAT',
-    estado: 'en_desarrollo',
+    estado: 'disponible',
+    quitada: { fecha: '2026-12-16', motivo: 'Borradores de los modelos 303/390/111/115/200/347/349 (FI3, Modelos de la AEAT en Fiscal España) y calendario fiscal de la AEAT (FI5) en la 5.9.0; la 3050 tiene la 5.10.0. Borradores, no presentación.' },
     espana: ['fiscal'],
     condiciones: [
       { tipo: 'erp', capacidad: 'es.modelos-aeat-borradores' },
