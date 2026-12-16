@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { montaConfigurador } from '../src/scripts/configurador';
 import { textosConfigurador } from '../src/lib/textosConfigurador';
 import { calcula } from '../src/lib/precios/calcula';
+import { MODULOS } from '../src/lib/precios/tarifa';
 import { euros } from '../src/lib/formato';
 import { enviaEvento } from '../src/scripts/eventos';
 
@@ -211,9 +212,9 @@ describe('configurador', () => {
     expect(decodeURIComponent(enlace.getAttribute('href')!.split('seleccion=')[1])).toContain('Paquete: Paquete Micro');
     elige(raiz, 'gestion');
     expect(raiz.querySelector<HTMLInputElement>('input[data-k="usuarios"]')!.value).toBe('1');
-    // el Completo también se cobra desde 1 usuario (gerencia, 16/12/2026 02:19): el campo no cambia
+    // el Completo cobra al menos 5 usuarios (gerencia, 16/12/2026 02:29): al elegirlo, el campo pasa a 5
     elige(raiz, 'completo');
-    expect(raiz.querySelector<HTMLInputElement>('input[data-k="usuarios"]')!.value).toBe('1');
+    expect(raiz.querySelector<HTMLInputElement>('input[data-k="usuarios"]')!.value).toBe('5');
   });
 
   // P1 (16/12/2026): Jurídico ya no arrastra RRHH.
@@ -258,11 +259,11 @@ describe('configurador', () => {
     expect(raiz.textContent).not.toMatch(/gratis/i);
   });
 
-  it('el paquete Completo se ofrece con el precio de la tarifa: 234 € al mes más 99 € por usuario, desde el primero', () => {
+  it('el paquete Completo se ofrece con el precio de la tarifa: 234 € al mes más 99 € por usuario, mínimo 5', () => {
     const raiz = monta();
     const opcion = raiz.querySelector('input[name="conf-paquete"][value="completo"]')!.closest('label')!;
-    expect(opcion.textContent).toContain(`${euros(234, 'es')} al mes más ${euros(99, 'es')} por usuario, desde el primero`);
-    expect(opcion.textContent).not.toContain('mínimo');
+    expect(opcion.textContent).toContain(`${euros(234, 'es')} al mes más ${euros(99, 'es')} por usuario`);
+    expect(opcion.textContent).toContain('con un mínimo de 5');
     expect(opcion.textContent).toContain('MUV');
   });
 
@@ -319,7 +320,25 @@ describe('configurador', () => {
 });
 
 describe('qué incluye tu selección', () => {
-  const claves = (raiz: HTMLElement) => [...raiz.querySelectorAll<HTMLElement>('.conf-incluye details')].map((d) => d.dataset.incluye);
+  const claves = (raiz: HTMLElement) =>
+    [...raiz.querySelectorAll<HTMLElement>('.conf-incluye details[data-grupo="sel"]')].map((d) => d.dataset.incluye);
+  const otros = (raiz: HTMLElement) =>
+    [...raiz.querySelectorAll<HTMLElement>('.conf-incluye details[data-grupo="otros"]')].map((d) => d.dataset.incluye);
+
+  // Carlos (16/12/2026, 02:32): el detalle de TODOS los módulos de la calculadora, no solo de los elegidos.
+  it('enseña el detalle de todo lo que se puede elegir: lo elegido abierto y los demás módulos cerrados debajo', () => {
+    const raiz = monta();
+    expect(claves(raiz)).toEqual(['base']);
+    expect(otros(raiz)).toEqual([...MODULOS, 'muv']);
+    expect(raiz.querySelector('.conf-incluye h4')!.textContent).toBe('Qué hace cada uno de los demás módulos');
+    expect(raiz.querySelector<HTMLDetailsElement>('details[data-incluye="base"]')!.open).toBe(true);
+    expect([...raiz.querySelectorAll<HTMLDetailsElement>('details[data-grupo="otros"]')].every((d) => !d.open)).toBe(true);
+    for (const d of raiz.querySelectorAll('.conf-incluye details')) expect(d.querySelectorAll('li').length).toBeGreaterThan(0);
+    marca(casilla(raiz, 0, 'compras'));
+    expect(otros(raiz)).not.toContain('compras');
+    expect(raiz.querySelector<HTMLDetailsElement>('details[data-incluye="compras"]')!.open).toBe(true);
+  });
+
 
   it('con la Base sola enseña la Base; al marcar Compras añade Compras con sus puntos', () => {
     const raiz = monta();
@@ -335,6 +354,22 @@ describe('qué incluye tu selección', () => {
     const raiz = monta();
     elige(raiz, 'completo');
     expect(claves(raiz)).toEqual(['base', 'compras', 'ventas_crm', 'fiscal', 'muv']);
+  });
+
+  // Gerencia (16/12/2026, 02:31): el detalle de cada módulo se ve sin buscarlo.
+  it('cada bloque sale abierto, el resumen enlaza con la sección y lo que la persona cierra sigue cerrado', () => {
+    const raiz = monta();
+    elige(raiz, 'completo');
+    const det = [...raiz.querySelectorAll<HTMLDetailsElement>('.conf-incluye details[data-grupo="sel"]')];
+    expect(det.length).toBe(5);
+    expect(det.every((d) => d.open)).toBe(true);
+    const enlace = raiz.querySelector<HTMLAnchorElement>('[data-k="ver-incluye"]')!;
+    expect(enlace.getAttribute('href')).toBe('#incluye-configurador');
+    expect(raiz.querySelector('#incluye-configurador')).not.toBeNull();
+    raiz.querySelector<HTMLDetailsElement>('details[data-incluye="fiscal"]')!.open = false;
+    marca(casilla(raiz, 0, 'rrhh'));
+    expect(raiz.querySelector<HTMLDetailsElement>('details[data-incluye="fiscal"]')!.open).toBe(false);
+    expect(raiz.querySelector<HTMLDetailsElement>('details[data-incluye="rrhh"]')!.open).toBe(true);
   });
 
   it('no cierra lo que la persona tiene abierto si cambia algo que no son las opciones', () => {
@@ -360,24 +395,38 @@ describe('usuarios del programa (Carlos, 16/12/2026)', () => {
     expect(raiz.querySelector('[data-k="minimo-usuarios"]')).toBeNull();
   });
 
-  // Gerencia (tarjeta, 16/12/2026 02:19): el Completo, 234 € más 99 € por usuario desde el primero; ya no hay mínimo.
-  it('con el Completo se quedan en 1, sin aviso de mínimo, y se puede elegir 2; el total es 234 + 99 por usuario', () => {
+  // Gerencia (16/12/2026, 02:29): el Completo empieza en 5 usuarios, 729 € (234 € más 5 × 99 €).
+  it('con el Completo suben a 5 (729 €), dice el mínimo y no dejan bajar; al salir, vuelven a 1', () => {
     const raiz = monta();
     elige(raiz, 'completo');
-    expect(usuarios(raiz).value).toBe('1');
-    expect(usuarios(raiz).min).toBe('1');
-    expect(raiz.querySelector('[data-k="minimo-usuarios"]')).toBeNull();
+    expect(usuarios(raiz).value).toBe('5');
+    expect(usuarios(raiz).min).toBe('5');
+    expect(raiz.querySelector('[data-k="minimo-usuarios"]')!.textContent).toMatch(/^Mínimo 5 en el paquete Completo\. /);
+    expect(raiz.querySelector('[data-k="total"]')!.textContent).toBe(euros(729 * 1.045, 'es'));
+    raiz.querySelector<HTMLButtonElement>('[data-k="menos-usuarios"]')!.click();
+    expect(usuarios(raiz).value).toBe('5');
     const u = usuarios(raiz);
     u.value = '2';
     u.dispatchEvent(new Event('change', { bubbles: true }));
-    expect(usuarios(raiz).value).toBe('2');
-    expect(raiz.querySelector('[data-k="total"]')!.textContent).toBe(euros((234 + 2 * 99) * 1.045, 'es'));
-    raiz.querySelector<HTMLButtonElement>('[data-k="menos-usuarios"]')!.click();
-    expect(usuarios(raiz).value).toBe('1');
+    expect(usuarios(raiz).value).toBe('5');
     elige(raiz, 'gestion');
     expect(usuarios(raiz).value).toBe('1');
     expect(usuarios(raiz).min).toBe('1');
     expect(raiz.querySelector('[data-k="minimo-usuarios"]')).toBeNull();
+  });
+
+  // Gerencia (16/12/2026, 02:30): junto al mínimo, la permanencia del pago elegido.
+  it('la nota del mínimo del Completo dice la permanencia: 12 meses con pago anual, sin permanencia con mensual', () => {
+    const raiz = monta();
+    elige(raiz, 'completo');
+    const nota = () => raiz.querySelector('[data-k="minimo-usuarios"]')!.textContent!;
+    expect(nota()).toContain('Mínimo 5 en el paquete Completo.');
+    expect(nota()).toContain('compromiso de 12 meses');
+    const mensual = raiz.querySelector<HTMLInputElement>('input[name="conf-pago"][value="mensual"]')!;
+    mensual.checked = true;
+    mensual.dispatchEvent(new Event('change', { bubbles: true }));
+    expect(nota()).toContain('sin permanencia');
+    expect(nota()).not.toContain('12 meses');
   });
 
   it('si la persona cambió los usuarios en el Completo, al salir se quedan los suyos', () => {

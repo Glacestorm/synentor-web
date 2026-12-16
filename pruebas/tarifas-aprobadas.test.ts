@@ -199,13 +199,13 @@ describe('MUV, jornada de implantación y paquete Completo (gerencia, 22/11/2026
     expect(TARIFA.implantacion).toEqual({ jornada: 790, minimoSuite: 2, minimoMuv: 1, maximoMuv: 4 });
   });
 
-  it('paquete Synentor Completo: 234 € más 99 € por usuario desde el primero (16/12/2026, 02:19); Compras, Ventas y CRM y Fiscal', () => {
+  it('paquete Synentor Completo: 234 € más 99 € por usuario, mínimo 5 (16/12/2026, 02:29); Compras, Ventas y CRM y Fiscal', () => {
     expect(TARIFA.paquete).toEqual({
       cuota: 234,
       incluye: ['compras', 'ventas_crm', 'fiscal'],
       usuariosIncluidos: 0,
       usuarioAdicional: 99,
-      usuariosMinimos: 1,
+      usuariosMinimos: 5,
     });
   });
 
