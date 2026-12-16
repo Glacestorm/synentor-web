@@ -26,6 +26,10 @@ jobs:
           cache: npm
       - name: Instalar
         run: npm ci
+      # AS14 (auditoría W4): ninguna vulnerabilidad alta o crítica en lo que llega a la web publicada. Las de las
+      # herramientas de construcción (Astro, wrangler) las propone Dependabot cada semana (.github/dependabot.yml).
+      - name: Vulnerabilidades conocidas
+        run: npm audit --audit-level=high --omit=dev
       - name: Tipos
         run: npm run typecheck
       - name: Construir

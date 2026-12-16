@@ -29,10 +29,10 @@ const env = (extra: Partial<Env> = {}): Env =>
     ...extra,
   }) as Env;
 
-function post(cuerpo: unknown, crudo?: string): Request {
+function post(cuerpo: unknown, crudo?: string, cabeceras: Record<string, string> = { Origin: 'https://synentor.com' }): Request {
   return new Request('https://synentor.com/api/contacto', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '203.0.113.7' },
+    headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '203.0.113.7', ...cabeceras },
     body: crudo ?? JSON.stringify(cuerpo),
   });
 }
@@ -351,8 +351,10 @@ describe('el correo', () => {
 
   it('verificaTurnstile: solo success === true vale; un fallo de red o una respuesta rara no', async () => {
     const f = vi.spyOn(globalThis, 'fetch');
-    f.mockResolvedValueOnce(Response.json({ success: true }));
+    f.mockResolvedValueOnce(Response.json({ success: true, hostname: 'synentor.com' }));
     expect(await verificaTurnstile('s', 't', '203.0.113.7')).toBe(true);
+    f.mockResolvedValueOnce(Response.json({ success: true, hostname: 'www.synentor.com' }));
+    expect(await verificaTurnstile('s', 't', null)).toBe(true);
     f.mockResolvedValueOnce(Response.json({ success: 'yes' }));
     expect(await verificaTurnstile('s', 't', null)).toBe(false);
     f.mockResolvedValueOnce(new Response('html', { status: 200 }));
@@ -360,6 +362,40 @@ describe('el correo', () => {
     f.mockRejectedValueOnce(new Error('red'));
     expect(await verificaTurnstile('s', 't', null)).toBe(false);
     expect(await verificaTurnstile('s', '', null)).toBe(false);
+  });
+
+  it('AS13 verificaTurnstile: un testigo resuelto en otra web (o sin web) no vale', async () => {
+    const f = vi.spyOn(globalThis, 'fetch');
+    for (const hostname of ['otra-web.example', 'synentor.com.example', 'falsa-synentor.com', '', undefined, 7]) {
+      f.mockResolvedValueOnce(Response.json({ success: true, hostname }));
+      expect(await verificaTurnstile('s', 't', null), String(hostname)).toBe(false);
+    }
+  });
+});
+
+describe('AS13: el formulario solo se usa desde la propia web', () => {
+  it.each([
+    ['otro origen', { Origin: 'https://otra-web.example' }],
+    ['origen parecido', { Origin: 'https://synentor.com.example' }],
+    ['http sin cifrar', { Origin: 'http://synentor.com' }],
+    ['sin Origin ni Referer', {}],
+    ['Referer de otra web', { Referer: 'https://otra-web.example/es/contacto/' }],
+    ['Origin malo aunque el Referer sea bueno', { Origin: 'https://otra-web.example', Referer: 'https://synentor.com/es/contacto/' }],
+  ])('%s → 403 origen, sin comprobar Turnstile ni enviar', async (_n, cab) => {
+    const d = deps();
+    const r = await atiendeContacto(post(BUENO, undefined, cab as Record<string, string>), env(), d);
+    expect(r.status).toBe(403);
+    expect(await json(r)).toEqual({ ok: false, error: 'origen' });
+    expect(d.verificaTurnstile).not.toHaveBeenCalled();
+    expect(d.enviaCorreo).not.toHaveBeenCalled();
+  });
+
+  it('desde www.synentor.com, o solo con el Referer de la web, sí', async () => {
+    for (const cab of [{ Origin: 'https://www.synentor.com' }, { Referer: 'https://synentor.com/es/contacto/' }] as Record<string, string>[]) {
+      const d = deps();
+      const r = await atiendeContacto(post(BUENO, undefined, cab), env(), d);
+      expect(r.status).toBe(200);
+    }
   });
 });
 

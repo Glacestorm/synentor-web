@@ -77,3 +77,16 @@ describe('acciones de la CI', () => {
     }
   });
 });
+
+describe('dependencias (AS14)', () => {
+  it('Dependabot vigila npm y las acciones de la CI cada semana, sin subidas mayores de Astro', () => {
+    const d = readFileSync('.github/dependabot.yml', 'utf8');
+    expect(d).toMatch(/package-ecosystem: npm[\s\S]*?interval: weekly/);
+    expect(d).toMatch(/package-ecosystem: github-actions[\s\S]*?interval: weekly/);
+    expect(d).toMatch(/dependency-name: astro\s+update-types: \['version-update:semver-major'\]/);
+  });
+
+  it('la CI corta si lo que se publica tiene una vulnerabilidad alta o crítica', () => {
+    expect(readFileSync('.github/workflows/ci.yml', 'utf8')).toContain('run: npm audit --audit-level=high --omit=dev');
+  });
+});

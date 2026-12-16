@@ -1,7 +1,7 @@
 # Cabeceras de seguridad para todo lo que sirve el almacén de ficheros estáticos. Las respuestas del Worker («/» y
-# «/api/*») no pasan por aquí: llevan las mismas desde worker/cabeceras.ts. Sin política de contenido (CSP) a propósito:
-# hasta tener los identificadores de las herramientas de cookies, una lista cerrada de orígenes rompería Turnstile, la
-# baliza de Cloudflare o las herramientas al activarlas. HSTS con includeSubDomains y preload (AS15): «preload» solo
+# «/api/*») no pasan por aquí: llevan las mismas desde worker/cabeceras.ts. Política de contenido (CSP, AS12) en modo
+# INFORME: no bloquea, solo avisa a /api/csp; su origen único es worker/csp.ts (esta línea tiene que ser igual, lo
+# comprueba pruebas/cabeceras-worker.test.ts). Pasarla a obligatoria lo decide gerencia (docs/SEGURIDAD-CSP.md). HSTS con includeSubDomains y preload (AS15): «preload» solo
 # permite pedir la lista de precarga de los navegadores; pedirla (hstspreload.org) es una decisión aparte.
 /*
   X-Content-Type-Options: nosniff
@@ -9,6 +9,8 @@
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://static.cloudflareinsights.com https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms https://connect.facebook.net https://snap.licdn.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms https://c.bing.com https://www.facebook.com https://px.ads.linkedin.com; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.clarity.ms https://www.facebook.com https://px.ads.linkedin.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; report-uri /api/csp; report-to csp
+  Reporting-Endpoints: csp="/api/csp"
 
 # Lo que Astro genera en /_astro/ lleva una huella en el nombre (cambia el contenido, cambia el nombre): el navegador lo
 # guarda un año sin volver a preguntar. Lo demás (páginas, /marca/, /imagenes/) sigue con la caché por defecto.

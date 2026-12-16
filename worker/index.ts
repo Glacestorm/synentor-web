@@ -1,12 +1,15 @@
 // Worker de la web: atiende solo «/» (idioma de entrada) y «/api/*»; lo demás lo sirve el almacén de ficheros estáticos
 // (wrangler.jsonc, run_worker_first). /api/contacto: el formulario (worker/contacto.ts); /api/consentimiento: la prueba
-// del consentimiento de cookies (worker/consentimiento.ts); /api/evento: el contador de acciones (worker/evento.ts).
+// del consentimiento de cookies (worker/consentimiento.ts); /api/evento: el contador de acciones (worker/evento.ts);
+// /api/csp: los avisos de la política de contenido (worker/informeCsp.ts). Todo /api/* con límite por IP (worker/limite.ts).
 import { elegirIdioma, paisConfigurador } from './idioma';
 import { atiendeContacto } from './contacto';
 import { atiendeEvento } from './evento';
 import { atiendeConsentimiento, borraAntiguos } from './consentimiento';
 import { ruta } from '../src/i18n/idiomas';
 import { conCabeceras } from './cabeceras';
+import { atiendeInformeCsp } from './informeCsp';
+import { demasiadas, dentroDelLimite, type Cubo } from './limite';
 
 export interface Env {
   ASSETS: Fetcher;
@@ -18,7 +21,17 @@ export interface Env {
   CONSENTIMIENTOS?: D1Database;
   /** Contador de acciones (Cloudflare Analytics Engine, conjunto synentor_eventos). Sin él (vistas previas), no se cuenta. */
   EVENTOS?: AnalyticsEngineDataset;
+  /** Límite de peticiones por IP (Cloudflare Rate Limiting, AS13): el formulario y el resto de /api/*. Sin ellos, no se limita. */
+  LIMITE_FORMULARIO?: RateLimit;
+  LIMITE_API?: RateLimit;
 }
+
+const CUBOS: Readonly<Record<string, Cubo>> = {
+  '/api/contacto': 'contacto',
+  '/api/consentimiento': 'consentimiento',
+  '/api/evento': 'evento',
+  '/api/csp': 'csp',
+};
 
 /** El país de la conexión que da Cloudflare (no se guarda). */
 function paisDe(request: Request): string | null {
@@ -67,11 +80,16 @@ async function atiende(request: Request, env: Env, url: URL): Promise<Response> 
     );
   }
 
+  const cubo = CUBOS[url.pathname];
+  if (cubo && request.method === 'POST' && !(await dentroDelLimite(request, env, cubo))) return demasiadas();
+
   if (url.pathname === '/api/contacto') return atiendeContacto(request, env);
 
   if (url.pathname === '/api/consentimiento') return atiendeConsentimiento(request, env);
 
   if (url.pathname === '/api/evento') return atiendeEvento(request, env);
+
+  if (url.pathname === '/api/csp') return atiendeInformeCsp(request);
 
   return env.ASSETS.fetch(request);
 }
