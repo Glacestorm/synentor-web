@@ -46,10 +46,15 @@ describe('reglas de los artículos de la tarifa para el ERP', () => {
   });
 
   // Precio por usuario (16/12/2026): la Base y cada paquete exigen sus usuarios; el usuario ya no exige nada (sin ciclos).
-  it('la Base y los paquetes exigen al menos 1 usuario; el Completo, 5 de los suyos (16/12/2026, 02:29)', () => {
-    for (const a of ['SYN-BASE', 'SYN-PAQ-MICRO', 'SYN-PAQ-SUITE-GESTION', 'SYN-PAQ-OBRADOR', 'SYN-PAQ-OBRADOR-COSTES', 'SYN-GESTORIAS']) {
+  // Carlos (16/12/2026, 02:37): Gestión y Obrador, 5 usuarios como mínimo; la Base, el Micro y los despachos, 1.
+  it('la Base, el Micro y los despachos exigen 1 usuario; Gestión y Obrador, 5; el Completo, 5 de los suyos', () => {
+    for (const a of ['SYN-BASE', 'SYN-PAQ-MICRO', 'SYN-GESTORIAS']) {
       const r = de(a, 'exige').find((x) => x.destinos[0] === 'SYN-USUARIO');
       expect(r?.cantidad, a).toBe(1);
+    }
+    for (const a of ['SYN-PAQ-SUITE-GESTION', 'SYN-PAQ-OBRADOR', 'SYN-PAQ-OBRADOR-COSTES']) {
+      const r = de(a, 'exige').find((x) => x.destinos[0] === 'SYN-USUARIO');
+      expect(r?.cantidad, a).toBe(5);
     }
     const c = de('SYN-PAQ-GESTION', 'exige').find((x) => x.destinos[0] === 'SYN-PAQ-GESTION-USUARIO');
     expect(c?.cantidad).toBe(5);

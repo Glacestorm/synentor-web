@@ -103,6 +103,7 @@ export function filasTarifa(idioma: Idioma): FilaTarifa[] {
       concepto: tt.paqueteGestion,
       conIgi: igiAlMes(TARIFA.paqueteGestion.cuota),
       precio: rellena(todo.precios.configurador.paqueteGestionTexto, {
+        usuarios: TARIFA.paqueteGestion.usuariosMinimos,
         usuario: eur(TARIFA.usuarioAdicional),
         precio: eur(TARIFA.paqueteGestion.cuota),
       }),
@@ -111,6 +112,7 @@ export function filasTarifa(idioma: Idioma): FilaTarifa[] {
       concepto: tt.paqueteObrador,
       conIgi: igiAlMes(TARIFA.paqueteObrador.cuota),
       precio: rellena(todo.precios.configurador.paqueteObradorTexto, {
+        usuarios: TARIFA.paqueteObrador.usuariosMinimos,
         usuario: eur(TARIFA.usuarioAdicional),
         precio: eur(TARIFA.paqueteObrador.cuota),
         conCostes: eur(TARIFA.paqueteObrador.conCostes),

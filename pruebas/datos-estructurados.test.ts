@@ -122,7 +122,7 @@ describe('filas de la tabla de tarifas', () => {
     expect(filas.find((f) => f.concepto === 'MUV')?.conIgi).toBeUndefined();
     expect(filas.filter((f) => !f.conIgi).map((f) => f.concepto)).toEqual(['MUV']);
     expect(filas.find((f) => f.concepto === 'Paquete Gestión')?.precio).toBe(
-      'Base, Compras, Ventas y CRM y Fiscal, sin MUV: 179\u00a0€ al mes más 19\u00a0€ por usuario.',
+      'Base, Compras, Ventas y CRM y Fiscal, sin MUV: 179\u00a0€ al mes más 19\u00a0€ por usuario, con un mínimo de 5.',
     );
     expect(filas[0]).toEqual({ concepto: 'Synentor Base', precio: '69\u00a0€ al mes', conIgi: '72,11\u00a0€ al mes' });
     expect(filas.find((f) => f.ancla === 'gestorias')?.concepto).toBe(TEXTOS.es!.precios.tablas.gestorias);

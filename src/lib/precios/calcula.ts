@@ -135,12 +135,23 @@ export function cuotaPortal(personas: number): number {
  * Cuota mensual, en euros y sin impuestos, del paquete Despachos y gestorías (diseño §18): la cuota con sus empresas
  * incluidas, cada empresa cliente más y cada nómina. Con más empresas de las que admite, `null`: bajo propuesta.
  */
-export function cuotaGestoria(empresas: number, personas: number, usuarios: number = TARIFA.usuariosMinimos): number | null {
+/**
+ * Usuarios mínimos de cada opción de la calculadora (Carlos, 16/12/2026, 02:37): sin paquete y con el Micro, desde 1;
+ * Gestión, Obrador y Completo, 5.
+ */
+export function usuariosMinimosDe(paquete: Paquete): number {
+  if (paquete === 'completo') return TARIFA.paquete.usuariosMinimos;
+  if (paquete === 'gestion') return TARIFA.paqueteGestion.usuariosMinimos;
+  if (paquete === 'obrador') return TARIFA.paqueteObrador.usuariosMinimos;
+  return TARIFA.usuariosMinimos;
+}
+
+export function cuotaGestoria(empresas: number, personas: number, usuarios: number = TARIFA.gestorias.usuariosMinimos): number | null {
   const g = TARIFA.gestorias;
   const n = Math.max(1, entero(empresas));
   if (n > g.maxEmpresas) return null;
   const extra = Math.max(0, n - g.empresasIncluidas);
-  const deUsuarios = Math.max(0, Math.max(TARIFA.usuariosMinimos, entero(usuarios)) - g.usuariosIncluidos);
+  const deUsuarios = Math.max(0, Math.max(g.usuariosMinimos, entero(usuarios)) - g.usuariosIncluidos);
   return eur(
     cent(g.cuota) + extra * cent(g.empresaAdicional) + entero(personas) * cent(g.porNomina) + deUsuarios * cent(TARIFA.usuarioAdicional),
   );
@@ -225,8 +236,8 @@ export function calcula(sel: Seleccion): Presupuesto {
       avisos.add('volumen-empresas');
     }
 
-    // Precio por usuario (16/12/2026): se cobra al menos el mínimo (1; 5 con el paquete Completo).
-    const usuarios = Math.max(completo ? TARIFA.paquete.usuariosMinimos : TARIFA.usuariosMinimos, entero(sel.usuarios));
+    // Precio por usuario (16/12/2026): se cobra al menos el mínimo de la opción (1; 5 en Gestión, Obrador y Completo).
+    const usuarios = Math.max(usuariosMinimosDe(paquete), entero(sel.usuarios));
     if (completo) {
       const extra = Math.max(0, usuarios - TARIFA.paquete.usuariosIncluidos);
       if (extra > 0) linea('paquete-usuarios', null, extra, extra * cent(TARIFA.paquete.usuarioAdicional));

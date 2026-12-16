@@ -60,16 +60,16 @@ export function reglasErp(): ReglaErp[] {
   usuarios('SYN-PAQ-MICRO');
   implantacion('SYN-PAQ-SUITE-GESTION');
   incluye('SYN-PAQ-SUITE-GESTION', TARIFA.paqueteGestion.incluye);
-  usuarios('SYN-PAQ-SUITE-GESTION');
+  usuarios('SYN-PAQ-SUITE-GESTION', 'SYN-USUARIO', TARIFA.paqueteGestion.usuariosMinimos);
   implantacion('SYN-PAQ-OBRADOR');
   incluye('SYN-PAQ-OBRADOR', TARIFA.paqueteObrador.incluye);
-  usuarios('SYN-PAQ-OBRADOR');
+  usuarios('SYN-PAQ-OBRADOR', 'SYN-USUARIO', TARIFA.paqueteObrador.usuariosMinimos);
   implantacion('SYN-PAQ-OBRADOR-COSTES');
   incluye('SYN-PAQ-OBRADOR-COSTES', TARIFA.paqueteObrador.incluye, [codigoDeModulo('costes')]);
-  usuarios('SYN-PAQ-OBRADOR-COSTES');
+  usuarios('SYN-PAQ-OBRADOR-COSTES', 'SYN-USUARIO', TARIFA.paqueteObrador.usuariosMinimos);
   implantacion('SYN-GESTORIAS');
   incluye('SYN-GESTORIAS', TARIFA.gestorias.incluye);
-  usuarios('SYN-GESTORIAS');
+  usuarios('SYN-GESTORIAS', 'SYN-USUARIO', TARIFA.gestorias.usuariosMinimos);
   exige('SYN-GESTORIAS-EMPRESA', 'SYN-GESTORIAS');
   exige('SYN-GESTORIAS-NOMINA', 'SYN-GESTORIAS');
 
