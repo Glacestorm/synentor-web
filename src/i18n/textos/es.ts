@@ -300,7 +300,7 @@ export const es: Textos = {
     },
     gestorias: {
       titulo: 'Paquete Despachos y gestorías',
-      estado: 'En desarrollo inminente y adaptación a medida del cliente',
+      estado: 'Disponible en Andorra; en otros países, a medida',
       texto: 'Para despachos que llevan la contabilidad, los impuestos y las nóminas de las empresas de sus clientes, todo en una sola instalación.',
       precio: '{precio} al mes',
       puntos: [

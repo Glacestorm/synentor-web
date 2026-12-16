@@ -300,7 +300,7 @@ export const pt: Textos = {
     },
     gestorias: {
       titulo: 'Pacote Gabinetes de contabilidade e gestão',
-      estado: 'Em desenvolvimento iminente e adaptação por medida ao cliente',
+      estado: 'Disponível em Andorra; noutros países, por medida',
       texto: 'Para gabinetes que tratam da contabilidade, dos impostos e dos salários das empresas dos seus clientes, tudo numa só instalação.',
       precio: '{precio} por mês',
       puntos: [

@@ -300,7 +300,7 @@ export const it: Textos = {
     },
     gestorias: {
       titulo: 'Pacchetto Studi professionali e di consulenza',
-      estado: 'In sviluppo imminente e adattamento su misura per il cliente',
+      estado: 'Disponibile in Andorra; negli altri paesi, su misura',
       texto: 'Per gli studi che tengono la contabilità, le imposte e le buste paga delle aziende dei propri clienti, tutto in un’unica installazione.',
       precio: '{precio} al mese',
       puntos: [

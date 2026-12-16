@@ -1,0 +1,189 @@
+{
+  "formato": "marcas/1",
+  "marcas": [
+    {
+      "id": "es-base-pgc",
+      "titulo": "España · Base: contabilidad con el PGC de pymes",
+      "estado": "en_desarrollo",
+      "condiciones": [
+        {
+          "tipo": "erp",
+          "capacidad": "es.pgc-pymes"
+        }
+      ],
+      "donde": [
+        "src/lib/precios/disponibilidad.ts (ESPANA.base)",
+        "src/i18n/incluyePais.ts (ES.base 1)"
+      ],
+      "espana": [
+        "base"
+      ]
+    },
+    {
+      "id": "es-fiscal-aeat",
+      "titulo": "España · Fiscal: borradores 303/390, 111/115/200, 347/349 y calendario de la AEAT",
+      "estado": "en_desarrollo",
+      "condiciones": [
+        {
+          "tipo": "erp",
+          "capacidad": "es.modelos-aeat-borradores"
+        },
+        {
+          "tipo": "erp",
+          "capacidad": "es.calendario-fiscal-aeat"
+        }
+      ],
+      "donde": [
+        "src/lib/precios/disponibilidad.ts (ESPANA.fiscal)",
+        "src/i18n/incluyePais.ts (ES.fiscal 0-3)"
+      ],
+      "espana": [
+        "fiscal"
+      ]
+    },
+    {
+      "id": "es-ventas-verifactu",
+      "titulo": "España · Ventas: VeriFactu y factura electrónica",
+      "estado": "en_desarrollo",
+      "condiciones": [
+        {
+          "tipo": "erp",
+          "capacidad": "es.verifactu-produccion"
+        },
+        {
+          "tipo": "erp",
+          "capacidad": "es.factura-electronica"
+        }
+      ],
+      "donde": [
+        "src/lib/precios/disponibilidad.ts (ESPANA.ventas_crm)",
+        "src/i18n/incluyePais.ts (ES.ventas_crm 2)"
+      ],
+      "espana": [
+        "ventas_crm"
+      ]
+    },
+    {
+      "id": "es-rrhh-nomina",
+      "titulo": "España · RRHH: nómina con convenios del BOE e IRPF, alta en la Seguridad Social",
+      "estado": "en_desarrollo",
+      "condiciones": [
+        {
+          "tipo": "erp",
+          "capacidad": "es.nomina-convenios"
+        },
+        {
+          "tipo": "erp",
+          "capacidad": "es.alta-seguridad-social"
+        }
+      ],
+      "donde": [
+        "src/lib/precios/disponibilidad.ts (ESPANA.rrhh)",
+        "src/i18n/incluyePais.ts (ES.rrhh 0-1)",
+        "textos: servicios.modulos.rrhh (REGCON y BOE)"
+      ],
+      "espana": [
+        "rrhh"
+      ]
+    },
+    {
+      "id": "es-compras-costes",
+      "titulo": "España · Compras y Control de costes",
+      "estado": "en_desarrollo",
+      "condiciones": [
+        {
+          "tipo": "manual",
+          "que": "Qué le falta a Compras para España (¿IVA soportado, factura electrónica recibida?)"
+        }
+      ],
+      "donde": [
+        "src/lib/precios/disponibilidad.ts (ESPANA.compras, ESPANA.costes)"
+      ],
+      "espana": [
+        "compras",
+        "costes"
+      ]
+    },
+    {
+      "id": "gestorias",
+      "titulo": "Paquete Despachos y gestorías",
+      "estado": "disponible",
+      "condiciones": [
+        {
+          "tipo": "erp",
+          "capacidad": "despachos.panel"
+        }
+      ],
+      "donde": [
+        "textos: precios.gestorias.estado (TarjetaGestorias.astro)"
+      ],
+      "quitada": {
+        "fecha": "2026-12-16",
+        "motivo": "Panel del despacho y bandeja de excepciones (VT3 y AN3) en la 5.9.0, desplegada en la 3050; una gestoría lo usa con ~25 empresas desde octubre de 2026."
+      }
+    },
+    {
+      "id": "modalidad-b",
+      "titulo": "Modalidad B: alojado por Synentor en Andorra",
+      "estado": "en_desarrollo",
+      "condiciones": [
+        {
+          "tipo": "manual",
+          "que": "El alojamiento en Andorra contratado y probado"
+        }
+      ],
+      "donde": [
+        "src/lib/precios/tarifa.ts (modalidadB)",
+        "aviso modalidad-b-inminente",
+        "FAQ de precios",
+        "artículo SYN-MODALIDAD-B"
+      ]
+    },
+    {
+      "id": "vigilancia",
+      "titulo": "Vigilancia permanente de la instalación",
+      "estado": "en_desarrollo",
+      "condiciones": [
+        {
+          "tipo": "erp",
+          "capacidad": "flota.vigilancia"
+        }
+      ],
+      "donde": [
+        "src/lib/precios/tarifa.ts (vigilancia)",
+        "textos: precios.tabla vigilancia",
+        "artículo SYN-VIGILANCIA"
+      ]
+    },
+    {
+      "id": "idiomas-erp",
+      "titulo": "Pantallas del programa en más idiomas que castellano y catalán",
+      "estado": "en_desarrollo",
+      "condiciones": [
+        {
+          "tipo": "erp",
+          "capacidad": "idiomas.fr-en-pt"
+        }
+      ],
+      "donde": [
+        "textos: servicios (pantallas del programa)",
+        "FAQ de idiomas"
+      ]
+    },
+    {
+      "id": "muv-app-movil",
+      "titulo": "MUV: aplicación móvil",
+      "estado": "en_desarrollo",
+      "condiciones": [
+        {
+          "tipo": "manual",
+          "que": "App móvil de MUV (MU3) instalada en el NAS"
+        }
+      ],
+      "donde": [
+        "textos: servicios.muv.enDesarrollo",
+        "src/i18n/incluye.ts (muv)"
+      ]
+    }
+  ]
+}
