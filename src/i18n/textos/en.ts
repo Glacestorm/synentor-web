@@ -656,7 +656,8 @@ export const en: Textos = {
           t: 'What this website is for',
           p: [
             'It provides information about our artificial intelligence and sales consultancy services and our software. Visiting it is free and you do not need to register.',
-            'Nothing is bought or paid for on the website. The prices shown are indicative and exclude taxes: what counts is the proposal and the contract we sign with you in writing.',
+            'What the website says, including the prices and the calculator, is indicative information and not a binding offer. Prices are shown excluding taxes. We are only bound by the proposal we send you and the contract we sign with you in writing.',
+            'Sending the form or a selection from the calculator does not create any contract. We may change the services, the prices and the content of the website at any time.',
           ],
         },
         {
@@ -671,13 +672,15 @@ export const en: Textos = {
             'display it inside another website or copy it automatically.',
           ],
           despues: [
-            'If someone does not comply with these conditions, we may block their access.',
+            'If someone does not comply with these conditions, we may block their access and claim compensation for any damage they cause.',
           ],
         },
         {
           t: 'Liability',
           p: [
-            'We take care that the information is correct and up to date, but it may contain errors or outdated data: we correct them as soon as we notice them. We are not liable for any damage that may be caused by the use of the information on the website, or for interruptions due to maintenance, breakdowns or causes beyond our control, although we take reasonable measures to prevent them.',
+            'The information on the website is general: it is not professional advice and does not replace a study of your case. We take care that it is correct, but it may contain errors or outdated data, which we correct as soon as we notice them.',
+            'We do not guarantee that the website will always be available or free from errors, viruses or other harmful elements, although we take reasonable measures to prevent this. To the extent permitted by law, we are not liable for any damage arising from access to the website, its use or the inability to use it, or for decisions taken on the basis of its content.',
+            'Nothing in this notice limits any liability that cannot be excluded by law. With a client, our liability is the one set out in their contract.',
           ],
         },
         {
@@ -690,6 +693,7 @@ export const en: Textos = {
           t: 'Intellectual and industrial property',
           p: [
             'The Synentor brand and logo, and the texts, design, images and code of this website, belong to {razon} or to whoever has given us permission to use them. You may view them and save a copy for your personal use. For any other use (copying, publishing or modifying them, or using them for commercial purposes) you need our written permission.',
+            'Using the website does not give you any licence over it, our brand or our software.',
           ],
         },
         {
@@ -707,13 +711,20 @@ export const en: Textos = {
         {
           t: 'Governing law and courts',
           p: [
-            'These terms are governed by Andorran law. The courts of the Principality of Andorra have jurisdiction over any dispute, unless the law gives you the right to go to other courts.',
+            'This legal notice, the use of the website and any dispute that may arise are governed by the laws of the Principality of Andorra and shall be settled before the courts of the Principality of Andorra, waiving any other jurisdiction.',
+            'If you use the website as a consumer and a mandatory rule gives you the right to go to the courts of your place of residence, that right is respected.',
+          ],
+        },
+        {
+          t: 'If a clause is not valid',
+          p: [
+            'If a court declares any part of this legal notice void or unenforceable, the rest remains in force. Not exercising a right at a given time does not mean that we waive it.',
           ],
         },
         {
           t: 'Changes',
           p: [
-            'We may change this legal notice when necessary. The date at the top shows when it was last changed.',
+            'We may change this legal notice at any time. The version published when you use the website applies; the date at the top shows when it was last changed.',
           ],
         },
       ],
@@ -768,7 +779,7 @@ export const en: Textos = {
         {
           t: 'Security',
           p: [
-            'We protect your data with technical and organisational measures: an encrypted connection, access only for those who need it, and providers with security guarantees.',
+            'We apply technical and organisational measures appropriate to the risk: an encrypted connection, access only for those who need it and providers with security guarantees. No system is infallible: if a breach affected your data, we would act as the law requires.',
           ],
         },
         {
@@ -780,13 +791,14 @@ export const en: Textos = {
         {
           t: 'Laws we apply',
           p: [
-            'The Llei 29/2021, del 28 d’octubre, qualificada de protecció de dades personals (Andorran Qualified Law 29/2021 of 28 October on the protection of personal data, LQPD) and, for people in the European Union, the General Data Protection Regulation (GDPR).',
+            'The Llei 29/2021, del 28 d’octubre, qualificada de protecció de dades personals (Andorran Qualified Law 29/2021 of 28 October on the protection of personal data, LQPD) and its implementing regulation. Andorra is not part of the European Union, but the European Commission recognises that its data protection is adequate (Decision 2010/625/EU).',
+            'When we process data of people in the European Union because we offer them our services, we also apply the General Data Protection Regulation (GDPR).',
           ],
         },
         {
           t: 'Changes',
           p: [
-            'If we change this policy, we will say so here with the new date. If the change affects something you consented to, we will ask you again.',
+            'We may change this policy; the published version, with its date, applies. If the change affects something you consented to, we will ask you again.',
           ],
         },
       ],
@@ -845,7 +857,7 @@ export const en: Textos = {
         {
           t: 'Review',
           p: [
-            'We review this policy at least once a year and whenever we change the tools on the website.',
+            'We update this policy when the website’s tools change. The published version, with its date, applies.',
           ],
         },
       ],

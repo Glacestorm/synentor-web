@@ -655,8 +655,9 @@ export const pt: Textos = {
         {
           t: 'Para que serve este site',
           p: [
-            'Informa sobre os nossos serviços de consultoria de inteligência artificial e de vendas e sobre os nossos programas. O acesso é gratuito e não é preciso registar-se.',
-            'No site não se compra nem se paga nada. Os preços apresentados são indicativos e sem impostos: o que vale é a proposta e o contrato que assinamos consigo por escrito.',
+            'Informa sobre os nossos serviços de consultoria de inteligência artificial e de vendas e sobre os nossos programas. O acesso é gratuito e não é necessário registar-se.',
+            'O que o site diz, incluindo os preços e a calculadora, é informação indicativa e não uma oferta vinculativa. Os preços são apresentados sem impostos. Só nos obriga o que disser a proposta que lhe enviarmos e o contrato que assinarmos consigo por escrito.',
+            'Enviar o formulário ou uma seleção da calculadora não cria nenhum contrato. Podemos alterar os serviços, os preços e os conteúdos do site a qualquer momento.',
           ],
         },
         {
@@ -671,13 +672,15 @@ export const pt: Textos = {
             'apresentá-lo dentro de outro site ou copiá-lo de forma automática.',
           ],
           despues: [
-            'Se alguém não cumprir estas condições, podemos impedir-lhe o acesso.',
+            'Se alguém não cumprir estas condições, podemos impedir-lhe o acesso e exigir-lhe os danos que cause.',
           ],
         },
         {
           t: 'Responsabilidade',
           p: [
-            'Procuramos que a informação seja correta e esteja atualizada, mas pode conter erros ou dados desatualizados: corrigimo-los assim que os detetamos. Não respondemos pelos danos que possa causar a utilização da informação do site, nem pelas interrupções devidas a manutenção, avarias ou causas alheias a nós, embora tomemos as medidas razoáveis para as evitar.',
+            'A informação do site é geral: não constitui aconselhamento profissional nem substitui o estudo do seu caso. Cuidamos para que esteja correta, mas pode conter erros ou dados desatualizados, que corrigimos assim que os detetamos.',
+            'Não garantimos que o site esteja sempre disponível nem livre de erros, vírus ou outros elementos nocivos, embora tomemos medidas razoáveis para o evitar. Na medida em que a lei o permita, não respondemos pelos danos decorrentes do acesso ao site, da sua utilização ou da impossibilidade de o utilizar, nem pelas decisões tomadas com base no seu conteúdo.',
+            'Nada neste aviso limita a responsabilidade que a lei não permite excluir. Perante um cliente, a nossa responsabilidade é a que consta do seu contrato.',
           ],
         },
         {
@@ -690,6 +693,7 @@ export const pt: Textos = {
           t: 'Propriedade intelectual e industrial',
           p: [
             'A marca e o logótipo da Synentor, os textos, o design, as imagens e o código deste site pertencem à {razon} ou a quem nos deu autorização para os utilizar. Pode vê-los e guardar uma cópia para uso pessoal. Para qualquer outro uso (copiá-los, publicá-los, modificá-los ou utilizá-los para fins comerciais), precisa da nossa autorização por escrito.',
+            'Utilizar o site não lhe dá nenhuma licença sobre ele, sobre a nossa marca nem sobre os nossos programas.',
           ],
         },
         {
@@ -707,13 +711,20 @@ export const pt: Textos = {
         {
           t: 'Lei aplicável e tribunais',
           p: [
-            'Estas condições regem-se pela lei andorrana. Para qualquer litígio são competentes os tribunais do Principado de Andorra, salvo se a lei lhe reconhecer o direito de recorrer a outros.',
+            'Este aviso legal, a utilização do site e qualquer divergência que possa surgir regem-se pelas leis do Principado de Andorra e serão dirimidos nos tribunais do Principado de Andorra, com renúncia a qualquer outro foro.',
+            'Se utilizar o site como consumidor e uma norma imperativa lhe reconhecer o direito de recorrer aos tribunais do seu domicílio, esse direito é respeitado.',
+          ],
+        },
+        {
+          t: 'Se uma cláusula não for válida',
+          p: [
+            'Se um tribunal declarar nula ou inaplicável uma parte deste aviso legal, o restante mantém-se em vigor. O facto de não exercermos um direito num dado momento não significa que renunciemos a ele.',
           ],
         },
         {
           t: 'Alterações',
           p: [
-            'Podemos alterar este aviso legal quando for necessário. A data no topo indica quando foi alterado pela última vez.',
+            'Podemos alterar este aviso legal a qualquer momento. Vale o que estiver publicado quando utiliza o site; a data no topo indica quando foi alterado pela última vez.',
           ],
         },
       ],
@@ -768,7 +779,7 @@ export const pt: Textos = {
         {
           t: 'Segurança',
           p: [
-            'Protegemos os seus dados com medidas técnicas e organizativas: ligação cifrada, acesso apenas de quem precisa e fornecedores com garantias de segurança.',
+            'Aplicamos medidas técnicas e organizativas adequadas ao risco: ligação cifrada, acesso apenas de quem precisa e fornecedores com garantias de segurança. Nenhum sistema é infalível: se uma violação afetasse os seus dados, agiríamos como a lei determina.',
           ],
         },
         {
@@ -780,13 +791,14 @@ export const pt: Textos = {
         {
           t: 'Leis que aplicamos',
           p: [
-            'A Llei 29/2021, del 28 d’octubre, qualificada de protecció de dades personals (Lei qualificada andorrana 29/2021, de 28 de outubro, de proteção de dados pessoais, LQPD) e, para as pessoas da União Europeia, o Regulamento Geral sobre a Proteção de Dados (RGPD).',
+            'A Llei 29/2021, del 28 d’octubre, qualificada de protecció de dades personals (Lei qualificada andorrana 29/2021, de 28 de outubro, de proteção de dados pessoais, LQPD) e o seu regulamento de aplicação. Andorra não faz parte da União Europeia, mas a Comissão Europeia reconhece que a sua proteção de dados é adequada (Decisão 2010/625/UE).',
+            'Quando tratamos dados de pessoas que se encontram na União Europeia porque lhes oferecemos os nossos serviços, aplicamos também o Regulamento Geral sobre a Proteção de Dados (RGPD).',
           ],
         },
         {
           t: 'Alterações',
           p: [
-            'Se alterarmos esta política, indicá-lo-emos aqui com a nova data. Se a alteração afetar algo a que deu o seu consentimento, voltaremos a perguntar-lhe.',
+            'Podemos alterar esta política; vale a que estiver publicada, com a respetiva data. Se a alteração afetar algo que consentiu, voltaremos a perguntar-lho.',
           ],
         },
       ],
@@ -845,7 +857,7 @@ export const pt: Textos = {
         {
           t: 'Revisão',
           p: [
-            'Revemos esta política pelo menos uma vez por ano e sempre que mudamos as ferramentas do site.',
+            'Atualizamos esta política quando as ferramentas do site mudam. Vale a que estiver publicada, com a respetiva data.',
           ],
         },
       ],

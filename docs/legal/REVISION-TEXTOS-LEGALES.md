@@ -83,7 +83,7 @@ activar esa herramienta hasta comprobarlas.
 
 #### Qui n’és el titular
 
-Aquest web, synentor.com, és de SYNENTOR, S.L.U., societat andorrana amb domicili a C/ Prat del Rogetó, 3, AD700 Les Escaldes-Engordany (Andorra). NRT: L-722993-T.
+Aquest web, synentor.com, és de SYNENTOR, S.L.U., societat andorrana amb domicili a C/ Prat del Rogetó, 3, AD700 Les Escaldes-Engordany (Andorra). NRT: L-722993-T.
 
 Per a qualsevol qüestió, escriu-nos a admin@synentor.com o truca’ns al +376 692 069.
 
@@ -91,7 +91,9 @@ Per a qualsevol qüestió, escriu-nos a admin@synentor.com o truca’ns al +376 
 
 Informa dels nostres serveis de consultoria d’intel·ligència artificial i de vendes i dels nostres programes. Entrar-hi és gratuït i no cal registrar-se.
 
-Al web no es compra ni es paga res. Els preus que s’hi mostren són orientatius i sense impostos: el que val és la proposta i el contracte que signem amb tu per escrit.
+El que diu el web, inclosos els preus i la calculadora, és informació orientativa i no una oferta vinculant. Els preus es mostren sense impostos. Només ens obliga el que digui la proposta que t’enviem i el contracte que signem amb tu per escrit.
+
+Enviar el formulari o una selecció de la calculadora no crea cap contracte. Podem canviar els serveis, els preus i els continguts del web en qualsevol moment.
 
 #### Com el pots fer servir
 
@@ -102,11 +104,15 @@ Qui fa servir el web és responsable de l’ús que en fa. No està permès:
 - enviar pel formulari continguts il·legals o ofensius, publicitat que no hem demanat o dades d’altres persones sense el seu permís;
 - mostrar-lo dins d’un altre web o copiar-lo de manera automàtica.
 
-Si algú no compleix aquestes condicions, li podem impedir l’accés.
+Si algú no compleix aquestes condicions, li podem impedir l’accés i reclamar-li els danys que causi.
 
 #### Responsabilitat
 
-Vetllem perquè la informació sigui correcta i estigui al dia, però pot contenir errors o dades desactualitzades: els corregim tan bon punt els veiem. No responem dels danys que pugui causar l’ús de la informació del web, ni de les interrupcions per manteniment, avaries o causes alienes a nosaltres, tot i que prenem les mesures raonables per evitar-les.
+La informació del web és general: no és assessorament professional ni substitueix l’estudi del teu cas. Vetllem perquè sigui correcta, però pot contenir errors o dades desactualitzades, que corregim tan bon punt els veiem.
+
+No garantim que el web estigui sempre disponible ni lliure d’errors, virus o altres elements nocius, tot i que prenem mesures raonables per evitar-ho. En la mesura que la llei ho permeti, no responem dels danys que es derivin de l’accés al web, del seu ús o de no poder-lo fer servir, ni de les decisions que es prenguin a partir del seu contingut.
+
+Res d’aquest avís no limita la responsabilitat que la llei no permet excloure. Amb un client, la nostra responsabilitat és la que diu el seu contracte.
 
 #### Enllaços a altres webs
 
@@ -115,6 +121,8 @@ El web enllaça amb pàgines d’altres empreses i organismes. No les controlem 
 #### Propietat intel·lectual i industrial
 
 La marca i el logotip de Synentor, els textos, el disseny, les imatges i el codi d’aquest web són de SYNENTOR, S.L.U. o de qui ens ha donat permís per fer-los servir. Els pots veure i guardar-ne una còpia per al teu ús personal. Per a qualsevol altre ús (copiar-los, publicar-los, modificar-los o fer-los servir amb finalitats comercials) necessites el nostre permís per escrit.
+
+Fer servir el web no et dona cap llicència sobre el web, sobre la nostra marca ni sobre els nostres programes.
 
 #### Dades personals i galetes
 
@@ -126,17 +134,23 @@ El web és en català, castellà, anglès, francès, portuguès, italià i alema
 
 #### Llei aplicable i tribunals
 
-Aquestes condicions es regeixen per la llei andorrana. Per a qualsevol conflicte són competents els tribunals del Principat d’Andorra, llevat que la llei et reconegui el dret d’anar a uns altres.
+Aquest avís legal, l’ús del web i qualsevol discrepància que es pogués produir es regeixen per les lleis del Principat d’Andorra i es dirimiran davant dels tribunals del Principat d’Andorra, amb renúncia a qualsevol altre fur.
+
+Si fas servir el web com a consumidor i una norma que no es pot excloure et reconeix el dret d’anar als tribunals del teu domicili, aquest dret es respecta.
+
+#### Si una clàusula no és vàlida
+
+Si un tribunal declara nul·la o inaplicable una part d’aquest avís legal, la resta continua vigent. Que no exercim un dret en un moment donat no vol dir que hi renunciem.
 
 #### Canvis
 
-Podem canviar aquest avís legal quan calgui. La data de dalt diu quan es va canviar per última vegada.
+Podem canviar aquest avís legal en qualsevol moment. Val el que està publicat quan fas servir el web; la data de dalt diu quan es va canviar per última vegada.
 
 ### Política de privadesa
 
 #### Qui tracta les teves dades
 
-El responsable és SYNENTOR, S.L.U., societat andorrana amb domicili a C/ Prat del Rogetó, 3, AD700 Les Escaldes-Engordany (Andorra). NRT: L-722993-T. Correu: admin@synentor.com. Telèfon: +376 692 069.
+El responsable és SYNENTOR, S.L.U., societat andorrana amb domicili a C/ Prat del Rogetó, 3, AD700 Les Escaldes-Engordany (Andorra). NRT: L-722993-T. Correu: admin@synentor.com. Telèfon: +376 692 069.
 
 No hem designat delegat de protecció de dades: per a qualsevol qüestió sobre les teves dades, escriu-nos a admin@synentor.com.
 
@@ -180,7 +194,7 @@ Si creus que no hem atès bé els teus drets, pots reclamar davant l’Agència 
 
 #### Seguretat
 
-Protegim les teves dades amb mesures tècniques i organitzatives: connexió xifrada, accés només de qui ho necessita i proveïdors amb garanties de seguretat.
+Apliquem mesures tècniques i organitzatives adequades al risc: connexió xifrada, accés només de qui ho necessita i proveïdors amb garanties de seguretat. Cap sistema no és infal·lible: si una bretxa afectés les teves dades, actuaríem com marca la llei.
 
 #### Menors
 
@@ -188,11 +202,13 @@ El web està pensat per a empreses i professionals. Si tens menys de 16 anys, no
 
 #### Lleis que apliquem
 
-La Llei 29/2021, del 28 d’octubre, qualificada de protecció de dades personals (LQPD) i, per a les persones de la Unió Europea, el Reglament general de protecció de dades (RGPD).
+La Llei 29/2021, del 28 d’octubre, qualificada de protecció de dades personals (LQPD), i el seu reglament d’aplicació. Andorra no forma part de la Unió Europea, però la Comissió Europea reconeix que la seva protecció de dades és adequada (Decisió 2010/625/UE).
+
+Quan tractem dades de persones que són a la Unió Europea perquè els oferim els nostres serveis, també apliquem el Reglament general de protecció de dades (RGPD).
 
 #### Canvis
 
-Si canviem aquesta política, ho direm aquí amb la data nova. Si el canvi afecta una cosa que vas consentir, t’ho tornarem a preguntar.
+Podem canviar aquesta política; val la que està publicada, amb la seva data. Si el canvi afecta alguna cosa que vas consentir, t’ho tornarem a preguntar.
 
 ### Política de galetes
 
@@ -262,7 +278,7 @@ També pots bloquejar o esborrar les galetes des del teu navegador:
 
 #### Revisió
 
-Revisem aquesta política com a mínim un cop l’any i sempre que canviem les eines del web.
+Actualitzem aquesta política quan canvien les eines del web. Val la que està publicada, amb la seva data.
 
 ## Castellano
 
@@ -270,7 +286,7 @@ Revisem aquesta política com a mínim un cop l’any i sempre que canviem les e
 
 #### Quién es el titular
 
-Esta web, synentor.com, es de SYNENTOR, S.L.U., sociedad andorrana con domicilio en C/ Prat del Rogetó, 3, AD700 Les Escaldes-Engordany (Andorra). NRT: L-722993-T.
+Esta web, synentor.com, es de SYNENTOR, S.L.U., sociedad andorrana con domicilio en C/ Prat del Rogetó, 3, AD700 Les Escaldes-Engordany (Andorra). NRT: L-722993-T.
 
 Para cualquier cuestión, escríbenos a admin@synentor.com o llámanos al +376 692 069.
 
@@ -278,7 +294,9 @@ Para cualquier cuestión, escríbenos a admin@synentor.com o llámanos al +376 6
 
 Informa de nuestros servicios de consultoría de inteligencia artificial y de ventas y de nuestros programas. Entrar es gratis y no hace falta registrarse.
 
-En la web no se compra ni se paga nada. Los precios que se enseñan son orientativos y sin impuestos: lo que vale es la propuesta y el contrato que firmamos contigo por escrito.
+Lo que dice la web, incluidos los precios y la calculadora, es información orientativa y no una oferta vinculante. Los precios se muestran sin impuestos. Solo nos obliga lo que diga la propuesta que te enviemos y el contrato que firmemos contigo por escrito.
+
+Enviar el formulario o una selección de la calculadora no crea ningún contrato. Podemos cambiar los servicios, los precios y los contenidos de la web en cualquier momento.
 
 #### Cómo puedes usarla
 
@@ -289,11 +307,15 @@ Quien usa la web es responsable de cómo la usa. No está permitido:
 - enviar por el formulario contenidos ilegales u ofensivos, publicidad que no hemos pedido o datos de otras personas sin su permiso;
 - mostrarla dentro de otra web o copiarla de forma automática.
 
-Si alguien no cumple estas condiciones, podemos impedirle el acceso.
+Si alguien no cumple estas condiciones, podemos impedirle el acceso y reclamarle los daños que cause.
 
 #### Responsabilidad
 
-Cuidamos que la información sea correcta y esté al día, pero puede contener errores o datos desactualizados: los corregimos en cuanto los vemos. No respondemos de los daños que pueda causar el uso de la información de la web, ni de las interrupciones por mantenimiento, averías o causas ajenas a nosotros, aunque tomamos las medidas razonables para evitarlas.
+La información de la web es general: no es asesoramiento profesional ni sustituye al estudio de tu caso. Cuidamos que sea correcta, pero puede contener errores o datos desactualizados, que corregimos en cuanto los vemos.
+
+No garantizamos que la web esté siempre disponible ni libre de errores, virus u otros elementos dañinos, aunque tomamos medidas razonables para evitarlo. En la medida en que la ley lo permita, no respondemos de los daños que se deriven del acceso a la web, de su uso o de no poder usarla, ni de las decisiones que se tomen a partir de su contenido.
+
+Nada de este aviso limita la responsabilidad que la ley no permite excluir. Con un cliente, nuestra responsabilidad es la que dice su contrato.
 
 #### Enlaces a otras webs
 
@@ -302,6 +324,8 @@ La web enlaza con páginas de otras empresas y organismos. No las controlamos ni
 #### Propiedad intelectual e industrial
 
 La marca y el logotipo de Synentor, los textos, el diseño, las imágenes y el código de esta web son de SYNENTOR, S.L.U. o de quien nos ha dado permiso para usarlos. Puedes verlos y guardar una copia para tu uso personal. Para cualquier otro uso (copiarlos, publicarlos, modificarlos o usarlos con fines comerciales) necesitas nuestro permiso por escrito.
+
+Usar la web no te da ninguna licencia sobre ella, sobre nuestra marca ni sobre nuestros programas.
 
 #### Datos personales y cookies
 
@@ -313,17 +337,23 @@ La web está en catalán, castellano, inglés, francés, portugués, italiano y 
 
 #### Ley aplicable y tribunales
 
-Estas condiciones se rigen por la ley andorrana. Para cualquier conflicto son competentes los tribunales del Principado de Andorra, salvo que la ley te reconozca el derecho a acudir a otros.
+Este aviso legal, el uso de la web y cualquier discrepancia que se pudiera producir se rigen por las leyes del Principado de Andorra y se dirimirán ante los tribunales del Principado de Andorra, con renuncia a cualquier otro fuero.
+
+Si usas la web como consumidor y una norma que no se puede excluir te reconoce el derecho a acudir a los tribunales de tu domicilio, ese derecho se respeta.
+
+#### Si una cláusula no es válida
+
+Si un tribunal declara nula o inaplicable una parte de este aviso legal, el resto sigue en vigor. Que no ejerzamos un derecho en un momento dado no quiere decir que renunciemos a él.
 
 #### Cambios
 
-Podemos cambiar este aviso legal cuando haga falta. La fecha de arriba dice cuándo se cambió por última vez.
+Podemos cambiar este aviso legal en cualquier momento. Vale el que está publicado cuando usas la web; la fecha de arriba dice cuándo se cambió por última vez.
 
 ### Política de privacidad
 
 #### Quién trata tus datos
 
-El responsable es SYNENTOR, S.L.U., sociedad andorrana con domicilio en C/ Prat del Rogetó, 3, AD700 Les Escaldes-Engordany (Andorra). NRT: L-722993-T. Correo: admin@synentor.com. Teléfono: +376 692 069.
+El responsable es SYNENTOR, S.L.U., sociedad andorrana con domicilio en C/ Prat del Rogetó, 3, AD700 Les Escaldes-Engordany (Andorra). NRT: L-722993-T. Correo: admin@synentor.com. Teléfono: +376 692 069.
 
 No hemos designado delegado de protección de datos: para cualquier cuestión sobre tus datos, escríbenos a admin@synentor.com.
 
@@ -367,7 +397,7 @@ Si crees que no hemos atendido bien tus derechos, puedes reclamar ante la Agenci
 
 #### Seguridad
 
-Protegemos tus datos con medidas técnicas y organizativas: conexión cifrada, acceso solo de quien lo necesita y proveedores con garantías de seguridad.
+Aplicamos medidas técnicas y organizativas adecuadas al riesgo: conexión cifrada, acceso solo de quien lo necesita y proveedores con garantías de seguridad. Ningún sistema es infalible: si una brecha afectara a tus datos, actuaríamos como marca la ley.
 
 #### Menores
 
@@ -375,11 +405,13 @@ La web está pensada para empresas y profesionales. Si tienes menos de 16 años,
 
 #### Leyes que aplicamos
 
-La Llei 29/2021, del 28 de octubre, cualificada de protección de datos personales (LQPD) y, para las personas de la Unión Europea, el Reglamento general de protección de datos (RGPD).
+La Llei 29/2021, del 28 de octubre, cualificada de protección de datos personales (LQPD), y su reglamento de aplicación. Andorra no forma parte de la Unión Europea, pero la Comisión Europea reconoce que su protección de datos es adecuada (Decisión 2010/625/UE).
+
+Cuando tratamos datos de personas que están en la Unión Europea porque les ofrecemos nuestros servicios, también aplicamos el Reglamento general de protección de datos (RGPD).
 
 #### Cambios
 
-Si cambiamos esta política, lo diremos aquí con la fecha nueva. Si el cambio afecta a algo que consentiste, te lo volveremos a preguntar.
+Podemos cambiar esta política; vale la que está publicada, con su fecha. Si el cambio afecta a algo que consentiste, te lo volveremos a preguntar.
 
 ### Política de cookies
 
@@ -449,4 +481,4 @@ También puedes bloquear o borrar las cookies desde tu navegador:
 
 #### Revisión
 
-Revisamos esta política al menos una vez al año y siempre que cambiamos las herramientas de la web.
+Actualizamos esta política cuando cambian las herramientas de la web. Vale la que está publicada, con su fecha.

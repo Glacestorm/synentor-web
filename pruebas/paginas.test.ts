@@ -296,6 +296,15 @@ describe('páginas construidas', () => {
       const aviso = readFileSync(fichero(ruta('aviso-legal', idioma)), 'utf8');
       expect(aviso, idioma).toContain(`href="${ruta('privacidad', idioma)}"`);
       expect(visible(aviso), idioma).not.toMatch(/\{[a-zA-Z]+\}/);
+      // Textos legales rehechos (gerencia, 16/12/2026): tribunales y leyes de Andorra, cláusula de nulidad parcial, la
+      // decisión de adecuación de la UE y sin compromisos de revisión periódica.
+      const plano = (h: string) => desescapa(visible(h).replace(/<[^>]+>/g, ' '));
+      expect(plano(aviso), idioma).toMatch(/2010\/625|Andorr/);
+      expect(plano(aviso).match(/Andorr/g)!.length, idioma).toBeGreaterThanOrEqual(3);
+      expect(aviso.match(/<h2[^>]*>/g)!.length, idioma).toBe(11);
+      expect(plano(privacidad), idioma).toContain('2010/625');
+      const cookiesHtml = readFileSync(fichero(ruta('cookies', idioma)), 'utf8');
+      expect(plano(cookiesHtml), idioma).not.toMatch(/una vez al año|un cop l’any|once a year|une fois par an|uma vez por ano|una volta all’anno|einmal im Jahr/i);
       // El NRT (gerencia, 16/12/2026) en el aviso legal y en la privacidad, con la dirección nueva; nada «en trámite».
       for (const [nombre, html] of [['aviso', aviso], ['privacidad', privacidad]] as const) {
         const texto = desescapa(visible(html));

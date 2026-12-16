@@ -656,7 +656,8 @@ export const es: Textos = {
           t: 'Para qué sirve esta web',
           p: [
             'Informa de nuestros servicios de consultoría de inteligencia artificial y de ventas y de nuestros programas. Entrar es gratis y no hace falta registrarse.',
-            'En la web no se compra ni se paga nada. Los precios que se enseñan son orientativos y sin impuestos: lo que vale es la propuesta y el contrato que firmamos contigo por escrito.',
+            'Lo que dice la web, incluidos los precios y la calculadora, es información orientativa y no una oferta vinculante. Los precios se muestran sin impuestos. Solo nos obliga lo que diga la propuesta que te enviemos y el contrato que firmemos contigo por escrito.',
+            'Enviar el formulario o una selección de la calculadora no crea ningún contrato. Podemos cambiar los servicios, los precios y los contenidos de la web en cualquier momento.',
           ],
         },
         {
@@ -671,13 +672,15 @@ export const es: Textos = {
             'mostrarla dentro de otra web o copiarla de forma automática.',
           ],
           despues: [
-            'Si alguien no cumple estas condiciones, podemos impedirle el acceso.',
+            'Si alguien no cumple estas condiciones, podemos impedirle el acceso y reclamarle los daños que cause.',
           ],
         },
         {
           t: 'Responsabilidad',
           p: [
-            'Cuidamos que la información sea correcta y esté al día, pero puede contener errores o datos desactualizados: los corregimos en cuanto los vemos. No respondemos de los daños que pueda causar el uso de la información de la web, ni de las interrupciones por mantenimiento, averías o causas ajenas a nosotros, aunque tomamos las medidas razonables para evitarlas.',
+            'La información de la web es general: no es asesoramiento profesional ni sustituye al estudio de tu caso. Cuidamos que sea correcta, pero puede contener errores o datos desactualizados, que corregimos en cuanto los vemos.',
+            'No garantizamos que la web esté siempre disponible ni libre de errores, virus u otros elementos dañinos, aunque tomamos medidas razonables para evitarlo. En la medida en que la ley lo permita, no respondemos de los daños que se deriven del acceso a la web, de su uso o de no poder usarla, ni de las decisiones que se tomen a partir de su contenido.',
+            'Nada de este aviso limita la responsabilidad que la ley no permite excluir. Con un cliente, nuestra responsabilidad es la que dice su contrato.',
           ],
         },
         {
@@ -690,6 +693,7 @@ export const es: Textos = {
           t: 'Propiedad intelectual e industrial',
           p: [
             'La marca y el logotipo de Synentor, los textos, el diseño, las imágenes y el código de esta web son de {razon} o de quien nos ha dado permiso para usarlos. Puedes verlos y guardar una copia para tu uso personal. Para cualquier otro uso (copiarlos, publicarlos, modificarlos o usarlos con fines comerciales) necesitas nuestro permiso por escrito.',
+            'Usar la web no te da ninguna licencia sobre ella, sobre nuestra marca ni sobre nuestros programas.',
           ],
         },
         {
@@ -707,13 +711,20 @@ export const es: Textos = {
         {
           t: 'Ley aplicable y tribunales',
           p: [
-            'Estas condiciones se rigen por la ley andorrana. Para cualquier conflicto son competentes los tribunales del Principado de Andorra, salvo que la ley te reconozca el derecho a acudir a otros.',
+            'Este aviso legal, el uso de la web y cualquier discrepancia que se pudiera producir se rigen por las leyes del Principado de Andorra y se dirimirán ante los tribunales del Principado de Andorra, con renuncia a cualquier otro fuero.',
+            'Si usas la web como consumidor y una norma que no se puede excluir te reconoce el derecho a acudir a los tribunales de tu domicilio, ese derecho se respeta.',
+          ],
+        },
+        {
+          t: 'Si una cláusula no es válida',
+          p: [
+            'Si un tribunal declara nula o inaplicable una parte de este aviso legal, el resto sigue en vigor. Que no ejerzamos un derecho en un momento dado no quiere decir que renunciemos a él.',
           ],
         },
         {
           t: 'Cambios',
           p: [
-            'Podemos cambiar este aviso legal cuando haga falta. La fecha de arriba dice cuándo se cambió por última vez.',
+            'Podemos cambiar este aviso legal en cualquier momento. Vale el que está publicado cuando usas la web; la fecha de arriba dice cuándo se cambió por última vez.',
           ],
         },
       ],
@@ -768,7 +779,7 @@ export const es: Textos = {
         {
           t: 'Seguridad',
           p: [
-            'Protegemos tus datos con medidas técnicas y organizativas: conexión cifrada, acceso solo de quien lo necesita y proveedores con garantías de seguridad.',
+            'Aplicamos medidas técnicas y organizativas adecuadas al riesgo: conexión cifrada, acceso solo de quien lo necesita y proveedores con garantías de seguridad. Ningún sistema es infalible: si una brecha afectara a tus datos, actuaríamos como marca la ley.',
           ],
         },
         {
@@ -780,13 +791,14 @@ export const es: Textos = {
         {
           t: 'Leyes que aplicamos',
           p: [
-            'La Llei 29/2021, del 28 de octubre, cualificada de protección de datos personales (LQPD) y, para las personas de la Unión Europea, el Reglamento general de protección de datos (RGPD).',
+            'La Llei 29/2021, del 28 de octubre, cualificada de protección de datos personales (LQPD), y su reglamento de aplicación. Andorra no forma parte de la Unión Europea, pero la Comisión Europea reconoce que su protección de datos es adecuada (Decisión 2010/625/UE).',
+            'Cuando tratamos datos de personas que están en la Unión Europea porque les ofrecemos nuestros servicios, también aplicamos el Reglamento general de protección de datos (RGPD).',
           ],
         },
         {
           t: 'Cambios',
           p: [
-            'Si cambiamos esta política, lo diremos aquí con la fecha nueva. Si el cambio afecta a algo que consentiste, te lo volveremos a preguntar.',
+            'Podemos cambiar esta política; vale la que está publicada, con su fecha. Si el cambio afecta a algo que consentiste, te lo volveremos a preguntar.',
           ],
         },
       ],
@@ -845,7 +857,7 @@ export const es: Textos = {
         {
           t: 'Revisión',
           p: [
-            'Revisamos esta política al menos una vez al año y siempre que cambiamos las herramientas de la web.',
+            'Actualizamos esta política cuando cambian las herramientas de la web. Vale la que está publicada, con su fecha.',
           ],
         },
       ],

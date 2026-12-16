@@ -656,7 +656,8 @@ export const fr: Textos = {
           t: 'À quoi sert ce site',
           p: [
             'Il présente nos services de conseil en intelligence artificielle et en vente, ainsi que nos logiciels. L’accès est gratuit et aucune inscription n’est nécessaire.',
-            'Rien ne s’achète ni ne se paie sur le site. Les prix affichés sont indicatifs et hors taxes : ce qui compte, c’est la proposition et le contrat que nous signons avec vous par écrit.',
+            'Ce que dit le site, y compris les prix et le calculateur, est une information indicative et non une offre ferme. Les prix sont affichés hors taxes. Seuls nous engagent la proposition que nous vous envoyons et le contrat que nous signons avec vous par écrit.',
+            'L’envoi du formulaire ou d’une sélection du calculateur ne crée aucun contrat. Nous pouvons modifier à tout moment les services, les prix et le contenu du site.',
           ],
         },
         {
@@ -671,13 +672,15 @@ export const fr: Textos = {
             'l’afficher dans un autre site ou le copier de manière automatisée.',
           ],
           despues: [
-            'Si quelqu’un ne respecte pas ces conditions, nous pouvons lui interdire l’accès.',
+            'Si quelqu’un ne respecte pas ces conditions, nous pouvons lui interdire l’accès et lui réclamer réparation des dommages qu’il cause.',
           ],
         },
         {
           t: 'Responsabilité',
           p: [
-            'Nous veillons à ce que les informations soient exactes et à jour, mais elles peuvent contenir des erreurs ou des données obsolètes : nous les corrigeons dès que nous les constatons. Nous ne sommes pas responsables des dommages que pourrait causer l’utilisation des informations du site, ni des interruptions dues à la maintenance, à des pannes ou à des causes qui ne dépendent pas de nous, même si nous prenons des mesures raisonnables pour les éviter.',
+            'Les informations du site sont générales : elles ne constituent pas un conseil professionnel et ne remplacent pas l’étude de votre cas. Nous veillons à leur exactitude, mais elles peuvent contenir des erreurs ou des données obsolètes, que nous corrigeons dès que nous les constatons.',
+            'Nous ne garantissons pas que le site soit toujours disponible ni exempt d’erreurs, de virus ou d’autres éléments nuisibles, même si nous prenons des mesures raisonnables pour l’éviter. Dans la mesure permise par la loi, nous ne sommes pas responsables des dommages résultant de l’accès au site, de son utilisation ou de l’impossibilité de l’utiliser, ni des décisions prises sur la base de son contenu.',
+            'Rien dans le présent avis ne limite la responsabilité que la loi ne permet pas d’exclure. Envers un client, notre responsabilité est celle que prévoit son contrat.',
           ],
         },
         {
@@ -690,6 +693,7 @@ export const fr: Textos = {
           t: 'Propriété intellectuelle et industrielle',
           p: [
             'La marque et le logo Synentor, les textes, le design, les images et le code de ce site appartiennent à {razon} ou à ceux qui nous ont autorisés à les utiliser. Vous pouvez les consulter et en conserver une copie pour votre usage personnel. Pour tout autre usage (les copier, les publier, les modifier ou les utiliser à des fins commerciales), notre autorisation écrite est nécessaire.',
+            'L’utilisation du site ne vous confère aucune licence sur celui-ci, sur notre marque ni sur nos logiciels.',
           ],
         },
         {
@@ -707,13 +711,20 @@ export const fr: Textos = {
         {
           t: 'Loi applicable et tribunaux',
           p: [
-            'Les présentes conditions sont régies par la loi andorrane. Tout litige relève de la compétence des tribunaux de la Principauté d’Andorre, sauf si la loi vous reconnaît le droit de saisir d’autres tribunaux.',
+            'Les présentes mentions légales, l’utilisation du site et tout différend qui pourrait survenir sont régis par les lois de la Principauté d’Andorre et seront tranchés par les tribunaux de la Principauté d’Andorre, avec renonciation à toute autre juridiction.',
+            'Si vous utilisez le site en tant que consommateur et qu’une règle impérative vous reconnaît le droit de saisir les tribunaux de votre domicile, ce droit est respecté.',
+          ],
+        },
+        {
+          t: 'Si une clause n’est pas valable',
+          p: [
+            'Si un tribunal déclare nulle ou inapplicable une partie des présentes mentions légales, le reste demeure en vigueur. Le fait de ne pas exercer un droit à un moment donné ne vaut pas renonciation à ce droit.',
           ],
         },
         {
           t: 'Modifications',
           p: [
-            'Nous pouvons modifier les présentes mentions légales lorsque cela est nécessaire. La date indiquée en haut de la page précise quand elles ont été modifiées pour la dernière fois.',
+            'Nous pouvons modifier les présentes mentions légales à tout moment. La version publiée au moment où vous utilisez le site s’applique ; la date en haut indique la dernière modification.',
           ],
         },
       ],
@@ -768,7 +779,7 @@ export const fr: Textos = {
         {
           t: 'Sécurité',
           p: [
-            'Nous protégeons vos données par des mesures techniques et organisationnelles : connexion chiffrée, accès réservé aux personnes qui en ont besoin et prestataires offrant des garanties de sécurité.',
+            'Nous appliquons des mesures techniques et organisationnelles adaptées au risque : connexion chiffrée, accès réservé aux personnes qui en ont besoin et prestataires offrant des garanties de sécurité. Aucun système n’est infaillible : si une violation touchait vos données, nous agirions comme la loi l’exige.',
           ],
         },
         {
@@ -780,13 +791,14 @@ export const fr: Textos = {
         {
           t: 'Lois que nous appliquons',
           p: [
-            'La Llei 29/2021, del 28 d’octubre, qualificada de protecció de dades personals (loi qualifiée andorrane 29/2021, du 28 octobre, de protection des données personnelles, LQPD) et, pour les personnes de l’Union européenne, le Règlement général sur la protection des données (RGPD).',
+            'La Llei 29/2021, del 28 d’octubre, qualificada de protecció de dades personals (loi qualifiée andorrane 29/2021, du 28 octobre, de protection des données personnelles, LQPD) et son règlement d’application. Andorre ne fait pas partie de l’Union européenne, mais la Commission européenne reconnaît que sa protection des données est adéquate (décision 2010/625/UE).',
+            'Lorsque nous traitons des données de personnes qui se trouvent dans l’Union européenne parce que nous leur proposons nos services, nous appliquons aussi le Règlement général sur la protection des données (RGPD).',
           ],
         },
         {
           t: 'Modifications',
           p: [
-            'Si nous modifions cette politique, nous l’indiquerons ici avec la nouvelle date. Si la modification concerne quelque chose à quoi vous avez consenti, nous vous poserons de nouveau la question.',
+            'Nous pouvons modifier cette politique ; la version publiée, avec sa date, s’applique. Si la modification concerne quelque chose que vous avez accepté, nous vous le redemanderons.',
           ],
         },
       ],
@@ -845,7 +857,7 @@ export const fr: Textos = {
         {
           t: 'Révision',
           p: [
-            'Nous revoyons cette politique au moins une fois par an et chaque fois que nous changeons les outils du site.',
+            'Nous mettons à jour cette politique lorsque les outils du site changent. La version publiée, avec sa date, s’applique.',
           ],
         },
       ],

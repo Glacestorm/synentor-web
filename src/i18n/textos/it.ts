@@ -655,8 +655,9 @@ export const it: Textos = {
         {
           t: 'A cosa serve questo sito',
           p: [
-            'Informa sui nostri servizi di consulenza in intelligenza artificiale e vendite e sui nostri programmi. L’accesso è gratuito e non è necessario registrarsi.',
-            'Sul sito non si compra né si paga nulla. I prezzi mostrati sono indicativi e al netto delle imposte: ciò che vale sono la proposta e il contratto che firmiamo con Lei per iscritto.',
+            'Presenta i nostri servizi di consulenza in intelligenza artificiale e vendite e i nostri software. L’accesso è gratuito e non è necessario registrarsi.',
+            'Quanto riportato sul sito, compresi i prezzi e il calcolatore, è un’informazione indicativa e non un’offerta vincolante. I prezzi sono indicati al netto delle imposte. Ci vincolano soltanto la proposta che Le inviamo e il contratto che firmiamo con Lei per iscritto.',
+            'L’invio del modulo o di una selezione del calcolatore non crea alcun contratto. Possiamo modificare in qualsiasi momento i servizi, i prezzi e i contenuti del sito.',
           ],
         },
         {
@@ -671,13 +672,15 @@ export const it: Textos = {
             'mostrarlo all’interno di un altro sito o copiarlo in modo automatico.',
           ],
           despues: [
-            'Se qualcuno non rispetta queste condizioni, possiamo impedirgli l’accesso.',
+            'Se qualcuno non rispetta queste condizioni, possiamo impedirgli l’accesso e chiedergli il risarcimento dei danni causati.',
           ],
         },
         {
           t: 'Responsabilità',
           p: [
-            'Ci impegniamo affinché le informazioni siano corrette e aggiornate, ma possono contenere errori o dati non aggiornati: li correggiamo non appena li notiamo. Non rispondiamo dei danni che possano derivare dall’uso delle informazioni del sito, né delle interruzioni dovute a manutenzione, guasti o cause a noi non imputabili, anche se adottiamo misure ragionevoli per evitarle.',
+            'Le informazioni del sito sono generali: non costituiscono consulenza professionale né sostituiscono l’esame del Suo caso. Ci impegniamo affinché siano corrette, ma possono contenere errori o dati non aggiornati, che correggiamo non appena li rileviamo.',
+            'Non garantiamo che il sito sia sempre disponibile né privo di errori, virus o altri elementi dannosi, pur adottando misure ragionevoli per evitarlo. Nei limiti consentiti dalla legge, non rispondiamo dei danni derivanti dall’accesso al sito, dal suo uso o dall’impossibilità di usarlo, né delle decisioni prese sulla base dei suoi contenuti.',
+            'Nulla di quanto qui indicato limita la responsabilità che la legge non consente di escludere. Nei confronti di un cliente, la nostra responsabilità è quella prevista dal suo contratto.',
           ],
         },
         {
@@ -690,6 +693,7 @@ export const it: Textos = {
           t: 'Proprietà intellettuale e industriale',
           p: [
             'Il marchio e il logo di Synentor, i testi, il design, le immagini e il codice di questo sito appartengono a {razon} o a chi ci ha autorizzato a usarli. Può visualizzarli e salvarne una copia per uso personale. Per qualsiasi altro uso (copiarli, pubblicarli, modificarli o usarli a fini commerciali) occorre la nostra autorizzazione scritta.',
+            'L’uso del sito non Le conferisce alcuna licenza sul sito, sul nostro marchio né sui nostri software.',
           ],
         },
         {
@@ -707,13 +711,20 @@ export const it: Textos = {
         {
           t: 'Legge applicabile e tribunali',
           p: [
-            'Queste condizioni sono regolate dalla legge andorrana. Per qualsiasi controversia sono competenti i tribunali del Principato di Andorra, salvo che la legge Le riconosca il diritto di rivolgersi ad altri.',
+            'Le presenti note legali, l’uso del sito e qualsiasi controversia che dovesse sorgere sono disciplinati dalle leggi del Principato di Andorra e saranno decisi dai tribunali del Principato di Andorra, con rinuncia a qualsiasi altro foro.',
+            'Se utilizza il sito come consumatore e una norma inderogabile Le riconosce il diritto di rivolgersi ai tribunali del Suo domicilio, tale diritto è rispettato.',
+          ],
+        },
+        {
+          t: 'Se una clausola non è valida',
+          p: [
+            'Se un tribunale dichiara nulla o inapplicabile una parte delle presenti note legali, il resto rimane in vigore. Il mancato esercizio di un diritto in un dato momento non costituisce rinuncia allo stesso.',
           ],
         },
         {
           t: 'Modifiche',
           p: [
-            'Possiamo modificare questo avviso legale quando necessario. La data in alto indica quando è stato modificato l’ultima volta.',
+            'Possiamo modificare le presenti note legali in qualsiasi momento. Vale la versione pubblicata quando utilizza il sito; la data in alto indica l’ultima modifica.',
           ],
         },
       ],
@@ -768,7 +779,7 @@ export const it: Textos = {
         {
           t: 'Sicurezza',
           p: [
-            'Proteggiamo i Suoi dati con misure tecniche e organizzative: connessione cifrata, accesso riservato a chi ne ha bisogno e fornitori con garanzie di sicurezza.',
+            'Applichiamo misure tecniche e organizzative adeguate al rischio: connessione cifrata, accesso riservato a chi ne ha bisogno e fornitori con garanzie di sicurezza. Nessun sistema è infallibile: se una violazione riguardasse i Suoi dati, agiremmo come previsto dalla legge.',
           ],
         },
         {
@@ -780,13 +791,14 @@ export const it: Textos = {
         {
           t: 'Leggi che applichiamo',
           p: [
-            'La Llei 29/2021, del 28 d’octubre, qualificada de protecció de dades personals (legge qualificata andorrana 29/2021, del 28 ottobre, sulla protezione dei dati personali, LQPD) e, per le persone dell’Unione europea, il Regolamento generale sulla protezione dei dati (GDPR).',
+            'La Llei 29/2021, del 28 d’octubre, qualificada de protecció de dades personals (legge qualificata andorrana 29/2021, del 28 ottobre, sulla protezione dei dati personali, LQPD) e il relativo regolamento di attuazione. Andorra non fa parte dell’Unione europea, ma la Commissione europea riconosce che la sua protezione dei dati è adeguata (decisione 2010/625/UE).',
+            'Quando trattiamo dati di persone che si trovano nell’Unione europea perché offriamo loro i nostri servizi, applichiamo anche il Regolamento generale sulla protezione dei dati (GDPR).',
           ],
         },
         {
           t: 'Modifiche',
           p: [
-            'Se modifichiamo questa informativa, lo indicheremo qui con la nuova data. Se la modifica riguarda qualcosa a cui ha acconsentito, Glielo chiederemo di nuovo.',
+            'Possiamo modificare questa informativa; vale quella pubblicata, con la sua data. Se la modifica riguarda qualcosa a cui ha acconsentito, Glielo chiederemo di nuovo.',
           ],
         },
       ],
@@ -845,7 +857,7 @@ export const it: Textos = {
         {
           t: 'Revisione',
           p: [
-            'Rivediamo questa cookie policy almeno una volta all’anno e ogni volta che cambiamo gli strumenti del sito.',
+            'Aggiorniamo questa informativa quando cambiano gli strumenti del sito. Vale quella pubblicata, con la sua data.',
           ],
         },
       ],
