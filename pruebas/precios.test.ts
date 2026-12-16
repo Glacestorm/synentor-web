@@ -4,6 +4,7 @@ import { estadoModulo } from '../src/lib/precios/disponibilidad';
 import { resuelveDependencias } from '../src/lib/precios/calcula';
 
 // Los importes de estas pruebas son los del diseño aprobado (§7), calculados a mano.
+// Precio por usuario (gerencia, 16/12/2026): la Base, 69 € más 19 € por usuario desde el primero; con 5, 164 €.
 const base: Seleccion = {
   pais: 'AD',
   modalidad: 'A',
@@ -21,21 +22,24 @@ const ejemplo71: Seleccion = {
 };
 
 describe('motor de precios', () => {
-  it('el ejemplo del §7.1: 764 € al mes, 34,38 € de IGI (Fiscal a 49 € desde el 16/12/2026)', () => {
+  it('el ejemplo del §7.1: 779 € al mes, 35,06 € de IGI (Fiscal a 49 € y precio por usuario, 16/12/2026)', () => {
     const p = calcula(ejemplo71);
-    expect(p.cuotaMensual).toBe(764);
-    expect(p.igi).toBe(34.38);
-    expect(p.totalMensual).toBe(798.38);
+    expect(p.cuotaMensual).toBe(779);
+    expect(p.igi).toBe(35.06);
+    expect(p.totalMensual).toBe(814.06);
     expect(p.requierePropuesta).toBe(false);
   });
 
-  it('solo la Base: 149 € con 5 usuarios', () => {
-    expect(calcula(base).cuotaMensual).toBe(149);
+  it('solo la Base: 69 € más 19 € por usuario desde el primero; con 5, 164 €', () => {
+    expect(calcula(base).cuotaMensual).toBe(164);
+    expect(calcula({ ...base, usuarios: 1 }).cuotaMensual).toBe(88);
+    // al menos un usuario: con 0 se cobra uno
+    expect(calcula({ ...base, usuarios: 0 }).cuotaMensual).toBe(88);
   });
 
   // AP8 (gerencia, 15/12/2026): el usuario adicional pasa de 15 a 19 €, en contratos nuevos.
-  it('usuarios por encima de 5: 19 € cada uno', () => {
-    expect(calcula({ ...base, usuarios: 8 }).cuotaMensual).toBe(149 + 3 * 19);
+  it('cada usuario, 19 €', () => {
+    expect(calcula({ ...base, usuarios: 8 }).cuotaMensual).toBe(69 + 8 * 19);
   });
 
   // AP5 (gerencia, 15/12/2026): RRHH por tramos, cada persona al precio de su tramo; hasta 25 personas, como antes.
@@ -58,13 +62,13 @@ describe('motor de precios', () => {
   // AP6 (gerencia, 15/12/2026): la cuota del TPV incluye una tienda; cada una más, 19 €.
   it('TPV: una tienda en la cuota; a partir de la segunda, 19 € cada una', () => {
     const tpv = (tiendas?: number) => calcula({ ...base, empresas: [{ modulos: ['tpv'], personas: 0, tiendas }] });
-    expect(tpv().cuotaMensual).toBe(149 + 39);
-    expect(tpv(1).cuotaMensual).toBe(149 + 39);
-    expect(tpv(0).cuotaMensual).toBe(149 + 39);
+    expect(tpv().cuotaMensual).toBe(164 + 39);
+    expect(tpv(1).cuotaMensual).toBe(164 + 39);
+    expect(tpv(0).cuotaMensual).toBe(164 + 39);
     expect(tpv(3).lineas.find((l) => l.clave === 'tpv-tiendas')).toEqual({ clave: 'tpv-tiendas', empresa: 0, cantidad: 2, importe: 38 });
-    expect(tpv(3).cuotaMensual).toBe(149 + 39 + 2 * 19);
+    expect(tpv(3).cuotaMensual).toBe(164 + 39 + 2 * 19);
     // sin el módulo, las tiendas no se cobran
-    expect(calcula({ ...base, empresas: [{ modulos: [], personas: 0, tiendas: 4 }] }).cuotaMensual).toBe(149);
+    expect(calcula({ ...base, empresas: [{ modulos: [], personas: 0, tiendas: 4 }] }).cuotaMensual).toBe(164);
     // también en el paquete Obrador, que incluye el TPV, y en una empresa adicional
     const obr = calcula({ ...base, paquete: 'obrador', empresas: [{ modulos: [], personas: 0, tiendas: 2 }] });
     expect(obr.lineas.find((l) => l.clave === 'tpv-tiendas')?.importe).toBe(19);
@@ -73,18 +77,19 @@ describe('motor de precios', () => {
   });
 
   // Gerencia, 22/11/2026: el paquete pasa de 469 a 1.069 € y su usuario adicional de 45 a 85 € (MUV sigue dentro).
-  it('el paquete «Synentor Completo» con 10 usuarios: 1.069 €; con 12, 1.239 €', () => {
+  // Precio por usuario (16/12/2026): 234 € más 85 € por usuario, con un mínimo de 5 usuarios.
+  it('el paquete «Synentor Completo»: 234 € más 85 € por usuario (mínimo 5); con 10, 1.084 €', () => {
     const paquete = { ...base, paquete: 'completo' as const, usuarios: 10 };
-    expect(calcula(paquete).cuotaMensual).toBe(1069);
-    expect(calcula(paquete).lineas.map((l) => l.clave)).toEqual(['paquete']);
-    expect(calcula({ ...paquete, usuarios: 12 }).cuotaMensual).toBe(1069 + 2 * 85);
-    expect(calcula({ ...paquete, usuarios: 12 }).cuotaMensual).toBe(1239);
+    expect(calcula(paquete).cuotaMensual).toBe(1084);
+    expect(calcula(paquete).lineas.map((l) => l.clave)).toEqual(['paquete', 'paquete-usuarios']);
+    expect(calcula({ ...paquete, usuarios: 12 }).cuotaMensual).toBe(234 + 12 * 85);
+    expect(calcula({ ...paquete, usuarios: 3 }).cuotaMensual).toBe(234 + 5 * 85);
   });
 
   // Gerencia, 22/11/2026: 391 € del ERP-CRM + 940 € de MUV (antes, 391 + 195 = 586 €). AP8 (15/12/2026): con el
   // usuario a 19 €, 411 € + 940 €. Revisión por módulo (16/12/2026): Fiscal a 49 €, 421 € + 940 €; el paquete no cambia
   // y el descuento pasa a algo más del 21 %.
-  it('lo mismo que el paquete, por separado: 1.361 €; el paquete vale alrededor de un 21 % menos', () => {
+  it('lo mismo que el paquete, por separado: 1.376 €; el paquete vale alrededor de un 21 % menos', () => {
     const separado: Seleccion = {
       ...base,
       empresas: [{ modulos: ['compras', 'ventas_crm', 'fiscal'], personas: 0 }],
@@ -92,21 +97,21 @@ describe('motor de precios', () => {
       muvUsuarios: 10,
     };
     const p = calcula(separado);
-    expect(calcula({ ...separado, muvUsuarios: 0 }).cuotaMensual).toBe(421);
+    expect(calcula({ ...separado, muvUsuarios: 0 }).cuotaMensual).toBe(436);
     expect(p.lineas.find((l) => l.clave === 'muv-usuarios')?.importe).toBe(940);
-    expect(p.cuotaMensual).toBe(1361);
+    expect(p.cuotaMensual).toBe(1376);
     const paquete = calcula({ ...base, paquete: 'completo', usuarios: 10 }).cuotaMensual;
     const descuento = 1 - paquete / p.cuotaMensual;
     expect(descuento).toBeGreaterThan(0.21);
     expect(descuento).toBeLessThan(0.22);
     // El usuario 11.º: 85 € en el paquete; suelto, 19 € del ERP-CRM y 89 € de MUV.
-    expect(calcula({ ...separado, usuarios: 11, muvUsuarios: 11 }).cuotaMensual).toBe(1361 + 19 + 89);
-    expect(calcula({ ...base, paquete: 'completo', usuarios: 11 }).cuotaMensual).toBe(1069 + 85);
+    expect(calcula({ ...separado, usuarios: 11, muvUsuarios: 11 }).cuotaMensual).toBe(1376 + 19 + 89);
+    expect(calcula({ ...base, paquete: 'completo', usuarios: 11 }).cuotaMensual).toBe(1084 + 85);
   });
 
   it('con el paquete, un módulo que requiere compras no la añade otra vez', () => {
     const p = calcula({ ...base, paquete: 'completo', usuarios: 10, empresas: [{ modulos: ['productos'], personas: 0 }] });
-    expect(p.cuotaMensual).toBe(1069 + 39);
+    expect(p.cuotaMensual).toBe(1084 + 39);
     expect(p.anadidos).toEqual([]);
   });
 
@@ -118,17 +123,17 @@ describe('motor de precios', () => {
         { modulos: ['rrhh'], personas: 3 },
       ],
     });
-    // 149 + (39 + 59 × 0,5 + 3 × 18) = 149 + 122,50
-    expect(p.cuotaMensual).toBe(271.5);
+    // 164 + (39 + 59 × 0,5 + 3 × 18) = 164 + 122,50
+    expect(p.cuotaMensual).toBe(286.5);
   });
 
   it('las personas solo se cobran con RRHH', () => {
     const p = calcula({ ...base, empresas: [{ modulos: ['compras'], personas: 12 }] });
-    expect(p.cuotaMensual).toBe(149 + 69);
+    expect(p.cuotaMensual).toBe(164 + 69);
   });
 
   it('pago mensual: +20 % en todas las cuotas', () => {
-    expect(calcula({ ...ejemplo71, pago: 'mensual' }).cuotaMensual).toBe(916.8);
+    expect(calcula({ ...ejemplo71, pago: 'mensual' }).cuotaMensual).toBe(934.8);
   });
 
   // Gerencia, 22/11/2026: la licencia de MUV se paga desde el primer usuario (antes: gratis hasta 5, 39 € del 6.º al
@@ -172,8 +177,8 @@ describe('motor de precios', () => {
       expect(calcula({ ...soloMuv, muvUsuarios: 10, pago: 'mensual' }).cuotaMensual).toBe(1128);
     });
 
-    it('junto a la Suite, MUV se suma entero: la Base (149 €) y 3 usuarios de MUV (297 €)', () => {
-      expect(calcula({ ...base, muvUsuarios: 3 }).cuotaMensual).toBe(149 + 297);
+    it('junto a la Suite, MUV se suma entero: la Base con 5 usuarios (164 €) y 3 usuarios de MUV (297 €)', () => {
+      expect(calcula({ ...base, muvUsuarios: 3 }).cuotaMensual).toBe(164 + 297);
     });
   });
 
@@ -187,15 +192,15 @@ describe('motor de precios', () => {
 
   it('la modalidad B suma 89 € y pide propuesta (en desarrollo inminente)', () => {
     const p = calcula({ ...base, modalidad: 'B' });
-    expect(p.cuotaMensual).toBe(238);
+    expect(p.cuotaMensual).toBe(253);
     expect(p.requierePropuesta).toBe(true);
   });
 
   it('España: sin IGI, con el aviso de impuestos y pidiendo propuesta', () => {
     const p = calcula({ ...ejemplo71, pais: 'ES' });
-    expect(p.cuotaMensual).toBe(764);
+    expect(p.cuotaMensual).toBe(779);
     expect(p.igi).toBeNull();
-    expect(p.totalMensual).toBe(764);
+    expect(p.totalMensual).toBe(779);
     expect(p.avisos).toContain('impuestos-no-incluidos');
     expect(p.requierePropuesta).toBe(true);
   });
@@ -218,7 +223,7 @@ describe('motor de precios', () => {
 
   it('cifras negativas o con decimales no rompen el cálculo', () => {
     const p = calcula({ ...base, usuarios: 6.9, muvUsuarios: -4, empresas: [{ modulos: ['rrhh'], personas: -3 }] });
-    expect(p.cuotaMensual).toBe(149 + 19 + 59);
+    expect(p.cuotaMensual).toBe(69 + 6 * 19 + 59);
     expect(Number.isNaN(p.totalMensual)).toBe(false);
   });
 
@@ -246,7 +251,7 @@ describe('dependencias entre módulos', () => {
 
   it('el motor cobra los módulos añadidos por dependencia', () => {
     const p = calcula({ ...base, empresas: [{ modulos: ['pbc'], personas: 0 }] });
-    expect(p.cuotaMensual).toBe(149 + 49 + 89);
+    expect(p.cuotaMensual).toBe(164 + 49 + 89);
     expect([...p.anadidos]).toEqual(['juridico']);
   });
 });
@@ -300,7 +305,7 @@ describe('control de costes, paquete Obrador y gestorías (diseño §18)', () =>
     const p = calcula({ ...ad, empresas: [{ modulos: ['costes'], personas: 0 }] });
     expect(p.anadidos).toEqual(['compras']);
     expect(p.lineas.find((l) => l.clave === 'modulo:costes')?.importe).toBe(59);
-    expect(p.cuotaMensual).toBe(149 + 69 + 59);
+    expect(p.cuotaMensual).toBe(164 + 69 + 59);
   });
 
   it('en una empresa adicional, el control de costes va al 50 %, como todos los módulos', () => {
@@ -309,54 +314,58 @@ describe('control de costes, paquete Obrador y gestorías (diseño §18)', () =>
     expect(p.lineas.find((l) => l.clave === 'modulo:compras' && l.empresa === 1)?.importe).toBe(34.5);
   });
 
-  it('Obrador: 299 € con sus cuatro módulos incluidos; las personas, a 18 €', () => {
+  it('Obrador: 214 € con sus cuatro módulos incluidos, más los usuarios; las personas, a 18 €', () => {
     const p = calcula({ ...ad, paquete: 'obrador', empresas: [{ modulos: [], personas: 6 }] });
-    expect(p.lineas.map((l) => l.clave)).toEqual(['paquete-obrador', 'personas']);
-    expect(p.cuotaMensual).toBe(299 + 6 * 18);
+    expect(p.lineas.map((l) => l.clave)).toEqual(['paquete-obrador', 'personas', 'usuarios-adicionales']);
+    expect(p.cuotaMensual).toBe(214 + 6 * 18 + 5 * 19);
   });
 
-  it('Obrador con el control de costes: 329 €, sin la línea del módulo', () => {
+  it('Obrador con el control de costes: 244 € más los usuarios, sin la línea del módulo', () => {
     const p = calcula({ ...ad, paquete: 'obrador', empresas: [{ modulos: ['costes'], personas: 0 }] });
-    expect(p.lineas.map((l) => [l.clave, l.importe])).toEqual([['paquete-obrador-costes', 329]]);
-    expect(p.cuotaMensual).toBe(329);
+    expect(p.lineas.map((l) => [l.clave, l.importe])).toEqual([['paquete-obrador-costes', 244], ['usuarios-adicionales', 95]]);
+    expect(p.cuotaMensual).toBe(339);
   });
 
-  it('Obrador: 5 usuarios incluidos y el 6.º a la tarifa normal; MUV no va incluido', () => {
+  it('Obrador: cada usuario a 19 €; MUV no va incluido', () => {
     const p = calcula({ ...ad, paquete: 'obrador', usuarios: 6, muvUsuarios: 6 });
-    expect(p.lineas.find((l) => l.clave === 'usuarios-adicionales')?.importe).toBe(19);
+    expect(p.lineas.find((l) => l.clave === 'usuarios-adicionales')?.importe).toBe(6 * 19);
     // Gerencia, 22/11/2026: 6 usuarios de MUV son 5 × 99 + 89 (antes, 39 €: los 5 primeros eran gratis).
     expect(p.lineas.find((l) => l.clave === 'muv-usuarios')?.importe).toBe(584);
   });
 
   // AP7 (14/12/2026): Gestión = Base + Compras + Ventas y CRM + Fiscal, sin MUV: 259 € frente a 316 € por separado
   // (326 € con Fiscal a 49 €, 16/12/2026; el paquete no cambia).
-  it('Gestión: 259 € con sus tres módulos incluidos, frente a 326 € por separado', () => {
+  // Precio por usuario (16/12/2026): 179 € más 19 € por usuario; con 5, 274 € frente a 341 € por separado.
+  it('Gestión: 179 € con sus tres módulos incluidos; con 5 usuarios, 274 € frente a 341 € por separado', () => {
     const p = calcula({ ...ad, paquete: 'gestion' });
-    expect(p.lineas.map((l) => [l.clave, l.importe])).toEqual([['paquete-gestion', 259]]);
+    expect(p.lineas.map((l) => [l.clave, l.importe])).toEqual([['paquete-gestion', 179], ['usuarios-adicionales', 95]]);
     const suelto = calcula({ ...ad, empresas: [{ modulos: ['compras', 'ventas_crm', 'fiscal'], personas: 0 }] });
-    expect(suelto.cuotaMensual).toBe(326);
+    expect(suelto.cuotaMensual).toBe(341);
   });
 
-  it('Gestión: 5 usuarios incluidos, el 6.º a 19 €; MUV y otros módulos, aparte', () => {
+  it('Gestión: cada usuario a 19 €; MUV y otros módulos, aparte', () => {
     const p = calcula({ ...ad, paquete: 'gestion', usuarios: 6, muvUsuarios: 2, empresas: [{ modulos: ['tpv'], personas: 0 }] });
     expect(p.lineas.map((l) => [l.clave, l.importe])).toEqual([
-      ['paquete-gestion', 259], ['modulo:tpv', 39], ['usuarios-adicionales', 19], ['muv-usuarios', 198],
+      ['paquete-gestion', 179], ['modulo:tpv', 39], ['usuarios-adicionales', 114], ['muv-usuarios', 198],
     ]);
   });
 
   // P2 (16/12/2026): Micro = Base + Fiscal con 2 usuarios: 129 € frente a 188 € por separado
   // (198 € con Fiscal a 49 €, 16/12/2026; el paquete no cambia).
-  it('Micro: 129 € con Fiscal incluido, frente a 198 € por separado', () => {
+  // Precio por usuario (16/12/2026): 91 € más 19 € por usuario; con 2, los 129 € de antes, frente a 156 € por separado.
+  it('Micro: con 2 usuarios, 129 € con Fiscal incluido, frente a 156 € por separado; con 1, 110 €', () => {
     const p = calcula({ ...ad, paquete: 'micro', usuarios: 2 });
-    expect(p.lineas.map((l) => [l.clave, l.importe])).toEqual([['paquete-micro', 129]]);
+    expect(p.lineas.map((l) => [l.clave, l.importe])).toEqual([['paquete-micro', 91], ['usuarios-adicionales', 38]]);
+    expect(p.cuotaMensual).toBe(129);
+    expect(calcula({ ...ad, paquete: 'micro', usuarios: 1 }).cuotaMensual).toBe(110);
     const suelto = calcula({ ...ad, usuarios: 2, empresas: [{ modulos: ['fiscal'], personas: 0 }] });
-    expect(suelto.cuotaMensual).toBe(198);
+    expect(suelto.cuotaMensual).toBe(156);
   });
 
-  it('Micro: 2 usuarios incluidos, el 3.º a la tarifa normal; otros módulos y MUV, aparte', () => {
+  it('Micro: cada usuario a 19 €; otros módulos y MUV, aparte', () => {
     const p = calcula({ ...ad, paquete: 'micro', usuarios: 3, muvUsuarios: 1, empresas: [{ modulos: ['ventas_crm'], personas: 0 }] });
     expect(p.lineas.map((l) => [l.clave, l.importe])).toEqual([
-      ['paquete-micro', 129], ['modulo:ventas_crm', 59], ['usuarios-adicionales', 19], ['muv-usuarios', 99],
+      ['paquete-micro', 91], ['modulo:ventas_crm', 59], ['usuarios-adicionales', 57], ['muv-usuarios', 99],
     ]);
   });
 
@@ -366,10 +375,12 @@ describe('control de costes, paquete Obrador y gestorías (diseño §18)', () =>
     );
   });
 
-  it('gestorías: 249 € hasta 10 empresas; 9 € por empresa más y 5 € por nómina', () => {
-    expect(cuotaGestoria(10, 0)).toBe(249);
-    expect(cuotaGestoria(1, 0)).toBe(249);
-    expect(cuotaGestoria(25, 100)).toBe(249 + 15 * 9 + 100 * 5);
+  // Precio por usuario (16/12/2026): 169 € hasta 10 empresas, más 19 € por usuario del despacho (al menos uno).
+  it('gestorías: 169 € hasta 10 empresas, 19 € por usuario; 9 € por empresa más y 5 € por nómina', () => {
+    expect(cuotaGestoria(10, 0)).toBe(169 + 19);
+    expect(cuotaGestoria(1, 0, 0)).toBe(169 + 19);
+    expect(cuotaGestoria(10, 0, 5)).toBe(169 + 5 * 19);
+    expect(cuotaGestoria(25, 100, 4)).toBe(169 + 15 * 9 + 100 * 5 + 4 * 19);
   });
 
   it('gestorías: con más de 25 empresas no hay importe, bajo propuesta', () => {

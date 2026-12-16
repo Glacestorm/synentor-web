@@ -45,7 +45,7 @@ export function montaConfigurador(
     suite: true,
     paquete: 'ninguno',
     empresas: [{ modulos: [], personas: 0, tiendas: 1 }],
-    usuarios: TARIFA.base.usuariosIncluidos,
+    usuarios: TARIFA.usuariosMinimos,
     muvUsuarios: 0,
   });
   const estado: Estado = inicial();
@@ -121,10 +121,10 @@ export function montaConfigurador(
       html +=
         `<fieldset class="conf-grupo conf-paquetes"><legend>${esc(c.paqueteTitulo)}</legend>
           ${opcion('ninguno', c.sinPaquete, '')}
-          ${opcion('micro', c.paqueteMicro, rellena(c.paqueteMicroTexto, { usuarios: TARIFA.paqueteMicro.usuariosIncluidos, precio: eur(TARIFA.paqueteMicro.cuota) }))}
-          ${opcion('gestion', c.paqueteGestion, rellena(c.paqueteGestionTexto, { usuarios: TARIFA.paqueteGestion.usuariosIncluidos, precio: eur(TARIFA.paqueteGestion.cuota) }))}
-          ${opcion('completo', c.paquete, rellena(c.paqueteTexto, { usuarios: TARIFA.paquete.usuariosIncluidos, precio: eur(TARIFA.paquete.cuota) }))}
-          ${opcion('obrador', c.paqueteObrador, rellena(c.paqueteObradorTexto, { usuarios: o.usuariosIncluidos, precio: eur(o.cuota), conCostes: eur(o.conCostes) }))}
+          ${opcion('micro', c.paqueteMicro, rellena(c.paqueteMicroTexto, { usuario: eur(TARIFA.usuarioAdicional),  precio: eur(TARIFA.paqueteMicro.cuota) }))}
+          ${opcion('gestion', c.paqueteGestion, rellena(c.paqueteGestionTexto, { usuario: eur(TARIFA.usuarioAdicional),  precio: eur(TARIFA.paqueteGestion.cuota) }))}
+          ${opcion('completo', c.paquete, rellena(c.paqueteTexto, { usuarios: TARIFA.paquete.usuariosMinimos, usuario: eur(TARIFA.paquete.usuarioAdicional), precio: eur(TARIFA.paquete.cuota) }))}
+          ${opcion('obrador', c.paqueteObrador, rellena(c.paqueteObradorTexto, { usuario: eur(TARIFA.usuarioAdicional),  precio: eur(o.cuota), conCostes: eur(o.conCostes) }))}
         </fieldset>` + numeroConPasos('usuarios', c.usuarios, estado.usuarios, 1);
     }
     html += '</div>';
@@ -334,13 +334,9 @@ export function montaConfigurador(
     else if (k.startsWith('pago-')) estado.pago = input.value as 'anual' | 'mensual';
     else if (k === 'suite') estado.suite = input.checked;
     else if (k.startsWith('paquete-')) {
-      // P2: con el Micro (2 usuarios), si la persona no había tocado los usuarios, se ponen los del paquete, y al
-      // salir de él, los de la Base. Así el total del Micro no empieza con 3 usuarios de más.
+      // Precio por usuario (16/12/2026): el Completo cobra al menos sus usuarios mínimos; se ponen a la vista al elegirlo.
       const nuevo = input.value as Paquete;
-      const base = TARIFA.base.usuariosIncluidos;
-      const micro = TARIFA.paqueteMicro.usuariosIncluidos;
-      if (nuevo === 'micro' && estado.paquete !== 'micro' && estado.usuarios === base) estado.usuarios = micro;
-      else if (nuevo !== 'micro' && estado.paquete === 'micro' && estado.usuarios === micro) estado.usuarios = base;
+      if (nuevo === 'completo' && estado.usuarios < TARIFA.paquete.usuariosMinimos) estado.usuarios = TARIFA.paquete.usuariosMinimos;
       estado.paquete = nuevo;
     }
     else if (k === 'usuarios') estado.usuarios = Math.max(1, numero(input.value));

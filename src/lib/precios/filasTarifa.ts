@@ -85,16 +85,17 @@ export function filasTarifa(idioma: Idioma): FilaTarifa[] {
     {
       concepto: tt.paquete,
       conIgi: igiAlMes(TARIFA.paquete.cuota),
-      precio: `${rellena(todo.precios.configurador.paqueteTexto, {
-        usuarios: TARIFA.paquete.usuariosIncluidos,
+      precio: rellena(todo.precios.configurador.paqueteTexto, {
+        usuarios: TARIFA.paquete.usuariosMinimos,
+        usuario: eur(TARIFA.paquete.usuarioAdicional),
         precio: eur(TARIFA.paquete.cuota),
-      })} ${rellena(tt.paqueteUsuario, { precio: eur(TARIFA.paquete.usuarioAdicional) })}`,
+      }),
     },
     {
       concepto: tt.paqueteMicro,
       conIgi: igiAlMes(TARIFA.paqueteMicro.cuota),
       precio: rellena(todo.precios.configurador.paqueteMicroTexto, {
-        usuarios: TARIFA.paqueteMicro.usuariosIncluidos,
+        usuario: eur(TARIFA.usuarioAdicional),
         precio: eur(TARIFA.paqueteMicro.cuota),
       }),
     },
@@ -102,7 +103,7 @@ export function filasTarifa(idioma: Idioma): FilaTarifa[] {
       concepto: tt.paqueteGestion,
       conIgi: igiAlMes(TARIFA.paqueteGestion.cuota),
       precio: rellena(todo.precios.configurador.paqueteGestionTexto, {
-        usuarios: TARIFA.paqueteGestion.usuariosIncluidos,
+        usuario: eur(TARIFA.usuarioAdicional),
         precio: eur(TARIFA.paqueteGestion.cuota),
       }),
     },
@@ -110,7 +111,7 @@ export function filasTarifa(idioma: Idioma): FilaTarifa[] {
       concepto: tt.paqueteObrador,
       conIgi: igiAlMes(TARIFA.paqueteObrador.cuota),
       precio: rellena(todo.precios.configurador.paqueteObradorTexto, {
-        usuarios: TARIFA.paqueteObrador.usuariosIncluidos,
+        usuario: eur(TARIFA.usuarioAdicional),
         precio: eur(TARIFA.paqueteObrador.cuota),
         conCostes: eur(TARIFA.paqueteObrador.conCostes),
       }),
@@ -122,7 +123,7 @@ export function filasTarifa(idioma: Idioma): FilaTarifa[] {
       precio: rellena(tt.gestoriasPrecio, {
         precio: eur(TARIFA.gestorias.cuota),
         empresas: TARIFA.gestorias.empresasIncluidas,
-        usuarios: TARIFA.gestorias.usuariosIncluidos,
+        usuario: eur(TARIFA.usuarioAdicional),
         empresa: eur(TARIFA.gestorias.empresaAdicional),
         max: TARIFA.gestorias.maxEmpresas,
         nomina: eur(TARIFA.gestorias.porNomina),

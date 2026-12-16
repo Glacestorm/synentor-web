@@ -175,8 +175,8 @@ describe('artículos de la tarifa para el ERP', () => {
       expect(lineas.find((l) => l.startsWith('SYN-MUV-EQUIPO-COMPLETO,'))!.endsWith(',ud,6900,,true,service,IGI_GEN,unica')).toBe(true);
     });
 
-    it('el paquete Completo dice que lleva MUV y cuesta lo que dice la tarifa: 1.069 € y 85 € el usuario adicional', () => {
-      expect(precio('SYN-PAQ-GESTION')).toBe(1069);
+    it('el paquete Completo dice que lleva MUV y cuesta lo que dice la tarifa: 234 € y 85 € por usuario (16/12/2026)', () => {
+      expect(precio('SYN-PAQ-GESTION')).toBe(234);
       expect(precio('SYN-PAQ-GESTION-USUARIO')).toBe(85);
       expect(porCodigo.get('SYN-PAQ-GESTION')?.description).toContain('· MUV;');
     });

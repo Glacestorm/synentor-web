@@ -107,7 +107,7 @@ const fechaLocal = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateStr
             nominaMin: eur(MERCADO.nominaPorPersona.min),
             nominaMax: eur(MERCADO.nominaPorPersona.max),
             erp: eur(MERCADO.erpPorUsuario),
-            usuarios: TARIFA.base.usuariosIncluidos,
+            usuario: eur(TARIFA.usuarioAdicional),
           })
         }
       </p>

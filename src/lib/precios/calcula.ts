@@ -133,12 +133,15 @@ export function cuotaPortal(personas: number): number {
  * Cuota mensual, en euros y sin impuestos, del paquete Despachos y gestorías (diseño §18): la cuota con sus empresas
  * incluidas, cada empresa cliente más y cada nómina. Con más empresas de las que admite, `null`: bajo propuesta.
  */
-export function cuotaGestoria(empresas: number, personas: number): number | null {
+export function cuotaGestoria(empresas: number, personas: number, usuarios: number = TARIFA.usuariosMinimos): number | null {
   const g = TARIFA.gestorias;
   const n = Math.max(1, entero(empresas));
   if (n > g.maxEmpresas) return null;
   const extra = Math.max(0, n - g.empresasIncluidas);
-  return eur(cent(g.cuota) + extra * cent(g.empresaAdicional) + entero(personas) * cent(g.porNomina));
+  const deUsuarios = Math.max(0, Math.max(TARIFA.usuariosMinimos, entero(usuarios)) - g.usuariosIncluidos);
+  return eur(
+    cent(g.cuota) + extra * cent(g.empresaAdicional) + entero(personas) * cent(g.porNomina) + deUsuarios * cent(TARIFA.usuarioAdicional),
+  );
 }
 
 export function calcula(sel: Seleccion): Presupuesto {
@@ -220,7 +223,8 @@ export function calcula(sel: Seleccion): Presupuesto {
       avisos.add('volumen-empresas');
     }
 
-    const usuarios = entero(sel.usuarios);
+    // Precio por usuario (16/12/2026): se cobra al menos el mínimo (1; 5 con el paquete Completo).
+    const usuarios = Math.max(completo ? TARIFA.paquete.usuariosMinimos : TARIFA.usuariosMinimos, entero(sel.usuarios));
     if (completo) {
       const extra = Math.max(0, usuarios - TARIFA.paquete.usuariosIncluidos);
       if (extra > 0) linea('paquete-usuarios', null, extra, extra * cent(TARIFA.paquete.usuarioAdicional));

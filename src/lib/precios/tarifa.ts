@@ -48,9 +48,18 @@ export interface DefModulo {
 }
 
 export const TARIFA = {
-  base: { cuota: 149, usuariosIncluidos: 5 },
-  /** AP8 (gerencia, 15/12/2026): de 15 a 19 €, solo en contratos nuevos (los firmados siguen a 15 € más el IPC). */
+  /**
+   * Precio por usuario (gerencia, 16/12/2026): cuota por empresa más cada usuario desde el primero (antes, 149 € con
+   * 5 usuarios incluidos). Con 5 usuarios, 69 + 5 × 19 = 164 € (+15 €); con 1 a 4, menos que antes. Los contratos ya
+   * firmados siguen como están.
+   */
+  base: { cuota: 69, usuariosIncluidos: 0 },
+  /**
+   * Cada usuario del programa, desde el primero (gerencia, 16/12/2026). AP8 (15/12/2026) lo había subido de 15 a 19 €
+   * como usuario adicional; los contratos firmados siguen a 15 € más el IPC. Siempre se cobra al menos `usuariosMinimos`.
+   */
   usuarioAdicional: 19,
+  usuariosMinimos: 1,
   empresaAdicional: { cuota: 39, factorModulos: 0.5 },
   /** Con más empresas que estas, la tarifa es por volumen (bajo propuesta). */
   maxEmpresasSinPropuesta: 10,
@@ -124,10 +133,12 @@ export const TARIFA = {
    * que el paquete siga valiendo alrededor de un 20 % menos que sus piezas por separado (la prueba lo vigila).
    */
   paquete: {
-    cuota: 1069,
+    /** Precio por usuario (16/12/2026): 234 € más 85 € por usuario (ERP-CRM y MUV), con un mínimo de 5 usuarios. */
+    cuota: 234,
     incluye: ['compras', 'ventas_crm', 'fiscal'] as const satisfies readonly ModuloId[],
-    usuariosIncluidos: 10,
+    usuariosIncluidos: 0,
     usuarioAdicional: 85,
+    usuariosMinimos: 5,
   },
   /**
    * Paquete Gestión (auditoría de precios, AP7; 14/12/2026): la Base con sus 5 usuarios, Compras, Ventas y CRM y Fiscal,
@@ -135,9 +146,10 @@ export const TARIFA = {
    * incluidos, a la tarifa normal; MUV aparte.
    */
   paqueteGestion: {
-    cuota: 259,
+    /** Precio por usuario (16/12/2026): 179 € más 19 € por usuario (con 5, 274 €; antes 259 € con 5 incluidos). */
+    cuota: 179,
     incluye: ['compras', 'ventas_crm', 'fiscal'] as const satisfies readonly ModuloId[],
-    usuariosIncluidos: 5,
+    usuariosIncluidos: 0,
   },
   /**
    * Paquete Micro (P2, gerencia, 16/12/2026): para autónomos y microempresas, la Base y Fiscal con 2 usuarios. Por
@@ -145,19 +157,21 @@ export const TARIFA = {
    * tarifa normal; otros módulos y MUV, aparte.
    */
   paqueteMicro: {
-    cuota: 129,
+    /** Precio por usuario (16/12/2026): 91 € más 19 € por usuario (con 2, los 129 € de antes; con 1, 110 €). */
+    cuota: 91,
     incluye: ['fiscal'] as const satisfies readonly ModuloId[],
-    usuariosIncluidos: 2,
+    usuariosIncluidos: 0,
   },
   /**
    * Paquete Obrador (gerencia, 14/11/2026; diseño §18): la Base con sus 5 usuarios y estos módulos. Con el control de
    * costes, `conCostes`. Usuarios y personas en plantilla, a la tarifa normal; MUV no va incluido.
    */
   paqueteObrador: {
-    cuota: 299,
-    conCostes: 329,
+    /** Precio por usuario (16/12/2026): 214 € (244 € con costes) más 19 € por usuario; con 5, +15 € sobre lo de antes. */
+    cuota: 214,
+    conCostes: 244,
     incluye: ['compras', 'productos', 'tpv', 'rrhh'] as const satisfies readonly ModuloId[],
-    usuariosIncluidos: 5,
+    usuariosIncluidos: 0,
   },
   /**
    * Despachos y gestorías (gerencia, 14/11/2026; diseño §18): solo para despachos que llevan empresas de sus clientes.
@@ -165,10 +179,11 @@ export const TARIFA = {
    * configurador; con más de `maxEmpresas`, bajo propuesta.
    */
   gestorias: {
-    cuota: 249,
+    /** Precio por usuario (16/12/2026): 169 € más 19 € por usuario del despacho (antes 249 € con 5 incluidos). */
+    cuota: 169,
     incluye: ['compras', 'ventas_crm', 'fiscal', 'rrhh'] as const satisfies readonly ModuloId[],
     empresasIncluidas: 10,
-    usuariosIncluidos: 5,
+    usuariosIncluidos: 0,
     empresaAdicional: 9,
     porNomina: 5,
     maxEmpresas: 25,

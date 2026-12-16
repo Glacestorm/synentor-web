@@ -18,13 +18,12 @@ const g = TARIFA.gestorias;
 const eur = (n: number) => euros(n, idioma);
 const valores = {
   empresas: g.empresasIncluidas,
-  usuarios: g.usuariosIncluidos,
   empresa: eur(g.empresaAdicional),
   max: g.maxEmpresas,
   nomina: eur(g.porNomina),
   usuario: eur(TARIFA.usuarioAdicional),
 };
-const ejemplo = cuotaGestoria(EJEMPLO_GESTORIA.empresas, EJEMPLO_GESTORIA.personas)!;
+const ejemplo = cuotaGestoria(EJEMPLO_GESTORIA.empresas, EJEMPLO_GESTORIA.personas, EJEMPLO_GESTORIA.usuarios)!;
 ---
 
 <article class="tarjeta tarjeta-gestorias" id="gestorias">
@@ -43,6 +42,7 @@ const ejemplo = cuotaGestoria(EJEMPLO_GESTORIA.empresas, EJEMPLO_GESTORIA.person
       rellena(tx.ejemplo, {
         empresasEj: EJEMPLO_GESTORIA.empresas,
         personasEj: EJEMPLO_GESTORIA.personas,
+        usuariosEj: EJEMPLO_GESTORIA.usuarios,
         totalEj: eur(ejemplo),
       })
     }

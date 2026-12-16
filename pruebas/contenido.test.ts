@@ -63,7 +63,7 @@ function importesPermitidos(): Set<string> {
     }).cuotaMensual,
   );
   // El ejemplo de la tarjeta de gestorías (diseño §18), calculado con el motor.
-  n.add(cuotaGestoria(EJEMPLO_GESTORIA.empresas, EJEMPLO_GESTORIA.personas)!);
+  n.add(cuotaGestoria(EJEMPLO_GESTORIA.empresas, EJEMPLO_GESTORIA.personas, EJEMPLO_GESTORIA.usuarios)!);
   // P8 (16/12/2026): cada importe de la tarifa también con el IGI de Andorra, como sale en la tabla de Precios.
   for (const x of [...n]) n.add(conIgiAndorra(x));
   return new Set([...n].map((x) => (Number.isInteger(x) ? String(x) : x.toFixed(2).replace('.', ''))));
@@ -110,7 +110,7 @@ describe('comprobación de contenido', () => {
     expect(revisa('<a href="mailto:persona@gmail.com">x</a>')).toEqual(['correo ajeno persona@gmail.com']);
     expect(revisa('<a href="tel:+34600000000">x</a>')).toEqual(['teléfono ajeno +34600000000']);
     expect(revisa('<p>Solo 37 € al mes</p>')).toEqual(['importe que no sale de la tarifa: 37 €']);
-    expect(revisa('<p>Des de 149&nbsp;€ · €1,200 · 6.500 € · 2\u202f900 € · 787,93 €</p>').filter((f) => !f.includes('787,93'))).toEqual([]);
+    expect(revisa('<p>Des de 69&nbsp;€ · €1,200 · 6.500 € · 2\u202f900 € · 787,93 €</p>').filter((f) => !f.includes('787,93'))).toEqual([]);
     expect(revisa(`<p>${EMPRESA.correo} <a href="tel:${EMPRESA.telefono.enlace}">x</a> entrada única</p>`)).toEqual([]);
   });
 
