@@ -655,8 +655,9 @@ export const de: Textos = {
         {
           t: 'Wozu diese Website dient',
           p: [
-            'Sie informiert über unsere Beratungsleistungen in künstlicher Intelligenz und Vertrieb sowie über unsere Programme. Der Zugang ist kostenlos und eine Registrierung ist nicht nötig.',
-            'Auf der Website wird nichts gekauft oder bezahlt. Die angezeigten Preise sind Richtwerte und verstehen sich ohne Steuern: Maßgeblich sind das Angebot und der Vertrag, die wir mit Ihnen schriftlich unterzeichnen.',
+            'Sie informiert über unsere Beratung zu künstlicher Intelligenz und Vertrieb sowie über unsere Software. Der Besuch ist kostenlos, eine Registrierung ist nicht nötig.',
+            'Die Angaben auf der Website, einschließlich der Preise und des Rechners, sind unverbindliche Informationen und kein bindendes Angebot. Die Preise verstehen sich ohne Steuern. Verbindlich ist nur das Angebot, das wir Ihnen senden, und der Vertrag, den wir schriftlich mit Ihnen schließen.',
+            'Das Absenden des Formulars oder einer Auswahl aus dem Rechner begründet keinen Vertrag. Wir können die Leistungen, die Preise und die Inhalte der Website jederzeit ändern.',
           ],
         },
         {
@@ -671,13 +672,15 @@ export const de: Textos = {
             'sie innerhalb einer anderen Website anzuzeigen oder automatisiert zu kopieren.',
           ],
           despues: [
-            'Wenn jemand diese Bedingungen nicht einhält, können wir ihm den Zugang sperren.',
+            'Wer diese Bedingungen nicht einhält, dem können wir den Zugang sperren und Ersatz für die verursachten Schäden verlangen.',
           ],
         },
         {
           t: 'Haftung',
           p: [
-            'Wir achten darauf, dass die Informationen richtig und aktuell sind, sie können aber Fehler oder veraltete Angaben enthalten: Wir korrigieren sie, sobald wir sie bemerken. Wir haften weder für Schäden, die durch die Nutzung der Informationen der Website entstehen können, noch für Unterbrechungen durch Wartung, Störungen oder Ursachen, die außerhalb unseres Einflusses liegen, auch wenn wir angemessene Maßnahmen treffen, um sie zu vermeiden.',
+            'Die Informationen auf der Website sind allgemeiner Art: Sie sind keine fachliche Beratung und ersetzen nicht die Prüfung Ihres Einzelfalls. Wir achten darauf, dass sie richtig sind, sie können aber Fehler oder veraltete Angaben enthalten, die wir berichtigen, sobald wir sie bemerken.',
+            'Wir garantieren nicht, dass die Website jederzeit verfügbar und frei von Fehlern, Viren oder anderen schädlichen Elementen ist, treffen aber angemessene Maßnahmen, um dies zu verhindern. Soweit gesetzlich zulässig, haften wir nicht für Schäden, die aus dem Zugriff auf die Website, ihrer Nutzung oder ihrer Nichtverfügbarkeit entstehen, noch für Entscheidungen, die auf Grundlage ihrer Inhalte getroffen werden.',
+            'Nichts in diesem Impressum beschränkt eine Haftung, die gesetzlich nicht ausgeschlossen werden kann. Gegenüber einem Kunden gilt die Haftung, die sein Vertrag vorsieht.',
           ],
         },
         {
@@ -690,6 +693,7 @@ export const de: Textos = {
           t: 'Geistiges und gewerbliches Eigentum',
           p: [
             'Die Marke und das Logo von Synentor sowie die Texte, das Design, die Bilder und der Code dieser Website gehören {razon} oder denjenigen, die uns ihre Nutzung erlaubt haben. Sie dürfen sie ansehen und eine Kopie für Ihren persönlichen Gebrauch speichern. Für jede andere Nutzung (sie zu kopieren, zu veröffentlichen, zu verändern oder zu kommerziellen Zwecken zu nutzen) benötigen Sie unsere schriftliche Erlaubnis.',
+            'Die Nutzung der Website gewährt Ihnen keine Lizenz an der Website, an unserer Marke oder an unserer Software.',
           ],
         },
         {
@@ -707,13 +711,20 @@ export const de: Textos = {
         {
           t: 'Anwendbares Recht und Gerichtsstand',
           p: [
-            'Diese Bedingungen unterliegen andorranischem Recht. Für alle Streitigkeiten sind die Gerichte des Fürstentums Andorra zuständig, es sei denn, das Gesetz räumt Ihnen das Recht ein, andere Gerichte anzurufen.',
+            'Dieses Impressum, die Nutzung der Website und alle Streitigkeiten, die sich daraus ergeben könnten, unterliegen den Gesetzen des Fürstentums Andorra und werden vor den Gerichten des Fürstentums Andorra entschieden, unter Verzicht auf jeden anderen Gerichtsstand.',
+            'Nutzen Sie die Website als Verbraucher und gibt Ihnen eine zwingende Vorschrift das Recht, die Gerichte an Ihrem Wohnsitz anzurufen, so bleibt dieses Recht unberührt.',
+          ],
+        },
+        {
+          t: 'Unwirksame Bestimmungen',
+          p: [
+            'Erklärt ein Gericht einen Teil dieses Impressums für nichtig oder nicht durchsetzbar, bleibt der Rest wirksam. Wenn wir ein Recht zu einem bestimmten Zeitpunkt nicht ausüben, bedeutet das keinen Verzicht darauf.',
           ],
         },
         {
           t: 'Änderungen',
           p: [
-            'Wir können diese rechtlichen Hinweise ändern, wenn es nötig ist. Das Datum oben zeigt, wann sie zuletzt geändert wurden.',
+            'Wir können dieses Impressum jederzeit ändern. Es gilt die Fassung, die bei Ihrer Nutzung der Website veröffentlicht ist; das Datum oben zeigt die letzte Änderung.',
           ],
         },
       ],
@@ -768,7 +779,7 @@ export const de: Textos = {
         {
           t: 'Sicherheit',
           p: [
-            'Wir schützen Ihre Daten mit technischen und organisatorischen Maßnahmen: verschlüsselte Verbindung, Zugriff nur für diejenigen, die ihn benötigen, und Dienstleister mit Sicherheitsgarantien.',
+            'Wir setzen dem Risiko angemessene technische und organisatorische Maßnahmen ein: verschlüsselte Verbindung, Zugriff nur für die Personen, die ihn brauchen, und Dienstleister mit Sicherheitsgarantien. Kein System ist unfehlbar: Sollte eine Verletzung Ihre Daten betreffen, handeln wir so, wie es das Gesetz verlangt.',
           ],
         },
         {
@@ -780,13 +791,14 @@ export const de: Textos = {
         {
           t: 'Gesetze, die wir anwenden',
           p: [
-            'Die Llei 29/2021, del 28 d’octubre, qualificada de protecció de dades personals (andorranisches qualifiziertes Gesetz 29/2021 vom 28. Oktober zum Schutz personenbezogener Daten, LQPD) und, für Personen in der Europäischen Union, die Datenschutz-Grundverordnung (DSGVO).',
+            'Die Llei 29/2021, del 28 d’octubre, qualificada de protecció de dades personals (andorranisches qualifiziertes Gesetz 29/2021 vom 28. Oktober zum Schutz personenbezogener Daten, LQPD) und ihre Durchführungsverordnung. Andorra gehört nicht zur Europäischen Union, aber die Europäische Kommission erkennt an, dass sein Datenschutz angemessen ist (Beschluss 2010/625/EU).',
+            'Wenn wir Daten von Personen in der Europäischen Union verarbeiten, weil wir ihnen unsere Leistungen anbieten, wenden wir auch die Datenschutz-Grundverordnung (DSGVO) an.',
           ],
         },
         {
           t: 'Änderungen',
           p: [
-            'Wenn wir diese Erklärung ändern, sagen wir es hier mit dem neuen Datum. Wenn die Änderung etwas betrifft, in das Sie eingewilligt haben, fragen wir Sie erneut.',
+            'Wir können diese Datenschutzerklärung ändern; es gilt die veröffentlichte Fassung mit ihrem Datum. Betrifft die Änderung etwas, in das Sie eingewilligt haben, fragen wir Sie erneut.',
           ],
         },
       ],
@@ -845,7 +857,7 @@ export const de: Textos = {
         {
           t: 'Überprüfung',
           p: [
-            'Wir überprüfen diese Richtlinie mindestens einmal im Jahr und immer dann, wenn wir die Tools der Website ändern.',
+            'Wir aktualisieren diese Richtlinie, wenn sich die Tools der Website ändern. Es gilt die veröffentlichte Fassung mit ihrem Datum.',
           ],
         },
       ],

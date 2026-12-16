@@ -658,7 +658,8 @@ export const ca = {
           t: 'Per a què serveix aquest web',
           p: [
             'Informa dels nostres serveis de consultoria d’intel·ligència artificial i de vendes i dels nostres programes. Entrar-hi és gratuït i no cal registrar-se.',
-            'Al web no es compra ni es paga res. Els preus que s’hi mostren són orientatius i sense impostos: el que val és la proposta i el contracte que signem amb tu per escrit.',
+            'El que diu el web, inclosos els preus i la calculadora, és informació orientativa i no una oferta vinculant. Els preus es mostren sense impostos. Només ens obliga el que digui la proposta que t’enviem i el contracte que signem amb tu per escrit.',
+            'Enviar el formulari o una selecció de la calculadora no crea cap contracte. Podem canviar els serveis, els preus i els continguts del web en qualsevol moment.',
           ],
         },
         {
@@ -673,13 +674,15 @@ export const ca = {
             'mostrar-lo dins d’un altre web o copiar-lo de manera automàtica.',
           ],
           despues: [
-            'Si algú no compleix aquestes condicions, li podem impedir l’accés.',
+            'Si algú no compleix aquestes condicions, li podem impedir l’accés i reclamar-li els danys que causi.',
           ],
         },
         {
           t: 'Responsabilitat',
           p: [
-            'Vetllem perquè la informació sigui correcta i estigui al dia, però pot contenir errors o dades desactualitzades: els corregim tan bon punt els veiem. No responem dels danys que pugui causar l’ús de la informació del web, ni de les interrupcions per manteniment, avaries o causes alienes a nosaltres, tot i que prenem les mesures raonables per evitar-les.',
+            'La informació del web és general: no és assessorament professional ni substitueix l’estudi del teu cas. Vetllem perquè sigui correcta, però pot contenir errors o dades desactualitzades, que corregim tan bon punt els veiem.',
+            'No garantim que el web estigui sempre disponible ni lliure d’errors, virus o altres elements nocius, tot i que prenem mesures raonables per evitar-ho. En la mesura que la llei ho permeti, no responem dels danys que es derivin de l’accés al web, del seu ús o de no poder-lo fer servir, ni de les decisions que es prenguin a partir del seu contingut.',
+            'Res d’aquest avís no limita la responsabilitat que la llei no permet excloure. Amb un client, la nostra responsabilitat és la que diu el seu contracte.',
           ],
         },
         {
@@ -692,6 +695,7 @@ export const ca = {
           t: 'Propietat intel·lectual i industrial',
           p: [
             'La marca i el logotip de Synentor, els textos, el disseny, les imatges i el codi d’aquest web són de {razon} o de qui ens ha donat permís per fer-los servir. Els pots veure i guardar-ne una còpia per al teu ús personal. Per a qualsevol altre ús (copiar-los, publicar-los, modificar-los o fer-los servir amb finalitats comercials) necessites el nostre permís per escrit.',
+            'Fer servir el web no et dona cap llicència sobre el web, sobre la nostra marca ni sobre els nostres programes.',
           ],
         },
         {
@@ -709,13 +713,20 @@ export const ca = {
         {
           t: 'Llei aplicable i tribunals',
           p: [
-            'Aquestes condicions es regeixen per la llei andorrana. Per a qualsevol conflicte són competents els tribunals del Principat d’Andorra, llevat que la llei et reconegui el dret d’anar a uns altres.',
+            'Aquest avís legal, l’ús del web i qualsevol discrepància que es pogués produir es regeixen per les lleis del Principat d’Andorra i es dirimiran davant dels tribunals del Principat d’Andorra, amb renúncia a qualsevol altre fur.',
+            'Si fas servir el web com a consumidor i una norma que no es pot excloure et reconeix el dret d’anar als tribunals del teu domicili, aquest dret es respecta.',
+          ],
+        },
+        {
+          t: 'Si una clàusula no és vàlida',
+          p: [
+            'Si un tribunal declara nul·la o inaplicable una part d’aquest avís legal, la resta continua vigent. Que no exercim un dret en un moment donat no vol dir que hi renunciem.',
           ],
         },
         {
           t: 'Canvis',
           p: [
-            'Podem canviar aquest avís legal quan calgui. La data de dalt diu quan es va canviar per última vegada.',
+            'Podem canviar aquest avís legal en qualsevol moment. Val el que està publicat quan fas servir el web; la data de dalt diu quan es va canviar per última vegada.',
           ],
         },
       ],
@@ -770,7 +781,7 @@ export const ca = {
         {
           t: 'Seguretat',
           p: [
-            'Protegim les teves dades amb mesures tècniques i organitzatives: connexió xifrada, accés només de qui ho necessita i proveïdors amb garanties de seguretat.',
+            'Apliquem mesures tècniques i organitzatives adequades al risc: connexió xifrada, accés només de qui ho necessita i proveïdors amb garanties de seguretat. Cap sistema no és infal·lible: si una bretxa afectés les teves dades, actuaríem com marca la llei.',
           ],
         },
         {
@@ -782,13 +793,14 @@ export const ca = {
         {
           t: 'Lleis que apliquem',
           p: [
-            'La Llei 29/2021, del 28 d’octubre, qualificada de protecció de dades personals (LQPD) i, per a les persones de la Unió Europea, el Reglament general de protecció de dades (RGPD).',
+            'La Llei 29/2021, del 28 d’octubre, qualificada de protecció de dades personals (LQPD), i el seu reglament d’aplicació. Andorra no forma part de la Unió Europea, però la Comissió Europea reconeix que la seva protecció de dades és adequada (Decisió 2010/625/UE).',
+            'Quan tractem dades de persones que són a la Unió Europea perquè els oferim els nostres serveis, també apliquem el Reglament general de protecció de dades (RGPD).',
           ],
         },
         {
           t: 'Canvis',
           p: [
-            'Si canviem aquesta política, ho direm aquí amb la data nova. Si el canvi afecta una cosa que vas consentir, t’ho tornarem a preguntar.',
+            'Podem canviar aquesta política; val la que està publicada, amb la seva data. Si el canvi afecta alguna cosa que vas consentir, t’ho tornarem a preguntar.',
           ],
         },
       ],
@@ -847,7 +859,7 @@ export const ca = {
         {
           t: 'Revisió',
           p: [
-            'Revisem aquesta política com a mínim un cop l’any i sempre que canviem les eines del web.',
+            'Actualitzem aquesta política quan canvien les eines del web. Val la que està publicada, amb la seva data.',
           ],
         },
       ],

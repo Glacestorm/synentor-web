@@ -19,6 +19,7 @@ function md(idioma: Idioma): string {
   const valores: Record<string, string> = {
     web: 'synentor.com',
     razon: EMPRESA.razonSocial,
+    nrt: EMPRESA.nrt,
     direccion: `${d.linea}, ${d.codigoPostal} ${d.localidad} (${d.pais})`,
     correo: EMPRESA.correo,
     telefono: EMPRESA.telefono.texto,
@@ -116,7 +117,7 @@ activar esa herramienta hasta comprobarlas.
 - En alemán, el aviso legal se titula *Impressum*.
 
 **Gerencia**
-8. Número de inscripción en el Registre de Societats: el aviso legal solo dice «NRT: en trámite».
+8. Número de inscripción en el Registre de Societats: el aviso legal da el NRT (L-722993-T, 16/12/2026) pero aún no el número de inscripción.
 
 **Confirmado (gerencia y comprobaciones, 14 y 15/11/2026)**
 - Plazo para los mensajes de quien no llega a ser cliente: **1 año** desde el último contacto.
