@@ -358,12 +358,12 @@ describe('qué incluye tu selección', () => {
     const fiscal = () => raiz.querySelector('details[data-incluye="fiscal"]')!.textContent!;
     expect(base()).toContain('Plan General de Contabilidad de pymes español');
     expect(fiscal()).toContain('303');
-    const pais = raiz.querySelector<HTMLSelectElement>('select[data-k="pais"]')!;
+    const pais = raiz.querySelector<HTMLInputElement>('select[data-k="pais"]')!;
     pais.value = 'AD';
     pais.dispatchEvent(new Event('change', { bubbles: true }));
     expect(base()).toContain('plan contable andorrano');
     expect(fiscal()).toContain('Model 900');
-    const pais2 = raiz.querySelector<HTMLSelectElement>('select[data-k="pais"]')!;
+    const pais2 = raiz.querySelector<HTMLInputElement>('select[data-k="pais"]')!;
     pais2.value = 'FR';
     pais2.dispatchEvent(new Event('change', { bubbles: true }));
     expect(base()).toContain('plan contable de tu país');
