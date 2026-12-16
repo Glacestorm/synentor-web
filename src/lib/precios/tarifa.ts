@@ -62,12 +62,18 @@ export const TARIFA = {
      * desde la 101.ª a 12 €. Hasta 25 personas no cambia nada.
      */
     rrhh: { cuota: 59, porPersona: [{ hasta: 25, precio: 18 }, { hasta: 100, precio: 15 }, { hasta: null, precio: 12 }] },
-    fiscal: { cuota: 39 },
+    /**
+     * Revisión por módulo (gerencia, 16/12/2026): de 39 a 49 €. Es lo único andorrano (900, IS, 805-B, CASS) que nadie más
+     * trae, y era el módulo más barato. Los paquetes que lo incluyen (Micro, Gestión, Completo, gestorías) no cambian.
+     */
+    fiscal: { cuota: 49 },
     /**
      * P1 (gerencia, 16/12/2026): Jurídico ya no exige Recursos humanos. En el ERP no depende de la nómina, y un sujeto
      * obligado sin plantilla pagaba RRHH solo para poder tener la Prevención del blanqueo.
+     * Revisión por módulo (gerencia, 16/12/2026): de 79 a 89 €; cubre todo lo que ofrecen los líderes y no tiene
+     * equivalente con precio público.
      */
-    juridico: { cuota: 79 },
+    juridico: { cuota: 89 },
     /**
      * AP10 (gerencia, 15/12/2026): pasa a 69 € cuando haya 3 clientes que la usen. Hasta entonces, 49 €; la web no
      * anuncia la subida. El día que firme el tercero, `cuota: 69` y fuera `subidaPrevista`.

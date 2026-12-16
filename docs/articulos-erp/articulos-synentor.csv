@@ -5,8 +5,8 @@ SYN-EMPRESA,Empresa adicional,"Más sus módulos, al 50 % de su cuota. Con más 
 SYN-MOD-COMPRAS,Módulo Compras inteligentes,"Al mes, con pago anual (con pago mensual, +20 %). Sin impuestos.",mes,69,,true,service,IGI_GEN,mensual
 SYN-MOD-VENTAS-CRM,Módulo Ventas y CRM,"Al mes, con pago anual (con pago mensual, +20 %). Sin impuestos.",mes,59,,true,service,IGI_GEN,mensual
 SYN-MOD-RRHH,Módulo Recursos humanos y nóminas,"Al mes, con pago anual (con pago mensual, +20 %). Sin impuestos.",mes,59,,true,service,IGI_GEN,mensual
-SYN-MOD-FISCAL,Módulo Fiscal,"Al mes, con pago anual (con pago mensual, +20 %). Sin impuestos.",mes,39,,true,service,IGI_GEN,mensual
-SYN-MOD-JURIDICO,Módulo Jurídico y trámites,"Al mes, con pago anual (con pago mensual, +20 %). Sin impuestos.",mes,79,,true,service,IGI_GEN,mensual
+SYN-MOD-FISCAL,Módulo Fiscal,"Al mes, con pago anual (con pago mensual, +20 %). Sin impuestos.",mes,49,,true,service,IGI_GEN,mensual
+SYN-MOD-JURIDICO,Módulo Jurídico y trámites,"Al mes, con pago anual (con pago mensual, +20 %). Sin impuestos.",mes,89,,true,service,IGI_GEN,mensual
 SYN-MOD-PBC,Módulo Prevención del blanqueo,"Requiere Jurídico y trámites. Al mes, con pago anual (con pago mensual, +20 %). Sin impuestos.",mes,49,,true,service,IGI_GEN,mensual
 SYN-MOD-PRODUCTOS,"Módulo Productos, escandallos y stock","Requiere Compras inteligentes. Al mes, con pago anual (con pago mensual, +20 %). Sin impuestos.",mes,39,,true,service,IGI_GEN,mensual
 SYN-MOD-COSTES,Módulo Control de costes de compra,"Requiere Compras inteligentes. Al mes, con pago anual (con pago mensual, +20 %). Sin impuestos.",mes,59,,true,service,IGI_GEN,mensual
