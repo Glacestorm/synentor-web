@@ -312,3 +312,35 @@ describe('configurador', () => {
     }
   });
 });
+
+describe('qué incluye tu selección', () => {
+  const claves = (raiz: HTMLElement) => [...raiz.querySelectorAll<HTMLElement>('.conf-incluye details')].map((d) => d.dataset.incluye);
+
+  it('con la Base sola enseña la Base; al marcar Compras añade Compras con sus puntos', () => {
+    const raiz = monta();
+    expect(claves(raiz)).toEqual(['base']);
+    marca(casilla(raiz, 0, 'compras'));
+    expect(claves(raiz)).toEqual(['base', 'compras']);
+    const det = raiz.querySelector<HTMLDetailsElement>('details[data-incluye="compras"]')!;
+    expect(det.querySelectorAll('li').length).toBeGreaterThanOrEqual(5);
+    expect(det.querySelector('summary')!.textContent).toBe(textosConfigurador('es').modulos.compras);
+  });
+
+  it('el paquete Completo enseña sus módulos y MUV', () => {
+    const raiz = monta();
+    elige(raiz, 'completo');
+    expect(claves(raiz)).toEqual(['base', 'compras', 'ventas_crm', 'fiscal', 'muv']);
+  });
+
+  it('no cierra lo que la persona tiene abierto si cambia algo que no son las opciones', () => {
+    const raiz = monta();
+    marca(casilla(raiz, 0, 'compras'));
+    raiz.querySelector<HTMLDetailsElement>('details[data-incluye="compras"]')!.open = true;
+    const pago = raiz.querySelector<HTMLInputElement>('input[name="conf-pago"][value="mensual"]')!;
+    pago.checked = true;
+    pago.dispatchEvent(new Event('change', { bubbles: true }));
+    expect(raiz.querySelector<HTMLDetailsElement>('details[data-incluye="compras"]')!.open).toBe(true);
+    marca(casilla(raiz, 0, 'ventas_crm'));
+    expect(raiz.querySelector<HTMLDetailsElement>('details[data-incluye="compras"]')!.open).toBe(true);
+  });
+});

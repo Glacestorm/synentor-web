@@ -262,6 +262,14 @@ th, td { text-align: left; padding: 14px; border-bottom: 1px solid var(--syn-cri
 .conf-resumen .boton { width: 100%; }
 .conf-resumen-cuerpo, .conf-pago, .pago-form { display: grid; gap: 14px; }
 .conf-pago:empty { display: none; }
+/* «Qué incluye tu selección» (16/12/2026): un desplegable por opción elegida. */
+.conf-incluye { display: grid; gap: 6px; padding: 22px 26px; border-radius: 22px; border: 1px solid var(--syn-cristal-borde); }
+.conf-incluye:empty { display: none; }
+.conf-incluye h3 { margin: 0 0 4px; font-size: 1.1rem; }
+.conf-incluye details { border-bottom: 1px dashed var(--syn-cristal-borde); padding: 6px 0; }
+.conf-incluye summary { cursor: pointer; font-weight: 700; font-size: 0.94rem; }
+.conf-incluye ul { margin: 8px 0 4px; padding-left: 20px; font-size: 0.88rem; color: var(--syn-gris); display: grid; gap: 4px; }
+.conf-incluye-nota { font-size: 0.82rem; color: var(--syn-tenue); margin: 4px 0 0; }
 
 /* Pago con tarjeta (src/scripts/pago.ts): solo aparece si el TPV virtual está encendido. Los campos son los del configurador. */
 .pago-nota { font-size: 0.86rem; color: var(--syn-tenue); margin: 0; }
