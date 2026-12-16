@@ -108,7 +108,11 @@ describe('datos estructurados', () => {
 describe('filas de la tabla de tarifas', () => {
   it('una fila por concepto, con el precio de la tarifa y en el idioma pedido', () => {
     const filas = filasTarifa('es');
-    expect(filas).toHaveLength(3 + Object.keys(TARIFA.modulos).length + 8);
+    expect(filas).toHaveLength(3 + Object.keys(TARIFA.modulos).length + 11);
+    // IA privada y vigilancia (16/12/2026): el equipo, «desde» y con IGI.
+    expect(filas.find((f) => f.concepto === 'Equipo de IA privada (pago único)')?.conIgi).toBe('Desde 7.210,50\u00a0€');
+    expect(filas.find((f) => f.concepto === 'IA privada: mantenimiento del equipo y de los modelos')?.conIgi).toBe('40,76\u00a0€ al mes');
+    expect(filas.find((f) => f.concepto.startsWith('Vigilancia permanente'))?.conIgi).toBe('51,21\u00a0€ al mes');
     expect(filas.find((f) => f.concepto === 'Paquete Micro')?.precio).toBe(
       'Base y Fiscal, para autónomos y microempresas, con 2 usuarios: 129\u00a0€ al mes.',
     );

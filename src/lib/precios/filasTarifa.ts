@@ -139,6 +139,26 @@ export function filasTarifa(idioma: Idioma): FilaTarifa[] {
       precio: rellena(tt.implantacion, { precio: eur(TARIFA.implantacion.jornada) }),
       conIgi: rellena(tt.implantacion, { precio: eur(conIgiAndorra(TARIFA.implantacion.jornada)) }),
     },
+    // IA privada y vigilancia (gerencia, 16/12/2026). El equipo es el «Completo» de MUV, con precio «desde».
+    {
+      concepto: tt.equipoIa,
+      precio: rellena(tt.equipoIaPrecio, { precio: eur(TARIFA.muv.equipos.completo) }),
+      conIgi: rellena(tt.desde, { precio: eur(conIgiAndorra(TARIFA.muv.equipos.completo)) }),
+    },
+    {
+      concepto: tt.iaPrivada,
+      precio: rellena(tt.iaPrivadaPrecio, { precio: eur(TARIFA.iaPrivada.cuota) }),
+      conIgi: igiAlMes(TARIFA.iaPrivada.cuota),
+    },
+    {
+      concepto: tt.vigilancia,
+      precio: rellena(tt.vigilanciaPrecio, {
+        precio: eur(TARIFA.vigilancia.cuota),
+        aviso: TARIFA.vigilancia.avisoHoras,
+        respuesta: TARIFA.vigilancia.respuestaHoras,
+      }),
+      conIgi: igiAlMes(TARIFA.vigilancia.cuota),
+    },
   ];
 }
 

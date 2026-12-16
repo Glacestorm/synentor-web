@@ -325,7 +325,7 @@ export const en: Textos = {
       familyOffices:
         'Also for family offices: each family’s map in one place, with its assets, its companies, its documents, its decisions and what falls due. It comes with five starter templates: asset map, family governance and succession, investment transaction, obligations and due dates, and onboarding a family. It does not value portfolios or connect to banks.',
       precio: 'Licence per user per month, paid annually, from the first user:users 1 to {hasta1}, {precio1}; users {desde2} to {hasta2}, {precio2}; users {desde3} to {hasta3}, {precio3}. With more than {max} users, bespoke.',
-      equipos: 'Recommended hardware (one-off payment): Basic, {basico}: does not run the AI that drafts text. Complete, {completo}: has a graphics card and runs all the AI.',
+      equipos: 'Recommended hardware (one-off payment, indicative price): Basic, from {basico}: does not run the AI that drafts text. Complete, from {completo}: has a graphics card and runs all the AI. The final price is in the quote, at the supplier’s price on the day: memory and graphics cards are going up.',
       enDesarrollo: 'It does not yet have a mobile app: in development.',
     },
     consultoria: {
@@ -580,6 +580,13 @@ export const en: Textos = {
       servicios: 'Energy, migrations, portal and websites',
       verServicios: 'Full details, in Services',
       implantacion: 'Implementation: {precio} per day',
+      equipoIa: 'Private AI hardware (one-off payment)',
+      equipoIaPrecio: 'From {precio}, indicative: the final price is in the quote, at the supplier’s price on the day',
+      desde: 'From {precio}',
+      iaPrivada: 'Private AI: upkeep of the hardware and the models',
+      iaPrivadaPrecio: '{precio} per month per installation, with an AI hardware unit',
+      vigilancia: 'Continuous monitoring of the installation (coming very soon)',
+      vigilanciaPrecio: '{precio} per month per installation: serious issues flagged within {aviso} business hour, response within {respuesta} business hours and a monthly report, with no business data',
     },
     condiciones: {
       titulo: 'Terms',

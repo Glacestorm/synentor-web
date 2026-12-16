@@ -185,8 +185,14 @@ describe('MUV, jornada de implantación y paquete Completo (gerencia, 22/11/2026
     for (const n of [1, 2, 3, 4, 5]) expect(muv(n)).toBe(n * 99);
   });
 
-  it('equipos de MUV: dos, de pago único: Básico 2.190 € y Completo 6.490 €', () => {
-    expect(TARIFA.muv.equipos).toEqual({ basico: 2190, completo: 6490 });
+  // Gerencia, 16/12/2026: «desde», no fijos (la memoria sube); antes, 2.190 y 6.490 €.
+  it('equipos de MUV: dos, de pago único, desde: Básico 2.390 € y Completo 6.900 €', () => {
+    expect(TARIFA.muv.equipos).toEqual({ basico: 2390, completo: 6900 });
+  });
+
+  it('IA privada 39 € y vigilancia permanente 49 € al mes por instalación (16/12/2026)', () => {
+    expect(TARIFA.iaPrivada).toEqual({ cuota: 39 });
+    expect(TARIFA.vigilancia).toEqual({ cuota: 49, avisoHoras: 1, respuestaHoras: 4, arregloIncluidoMin: 30 });
   });
 
   it('jornada de implantación: 790 €; la Suite, desde 2 jornadas; MUV, de 1 a 4', () => {

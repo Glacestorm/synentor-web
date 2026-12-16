@@ -319,7 +319,7 @@ describe('páginas construidas', () => {
       const muv = texto(servicios.match(/<section[^>]*id="muv"[\s\S]*?<\/section>/)![0]);
       expect(muv, idioma).toContain(llano(licenciaMuv(idioma)));
       expect(muv, idioma).toContain(llano(equiposMuv(idioma)));
-      for (const n of [99, 89, 79, 2190, 6490]) expect(muv, `${idioma} ${n}`).toContain(importe(n, idioma));
+      for (const n of [99, 89, 79, 2390, 6900]) expect(muv, `${idioma} ${n}`).toContain(importe(n, idioma));
       // Ni la tarifa anterior (39 y 32 € por usuario; equipos de 890, 3.200 y 5.900 €) ni nada gratis.
       for (const n of [39, 32, 890, 3200, 5900]) expect(muv, `${idioma} ${n}`).not.toContain(importe(n, idioma));
       expect(muv, idioma).not.toMatch(gratis);

@@ -325,7 +325,7 @@ export const de: Textos = {
       familyOffices:
         'Auch für Family Offices: die Karte jeder Familie an einem Ort, mit ihrem Vermögen, ihren Gesellschaften, ihren Dokumenten, ihren Entscheidungen und allem, was fällig wird. Mit fünf Vorlagen für den Einstieg: Vermögenskarte, Familien-Governance und Nachfolge, Investitionsvorhaben, Pflichten und Fristen sowie Aufnahme einer neuen Familie. MUV bewertet keine Portfolios und verbindet sich nicht mit Banken.',
       precio: 'Lizenz pro Nutzer und Monat bei jährlicher Zahlung, ab dem ersten Nutzer: 1. bis {hasta1}. Nutzer je {precio1}; {desde2}. bis {hasta2}. Nutzer je {precio2}; {desde3}. bis {hasta3}. Nutzer je {precio3}. Bei mehr als {max} Nutzern: individuell.',
-      equipos: 'Empfohlene Rechner (Einmalzahlung): Basis, {basico}: Die KI, die Texte verfasst, läuft darauf nicht. Komplett, {completo}: mit Grafikkarte, darauf läuft die gesamte KI.',
+      equipos: 'Empfohlene Rechner (Einmalzahlung, Richtpreis): Basis, ab {basico}: Die KI, die Texte verfasst, läuft darauf nicht. Komplett, ab {completo}: mit Grafikkarte, darauf läuft die gesamte KI. Der Endpreis steht im Angebot, zum Tagespreis des Lieferanten: Arbeitsspeicher und Grafikkarten werden teurer.',
       enDesarrollo: 'Noch ohne mobile App: in Entwicklung.',
     },
     consultoria: {
@@ -580,6 +580,13 @@ export const de: Textos = {
       servicios: 'Energie, Migrationen, Portal und Webseiten',
       verServicios: 'Alle Details unter Leistungen',
       implantacion: 'Einführung: {precio} pro Tag',
+      equipoIa: 'Rechner für die private KI (Einmalzahlung)',
+      equipoIaPrecio: 'Ab {precio}, Richtpreis: Der Endpreis steht im Angebot, zum Tagespreis des Lieferanten',
+      desde: 'Ab {precio}',
+      iaPrivada: 'Private KI: Wartung des Rechners und der Modelle',
+      iaPrivadaPrecio: '{precio} pro Monat und Installation, mit einem KI-Rechner',
+      vigilancia: 'Dauerhafte Überwachung der Installation (Entwicklung steht unmittelbar bevor)',
+      vigilanciaPrecio: '{precio} pro Monat und Installation: schwere Störungen gemeldet innerhalb von {aviso} Arbeitsstunde, Antwort innerhalb von {respuesta} Arbeitsstunden und Monatsbericht, ohne Geschäftsdaten',
     },
     condiciones: {
       titulo: 'Bedingungen',

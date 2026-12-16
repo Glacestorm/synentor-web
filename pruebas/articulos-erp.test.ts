@@ -153,9 +153,10 @@ describe('artículos de la tarifa para el ERP', () => {
       expect(porCodigo.get('SYN-MUV-TRAMO-3')?.description).toContain('Con más de 100 usuarios, a medida');
     });
 
-    it('los dos equipos: Básico 2.190 € y Completo 6.490 €, de pago único', () => {
-      expect(precio('SYN-MUV-EQUIPO-BASICO')).toBe(2190);
-      expect(precio('SYN-MUV-EQUIPO-COMPLETO')).toBe(6490);
+    it('los dos equipos, «desde» (16/12/2026): Básico 2.390 € y Completo 6.900 €, de pago único', () => {
+      expect(precio('SYN-MUV-EQUIPO-BASICO')).toBe(2390);
+      expect(precio('SYN-MUV-EQUIPO-COMPLETO')).toBe(6900);
+      expect(porCodigo.get('SYN-MUV-EQUIPO-COMPLETO')?.description).toContain('proveedor del día');
       expect(precio('SYN-MUV-EQUIPO-BASICO')).toBe(TARIFA.muv.equipos.basico);
       expect(precio('SYN-MUV-EQUIPO-COMPLETO')).toBe(TARIFA.muv.equipos.completo);
       for (const code of ['SYN-MUV-EQUIPO-BASICO', 'SYN-MUV-EQUIPO-COMPLETO']) {
@@ -171,7 +172,7 @@ describe('artículos de la tarifa para el ERP', () => {
     it('en el CSV salen con su precio, su unidad y su periodicidad', () => {
       const lineas = csvArticulos().split('\n');
       expect(lineas.find((l) => l.startsWith('SYN-MUV-TRAMO-1,'))!.endsWith(',usuario/mes,99,,true,service,IGI_GEN,mensual')).toBe(true);
-      expect(lineas.find((l) => l.startsWith('SYN-MUV-EQUIPO-COMPLETO,'))!.endsWith(',ud,6490,,true,service,IGI_GEN,unica')).toBe(true);
+      expect(lineas.find((l) => l.startsWith('SYN-MUV-EQUIPO-COMPLETO,'))!.endsWith(',ud,6900,,true,service,IGI_GEN,unica')).toBe(true);
     });
 
     it('el paquete Completo dice que lleva MUV y cuesta lo que dice la tarifa: 1.069 € y 85 € el usuario adicional', () => {
@@ -192,10 +193,13 @@ describe('artículos de la tarifa para el ERP', () => {
     expect(guia).not.toMatch(/No lleva MUV/i);
   });
 
-  it('la modalidad alojada va desactivada (en desarrollo inminente) y lo demás, activo', () => {
+  it('la modalidad alojada y la vigilancia van desactivadas (en desarrollo inminente) y lo demás, activo', () => {
     expect(porCodigo.get('SYN-MODALIDAD-B')?.is_active).toBe(false);
     expect(porCodigo.get('SYN-MODALIDAD-B')?.sale_price).toBe(TARIFA.modalidadB);
-    const otros = articulosErp().filter((a) => a.code !== 'SYN-MODALIDAD-B');
+    expect(porCodigo.get('SYN-VIGILANCIA')?.is_active).toBe(false);
+    expect(porCodigo.get('SYN-VIGILANCIA')?.sale_price).toBe(TARIFA.vigilancia.cuota);
+    expect(porCodigo.get('SYN-IA-PRIVADA')).toMatchObject({ sale_price: TARIFA.iaPrivada.cuota, is_active: true, periodicidad: 'mensual' });
+    const otros = articulosErp().filter((a) => a.code !== 'SYN-MODALIDAD-B' && a.code !== 'SYN-VIGILANCIA');
     expect(otros.every((a) => a.is_active)).toBe(true);
   });
 
