@@ -34,11 +34,13 @@ describe('datos estructurados', () => {
     expect(e.sameAs).toEqual([EMPRESA.redes.linkedin]);
   });
 
-  it('nada inventado: sin NRT mientras no lo haya, sin valoraciones, reseñas ni horario de apertura', () => {
+  it('nada inventado: el NRT de la empresa (taxID), sin número de IVA, valoraciones, reseñas ni horario de apertura', () => {
     for (const idioma of idiomas)
       for (const pagina of PAGINAS) {
-        const json = JSON.stringify(grafo(idioma, pagina));
-        expect(json, `${idioma} ${pagina}`).not.toMatch(/taxID|vatID|Rating|"reviews?"|"openingHours"/i);
+        const g = grafo(idioma, pagina);
+        expect(nodos(g).find((n) => tipo(n, 'Organization'))!.taxID, `${idioma} ${pagina}`).toBe(EMPRESA.nrt);
+        const json = JSON.stringify(g);
+        expect(json, `${idioma} ${pagina}`).not.toMatch(/vatID|Rating|"reviews?"|"openingHours"/i);
       }
   });
 

@@ -1,13 +1,12 @@
 // Datos de la empresa que se publican en la web. Diseño §9: SOLO datos de la empresa, ningún nombre de persona.
-// Dirección y teléfono confirmados por gerencia el 14/11/2026 para su publicación.
+// Teléfono confirmado por gerencia el 14/11/2026; dirección nueva dada por gerencia el 16/12/2026.
 export const EMPRESA = {
   marca: 'Synentor',
   razonSocial: 'SYNENTOR, S.L.U.',
-  // Constituida (gerencia, 14/11/2026). El NRT se publica cuando gerencia lo dé; hasta entonces, «en trámite» (nunca uno de
-  // relleno).
-  nrt: null as string | null,
+  // Constituida (gerencia, 14/11/2026). NRT dado por gerencia el 16/12/2026 para su publicación.
+  nrt: 'L-722993-T',
   direccion: {
-    linea: 'Avgda. Carlemany, 117, 3-1',
+    linea: 'C/ Prat del Rogetó, 3',
     codigoPostal: 'AD700',
     localidad: 'Les Escaldes-Engordany',
     pais: 'Andorra',

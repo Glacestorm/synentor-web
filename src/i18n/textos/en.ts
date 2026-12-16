@@ -30,7 +30,6 @@ export const en: Textos = {
     avisoLegal: 'Legal notice',
     privacidad: 'Privacy',
     cookies: 'Cookies',
-    nrt: 'NRT pending',
     estadisticas: 'Cookie-free visit statistics (Cloudflare Web Analytics).',
     linkedin: 'Synentor on LinkedIn (opens in a new tab)',
   },
@@ -649,7 +648,7 @@ export const en: Textos = {
         {
           t: 'Who owns this website',
           p: [
-            'This website, {web}, belongs to {razon}, an Andorran company with its registered office at {direccion}. NRT (Andorran tax number): pending.',
+            'This website, {web}, belongs to {razon}, an Andorran company with its registered office at {direccion}. NRT (Andorran tax number): {nrt}.',
             'For any question, write to us at {correo} or call us on {telefono}.',
           ],
         },
@@ -726,7 +725,7 @@ export const en: Textos = {
         {
           t: 'Who processes your data',
           p: [
-            'The controller is {razon}, an Andorran company with its registered office at {direccion}. NRT (Andorran tax number): pending. Email: {correo}. Telephone: {telefono}.',
+            'The controller is {razon}, an Andorran company with its registered office at {direccion}. NRT (Andorran tax number): {nrt}. Email: {correo}. Telephone: {telefono}.',
             'We have not appointed a data protection officer: for any question about your data, write to us at {correo}.',
           ],
         },

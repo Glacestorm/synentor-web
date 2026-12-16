@@ -38,7 +38,7 @@ activar esa herramienta hasta comprobarlas.
 - En alemán, el aviso legal se titula *Impressum*.
 
 **Gerencia**
-8. Número de inscripción en el Registre de Societats: el aviso legal solo dice «NRT: en trámite».
+8. Número de inscripción en el Registre de Societats: el aviso legal da el NRT (L-722993-T, 16/12/2026) pero aún no el número de inscripción.
 
 **Confirmado (gerencia y comprobaciones, 14 y 15/11/2026)**
 - Plazo para los mensajes de quien no llega a ser cliente: **1 año** desde el último contacto.
@@ -83,7 +83,7 @@ activar esa herramienta hasta comprobarlas.
 
 #### Qui n’és el titular
 
-Aquest web, synentor.com, és de SYNENTOR, S.L.U., societat andorrana amb domicili a Avgda. Carlemany, 117, 3-1, AD700 Les Escaldes-Engordany (Andorra). NRT: en tràmit.
+Aquest web, synentor.com, és de SYNENTOR, S.L.U., societat andorrana amb domicili a C/ Prat del Rogetó, 3, AD700 Les Escaldes-Engordany (Andorra). NRT: L-722993-T.
 
 Per a qualsevol qüestió, escriu-nos a admin@synentor.com o truca’ns al +376 692 069.
 
@@ -136,7 +136,7 @@ Podem canviar aquest avís legal quan calgui. La data de dalt diu quan es va can
 
 #### Qui tracta les teves dades
 
-El responsable és SYNENTOR, S.L.U., societat andorrana amb domicili a Avgda. Carlemany, 117, 3-1, AD700 Les Escaldes-Engordany (Andorra). NRT: en tràmit. Correu: admin@synentor.com. Telèfon: +376 692 069.
+El responsable és SYNENTOR, S.L.U., societat andorrana amb domicili a C/ Prat del Rogetó, 3, AD700 Les Escaldes-Engordany (Andorra). NRT: L-722993-T. Correu: admin@synentor.com. Telèfon: +376 692 069.
 
 No hem designat delegat de protecció de dades: per a qualsevol qüestió sobre les teves dades, escriu-nos a admin@synentor.com.
 
@@ -270,7 +270,7 @@ Revisem aquesta política com a mínim un cop l’any i sempre que canviem les e
 
 #### Quién es el titular
 
-Esta web, synentor.com, es de SYNENTOR, S.L.U., sociedad andorrana con domicilio en Avgda. Carlemany, 117, 3-1, AD700 Les Escaldes-Engordany (Andorra). NRT: en trámite.
+Esta web, synentor.com, es de SYNENTOR, S.L.U., sociedad andorrana con domicilio en C/ Prat del Rogetó, 3, AD700 Les Escaldes-Engordany (Andorra). NRT: L-722993-T.
 
 Para cualquier cuestión, escríbenos a admin@synentor.com o llámanos al +376 692 069.
 
@@ -323,7 +323,7 @@ Podemos cambiar este aviso legal cuando haga falta. La fecha de arriba dice cuá
 
 #### Quién trata tus datos
 
-El responsable es SYNENTOR, S.L.U., sociedad andorrana con domicilio en Avgda. Carlemany, 117, 3-1, AD700 Les Escaldes-Engordany (Andorra). NRT: en trámite. Correo: admin@synentor.com. Teléfono: +376 692 069.
+El responsable es SYNENTOR, S.L.U., sociedad andorrana con domicilio en C/ Prat del Rogetó, 3, AD700 Les Escaldes-Engordany (Andorra). NRT: L-722993-T. Correo: admin@synentor.com. Teléfono: +376 692 069.
 
 No hemos designado delegado de protección de datos: para cualquier cuestión sobre tus datos, escríbenos a admin@synentor.com.
 

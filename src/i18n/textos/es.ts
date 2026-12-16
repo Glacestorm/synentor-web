@@ -30,7 +30,6 @@ export const es: Textos = {
     avisoLegal: 'Aviso legal',
     privacidad: 'Privacidad',
     cookies: 'Cookies',
-    nrt: 'NRT en trámite',
     estadisticas: 'Estadísticas de visitas sin cookies (Cloudflare Web Analytics).',
     linkedin: 'Synentor en LinkedIn (se abre en una pestaña nueva)',
   },
@@ -649,7 +648,7 @@ export const es: Textos = {
         {
           t: 'Quién es el titular',
           p: [
-            'Esta web, {web}, es de {razon}, sociedad andorrana con domicilio en {direccion}. NRT: en trámite.',
+            'Esta web, {web}, es de {razon}, sociedad andorrana con domicilio en {direccion}. NRT: {nrt}.',
             'Para cualquier cuestión, escríbenos a {correo} o llámanos al {telefono}.',
           ],
         },
@@ -726,7 +725,7 @@ export const es: Textos = {
         {
           t: 'Quién trata tus datos',
           p: [
-            'El responsable es {razon}, sociedad andorrana con domicilio en {direccion}. NRT: en trámite. Correo: {correo}. Teléfono: {telefono}.',
+            'El responsable es {razon}, sociedad andorrana con domicilio en {direccion}. NRT: {nrt}. Correo: {correo}. Teléfono: {telefono}.',
             'No hemos designado delegado de protección de datos: para cualquier cuestión sobre tus datos, escríbenos a {correo}.',
           ],
         },

@@ -10,7 +10,7 @@ que sí se puede hacer es no tener nada roto y escribir lo que la gente busca me
 |---|---|---|
 | Título y descripción de cada página, en 7 idiomas | `src/i18n/textos/*.ts` (`titulo`, `descripcion`) | Título ≤ 60 caracteres, descripción ≤ 160. La portada, Servicios y Precios dicen qué hacemos y dónde: Andorra, España y Europa (gerencia, 15/11/2026). Como lo disponible cambia de un país a otro, las descripciones remiten a la web para verlo. Lo vigila `pruebas/paginas.test.ts`. |
 | El H1 de la portada | `src/components/inicio/Inicio.astro` | Lleva dentro el antetítulo («Consultoría de IA y ventas · Software propio hecho en Andorra»), con el mismo aspecto. Un solo H1 por página. |
-| Datos estructurados (schema.org) | `src/lib/datosEstructurados.ts` | Empresa, web y página en todas; los tres servicios en Servicios; precios y preguntas frecuentes en Precios; horario de respuesta solo en Contacto. **Solo lo que la página enseña y es verdad**: sin NRT mientras no lo haya, sin valoraciones ni reseñas, sin horario de oficina. |
+| Datos estructurados (schema.org) | `src/lib/datosEstructurados.ts` | Empresa, web y página en todas; los tres servicios en Servicios; precios y preguntas frecuentes en Precios; horario de respuesta solo en Contacto. **Solo lo que la página enseña y es verdad**: el NRT como `taxID` (gerencia, 16/12/2026), sin valoraciones ni reseñas, sin horario de oficina. |
 | `llms.txt` (resumen para las IA) | `src/pages/llms.txt.ts` | Se genera de los textos en castellano, de la tabla de tarifas (`src/lib/precios/filasTarifa.ts`, la misma que la página de Precios) y de `src/datos/empresa.ts`. Ningún importe escrito a mano: la prueba exige que cada importe esté en Precios o en Servicios. |
 | `robots.txt` y mapa del sitio | `public/robots.txt`, `src/pages/sitemap.xml.ts` | Todo se puede leer salvo `/api/`. El mapa lleva las 7 páginas en los 7 idiomas con sus `hreflang`. |
 | Idioma y país para las redes (`og:locale`) | `src/layouts/Base.astro` | `ca_AD`, `es_ES`, `en_GB`, `fr_FR`, `pt_PT`, `it_IT`, `de_DE`. |
@@ -23,7 +23,7 @@ salir en los datos estructurados, en `src/lib/datosEstructurados.ts` con su prue
 Todo es **gratis**. Los datos de la empresa se escriben **exactamente igual** en todas partes, letra por letra:
 
 - **Synentor** (marca) · **SYNENTOR, S.L.U.** (razón social)
-- **Avgda. Carlemany, 117, 3-1 · AD700 Les Escaldes-Engordany (Andorra)**
+- **C/ Prat del Rogetó, 3 · AD700 Les Escaldes-Engordany (Andorra)**
 - **+376 692 069** · **admin@synentor.com** · **https://synentor.com/**
 
 ### 2.1 Google Search Console (20 minutos) — lo primero
