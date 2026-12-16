@@ -46,14 +46,31 @@ export function montaCabecera(doc: Document, win: Window, nav: Pick<Navigator, '
     if (e.key !== 'Escape') return;
     doc.querySelectorAll('details.menu-movil[open], details.idiomas[open]').forEach((d) => d.removeAttribute('open'));
   });
-  // Guarda la elección de idioma (cookie técnica «lang», un año) al usar el selector.
+  // Guarda la elección de idioma (cookie técnica «lang», un año) al usar el selector. Quien elige un idioma ya ha
+  // decidido: la franja no vuelve a proponerle el del navegador (antes, quien elegía Deutsch con un navegador en
+  // castellano veía en cada página «¿Quieres ver esta página en español?» y, si pulsaba «Sí», volvía al castellano).
   doc.querySelectorAll('[data-idioma]').forEach((a) => {
     a.addEventListener('click', () => {
       doc.cookie = cookieIdioma(a.getAttribute('data-idioma') ?? '');
+      recuerdaFranja(win);
     });
   });
   const datos = leeDatos(doc);
   if (datos) franja(doc, win, nav, datos);
+}
+
+function recuerdaFranja(win: Window): void {
+  try {
+    win.localStorage.setItem(CLAVE_FRANJA, '1');
+  } catch {
+    /* sin almacenamiento: la cookie «lang» basta para no volver a sacarla */
+  }
+}
+
+/** El idioma que la persona eligió antes (cookie «lang»), si es uno de los que tiene la web. */
+function idiomaElegido(doc: Document, disponibles: string[]): string | null {
+  const m = /(?:^|;\s*)lang=([a-z]{2})(?:;|$)/.exec(doc.cookie);
+  return m && disponibles.includes(m[1]!) ? m[1]! : null;
 }
 
 /** La franja sugiere UNA vez el idioma del navegador si es otro y la web lo tiene, toda en el idioma que propone. */
@@ -64,7 +81,7 @@ function franja(doc: Document, win: Window, nav: Pick<Navigator, 'language' | 'l
   } catch {
     /* sin almacenamiento: se trata como no vista */
   }
-  if (vista) return;
+  if (vista || idiomaElegido(doc, d.disponibles)) return;
   const pedido = ((nav.languages && nav.languages[0]) || nav.language || '').toLowerCase().split('-')[0] ?? '';
   if (!pedido || pedido === d.idiomaPagina || !d.disponibles.includes(pedido)) return;
   const f = d.franjas[pedido];
@@ -79,13 +96,7 @@ function franja(doc: Document, win: Window, nav: Pick<Navigator, 'language' | 'l
   caja.setAttribute('lang', pedido);
   aceptar.setAttribute('href', d.enlaces[pedido] ?? '#');
   aceptar.setAttribute('lang', pedido);
-  const recuerda = () => {
-    try {
-      win.localStorage.setItem(CLAVE_FRANJA, '1');
-    } catch {
-      /* sin almacenamiento: volverá a salir */
-    }
-  };
+  const recuerda = () => recuerdaFranja(win);
   aceptar.addEventListener('click', () => {
     recuerda();
     doc.cookie = cookieIdioma(pedido);

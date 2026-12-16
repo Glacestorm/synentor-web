@@ -56,7 +56,7 @@ export const de: Textos = {
   },
   estados: {
     disponible: 'Verfügbar',
-    inminente: 'Kurz vor der Entwicklung',
+    inminente: 'Demnächst verfügbar',
     a_medida: 'Individuell',
     inminenteLargo: 'Entwicklung steht unmittelbar bevor, mit individueller Anpassung an den Kunden',
   },
@@ -480,7 +480,7 @@ export const de: Textos = {
       muvUsuarios: 'MUV-Nutzer',
       anadidoPor: 'Ergänzt: wird von einem anderen Modul vorausgesetzt',
       incluidoPaquete: 'Im Paket enthalten',
-      estados: { disponible: 'Verfügbar', inminente: 'Kurz vor der Entwicklung', a_medida: 'Individuell' },
+      estados: { disponible: 'Verfügbar', inminente: 'Demnächst verfügbar', a_medida: 'Individuell' },
       lineas: {
         base: 'Synentor Base',
         paquete: 'Paket Synentor Komplett',
@@ -508,7 +508,7 @@ export const de: Textos = {
         'impuestos-no-incluidos': 'Steuern nicht enthalten (IVA, TVA oder MwSt., je nach Land).',
         'cashdro-una-empresa': 'CashDro funktioniert nur in einem Unternehmen pro Installation.',
         'volumen-empresas': 'Bei mehr als {max} Unternehmen gilt ein Mengentarif: Wir erstellen Ihnen ein Angebot.',
-        'modalidad-b-inminente': 'Das Hosting durch Synentor steht kurz vor der Entwicklung.',
+        'modalidad-b-inminente': 'Das Hosting durch Synentor ist demnächst verfügbar.',
         'muv-a-medida': 'Bei mehr als {max} MUV-Nutzern: individuell.',
         'requiere-adaptacion': 'Ein Modul ist heute in Ihrem Land nicht verfügbar: Entwicklung steht unmittelbar bevor oder individuell.',
         'pais-propuesta': 'Außerhalb der EU und der Schweiz erstellen wir Ihnen ein Angebot mit dem Vertrag und der Steuer Ihres Landes.',

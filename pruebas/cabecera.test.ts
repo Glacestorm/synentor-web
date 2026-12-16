@@ -105,6 +105,31 @@ describe('la franja de idioma', () => {
     expect(document.getElementById('franja-idioma')!.hidden).toBe(true);
   });
 
+  it('tras elegir idioma en el selector no sale: quien eligió alemán no recibe la franja en castellano', () => {
+    pagina();
+    montaCabecera(document, window, nav('ca'));
+    expect(document.getElementById('franja-idioma')!.hidden).toBe(false);
+    document.querySelector<HTMLAnchorElement>('[data-idioma]')!.dispatchEvent(new MouseEvent('click'));
+    expect(almacen.get('synentor-franja-idioma')).toBe('1');
+    pagina();
+    montaCabecera(document, window, nav('ca'));
+    expect(document.getElementById('franja-idioma')!.hidden).toBe(true);
+  });
+
+  it('con la cookie «lang» de una elección anterior no sale, aunque no haya marca guardada', () => {
+    document.cookie = 'lang=fr; Path=/';
+    pagina();
+    montaCabecera(document, window, nav('ca'));
+    expect(document.getElementById('franja-idioma')!.hidden).toBe(true);
+  });
+
+  it('una cookie «lang» con un idioma que la web no tiene no cuenta como elección', () => {
+    document.cookie = 'lang=xx; Path=/';
+    pagina();
+    montaCabecera(document, window, nav('ca'));
+    expect(document.getElementById('franja-idioma')!.hidden).toBe(false);
+  });
+
   it('sin almacenamiento (bloqueado), sale igual y no falla al recordar', () => {
     vi.stubGlobal('localStorage', {
       getItem: () => {
