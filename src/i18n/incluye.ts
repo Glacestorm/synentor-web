@@ -5,12 +5,13 @@ import type { Idioma } from './idiomas';
 import type { ModuloId } from '../lib/precios/tarifa';
 
 export type ClaveIncluye = 'base' | ModuloId | 'muv';
-export interface TextosIncluye { titulo: string; nota: string; puntos: Record<ClaveIncluye, readonly string[]> }
+export interface TextosIncluye { titulo: string; nota: string; otros: string; puntos: Record<ClaveIncluye, readonly string[]> }
 
 export const INCLUYE: Record<Idioma, TextosIncluye> = {
   es: {
     titulo: "Qué incluye tu selección",
     nota: "Lo que hace hoy. Lo que esté en desarrollo va en la propuesta, dicho como tal.",
+    otros: "Qué hace cada uno de los demás módulos",
     puntos: {
       base: [
         "Varias empresas en una sola instalación, cada una aislada, con usuarios y permisos por papel.",
@@ -105,6 +106,7 @@ export const INCLUYE: Record<Idioma, TextosIncluye> = {
   ca: {
     titulo: "Què inclou la teva selecció",
     nota: "El que fa avui. El que estigui en desenvolupament va a la proposta, dit com a tal.",
+    otros: "Què fa cadascun dels altres mòduls",
     puntos: {
       base: [
         "Diverses empreses en una sola instal·lació, cadascuna aïllada, amb usuaris i permisos per paper.",
@@ -199,6 +201,7 @@ export const INCLUYE: Record<Idioma, TextosIncluye> = {
   en: {
     titulo: "What your selection includes",
     nota: "What it does today. Anything still in development goes in the proposal, stated as such.",
+    otros: "What each of the other modules does",
     puntos: {
       base: [
         "Several companies in one installation, each kept separate, with users and permissions by role.",
@@ -293,6 +296,7 @@ export const INCLUYE: Record<Idioma, TextosIncluye> = {
   fr: {
     titulo: "Ce que comprend votre sélection",
     nota: "Ce qu’il fait aujourd’hui. Ce qui est en développement figure dans la proposition, présenté comme tel.",
+    otros: "Ce que fait chacun des autres modules",
     puntos: {
       base: [
         "Plusieurs entreprises dans une seule installation, chacune isolée, avec utilisateurs et droits par rôle.",
@@ -387,6 +391,7 @@ export const INCLUYE: Record<Idioma, TextosIncluye> = {
   pt: {
     titulo: "O que inclui a sua seleção",
     nota: "O que faz hoje. O que estiver em desenvolvimento vai na proposta, dito como tal.",
+    otros: "O que faz cada um dos outros módulos",
     puntos: {
       base: [
         "Várias empresas numa só instalação, cada uma isolada, com utilizadores e permissões por papel.",
@@ -481,6 +486,7 @@ export const INCLUYE: Record<Idioma, TextosIncluye> = {
   it: {
     titulo: "Che cosa include la Sua selezione",
     nota: "Ciò che fa oggi. Ciò che è in sviluppo va nella proposta, indicato come tale.",
+    otros: "Che cosa fa ciascuno degli altri moduli",
     puntos: {
       base: [
         "Più aziende in un’unica installazione, ognuna isolata, con utenti e permessi per ruolo.",
@@ -575,6 +581,7 @@ export const INCLUYE: Record<Idioma, TextosIncluye> = {
   de: {
     titulo: "Was Ihre Auswahl umfasst",
     nota: "Was es heute kann. Was noch in Entwicklung ist, steht als solches im Angebot.",
+    otros: "Was jedes der anderen Module kann",
     puntos: {
       base: [
         "Mehrere Unternehmen in einer Installation, jedes getrennt, mit Benutzern und Rechten nach Rolle.",

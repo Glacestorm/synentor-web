@@ -297,18 +297,19 @@ export function montaConfigurador(
 
   const nombreIncluye = (k: ClaveIncluye) => (k === 'base' ? tx.base : k === 'muv' ? tx.muv : tx.modulos[k]);
 
+  /** Todo lo que se puede elegir en la calculadora, en el mismo orden (Carlos, 16/12/2026: el detalle de todos). */
+  const TODAS_INCLUYE: ClaveIncluye[] = ['base', ...MODULOS, 'muv'];
+
   function incluye(claves: ClaveIncluye[]): string {
-    if (claves.length === 0) return '';
     const inc = tx.incluye;
-    const bloques = claves
-      .map(
-        (k) =>
-          `<details data-incluye="${k}"><summary>${esc(nombreIncluye(k))}</summary><ul>${inc.puntos[k]
-            .map((p) => `<li>${esc(p)}</li>`)
-            .join('')}</ul></details>`,
-      )
-      .join('');
-    return `<h3>${esc(inc.titulo)}</h3>${bloques}<p class="conf-incluye-nota">${esc(inc.nota)}</p>`;
+    const bloque = (k: ClaveIncluye, grupo: 'sel' | 'otros') =>
+      `<details data-incluye="${k}" data-grupo="${grupo}"><summary>${esc(nombreIncluye(k))}</summary><ul>${inc.puntos[k]
+        .map((p) => `<li>${esc(p)}</li>`)
+        .join('')}</ul></details>`;
+    const resto = TODAS_INCLUYE.filter((k) => !claves.includes(k));
+    const sel = claves.length > 0 ? `<h3>${esc(inc.titulo)}</h3>${claves.map((k) => bloque(k, 'sel')).join('')}` : '';
+    const otros = resto.length > 0 ? `<h4>${esc(inc.otros)}</h4>${resto.map((k) => bloque(k, 'otros')).join('')}` : '';
+    return `${sel}${otros}<p class="conf-incluye-nota">${esc(inc.nota)}</p>`;
   }
 
   raiz.innerHTML =
@@ -336,11 +337,14 @@ export function montaConfigurador(
     // cada módulo tiene que verse sin buscarlo); lo que la persona haya cerrado sigue cerrado.
     const claves = clavesIncluye();
     if (claves.join() !== incluyeAnterior) {
-      const cerrados = new Set(
-        [...zonaIncluye.querySelectorAll<HTMLDetailsElement>('details:not([open])')].map((d) => d.dataset.incluye),
+      // Lo elegido sale abierto y lo demás cerrado; si un bloque sigue en el mismo grupo, se queda como la persona lo dejó.
+      const antes = new Map(
+        [...zonaIncluye.querySelectorAll<HTMLDetailsElement>('details')].map((d) => [`${d.dataset.grupo}:${d.dataset.incluye}`, d.open]),
       );
       zonaIncluye.innerHTML = incluye(claves);
-      zonaIncluye.querySelectorAll<HTMLDetailsElement>('details').forEach((d) => (d.open = !cerrados.has(d.dataset.incluye)));
+      zonaIncluye
+        .querySelectorAll<HTMLDetailsElement>('details')
+        .forEach((d) => (d.open = antes.get(`${d.dataset.grupo}:${d.dataset.incluye}`) ?? d.dataset.grupo === 'sel'));
       incluyeAnterior = claves.join();
     }
     const total = calcula(seleccion()).totalMensual;

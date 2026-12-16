@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { montaConfigurador } from '../src/scripts/configurador';
 import { textosConfigurador } from '../src/lib/textosConfigurador';
 import { calcula } from '../src/lib/precios/calcula';
+import { MODULOS } from '../src/lib/precios/tarifa';
 import { euros } from '../src/lib/formato';
 import { enviaEvento } from '../src/scripts/eventos';
 
@@ -319,7 +320,25 @@ describe('configurador', () => {
 });
 
 describe('qué incluye tu selección', () => {
-  const claves = (raiz: HTMLElement) => [...raiz.querySelectorAll<HTMLElement>('.conf-incluye details')].map((d) => d.dataset.incluye);
+  const claves = (raiz: HTMLElement) =>
+    [...raiz.querySelectorAll<HTMLElement>('.conf-incluye details[data-grupo="sel"]')].map((d) => d.dataset.incluye);
+  const otros = (raiz: HTMLElement) =>
+    [...raiz.querySelectorAll<HTMLElement>('.conf-incluye details[data-grupo="otros"]')].map((d) => d.dataset.incluye);
+
+  // Carlos (16/12/2026, 02:32): el detalle de TODOS los módulos de la calculadora, no solo de los elegidos.
+  it('enseña el detalle de todo lo que se puede elegir: lo elegido abierto y los demás módulos cerrados debajo', () => {
+    const raiz = monta();
+    expect(claves(raiz)).toEqual(['base']);
+    expect(otros(raiz)).toEqual([...MODULOS, 'muv']);
+    expect(raiz.querySelector('.conf-incluye h4')!.textContent).toBe('Qué hace cada uno de los demás módulos');
+    expect(raiz.querySelector<HTMLDetailsElement>('details[data-incluye="base"]')!.open).toBe(true);
+    expect([...raiz.querySelectorAll<HTMLDetailsElement>('details[data-grupo="otros"]')].every((d) => !d.open)).toBe(true);
+    for (const d of raiz.querySelectorAll('.conf-incluye details')) expect(d.querySelectorAll('li').length).toBeGreaterThan(0);
+    marca(casilla(raiz, 0, 'compras'));
+    expect(otros(raiz)).not.toContain('compras');
+    expect(raiz.querySelector<HTMLDetailsElement>('details[data-incluye="compras"]')!.open).toBe(true);
+  });
+
 
   it('con la Base sola enseña la Base; al marcar Compras añade Compras con sus puntos', () => {
     const raiz = monta();
@@ -341,7 +360,7 @@ describe('qué incluye tu selección', () => {
   it('cada bloque sale abierto, el resumen enlaza con la sección y lo que la persona cierra sigue cerrado', () => {
     const raiz = monta();
     elige(raiz, 'completo');
-    const det = [...raiz.querySelectorAll<HTMLDetailsElement>('.conf-incluye details')];
+    const det = [...raiz.querySelectorAll<HTMLDetailsElement>('.conf-incluye details[data-grupo="sel"]')];
     expect(det.length).toBe(5);
     expect(det.every((d) => d.open)).toBe(true);
     const enlace = raiz.querySelector<HTMLAnchorElement>('[data-k="ver-incluye"]')!;
