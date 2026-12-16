@@ -21,11 +21,11 @@ const ejemplo71: Seleccion = {
 };
 
 describe('motor de precios', () => {
-  it('el ejemplo del §7.1: 754 € al mes, 33,93 € de IGI', () => {
+  it('el ejemplo del §7.1: 764 € al mes, 34,38 € de IGI (Fiscal a 49 € desde el 16/12/2026)', () => {
     const p = calcula(ejemplo71);
-    expect(p.cuotaMensual).toBe(754);
-    expect(p.igi).toBe(33.93);
-    expect(p.totalMensual).toBe(787.93);
+    expect(p.cuotaMensual).toBe(764);
+    expect(p.igi).toBe(34.38);
+    expect(p.totalMensual).toBe(798.38);
     expect(p.requierePropuesta).toBe(false);
   });
 
@@ -82,8 +82,9 @@ describe('motor de precios', () => {
   });
 
   // Gerencia, 22/11/2026: 391 € del ERP-CRM + 940 € de MUV (antes, 391 + 195 = 586 €). AP8 (15/12/2026): con el
-  // usuario a 19 €, 411 € + 940 €.
-  it('lo mismo que el paquete, por separado: 1.351 €; el paquete vale alrededor de un 20 % menos', () => {
+  // usuario a 19 €, 411 € + 940 €. Revisión por módulo (16/12/2026): Fiscal a 49 €, 421 € + 940 €; el paquete no cambia
+  // y el descuento pasa a algo más del 21 %.
+  it('lo mismo que el paquete, por separado: 1.361 €; el paquete vale alrededor de un 21 % menos', () => {
     const separado: Seleccion = {
       ...base,
       empresas: [{ modulos: ['compras', 'ventas_crm', 'fiscal'], personas: 0 }],
@@ -91,15 +92,15 @@ describe('motor de precios', () => {
       muvUsuarios: 10,
     };
     const p = calcula(separado);
-    expect(calcula({ ...separado, muvUsuarios: 0 }).cuotaMensual).toBe(411);
+    expect(calcula({ ...separado, muvUsuarios: 0 }).cuotaMensual).toBe(421);
     expect(p.lineas.find((l) => l.clave === 'muv-usuarios')?.importe).toBe(940);
-    expect(p.cuotaMensual).toBe(1351);
+    expect(p.cuotaMensual).toBe(1361);
     const paquete = calcula({ ...base, paquete: 'completo', usuarios: 10 }).cuotaMensual;
     const descuento = 1 - paquete / p.cuotaMensual;
-    expect(descuento).toBeGreaterThan(0.19);
-    expect(descuento).toBeLessThan(0.21);
+    expect(descuento).toBeGreaterThan(0.21);
+    expect(descuento).toBeLessThan(0.22);
     // El usuario 11.º: 85 € en el paquete; suelto, 19 € del ERP-CRM y 89 € de MUV.
-    expect(calcula({ ...separado, usuarios: 11, muvUsuarios: 11 }).cuotaMensual).toBe(1351 + 19 + 89);
+    expect(calcula({ ...separado, usuarios: 11, muvUsuarios: 11 }).cuotaMensual).toBe(1361 + 19 + 89);
     expect(calcula({ ...base, paquete: 'completo', usuarios: 11 }).cuotaMensual).toBe(1069 + 85);
   });
 
@@ -127,7 +128,7 @@ describe('motor de precios', () => {
   });
 
   it('pago mensual: +20 % en todas las cuotas', () => {
-    expect(calcula({ ...ejemplo71, pago: 'mensual' }).cuotaMensual).toBe(904.8);
+    expect(calcula({ ...ejemplo71, pago: 'mensual' }).cuotaMensual).toBe(916.8);
   });
 
   // Gerencia, 22/11/2026: la licencia de MUV se paga desde el primer usuario (antes: gratis hasta 5, 39 € del 6.º al
@@ -192,9 +193,9 @@ describe('motor de precios', () => {
 
   it('España: sin IGI, con el aviso de impuestos y pidiendo propuesta', () => {
     const p = calcula({ ...ejemplo71, pais: 'ES' });
-    expect(p.cuotaMensual).toBe(754);
+    expect(p.cuotaMensual).toBe(764);
     expect(p.igi).toBeNull();
-    expect(p.totalMensual).toBe(754);
+    expect(p.totalMensual).toBe(764);
     expect(p.avisos).toContain('impuestos-no-incluidos');
     expect(p.requierePropuesta).toBe(true);
   });
@@ -245,7 +246,7 @@ describe('dependencias entre módulos', () => {
 
   it('el motor cobra los módulos añadidos por dependencia', () => {
     const p = calcula({ ...base, empresas: [{ modulos: ['pbc'], personas: 0 }] });
-    expect(p.cuotaMensual).toBe(149 + 49 + 79);
+    expect(p.cuotaMensual).toBe(149 + 49 + 89);
     expect([...p.anadidos]).toEqual(['juridico']);
   });
 });
@@ -327,12 +328,13 @@ describe('control de costes, paquete Obrador y gestorías (diseño §18)', () =>
     expect(p.lineas.find((l) => l.clave === 'muv-usuarios')?.importe).toBe(584);
   });
 
-  // AP7 (14/12/2026): Gestión = Base + Compras + Ventas y CRM + Fiscal, sin MUV: 259 € frente a 316 € por separado.
-  it('Gestión: 259 € con sus tres módulos incluidos, frente a 316 € por separado', () => {
+  // AP7 (14/12/2026): Gestión = Base + Compras + Ventas y CRM + Fiscal, sin MUV: 259 € frente a 316 € por separado
+  // (326 € con Fiscal a 49 €, 16/12/2026; el paquete no cambia).
+  it('Gestión: 259 € con sus tres módulos incluidos, frente a 326 € por separado', () => {
     const p = calcula({ ...ad, paquete: 'gestion' });
     expect(p.lineas.map((l) => [l.clave, l.importe])).toEqual([['paquete-gestion', 259]]);
     const suelto = calcula({ ...ad, empresas: [{ modulos: ['compras', 'ventas_crm', 'fiscal'], personas: 0 }] });
-    expect(suelto.cuotaMensual).toBe(316);
+    expect(suelto.cuotaMensual).toBe(326);
   });
 
   it('Gestión: 5 usuarios incluidos, el 6.º a 19 €; MUV y otros módulos, aparte', () => {
@@ -342,12 +344,13 @@ describe('control de costes, paquete Obrador y gestorías (diseño §18)', () =>
     ]);
   });
 
-  // P2 (16/12/2026): Micro = Base + Fiscal con 2 usuarios: 129 € frente a 188 € por separado.
-  it('Micro: 129 € con Fiscal incluido, frente a 188 € por separado', () => {
+  // P2 (16/12/2026): Micro = Base + Fiscal con 2 usuarios: 129 € frente a 188 € por separado
+  // (198 € con Fiscal a 49 €, 16/12/2026; el paquete no cambia).
+  it('Micro: 129 € con Fiscal incluido, frente a 198 € por separado', () => {
     const p = calcula({ ...ad, paquete: 'micro', usuarios: 2 });
     expect(p.lineas.map((l) => [l.clave, l.importe])).toEqual([['paquete-micro', 129]]);
     const suelto = calcula({ ...ad, usuarios: 2, empresas: [{ modulos: ['fiscal'], personas: 0 }] });
-    expect(suelto.cuotaMensual).toBe(188);
+    expect(suelto.cuotaMensual).toBe(198);
   });
 
   it('Micro: 2 usuarios incluidos, el 3.º a la tarifa normal; otros módulos y MUV, aparte', () => {

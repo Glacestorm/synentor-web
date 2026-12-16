@@ -86,7 +86,7 @@ describe('configurador', () => {
       usuarios: 5,
       muvUsuarios: 0,
     });
-    expect(esperado.totalMensual).toBe(787.93);
+    expect(esperado.totalMensual).toBe(798.38);
     expect(raiz.querySelector('[data-k="total"]')!.textContent).toBe(euros(esperado.totalMensual, 'es'));
   });
 

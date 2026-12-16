@@ -122,22 +122,22 @@ describe('Control de costes de compra', () => {
 });
 
 describe('Paquete Gestión (AP7, 14/12/2026)', () => {
-  it('259 €: la Base, Compras, Ventas y CRM y Fiscal con 5 usuarios, sin MUV; por separado serían 316 €', () => {
+  it('259 €: la Base, Compras, Ventas y CRM y Fiscal con 5 usuarios, sin MUV; por separado serían 326 € (Fiscal a 49 €, 16/12/2026)', () => {
     expect(TARIFA.paqueteGestion).toEqual({ cuota: 259, incluye: ['compras', 'ventas_crm', 'fiscal'], usuariosIncluidos: 5 });
     const suelto = TARIFA.base.cuota + TARIFA.paqueteGestion.incluye.reduce((s, m) => s + TARIFA.modulos[m].cuota, 0);
-    expect(suelto).toBe(316);
+    expect(suelto).toBe(326);
   });
 });
 
 // P1 y P2 (gerencia, 16/12/2026). Escritos a mano a propósito.
 describe('Jurídico sin RRHH y paquete Micro (P1 y P2, 16/12/2026)', () => {
-  it('Jurídico, 79 €, ya no exige Recursos humanos', () => {
-    expect(TARIFA.modulos.juridico).toEqual({ cuota: 79 });
+  it('Jurídico, 89 € (revisión por módulo, 16/12/2026), ya no exige Recursos humanos', () => {
+    expect(TARIFA.modulos.juridico).toEqual({ cuota: 89 });
   });
 
-  it('Micro: 129 € con la Base y Fiscal y 2 usuarios; por separado serían 188 €', () => {
+  it('Micro: 129 € con la Base y Fiscal y 2 usuarios; por separado serían 198 € (Fiscal a 49 €, 16/12/2026)', () => {
     expect(TARIFA.paqueteMicro).toEqual({ cuota: 129, incluye: ['fiscal'], usuariosIncluidos: 2 });
-    expect(TARIFA.base.cuota + TARIFA.modulos.fiscal.cuota).toBe(188);
+    expect(TARIFA.base.cuota + TARIFA.modulos.fiscal.cuota).toBe(198);
   });
 });
 
