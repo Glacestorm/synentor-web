@@ -13,6 +13,7 @@ import type { ClaveIncluye } from '../i18n/incluye';
 import { svgIcono, type NombreIcono } from '../lib/iconos';
 import { enviaEvento } from './eventos';
 import { lineasCondiciones } from '../lib/precios/textoCondiciones';
+import { condicionesDe } from '../lib/precios/condicionesPais';
 
 const MAX_EMPRESAS = 20;
 
@@ -131,7 +132,7 @@ export function montaConfigurador(
           ${opcion('obrador', c.paqueteObrador, rellena(c.paqueteObradorTexto, { usuario: eur(TARIFA.usuarioAdicional),  precio: eur(o.cuota), conCostes: eur(o.conCostes) }))}
         </fieldset>` +
       numeroConPasos('usuarios', c.usuarios, estado.usuarios, minimoUsuarios()) +
-      (conCompleto() && TARIFA.paquete.usuariosMinimos > TARIFA.usuariosMinimos ? `<p class="conf-nota-usuarios" data-k="minimo-usuarios">${esc(rellena(c.usuariosMinimo, { n: TARIFA.paquete.usuariosMinimos }))}</p>` : '');
+      (conCompleto() && TARIFA.paquete.usuariosMinimos > TARIFA.usuariosMinimos ? `<p class="conf-nota-usuarios" data-k="minimo-usuarios">${esc(notaMinimo())}</p>` : '');
     }
     html += '</div>';
 
@@ -241,6 +242,7 @@ export function montaConfigurador(
     const pedido = `${contacto}?asunto=pedido&seleccion=${encodeURIComponent(textoPedido())}`;
     return `<h2>${esc(c.resumen)}</h2>
       <ul class="conf-lineas">${lineas}</ul>
+      ${clavesIncluye().length > 0 ? `<a class="conf-ver-incluye" data-k="ver-incluye" href="#incluye-configurador">${esc(tx.incluye.titulo)} ↓</a>` : ''}
       <dl class="conf-totales">
         <div><dt>${esc(c.cuota)} <small>(${esc(c.sinImpuestos)})</small></dt><dd>${esc(eur(p.cuotaMensual))}</dd></div>
         ${p.igi !== null ? `<div><dt>${esc(rellena(c.igi, { porcentaje: porcentaje(TARIFA.igiAndorra, idioma) }))}</dt><dd>${esc(eur(p.igi))}</dd></div>` : ''}
@@ -253,6 +255,21 @@ export function montaConfigurador(
       <a class="boton boton-contorno" data-k="pedido" data-evento="pedido-calculadora" href="${esc(pedido)}">${esc(c.botonPedido)}</a>
       <p class="conf-nota-pedido">${esc(c.pedidoNota)}</p>
       <button type="button" class="conf-reiniciar" data-k="reiniciar">${esc(c.reiniciar)}</button>`;
+  }
+
+  /**
+   * Gerencia (16/12/2026, 02:30): junto al mínimo del Completo se ve la permanencia del país y el pago elegidos (la
+   * primera línea de las condiciones), para que el precio de salida no se lea sin el compromiso.
+   */
+  function notaMinimo(): string {
+    const minimo = rellena(c.usuariosMinimo, { n: TARIFA.paquete.usuariosMinimos });
+    if (!condicionesDe(estado.pais).ventaWeb) return minimo;
+    const k = lineasCondiciones(
+      { pais: estado.pais, pago: estado.pago, modalidad: estado.modalidad, nombrePais: c.paises[estado.pais] },
+      tx.condiciones,
+      idioma,
+    );
+    return `${minimo} ${k.lineas[0]}`;
   }
 
   /** Las condiciones del país elegido (estudio de jurisdicciones, 16/12/2026): permanencia, revisión, impuesto. */
@@ -297,7 +314,7 @@ export function montaConfigurador(
   raiz.innerHTML =
     '<div class="conf-controles"></div><aside class="conf-resumen" id="resumen-configurador">' +
     '<div class="conf-resumen-cuerpo" aria-live="polite"></div><div class="conf-pago"></div></aside>' +
-    '<section class="conf-incluye"></section>' +
+    '<section class="conf-incluye" id="incluye-configurador"></section>' +
     '<div class="conf-barra" aria-hidden="true"></div>';
   const zonaControles = raiz.querySelector<HTMLElement>('.conf-controles')!;
   const zonaResumen = raiz.querySelector<HTMLElement>('.conf-resumen-cuerpo')!;
@@ -315,12 +332,15 @@ export function montaConfigurador(
     }
     zonaResumen.innerHTML = resumen();
     alPintar?.(seleccion(), zonaPago);
-    // Solo se vuelve a pintar si cambian las opciones: así no se cierra lo que la persona tenga abierto.
+    // Solo se vuelve a pintar si cambian las opciones. Cada bloque sale abierto (gerencia, 16/12/2026: el detalle de
+    // cada módulo tiene que verse sin buscarlo); lo que la persona haya cerrado sigue cerrado.
     const claves = clavesIncluye();
     if (claves.join() !== incluyeAnterior) {
-      const abiertos = new Set([...zonaIncluye.querySelectorAll<HTMLDetailsElement>('details[open]')].map((d) => d.dataset.incluye));
+      const cerrados = new Set(
+        [...zonaIncluye.querySelectorAll<HTMLDetailsElement>('details:not([open])')].map((d) => d.dataset.incluye),
+      );
       zonaIncluye.innerHTML = incluye(claves);
-      zonaIncluye.querySelectorAll<HTMLDetailsElement>('details').forEach((d) => (d.open = abiertos.has(d.dataset.incluye)));
+      zonaIncluye.querySelectorAll<HTMLDetailsElement>('details').forEach((d) => (d.open = !cerrados.has(d.dataset.incluye)));
       incluyeAnterior = claves.join();
     }
     const total = calcula(seleccion()).totalMensual;

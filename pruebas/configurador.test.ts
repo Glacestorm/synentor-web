@@ -337,6 +337,22 @@ describe('qué incluye tu selección', () => {
     expect(claves(raiz)).toEqual(['base', 'compras', 'ventas_crm', 'fiscal', 'muv']);
   });
 
+  // Gerencia (16/12/2026, 02:31): el detalle de cada módulo se ve sin buscarlo.
+  it('cada bloque sale abierto, el resumen enlaza con la sección y lo que la persona cierra sigue cerrado', () => {
+    const raiz = monta();
+    elige(raiz, 'completo');
+    const det = [...raiz.querySelectorAll<HTMLDetailsElement>('.conf-incluye details')];
+    expect(det.length).toBe(5);
+    expect(det.every((d) => d.open)).toBe(true);
+    const enlace = raiz.querySelector<HTMLAnchorElement>('[data-k="ver-incluye"]')!;
+    expect(enlace.getAttribute('href')).toBe('#incluye-configurador');
+    expect(raiz.querySelector('#incluye-configurador')).not.toBeNull();
+    raiz.querySelector<HTMLDetailsElement>('details[data-incluye="fiscal"]')!.open = false;
+    marca(casilla(raiz, 0, 'rrhh'));
+    expect(raiz.querySelector<HTMLDetailsElement>('details[data-incluye="fiscal"]')!.open).toBe(false);
+    expect(raiz.querySelector<HTMLDetailsElement>('details[data-incluye="rrhh"]')!.open).toBe(true);
+  });
+
   it('no cierra lo que la persona tiene abierto si cambia algo que no son las opciones', () => {
     const raiz = monta();
     marca(casilla(raiz, 0, 'compras'));
@@ -366,7 +382,7 @@ describe('usuarios del programa (Carlos, 16/12/2026)', () => {
     elige(raiz, 'completo');
     expect(usuarios(raiz).value).toBe('5');
     expect(usuarios(raiz).min).toBe('5');
-    expect(raiz.querySelector('[data-k="minimo-usuarios"]')!.textContent).toBe('Mínimo 5 en el paquete Completo.');
+    expect(raiz.querySelector('[data-k="minimo-usuarios"]')!.textContent).toMatch(/^Mínimo 5 en el paquete Completo\. /);
     expect(raiz.querySelector('[data-k="total"]')!.textContent).toBe(euros(729 * 1.045, 'es'));
     raiz.querySelector<HTMLButtonElement>('[data-k="menos-usuarios"]')!.click();
     expect(usuarios(raiz).value).toBe('5');
@@ -378,6 +394,20 @@ describe('usuarios del programa (Carlos, 16/12/2026)', () => {
     expect(usuarios(raiz).value).toBe('1');
     expect(usuarios(raiz).min).toBe('1');
     expect(raiz.querySelector('[data-k="minimo-usuarios"]')).toBeNull();
+  });
+
+  // Gerencia (16/12/2026, 02:30): junto al mínimo, la permanencia del pago elegido.
+  it('la nota del mínimo del Completo dice la permanencia: 12 meses con pago anual, sin permanencia con mensual', () => {
+    const raiz = monta();
+    elige(raiz, 'completo');
+    const nota = () => raiz.querySelector('[data-k="minimo-usuarios"]')!.textContent!;
+    expect(nota()).toContain('Mínimo 5 en el paquete Completo.');
+    expect(nota()).toContain('compromiso de 12 meses');
+    const mensual = raiz.querySelector<HTMLInputElement>('input[name="conf-pago"][value="mensual"]')!;
+    mensual.checked = true;
+    mensual.dispatchEvent(new Event('change', { bubbles: true }));
+    expect(nota()).toContain('sin permanencia');
+    expect(nota()).not.toContain('12 meses');
   });
 
   it('si la persona cambió los usuarios en el Completo, al salir se quedan los suyos', () => {
