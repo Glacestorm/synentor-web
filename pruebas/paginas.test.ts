@@ -253,6 +253,9 @@ describe('páginas construidas', () => {
       const t = TEXTOS[idioma]!;
       expect(html, idioma).toContain(t.precios.tablas.paqueteObrador);
       expect(html, idioma).toContain(t.precios.tablas.paqueteGestion);
+      expect(html, idioma).toContain(t.precios.tablas.paqueteMicro);
+      expect(html, idioma).toContain(t.precios.tablas.sinIgi);
+      expect(html, idioma).toContain('class="con-igi"');
       expect(html, idioma).toContain(t.precios.tablas.gestorias);
       expect(html, idioma).toContain('id="gestorias"');
       expect(html, idioma).toContain(`${ruta('contacto', idioma)}?asunto=gestorias`);

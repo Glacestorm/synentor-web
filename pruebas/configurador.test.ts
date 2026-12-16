@@ -27,7 +27,7 @@ function marca(el: HTMLInputElement) {
 }
 
 /** Elige un paquete en el grupo de opciones. */
-function elige(raiz: HTMLElement, valor: 'ninguno' | 'gestion' | 'completo' | 'obrador') {
+function elige(raiz: HTMLElement, valor: 'ninguno' | 'micro' | 'gestion' | 'completo' | 'obrador') {
   const op = raiz.querySelector<HTMLInputElement>(`input[name="conf-paquete"][value="${valor}"]`)!;
   op.checked = true;
   op.dispatchEvent(new Event('change', { bubbles: true }));
@@ -38,10 +38,11 @@ describe('configurador', () => {
     document.body.innerHTML = '';
   });
 
-  it('marcar Prevención del blanqueo marca y bloquea Jurídico y RRHH, y dice por qué', () => {
+  it('marcar Prevención del blanqueo marca y bloquea Jurídico, y dice por qué', () => {
     const raiz = monta();
     marca(casilla(raiz, 0, 'pbc'));
-    for (const m of ['juridico', 'rrhh']) {
+    expect(casilla(raiz, 0, 'rrhh').checked).toBe(false);
+    for (const m of ['juridico']) {
       const c = casilla(raiz, 0, m);
       expect(c.checked).toBe(true);
       expect(c.disabled).toBe(true);
@@ -136,10 +137,10 @@ describe('configurador', () => {
     expect(c.closest('label')!.textContent).toContain('Incluido en el paquete');
   });
 
-  it('el paquete es una elección: sin paquete (al principio), Gestión, Completo u Obrador', () => {
+  it('el paquete es una elección: sin paquete (al principio), Micro, Gestión, Completo u Obrador', () => {
     const raiz = monta();
     const opciones = [...raiz.querySelectorAll<HTMLInputElement>('input[name="conf-paquete"]')];
-    expect(opciones.map((o) => o.value)).toEqual(['ninguno', 'gestion', 'completo', 'obrador']);
+    expect(opciones.map((o) => o.value)).toEqual(['ninguno', 'micro', 'gestion', 'completo', 'obrador']);
     expect(opciones.find((o) => o.checked)!.value).toBe('ninguno');
   });
 
@@ -192,6 +193,30 @@ describe('configurador', () => {
     }).totalMensual, 'es'));
     const enlace = raiz.querySelector<HTMLAnchorElement>('[data-k="pedido"]')!;
     expect(decodeURIComponent(enlace.getAttribute('href')!.split('seleccion=')[1])).toContain('Paquete: Paquete Gestión');
+  });
+
+  // P2 (16/12/2026): el paquete Micro.
+  it('Micro: incluye Fiscal, Compras sigue libre y el total es 129 € con 2 usuarios', () => {
+    const raiz = monta();
+    elige(raiz, 'micro');
+    expect(casilla(raiz, 0, 'fiscal').checked).toBe(true);
+    expect(casilla(raiz, 0, 'fiscal').disabled).toBe(true);
+    expect(casilla(raiz, 0, 'compras').checked).toBe(false);
+    expect(raiz.querySelector('.conf-lineas')!.textContent).toContain('Paquete Micro');
+    expect(raiz.querySelector<HTMLInputElement>('input[data-k="usuarios"]')!.value).toBe('2');
+    expect(raiz.querySelector('.conf-lineas')!.textContent).not.toContain('Usuarios adicionales');
+    const enlace = raiz.querySelector<HTMLAnchorElement>('[data-k="pedido"]')!;
+    expect(decodeURIComponent(enlace.getAttribute('href')!.split('seleccion=')[1])).toContain('Paquete: Paquete Micro');
+    elige(raiz, 'gestion');
+    expect(raiz.querySelector<HTMLInputElement>('input[data-k="usuarios"]')!.value).toBe('5');
+  });
+
+  // P1 (16/12/2026): Jurídico ya no arrastra RRHH.
+  it('marcar Jurídico no marca RRHH', () => {
+    const raiz = monta();
+    marca(casilla(raiz, 0, 'juridico'));
+    expect(casilla(raiz, 0, 'rrhh').checked).toBe(false);
+    expect(casilla(raiz, 0, 'rrhh').disabled).toBe(false);
   });
 
   it('el resumen que va al formulario dice el paquete elegido', () => {

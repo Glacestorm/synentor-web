@@ -12,6 +12,17 @@ export interface FilaTarifa {
   precio: string;
   /** La sección de la misma página que explica la fila (la tabla enlaza el concepto a ella). */
   ancla?: string;
+  /**
+   * P8 (gerencia, 16/12/2026): el importe principal de la fila con el IGI de Andorra, en el mismo formato que `precio`
+   * («155,71 € al mes»; «desde …» si la fila es un «desde»). Sin él, la fila no tiene un importe único.
+   */
+  conIgi?: string;
+}
+
+/** Un importe en euros con el IGI de Andorra, redondeado al céntimo como en el configurador (calcula). */
+export function conIgiAndorra(importe: number): number {
+  const centimos = Math.round(importe * 100);
+  return (centimos + Math.round(centimos * TARIFA.igiAndorra)) / 100;
 }
 
 /**
@@ -49,13 +60,15 @@ export function filasTarifa(idioma: Idioma): FilaTarifa[] {
   const eur = (n: number) => euros(n, idioma);
   const pct = (n: number) => porcentaje(n, idioma);
   const alMes = (n: number) => rellena(tt.alMes, { precio: eur(n) });
+  const igiAlMes = (n: number) => alMes(conIgiAndorra(n));
   const consultoriaDesde = Math.min(...porCategoria().map((g) => g.desde));
 
   return [
-    { concepto: todo.servicios.modulos.base.nombre, precio: alMes(TARIFA.base.cuota) },
-    { concepto: tt.usuarioAdicional, precio: alMes(TARIFA.usuarioAdicional) },
+    { concepto: todo.servicios.modulos.base.nombre, precio: alMes(TARIFA.base.cuota), conIgi: igiAlMes(TARIFA.base.cuota) },
+    { concepto: tt.usuarioAdicional, precio: alMes(TARIFA.usuarioAdicional), conIgi: igiAlMes(TARIFA.usuarioAdicional) },
     {
       concepto: tt.empresaAdicional,
+      conIgi: igiAlMes(TARIFA.empresaAdicional.cuota),
       precio: rellena(tt.empresaAdicionalPrecio, {
         precio: eur(TARIFA.empresaAdicional.cuota),
         porcentaje: pct(TARIFA.empresaAdicional.factorModulos),
@@ -66,17 +79,28 @@ export function filasTarifa(idioma: Idioma): FilaTarifa[] {
       return {
         concepto: todo.servicios.modulos[m].nombre,
         precio: alMes(def.cuota) + extraModulo(def, tt, eur),
+        conIgi: igiAlMes(def.cuota),
       };
     }),
     {
       concepto: tt.paquete,
+      conIgi: igiAlMes(TARIFA.paquete.cuota),
       precio: `${rellena(todo.precios.configurador.paqueteTexto, {
         usuarios: TARIFA.paquete.usuariosIncluidos,
         precio: eur(TARIFA.paquete.cuota),
       })} ${rellena(tt.paqueteUsuario, { precio: eur(TARIFA.paquete.usuarioAdicional) })}`,
     },
     {
+      concepto: tt.paqueteMicro,
+      conIgi: igiAlMes(TARIFA.paqueteMicro.cuota),
+      precio: rellena(todo.precios.configurador.paqueteMicroTexto, {
+        usuarios: TARIFA.paqueteMicro.usuariosIncluidos,
+        precio: eur(TARIFA.paqueteMicro.cuota),
+      }),
+    },
+    {
       concepto: tt.paqueteGestion,
+      conIgi: igiAlMes(TARIFA.paqueteGestion.cuota),
       precio: rellena(todo.precios.configurador.paqueteGestionTexto, {
         usuarios: TARIFA.paqueteGestion.usuariosIncluidos,
         precio: eur(TARIFA.paqueteGestion.cuota),
@@ -84,6 +108,7 @@ export function filasTarifa(idioma: Idioma): FilaTarifa[] {
     },
     {
       concepto: tt.paqueteObrador,
+      conIgi: igiAlMes(TARIFA.paqueteObrador.cuota),
       precio: rellena(todo.precios.configurador.paqueteObradorTexto, {
         usuarios: TARIFA.paqueteObrador.usuariosIncluidos,
         precio: eur(TARIFA.paqueteObrador.cuota),
@@ -93,6 +118,7 @@ export function filasTarifa(idioma: Idioma): FilaTarifa[] {
     {
       concepto: tt.gestorias,
       ancla: 'gestorias',
+      conIgi: igiAlMes(TARIFA.gestorias.cuota),
       precio: rellena(tt.gestoriasPrecio, {
         precio: eur(TARIFA.gestorias.cuota),
         empresas: TARIFA.gestorias.empresasIncluidas,
@@ -103,8 +129,16 @@ export function filasTarifa(idioma: Idioma): FilaTarifa[] {
       }),
     },
     { concepto: tt.muv, precio: licenciaMuv(idioma) },
-    { concepto: tt.consultoria, precio: rellena(todo.servicios.consultoria.desde, { precio: eur(consultoriaDesde) }) },
-    { concepto: todo.servicios.implantacion.titulo, precio: rellena(tt.implantacion, { precio: eur(TARIFA.implantacion.jornada) }) },
+    {
+      concepto: tt.consultoria,
+      precio: rellena(todo.servicios.consultoria.desde, { precio: eur(consultoriaDesde) }),
+      conIgi: rellena(todo.servicios.consultoria.desde, { precio: eur(conIgiAndorra(consultoriaDesde)) }),
+    },
+    {
+      concepto: todo.servicios.implantacion.titulo,
+      precio: rellena(tt.implantacion, { precio: eur(TARIFA.implantacion.jornada) }),
+      conIgi: rellena(tt.implantacion, { precio: eur(conIgiAndorra(TARIFA.implantacion.jornada)) }),
+    },
   ];
 }
 

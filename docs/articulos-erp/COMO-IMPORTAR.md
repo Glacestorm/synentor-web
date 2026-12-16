@@ -32,7 +32,7 @@ ficha del ERP**, para que no se puedan vender con el precio viejo. Los nuevos so
 2. Productos → Importar/Exportar → elegir `articulos-synentor.csv`.
 3. Revisar la vista previa: si alguna fila dice «la empresa no tiene el impuesto IGI_GEN», no se importa nada de esa fila
    (la empresa tiene que tener los impuestos de Andorra; los crea la migración `20261114a`).
-4. Importar y comprobar en la lista que salen 115 artículos con código `SYN-`.
+4. Importar y comprobar en la lista que salen 116 artículos con código `SYN-`.
 5. Desactivar a mano los artículos antiguos de MUV (ver «Los artículos antiguos de MUV»).
 
 El fichero lleva al final la columna `periodicidad`: `mensual` para lo que se cobra al mes (la unidad es `mes` o acaba en

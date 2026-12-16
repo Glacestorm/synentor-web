@@ -129,6 +129,18 @@ describe('Paquete Gestión (AP7, 14/12/2026)', () => {
   });
 });
 
+// P1 y P2 (gerencia, 16/12/2026). Escritos a mano a propósito.
+describe('Jurídico sin RRHH y paquete Micro (P1 y P2, 16/12/2026)', () => {
+  it('Jurídico, 79 €, ya no exige Recursos humanos', () => {
+    expect(TARIFA.modulos.juridico).toEqual({ cuota: 79 });
+  });
+
+  it('Micro: 129 € con la Base y Fiscal y 2 usuarios; por separado serían 188 €', () => {
+    expect(TARIFA.paqueteMicro).toEqual({ cuota: 129, incluye: ['fiscal'], usuariosIncluidos: 2 });
+    expect(TARIFA.base.cuota + TARIFA.modulos.fiscal.cuota).toBe(188);
+  });
+});
+
 describe('Paquete Obrador', () => {
   it('299 €; con el control de costes, 329 €; Compras, Productos, TPV y RRHH con 5 usuarios', () => {
     expect(TARIFA.paqueteObrador).toEqual({

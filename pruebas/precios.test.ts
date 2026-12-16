@@ -231,10 +231,12 @@ describe('motor de precios', () => {
 });
 
 describe('dependencias entre módulos', () => {
-  it('PBC añade Jurídico y RRHH', () => {
+  // P1 (16/12/2026): Jurídico ya no exige RRHH.
+  it('PBC añade Jurídico, y Jurídico ya no añade RRHH', () => {
     const r = resuelveDependencias(['pbc']);
-    expect([...r.modulos].sort()).toEqual(['juridico', 'pbc', 'rrhh']);
-    expect([...r.anadidos].sort()).toEqual(['juridico', 'rrhh']);
+    expect([...r.modulos].sort()).toEqual(['juridico', 'pbc']);
+    expect([...r.anadidos]).toEqual(['juridico']);
+    expect(resuelveDependencias(['juridico']).anadidos).toEqual([]);
   });
 
   it('Productos añade Compras', () => {
@@ -243,8 +245,8 @@ describe('dependencias entre módulos', () => {
 
   it('el motor cobra los módulos añadidos por dependencia', () => {
     const p = calcula({ ...base, empresas: [{ modulos: ['pbc'], personas: 0 }] });
-    expect(p.cuotaMensual).toBe(149 + 49 + 79 + 59);
-    expect([...p.anadidos].sort()).toEqual(['juridico', 'rrhh']);
+    expect(p.cuotaMensual).toBe(149 + 49 + 79);
+    expect([...p.anadidos]).toEqual(['juridico']);
   });
 });
 
@@ -338,6 +340,27 @@ describe('control de costes, paquete Obrador y gestorías (diseño §18)', () =>
     expect(p.lineas.map((l) => [l.clave, l.importe])).toEqual([
       ['paquete-gestion', 259], ['modulo:tpv', 39], ['usuarios-adicionales', 19], ['muv-usuarios', 198],
     ]);
+  });
+
+  // P2 (16/12/2026): Micro = Base + Fiscal con 2 usuarios: 129 € frente a 188 € por separado.
+  it('Micro: 129 € con Fiscal incluido, frente a 188 € por separado', () => {
+    const p = calcula({ ...ad, paquete: 'micro', usuarios: 2 });
+    expect(p.lineas.map((l) => [l.clave, l.importe])).toEqual([['paquete-micro', 129]]);
+    const suelto = calcula({ ...ad, usuarios: 2, empresas: [{ modulos: ['fiscal'], personas: 0 }] });
+    expect(suelto.cuotaMensual).toBe(188);
+  });
+
+  it('Micro: 2 usuarios incluidos, el 3.º a la tarifa normal; otros módulos y MUV, aparte', () => {
+    const p = calcula({ ...ad, paquete: 'micro', usuarios: 3, muvUsuarios: 1, empresas: [{ modulos: ['ventas_crm'], personas: 0 }] });
+    expect(p.lineas.map((l) => [l.clave, l.importe])).toEqual([
+      ['paquete-micro', 129], ['modulo:ventas_crm', 59], ['usuarios-adicionales', 19], ['muv-usuarios', 99],
+    ]);
+  });
+
+  it('Micro: con 5 usuarios sigue por debajo de la Base y Fiscal sueltos', () => {
+    expect(calcula({ ...ad, paquete: 'micro', usuarios: 5 }).cuotaMensual).toBeLessThan(
+      calcula({ ...ad, usuarios: 5, empresas: [{ modulos: ['fiscal'], personas: 0 }] }).cuotaMensual,
+    );
   });
 
   it('gestorías: 249 € hasta 10 empresas; 9 € por empresa más y 5 € por nómina', () => {

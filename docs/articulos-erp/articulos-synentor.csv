@@ -6,7 +6,7 @@ SYN-MOD-COMPRAS,Módulo Compras inteligentes,"Al mes, con pago anual (con pago m
 SYN-MOD-VENTAS-CRM,Módulo Ventas y CRM,"Al mes, con pago anual (con pago mensual, +20 %). Sin impuestos.",mes,59,,true,service,IGI_GEN,mensual
 SYN-MOD-RRHH,Módulo Recursos humanos y nóminas,"Al mes, con pago anual (con pago mensual, +20 %). Sin impuestos.",mes,59,,true,service,IGI_GEN,mensual
 SYN-MOD-FISCAL,Módulo Fiscal,"Al mes, con pago anual (con pago mensual, +20 %). Sin impuestos.",mes,39,,true,service,IGI_GEN,mensual
-SYN-MOD-JURIDICO,Módulo Jurídico y trámites,"Requiere Recursos humanos y nóminas. Al mes, con pago anual (con pago mensual, +20 %). Sin impuestos.",mes,79,,true,service,IGI_GEN,mensual
+SYN-MOD-JURIDICO,Módulo Jurídico y trámites,"Al mes, con pago anual (con pago mensual, +20 %). Sin impuestos.",mes,79,,true,service,IGI_GEN,mensual
 SYN-MOD-PBC,Módulo Prevención del blanqueo,"Requiere Jurídico y trámites. Al mes, con pago anual (con pago mensual, +20 %). Sin impuestos.",mes,49,,true,service,IGI_GEN,mensual
 SYN-MOD-PRODUCTOS,"Módulo Productos, escandallos y stock","Requiere Compras inteligentes. Al mes, con pago anual (con pago mensual, +20 %). Sin impuestos.",mes,39,,true,service,IGI_GEN,mensual
 SYN-MOD-COSTES,Módulo Control de costes de compra,"Requiere Compras inteligentes. Al mes, con pago anual (con pago mensual, +20 %). Sin impuestos.",mes,59,,true,service,IGI_GEN,mensual
@@ -18,6 +18,7 @@ SYN-MOD-RRHH-PERSONA-101,"Módulo Recursos humanos y nóminas: por persona en pl
 SYN-MOD-TPV-TIENDA,Módulo TPV y caja: tienda adicional,"A partir de la segunda tienda: la cuota del módulo incluye una. Al mes, con pago anual (con pago mensual, +20 %). Sin impuestos.",tienda/mes,19,,true,service,IGI_GEN,mensual
 SYN-PAQ-GESTION,Paquete Synentor Completo,"Synentor Base · Compras inteligentes · Ventas y CRM · Fiscal · MUV; 10 usuarios incluidos. Al mes, con pago anual (con pago mensual, +20 %). Sin impuestos.",mes,1069,,true,service,IGI_GEN,mensual
 SYN-PAQ-GESTION-USUARIO,Paquete Synentor Completo: usuario adicional,"Al mes, con pago anual (con pago mensual, +20 %). Sin impuestos.",usuario/mes,85,,true,service,IGI_GEN,mensual
+SYN-PAQ-MICRO,Paquete Micro,"Synentor Base · Fiscal; 2 usuarios incluidos. Para autónomos y microempresas. Otros módulos, MUV y usuarios adicionales, a la tarifa normal. Al mes, con pago anual (con pago mensual, +20 %). Sin impuestos.",mes,129,,true,service,IGI_GEN,mensual
 SYN-PAQ-SUITE-GESTION,Paquete Gestión,"Synentor Base · Compras inteligentes · Ventas y CRM · Fiscal; 5 usuarios incluidos. Sin MUV. Usuarios adicionales, a la tarifa normal. Al mes, con pago anual (con pago mensual, +20 %). Sin impuestos.",mes,259,,true,service,IGI_GEN,mensual
 SYN-PAQ-OBRADOR,Paquete Obrador,"Synentor Base · Compras inteligentes · Productos, escandallos y stock · TPV y caja · Recursos humanos y nóminas; 5 usuarios incluidos. Usuarios y personas en plantilla, a la tarifa normal. Al mes, con pago anual (con pago mensual, +20 %). Sin impuestos.",mes,299,,true,service,IGI_GEN,mensual
 SYN-PAQ-OBRADOR-COSTES,Paquete Obrador con Control de costes de compra,"Como el Paquete Obrador, con Control de costes de compra. Al mes, con pago anual (con pago mensual, +20 %). Sin impuestos.",mes,329,,true,service,IGI_GEN,mensual
