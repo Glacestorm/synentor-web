@@ -456,7 +456,7 @@ export const fr: Textos = {
       mensual: 'Mensuel (+{porcentaje})',
       suite: 'Synentor Suite ERP-CRM',
       paquete: 'Pack Synentor Complet',
-      paqueteTexto: 'Base, Achats, Ventes et CRM, Fiscalité et MUV : {precio} par mois plus {usuario} par utilisateur, dès le premier.',
+      paqueteTexto: 'Base, Achats, Ventes et CRM, Fiscalité et MUV : {precio} par mois plus {usuario} par utilisateur, avec un minimum de {usuarios}.',
       paqueteTitulo: 'Pack',
       sinPaquete: 'Sans pack : modules à la carte',
       paqueteGestion: 'Pack Gestion',

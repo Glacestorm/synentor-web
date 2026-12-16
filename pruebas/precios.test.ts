@@ -79,13 +79,14 @@ describe('motor de precios', () => {
   // Gerencia, 22/11/2026: el paquete pasa de 469 a 1.069 € y su usuario adicional de 45 a 85 € (MUV sigue dentro).
   // Precio por usuario (16/12/2026): 234 € más 85 € por usuario, con un mínimo de 5 usuarios. Gerencia (tarjeta,
   // 16/12/2026 02:19): 234 € más 99 € por usuario desde el primero.
-  it('el paquete «Synentor Completo»: 234 € más 99 € por usuario desde el primero; con 10, 1.224 €', () => {
+  // Gerencia (16/12/2026, 02:29): vuelve el mínimo de 5; con menos, se cobran 5 (729 €).
+  it('el paquete «Synentor Completo»: 234 € más 99 € por usuario, mínimo 5; con 10, 1.224 €', () => {
     const paquete = { ...base, paquete: 'completo' as const, usuarios: 10 };
     expect(calcula(paquete).cuotaMensual).toBe(1224);
     expect(calcula(paquete).lineas.map((l) => l.clave)).toEqual(['paquete', 'paquete-usuarios']);
     expect(calcula({ ...paquete, usuarios: 12 }).cuotaMensual).toBe(234 + 12 * 99);
-    expect(calcula({ ...paquete, usuarios: 3 }).cuotaMensual).toBe(234 + 3 * 99);
-    expect(calcula({ ...paquete, usuarios: 1 }).cuotaMensual).toBe(333);
+    expect(calcula({ ...paquete, usuarios: 3 }).cuotaMensual).toBe(234 + 5 * 99);
+    expect(calcula({ ...paquete, usuarios: 1 }).cuotaMensual).toBe(729);
   });
 
   // Gerencia, 22/11/2026: 391 € del ERP-CRM + 940 € de MUV (antes, 391 + 195 = 586 €). AP8 (15/12/2026): con el

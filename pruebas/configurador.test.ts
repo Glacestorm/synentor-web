@@ -211,9 +211,9 @@ describe('configurador', () => {
     expect(decodeURIComponent(enlace.getAttribute('href')!.split('seleccion=')[1])).toContain('Paquete: Paquete Micro');
     elige(raiz, 'gestion');
     expect(raiz.querySelector<HTMLInputElement>('input[data-k="usuarios"]')!.value).toBe('1');
-    // el Completo también se cobra desde 1 usuario (gerencia, 16/12/2026 02:19): el campo no cambia
+    // el Completo cobra al menos 5 usuarios (gerencia, 16/12/2026 02:29): al elegirlo, el campo pasa a 5
     elige(raiz, 'completo');
-    expect(raiz.querySelector<HTMLInputElement>('input[data-k="usuarios"]')!.value).toBe('1');
+    expect(raiz.querySelector<HTMLInputElement>('input[data-k="usuarios"]')!.value).toBe('5');
   });
 
   // P1 (16/12/2026): Jurídico ya no arrastra RRHH.
@@ -258,11 +258,11 @@ describe('configurador', () => {
     expect(raiz.textContent).not.toMatch(/gratis/i);
   });
 
-  it('el paquete Completo se ofrece con el precio de la tarifa: 234 € al mes más 99 € por usuario, desde el primero', () => {
+  it('el paquete Completo se ofrece con el precio de la tarifa: 234 € al mes más 99 € por usuario, mínimo 5', () => {
     const raiz = monta();
     const opcion = raiz.querySelector('input[name="conf-paquete"][value="completo"]')!.closest('label')!;
-    expect(opcion.textContent).toContain(`${euros(234, 'es')} al mes más ${euros(99, 'es')} por usuario, desde el primero`);
-    expect(opcion.textContent).not.toContain('mínimo');
+    expect(opcion.textContent).toContain(`${euros(234, 'es')} al mes más ${euros(99, 'es')} por usuario`);
+    expect(opcion.textContent).toContain('con un mínimo de 5');
     expect(opcion.textContent).toContain('MUV');
   });
 
@@ -360,20 +360,20 @@ describe('usuarios del programa (Carlos, 16/12/2026)', () => {
     expect(raiz.querySelector('[data-k="minimo-usuarios"]')).toBeNull();
   });
 
-  // Gerencia (tarjeta, 16/12/2026 02:19): el Completo, 234 € más 99 € por usuario desde el primero; ya no hay mínimo.
-  it('con el Completo se quedan en 1, sin aviso de mínimo, y se puede elegir 2; el total es 234 + 99 por usuario', () => {
+  // Gerencia (16/12/2026, 02:29): el Completo empieza en 5 usuarios, 729 € (234 € más 5 × 99 €).
+  it('con el Completo suben a 5 (729 €), dice el mínimo y no dejan bajar; al salir, vuelven a 1', () => {
     const raiz = monta();
     elige(raiz, 'completo');
-    expect(usuarios(raiz).value).toBe('1');
-    expect(usuarios(raiz).min).toBe('1');
-    expect(raiz.querySelector('[data-k="minimo-usuarios"]')).toBeNull();
+    expect(usuarios(raiz).value).toBe('5');
+    expect(usuarios(raiz).min).toBe('5');
+    expect(raiz.querySelector('[data-k="minimo-usuarios"]')!.textContent).toBe('Mínimo 5 en el paquete Completo.');
+    expect(raiz.querySelector('[data-k="total"]')!.textContent).toBe(euros(729 * 1.045, 'es'));
+    raiz.querySelector<HTMLButtonElement>('[data-k="menos-usuarios"]')!.click();
+    expect(usuarios(raiz).value).toBe('5');
     const u = usuarios(raiz);
     u.value = '2';
     u.dispatchEvent(new Event('change', { bubbles: true }));
-    expect(usuarios(raiz).value).toBe('2');
-    expect(raiz.querySelector('[data-k="total"]')!.textContent).toBe(euros((234 + 2 * 99) * 1.045, 'es'));
-    raiz.querySelector<HTMLButtonElement>('[data-k="menos-usuarios"]')!.click();
-    expect(usuarios(raiz).value).toBe('1');
+    expect(usuarios(raiz).value).toBe('5');
     elige(raiz, 'gestion');
     expect(usuarios(raiz).value).toBe('1');
     expect(usuarios(raiz).min).toBe('1');
