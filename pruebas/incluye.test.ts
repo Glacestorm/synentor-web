@@ -66,10 +66,19 @@ describe('«Qué incluye» según el país', () => {
       for (const c of Object.values(CAMBIOS_PAIS.es[zona])) for (const p of Object.values(c!)) for (const r of prohibido) expect(p).not.toMatch(r);
   });
 
+  it('España: el PGC y los modelos de la AEAT ya no dicen «en desarrollo»; los impuestos son borradores, nunca presentación', () => {
+    const base = Object.values(CAMBIOS_PAIS.es.ES.base!).join(' ');
+    const fiscal = Object.values(CAMBIOS_PAIS.es.ES.fiscal!);
+    expect(base).not.toMatch(/en desarrollo/);
+    for (const p of fiscal) expect(p, p).not.toMatch(/en desarrollo|presentación|se presenta/);
+    for (const p of fiscal.slice(0, 3)) expect(p, p).toMatch(/^Borradores/);
+  });
+
   it('lo de España que no está desplegado se dice «en desarrollo inminente» o «a medida»', () => {
     for (const [k, c] of Object.entries(CAMBIOS_PAIS.es.ES)) {
       for (const p of Object.values(c!)) {
         if (k === 'compras' || /Lista de comprobación/.test(p)) continue; // el NIF y la lista no son de un país.
+        if (k === 'base' || k === 'fiscal') continue; // desplegados (marcas es-base-pgc y es-fiscal-aeat): la prueba de arriba.
         expect(p, p).toMatch(/en desarrollo inminente|a medida/);
       }
     }

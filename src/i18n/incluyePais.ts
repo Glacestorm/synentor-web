@@ -1,6 +1,6 @@
 // «Qué incluye» según el país (Carlos, 16/12/2026): los puntos de incluye.ts son los de Andorra; aquí, los que cambian en
-// España y en el resto de países. Solo lo que existe: lo de España que está entregado pero no desplegado va «en desarrollo
-// inminente» (como en disponibilidad.ts) y en los demás países, «a medida». Nada del §6 del diseño (SII, Intrastat…).
+// España y en el resto de países. Solo lo que existe: lo de España que aún no está desplegado y listo va «en desarrollo
+// inminente» (como en disponibilidad.ts; registro en src/lib/marcasDesarrollo.ts) y en los demás países, «a medida». Nada del §6 del diseño (SII, Intrastat…).
 // Cada cambio es la posición del punto de Andorra que sustituye (la prueba pruebas/incluye.test.ts lo vigila).
 import type { Idioma } from './idiomas';
 import type { ClaveIncluye } from './incluye';
@@ -15,7 +15,7 @@ const fiscal = (p: [string, string, string, string, string]) => ({ 0: p[0], 1: p
 export const CAMBIOS_PAIS: Record<Idioma, Record<Zona, Cambios>> = {
   es: {
     ES: {
-      base: { 1: 'Contabilidad con el Plan General de Contabilidad de pymes español (en desarrollo inminente) y comprobación contra tu programa anterior.' },
+      base: { 1: 'Contabilidad con el Plan General de Contabilidad de pymes español, que se carga con un botón, y comprobación contra tu programa anterior.' },
       compras: { 1: 'El proveedor se da de alta solo si no existe, sin duplicados por NIF o IBAN.' },
       ventas_crm: { 2: 'Facturas con IVA, VeriFactu y factura electrónica: en desarrollo inminente.' },
       rrhh: {
@@ -23,10 +23,10 @@ export const CAMBIOS_PAIS: Record<Idioma, Record<Zona, Cambios>> = {
         1: 'Nómina española con los convenios del BOE y la retención del IRPF: en desarrollo inminente.',
       },
       fiscal: fiscal([
-        'Borradores del IVA (303 y 390) cuadrados con las facturas: en desarrollo inminente.',
-        'Retenciones (111 y 115) e impuesto de sociedades (200): en desarrollo inminente.',
-        'Declaraciones informativas 347 y 349: en desarrollo inminente.',
-        'Calendario fiscal de la AEAT con aviso antes de cada plazo: en desarrollo inminente.',
+        'Borradores del IVA (303 y 390) cuadrados con las facturas y con el diario.',
+        'Borradores de las retenciones (111 y 115) y del impuesto de sociedades (200).',
+        'Borradores de las declaraciones informativas 347 y 349.',
+        'Calendario fiscal de la AEAT con aviso antes de cada plazo.',
         'Lista de comprobación antes de presentar cada impuesto.',
       ]),
       juridico: { 0: 'Vigilancia del BOE: a medida.', 5: 'Asesor sobre la ley española con IA en tu instalación: a medida.' },
@@ -53,7 +53,7 @@ export const CAMBIOS_PAIS: Record<Idioma, Record<Zona, Cambios>> = {
   },
   ca: {
     ES: {
-      base: { 1: 'Comptabilitat amb el Pla General de Comptabilitat de pimes espanyol (en desenvolupament imminent) i comprovació contra el teu programa anterior.' },
+      base: { 1: 'Comptabilitat amb el Pla General de Comptabilitat de pimes espanyol, que es carrega amb un botó, i comprovació contra el teu programa anterior.' },
       compras: { 1: 'El proveïdor es dona d’alta sol si no existeix, sense duplicats per NIF o IBAN.' },
       ventas_crm: { 2: 'Factures amb IVA, VeriFactu i factura electrònica: en desenvolupament imminent.' },
       rrhh: {
@@ -61,10 +61,10 @@ export const CAMBIOS_PAIS: Record<Idioma, Record<Zona, Cambios>> = {
         1: 'Nòmina espanyola amb els convenis del BOE i la retenció de l’IRPF: en desenvolupament imminent.',
       },
       fiscal: fiscal([
-        'Esborranys de l’IVA (303 i 390) quadrats amb les factures: en desenvolupament imminent.',
-        'Retencions (111 i 115) i impost de societats (200): en desenvolupament imminent.',
-        'Declaracions informatives 347 i 349: en desenvolupament imminent.',
-        'Calendari fiscal de l’AEAT amb avís abans de cada termini: en desenvolupament imminent.',
+        'Esborranys de l’IVA (303 i 390) quadrats amb les factures i amb el diari.',
+        'Esborranys de les retencions (111 i 115) i de l’impost de societats (200).',
+        'Esborranys de les declaracions informatives 347 i 349.',
+        'Calendari fiscal de l’AEAT amb avís abans de cada termini.',
         'Llista de comprovació abans de presentar cada impost.',
       ]),
       juridico: { 0: 'Vigilància del BOE: a mida.', 5: 'Assessor sobre la llei espanyola amb IA a la teva instal·lació: a mida.' },
@@ -91,7 +91,7 @@ export const CAMBIOS_PAIS: Record<Idioma, Record<Zona, Cambios>> = {
   },
   en: {
     ES: {
-      base: { 1: 'Accounting with the Spanish SME chart of accounts (PGC; coming very soon) and checks against your previous program.' },
+      base: { 1: 'Accounting with the Spanish SME chart of accounts (PGC), loaded with one click, and checks against your previous program.' },
       compras: { 1: 'The supplier is created automatically if new, with no duplicates by NIF or IBAN.' },
       ventas_crm: { 2: 'Invoices with VAT, VeriFactu and e-invoicing: coming very soon.' },
       rrhh: {
@@ -99,10 +99,10 @@ export const CAMBIOS_PAIS: Record<Idioma, Record<Zona, Cambios>> = {
         1: 'Spanish payroll with BOE collective agreements and IRPF withholding: coming very soon.',
       },
       fiscal: fiscal([
-        'VAT drafts (303 and 390) reconciled with invoices: coming very soon.',
-        'Withholdings (111 and 115) and corporate tax (200): coming very soon.',
-        'Information returns 347 and 349: coming very soon.',
-        'AEAT tax calendar with a reminder before each deadline: coming very soon.',
+        'VAT drafts (303 and 390) reconciled with invoices and the journal.',
+        'Drafts of withholdings (111 and 115) and corporate tax (200).',
+        'Drafts of information returns 347 and 349.',
+        'AEAT tax calendar with a reminder before each deadline.',
         'Checklist before filing each tax.',
       ]),
       juridico: { 0: 'Monitoring of the BOE: bespoke.', 5: 'Advisor on Spanish law with AI on your installation: bespoke.' },
@@ -129,7 +129,7 @@ export const CAMBIOS_PAIS: Record<Idioma, Record<Zona, Cambios>> = {
   },
   fr: {
     ES: {
-      base: { 1: 'Comptabilité avec le plan comptable espagnol des PME (PGC ; en développement imminent) et contrôle par rapport à votre ancien logiciel.' },
+      base: { 1: 'Comptabilité avec le plan comptable espagnol des PME (PGC), chargé en un clic, et contrôle par rapport à votre ancien logiciel.' },
       compras: { 1: 'Le fournisseur est créé tout seul s’il n’existe pas, sans doublons par NIF ou IBAN.' },
       ventas_crm: { 2: 'Factures avec TVA, VeriFactu et facture électronique : en développement imminent.' },
       rrhh: {
@@ -137,10 +137,10 @@ export const CAMBIOS_PAIS: Record<Idioma, Record<Zona, Cambios>> = {
         1: 'Paie espagnole avec les conventions du BOE et la retenue de l’IRPF : en développement imminent.',
       },
       fiscal: fiscal([
-        'Brouillons de TVA (303 et 390) rapprochés des factures : en développement imminent.',
-        'Retenues (111 et 115) et impôt sur les sociétés (200) : en développement imminent.',
-        'Déclarations informatives 347 et 349 : en développement imminent.',
-        'Calendrier fiscal de l’AEAT avec rappel avant chaque échéance : en développement imminent.',
+        'Brouillons de TVA (303 et 390) rapprochés des factures et du journal.',
+        'Brouillons des retenues (111 et 115) et de l’impôt sur les sociétés (200).',
+        'Brouillons des déclarations informatives 347 et 349.',
+        'Calendrier fiscal de l’AEAT avec rappel avant chaque échéance.',
         'Liste de contrôle avant de déposer chaque impôt.',
       ]),
       juridico: { 0: 'Veille du BOE : sur mesure.', 5: 'Conseiller sur le droit espagnol avec une IA dans votre installation : sur mesure.' },
@@ -167,7 +167,7 @@ export const CAMBIOS_PAIS: Record<Idioma, Record<Zona, Cambios>> = {
   },
   pt: {
     ES: {
-      base: { 1: 'Contabilidade com o plano de contas espanhol para PME (PGC; em desenvolvimento iminente) e verificação com o seu programa anterior.' },
+      base: { 1: 'Contabilidade com o plano de contas espanhol para PME (PGC), carregado com um clique, e verificação com o seu programa anterior.' },
       compras: { 1: 'O fornecedor é criado sozinho se não existir, sem duplicados por NIF ou IBAN.' },
       ventas_crm: { 2: 'Faturas com IVA, VeriFactu e fatura eletrónica: em desenvolvimento iminente.' },
       rrhh: {
@@ -175,10 +175,10 @@ export const CAMBIOS_PAIS: Record<Idioma, Record<Zona, Cambios>> = {
         1: 'Processamento salarial espanhol com as convenções do BOE e a retenção do IRPF: em desenvolvimento iminente.',
       },
       fiscal: fiscal([
-        'Rascunhos do IVA (303 e 390) conferidos com as faturas: em desenvolvimento iminente.',
-        'Retenções (111 e 115) e imposto sobre sociedades (200): em desenvolvimento iminente.',
-        'Declarações informativas 347 e 349: em desenvolvimento iminente.',
-        'Calendário fiscal da AEAT com aviso antes de cada prazo: em desenvolvimento iminente.',
+        'Rascunhos do IVA (303 e 390) conferidos com as faturas e com o diário.',
+        'Rascunhos das retenções (111 e 115) e do imposto sobre sociedades (200).',
+        'Rascunhos das declarações informativas 347 e 349.',
+        'Calendário fiscal da AEAT com aviso antes de cada prazo.',
         'Lista de verificação antes de apresentar cada imposto.',
       ]),
       juridico: { 0: 'Vigilância do BOE: por medida.', 5: 'Assessor sobre a lei espanhola com IA na sua instalação: por medida.' },
@@ -205,7 +205,7 @@ export const CAMBIOS_PAIS: Record<Idioma, Record<Zona, Cambios>> = {
   },
   it: {
     ES: {
-      base: { 1: 'Contabilità con il piano dei conti spagnolo per le PMI (PGC; in sviluppo imminente) e verifica rispetto al Suo programma precedente.' },
+      base: { 1: 'Contabilità con il piano dei conti spagnolo per le PMI (PGC), caricato con un clic, e verifica rispetto al Suo programma precedente.' },
       compras: { 1: 'Il fornitore viene creato da solo se non esiste, senza duplicati per NIF o IBAN.' },
       ventas_crm: { 2: 'Fatture con IVA, VeriFactu e fattura elettronica: in sviluppo imminente.' },
       rrhh: {
@@ -213,10 +213,10 @@ export const CAMBIOS_PAIS: Record<Idioma, Record<Zona, Cambios>> = {
         1: 'Buste paga spagnole con i contratti collettivi del BOE e la ritenuta IRPF: in sviluppo imminente.',
       },
       fiscal: fiscal([
-        'Bozze IVA (303 e 390) quadrate con le fatture: in sviluppo imminente.',
-        'Ritenute (111 e 115) e imposta sulle società (200): in sviluppo imminente.',
-        'Dichiarazioni informative 347 e 349: in sviluppo imminente.',
-        'Calendario fiscale dell’AEAT con avviso prima di ogni scadenza: in sviluppo imminente.',
+        'Bozze IVA (303 e 390) quadrate con le fatture e con il libro giornale.',
+        'Bozze delle ritenute (111 e 115) e dell’imposta sulle società (200).',
+        'Bozze delle dichiarazioni informative 347 e 349.',
+        'Calendario fiscale dell’AEAT con avviso prima di ogni scadenza.',
         'Lista di controllo prima di presentare ogni imposta.',
       ]),
       juridico: { 0: 'Monitoraggio del BOE: su misura.', 5: 'Consulente sulla legge spagnola con IA nella Sua installazione: su misura.' },
@@ -243,7 +243,7 @@ export const CAMBIOS_PAIS: Record<Idioma, Record<Zona, Cambios>> = {
   },
   de: {
     ES: {
-      base: { 1: 'Buchhaltung mit dem spanischen KMU-Kontenrahmen (PGC; Entwicklung steht unmittelbar bevor) und Abgleich mit Ihrem bisherigen Programm.' },
+      base: { 1: 'Buchhaltung mit dem spanischen KMU-Kontenrahmen (PGC), mit einem Klick geladen, und Abgleich mit Ihrem bisherigen Programm.' },
       compras: { 1: 'Neue Lieferanten werden automatisch angelegt, ohne Dubletten nach NIF oder IBAN.' },
       ventas_crm: { 2: 'Rechnungen mit Mehrwertsteuer, VeriFactu und E-Rechnung: Entwicklung steht unmittelbar bevor.' },
       rrhh: {
@@ -251,10 +251,10 @@ export const CAMBIOS_PAIS: Record<Idioma, Record<Zona, Cambios>> = {
         1: 'Spanische Lohnabrechnung mit Tarifverträgen aus dem BOE und IRPF-Einbehalt: Entwicklung steht unmittelbar bevor.',
       },
       fiscal: fiscal([
-        'Entwürfe der Umsatzsteuer (303 und 390), abgeglichen mit den Rechnungen: Entwicklung steht unmittelbar bevor.',
-        'Einbehalte (111 und 115) und Körperschaftsteuer (200): Entwicklung steht unmittelbar bevor.',
-        'Meldungen 347 und 349: Entwicklung steht unmittelbar bevor.',
-        'Steuerkalender der AEAT mit Erinnerung vor jeder Frist: Entwicklung steht unmittelbar bevor.',
+        'Entwürfe der Umsatzsteuer (303 und 390), abgeglichen mit den Rechnungen und dem Journal.',
+        'Entwürfe der Einbehalte (111 und 115) und der Körperschaftsteuer (200).',
+        'Entwürfe der Meldungen 347 und 349.',
+        'Steuerkalender der AEAT mit Erinnerung vor jeder Frist.',
         'Checkliste vor jeder Steuererklärung.',
       ]),
       juridico: { 0: 'Beobachtung des BOE: individuell.', 5: 'Berater zum spanischen Recht mit KI in Ihrer Installation: individuell.' },
