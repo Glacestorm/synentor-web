@@ -83,10 +83,10 @@ describe('configurador', () => {
       suite: true,
       paquete: 'ninguno',
       empresas: [{ modulos: ['compras', 'rrhh', 'fiscal', 'productos', 'tpv'], personas: 20 }],
-      usuarios: 5,
+      usuarios: 1,
       muvUsuarios: 0,
     });
-    expect(esperado.totalMensual).toBe(798.38);
+    expect(esperado.totalMensual).toBe(734.64);
     expect(raiz.querySelector('[data-k="total"]')!.textContent).toBe(euros(esperado.totalMensual, 'es'));
   });
 
@@ -103,7 +103,7 @@ describe('configurador', () => {
     expect(raiz.querySelector('.conf-lineas')!.textContent).toContain('Tiendas adicionales del TPV');
     expect(raiz.querySelector('[data-k="total"]')!.textContent).toBe(euros(calcula({
       pais: 'AD', modalidad: 'A', pago: 'anual', suite: true, paquete: 'ninguno',
-      empresas: [{ modulos: ['tpv'], personas: 0, tiendas: 3 }], usuarios: 5, muvUsuarios: 0,
+      empresas: [{ modulos: ['tpv'], personas: 0, tiendas: 3 }], usuarios: 1, muvUsuarios: 0,
     }).totalMensual, 'es'));
     const enlace = raiz.querySelector<HTMLAnchorElement>('[data-k="pedido"]')!;
     expect(decodeURIComponent(enlace.getAttribute('href')!.split('seleccion=')[1])).toContain('Tiendas con TPV: 3');
@@ -124,7 +124,7 @@ describe('configurador', () => {
     expect(url.searchParams.get('seleccion')).toContain('Compras inteligentes');
     expect(url.searchParams.get('seleccion')).toContain(euros(calcula({
       pais: 'AD', modalidad: 'A', pago: 'anual', suite: true, paquete: 'ninguno',
-      empresas: [{ modulos: ['compras'], personas: 0 }], usuarios: 5, muvUsuarios: 0,
+      empresas: [{ modulos: ['compras'], personas: 0 }], usuarios: 1, muvUsuarios: 0,
     }).totalMensual, 'es'));
   });
 
@@ -144,7 +144,7 @@ describe('configurador', () => {
     expect(opciones.find((o) => o.checked)!.value).toBe('ninguno');
   });
 
-  it('Obrador: incluye Compras, Productos, TPV y RRHH, y el total es 299 €', () => {
+  it('Obrador: incluye Compras, Productos, TPV y RRHH, y el total es el de calcula', () => {
     const raiz = monta();
     elige(raiz, 'obrador');
     for (const m of ['compras', 'productos', 'tpv', 'rrhh']) {
@@ -154,7 +154,7 @@ describe('configurador', () => {
     expect(casilla(raiz, 0, 'ventas_crm').checked).toBe(false);
     expect(raiz.querySelector('[data-k="total"]')!.textContent).toBe(euros(calcula({
       pais: 'AD', modalidad: 'A', pago: 'anual', suite: true, paquete: 'obrador',
-      empresas: [{ modulos: [], personas: 0 }], usuarios: 5, muvUsuarios: 0,
+      empresas: [{ modulos: [], personas: 0 }], usuarios: 1, muvUsuarios: 0,
     }).totalMensual, 'es'));
   });
 
@@ -177,7 +177,7 @@ describe('configurador', () => {
   });
 
   // AP7 (14/12/2026): el paquete Gestión, sin MUV.
-  it('Gestión: incluye Compras, Ventas y CRM y Fiscal, MUV sigue aparte y el total es 259 €', () => {
+  it('Gestión: incluye Compras, Ventas y CRM y Fiscal, MUV sigue aparte y el total es el de calcula', () => {
     const raiz = monta();
     elige(raiz, 'gestion');
     for (const m of ['compras', 'ventas_crm', 'fiscal']) {
@@ -189,25 +189,30 @@ describe('configurador', () => {
     expect(raiz.querySelector('.conf-lineas')!.textContent).toContain('Paquete Gestión');
     expect(raiz.querySelector('[data-k="total"]')!.textContent).toBe(euros(calcula({
       pais: 'AD', modalidad: 'A', pago: 'anual', suite: true, paquete: 'gestion',
-      empresas: [{ modulos: [], personas: 0 }], usuarios: 5, muvUsuarios: 0,
+      empresas: [{ modulos: [], personas: 0 }], usuarios: 1, muvUsuarios: 0,
     }).totalMensual, 'es'));
     const enlace = raiz.querySelector<HTMLAnchorElement>('[data-k="pedido"]')!;
     expect(decodeURIComponent(enlace.getAttribute('href')!.split('seleccion=')[1])).toContain('Paquete: Paquete Gestión');
   });
 
   // P2 (16/12/2026): el paquete Micro.
-  it('Micro: incluye Fiscal, Compras sigue libre y el total es 129 € con 2 usuarios', () => {
+  // Precio por usuario (16/12/2026): con 1 usuario, 91 + 19 = 110 €; los usuarios ya no cambian al elegir el paquete.
+  it('Micro: incluye Fiscal, Compras sigue libre y con 1 usuario el total es 110 € más el IGI', () => {
     const raiz = monta();
     elige(raiz, 'micro');
     expect(casilla(raiz, 0, 'fiscal').checked).toBe(true);
     expect(casilla(raiz, 0, 'fiscal').disabled).toBe(true);
     expect(casilla(raiz, 0, 'compras').checked).toBe(false);
     expect(raiz.querySelector('.conf-lineas')!.textContent).toContain('Paquete Micro');
-    expect(raiz.querySelector<HTMLInputElement>('input[data-k="usuarios"]')!.value).toBe('2');
-    expect(raiz.querySelector('.conf-lineas')!.textContent).not.toContain('Usuarios adicionales');
+    expect(raiz.querySelector<HTMLInputElement>('input[data-k="usuarios"]')!.value).toBe('1');
+    expect(raiz.querySelector('.conf-lineas')!.textContent).toContain('Usuarios');
+    expect(raiz.querySelector('[data-k="total"]')!.textContent).toBe(euros(114.95, 'es'));
     const enlace = raiz.querySelector<HTMLAnchorElement>('[data-k="pedido"]')!;
     expect(decodeURIComponent(enlace.getAttribute('href')!.split('seleccion=')[1])).toContain('Paquete: Paquete Micro');
     elige(raiz, 'gestion');
+    expect(raiz.querySelector<HTMLInputElement>('input[data-k="usuarios"]')!.value).toBe('1');
+    // el Completo cobra al menos 5 usuarios: al elegirlo, el campo pasa a 5
+    elige(raiz, 'completo');
     expect(raiz.querySelector<HTMLInputElement>('input[data-k="usuarios"]')!.value).toBe('5');
   });
 
@@ -248,16 +253,16 @@ describe('configurador', () => {
     expect(raiz.querySelector('.conf-implantacion')!.textContent).toContain(euros(790, 'es'));
     expect(raiz.querySelector('[data-k="total"]')!.textContent).toBe(euros(calcula({
       pais: 'AD', modalidad: 'A', pago: 'anual', suite: false, paquete: 'ninguno',
-      empresas: [{ modulos: [], personas: 0 }], usuarios: 5, muvUsuarios: 3,
+      empresas: [{ modulos: [], personas: 0 }], usuarios: 1, muvUsuarios: 3,
     }).totalMensual, 'es'));
     expect(raiz.textContent).not.toMatch(/gratis/i);
   });
 
-  it('el paquete Completo se ofrece con el precio de la tarifa: 1.069 € al mes con 10 usuarios', () => {
+  it('el paquete Completo se ofrece con el precio de la tarifa: 234 € al mes más 85 € por usuario, mínimo 5', () => {
     const raiz = monta();
     const opcion = raiz.querySelector('input[name="conf-paquete"][value="completo"]')!.closest('label')!;
-    expect(opcion.textContent).toContain(`${euros(1069, 'es')} al mes`);
-    expect(opcion.textContent).toContain('con 10 usuarios');
+    expect(opcion.textContent).toContain(`${euros(234, 'es')} al mes más ${euros(85, 'es')} por usuario`);
+    expect(opcion.textContent).toContain('con un mínimo de 5');
     expect(opcion.textContent).toContain('MUV');
   });
 
@@ -301,7 +306,7 @@ describe('configurador', () => {
     expect(raiz.querySelector<HTMLInputElement>('input[name="conf-paquete"][value="ninguno"]')!.checked).toBe(true);
     expect(casilla(raiz, 0, 'rrhh').checked).toBe(false);
     expect(raiz.querySelectorAll('fieldset.conf-empresa')).toHaveLength(1);
-    expect(raiz.querySelector<HTMLInputElement>('input[data-k="usuarios"]')!.value).toBe('5');
+    expect(raiz.querySelector<HTMLInputElement>('input[data-k="usuarios"]')!.value).toBe('1');
     expect(raiz.querySelector<HTMLInputElement>('input[data-k="muv"]')!.value).toBe('0');
     expect(document.activeElement).toBe(raiz.querySelector('select[data-k="pais"]'));
   });

@@ -19,7 +19,7 @@ const eur = (n: number) => euros(n, idioma);
 const contacto = ruta('contacto', idioma);
 const servicios = ruta('servicios', idioma);
 const precios = ruta('precios', idioma);
-const nota = rellena(tx.portada.nota, { base: eur(TARIFA.base.cuota), usuarios: TARIFA.base.usuariosIncluidos });
+const nota = rellena(tx.portada.nota, { base: eur(TARIFA.base.cuota), usuario: eur(TARIFA.usuarioAdicional) });
 const pilares = [
   { k: 'suite', icono: 'base', ia: false },
   { k: 'muv', icono: 'muv', ia: true },
@@ -99,7 +99,7 @@ const pilares = [
     <ul class="lista-ok">
       {
         tx.multiempresa.puntos.map((p) => (
-          <li>{rellena(p, { usuarios: TARIFA.base.usuariosIncluidos, empresaAdicional: eur(TARIFA.empresaAdicional.cuota) })}</li>
+          <li>{rellena(p, { usuario: eur(TARIFA.usuarioAdicional), empresaAdicional: eur(TARIFA.empresaAdicional.cuota) })}</li>
         ))
       }
     </ul>

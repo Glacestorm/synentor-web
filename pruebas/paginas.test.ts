@@ -331,7 +331,7 @@ describe('páginas construidas', () => {
       const filaMuv = htmlPrecios.split('</tr>').map((f) => texto(f).trim()).find((f) => f.startsWith(`${TEXTOS[idioma]!.precios.tablas.muv} `));
       expect(filaMuv, idioma).toBe(`${TEXTOS[idioma]!.precios.tablas.muv} ${llano(licenciaMuv(idioma))}`);
       expect(filaMuv, idioma).not.toMatch(gratis);
-      for (const n of [1069, 85, 790]) expect(precios, `${idioma} ${n}`).toContain(importe(n, idioma));
+      for (const n of [234, 85, 790]) expect(precios, `${idioma} ${n}`).toContain(importe(n, idioma));
       // El paquete Completo ya no vale 469 € ni la jornada 720 €.
       for (const n of [469, 720]) expect(precios, `${idioma} ${n}`).not.toContain(importe(n, idioma));
     }

@@ -38,8 +38,8 @@ describe('C. Eléctrica, módulo para asesores energéticos', () => {
     expect(estadoModulo('AD', 'muv')).toBe('disponible');
   });
 
-  it('el configurador lo cobra con la Base: 149 + 79 = 228 €', () => {
-    expect(calcula({ ...base, empresas: [{ modulos: ['electrica'], personas: 0 }] }).cuotaMensual).toBe(228);
+  it('el configurador lo cobra con la Base y 5 usuarios: 164 + 79 = 243 €', () => {
+    expect(calcula({ ...base, empresas: [{ modulos: ['electrica'], personas: 0 }] }).cuotaMensual).toBe(243);
   });
 
   it('en Andorra, pedirlo obliga a una propuesta', () => {
@@ -122,10 +122,10 @@ describe('Control de costes de compra', () => {
 });
 
 describe('Paquete Gestión (AP7, 14/12/2026)', () => {
-  it('259 €: la Base, Compras, Ventas y CRM y Fiscal con 5 usuarios, sin MUV; por separado serían 326 € (Fiscal a 49 €, 16/12/2026)', () => {
-    expect(TARIFA.paqueteGestion).toEqual({ cuota: 259, incluye: ['compras', 'ventas_crm', 'fiscal'], usuariosIncluidos: 5 });
+  it('179 € más 19 € por usuario (precio por usuario, 16/12/2026): la Base, Compras, Ventas y CRM y Fiscal, sin MUV; por separado serían 246 €', () => {
+    expect(TARIFA.paqueteGestion).toEqual({ cuota: 179, incluye: ['compras', 'ventas_crm', 'fiscal'], usuariosIncluidos: 0 });
     const suelto = TARIFA.base.cuota + TARIFA.paqueteGestion.incluye.reduce((s, m) => s + TARIFA.modulos[m].cuota, 0);
-    expect(suelto).toBe(326);
+    expect(suelto).toBe(246);
   });
 });
 
@@ -135,30 +135,30 @@ describe('Jurídico sin RRHH y paquete Micro (P1 y P2, 16/12/2026)', () => {
     expect(TARIFA.modulos.juridico).toEqual({ cuota: 89 });
   });
 
-  it('Micro: 129 € con la Base y Fiscal y 2 usuarios; por separado serían 198 € (Fiscal a 49 €, 16/12/2026)', () => {
-    expect(TARIFA.paqueteMicro).toEqual({ cuota: 129, incluye: ['fiscal'], usuariosIncluidos: 2 });
-    expect(TARIFA.base.cuota + TARIFA.modulos.fiscal.cuota).toBe(198);
+  it('Micro: 91 € más 19 € por usuario (16/12/2026) con la Base y Fiscal; por separado serían 118 €', () => {
+    expect(TARIFA.paqueteMicro).toEqual({ cuota: 91, incluye: ['fiscal'], usuariosIncluidos: 0 });
+    expect(TARIFA.base.cuota + TARIFA.modulos.fiscal.cuota).toBe(118);
   });
 });
 
 describe('Paquete Obrador', () => {
-  it('299 €; con el control de costes, 329 €; Compras, Productos, TPV y RRHH con 5 usuarios', () => {
+  it('214 €; con el control de costes, 244 €; Compras, Productos, TPV y RRHH, más 19 € por usuario (16/12/2026)', () => {
     expect(TARIFA.paqueteObrador).toEqual({
-      cuota: 299,
-      conCostes: 329,
+      cuota: 214,
+      conCostes: 244,
       incluye: ['compras', 'productos', 'tpv', 'rrhh'],
-      usuariosIncluidos: 5,
+      usuariosIncluidos: 0,
     });
   });
 });
 
 describe('Paquete Despachos y gestorías', () => {
-  it('249 € con 10 empresas y 5 usuarios; 9 € por empresa hasta 25; 5 € por nómina', () => {
+  it('169 € con 10 empresas, más 19 € por usuario (16/12/2026); 9 € por empresa hasta 25; 5 € por nómina', () => {
     expect(TARIFA.gestorias).toEqual({
-      cuota: 249,
+      cuota: 169,
       incluye: ['compras', 'ventas_crm', 'fiscal', 'rrhh'],
       empresasIncluidas: 10,
-      usuariosIncluidos: 5,
+      usuariosIncluidos: 0,
       empresaAdicional: 9,
       porNomina: 5,
       maxEmpresas: 25,
@@ -199,13 +199,20 @@ describe('MUV, jornada de implantación y paquete Completo (gerencia, 22/11/2026
     expect(TARIFA.implantacion).toEqual({ jornada: 790, minimoSuite: 2, minimoMuv: 1, maximoMuv: 4 });
   });
 
-  it('paquete Synentor Completo: 1.069 € con 10 usuarios y 85 € el usuario adicional; Compras, Ventas y CRM y Fiscal', () => {
+  it('paquete Synentor Completo: 234 € más 85 € por usuario, mínimo 5 (16/12/2026); Compras, Ventas y CRM y Fiscal', () => {
     expect(TARIFA.paquete).toEqual({
-      cuota: 1069,
+      cuota: 234,
       incluye: ['compras', 'ventas_crm', 'fiscal'],
-      usuariosIncluidos: 10,
+      usuariosIncluidos: 0,
       usuarioAdicional: 85,
+      usuariosMinimos: 5,
     });
+  });
+
+  it('precio por usuario (gerencia, 16/12/2026): la Base, 69 €, y 19 € por usuario desde el primero', () => {
+    expect(TARIFA.base).toEqual({ cuota: 69, usuariosIncluidos: 0 });
+    expect(TARIFA.usuarioAdicional).toBe(19);
+    expect(TARIFA.usuariosMinimos).toBe(1);
   });
 
   it('el pago mensual sigue en +20 % y el IGI de Andorra en el 4,5 %', () => {

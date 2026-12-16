@@ -20,7 +20,7 @@ describe('artículo del ERP → cifra de la tarifa', () => {
   });
 
   it('medir no deja la tarifa cambiada', () => {
-    expect(TARIFA.base.cuota).toBe(149);
+    expect(TARIFA.base.cuota).toBe(69);
     expect(TARIFA.muv.tramos[2]!.precio).toBe(79);
   });
 
@@ -35,12 +35,12 @@ describe('edición de tarifa.ts', () => {
     const r = editaCifras(FUENTE, [{ codigo: 'SYN-BASE', precio: 159 }, { codigo: 'syn-muv-tramo-2', precio: 84.5 }], mapa, ts);
     expect(r.errores).toEqual([]);
     expect(r.hechos).toEqual([
-      { codigo: 'SYN-BASE', ruta: 'base.cuota', antes: 149, despues: 159 },
+      { codigo: 'SYN-BASE', ruta: 'base.cuota', antes: 69, despues: 159 },
       { codigo: 'SYN-MUV-TRAMO-2', ruta: 'muv.tramos[1].precio', antes: 89, despues: 84.5 },
     ]);
-    expect(r.texto).toContain('base: { cuota: 159, usuariosIncluidos: 5 }');
+    expect(r.texto).toContain('base: { cuota: 159, usuariosIncluidos: 0 }');
     expect(r.texto).toContain('{ hasta: 15, precio: 84.5 }');
-    expect(r.texto.length).toBe(FUENTE.length + 2);
+    expect(r.texto.length).toBe(FUENTE.length + 3);
   });
 
   it('con un código que no es de una cifra, un precio raro o repetido, no cambia nada', () => {
