@@ -91,6 +91,7 @@ describe('datos estructurados', () => {
       expect(ofertas.map((o) => o.priceSpecification.price), idioma).toEqual([
         TARIFA.base.cuota,
         TARIFA.paquete.cuota,
+        TARIFA.paqueteMicro.cuota,
         TARIFA.paqueteGestion.cuota,
         TARIFA.paqueteObrador.cuota,
         TARIFA.gestorias.cuota,
@@ -107,11 +108,19 @@ describe('datos estructurados', () => {
 describe('filas de la tabla de tarifas', () => {
   it('una fila por concepto, con el precio de la tarifa y en el idioma pedido', () => {
     const filas = filasTarifa('es');
-    expect(filas).toHaveLength(3 + Object.keys(TARIFA.modulos).length + 7);
+    expect(filas).toHaveLength(3 + Object.keys(TARIFA.modulos).length + 8);
+    expect(filas.find((f) => f.concepto === 'Paquete Micro')?.precio).toBe(
+      'Base y Fiscal, para autónomos y microempresas, con 2 usuarios: 129\u00a0€ al mes.',
+    );
+    // P8 (16/12/2026): el importe con el IGI de Andorra (4,5 %) al lado; MUV no tiene un importe único.
+    expect(filas[0]!.conIgi).toBe('155,71\u00a0€ al mes');
+    expect(filas.find((f) => f.concepto === 'Paquete Micro')?.conIgi).toBe('134,81\u00a0€ al mes');
+    expect(filas.find((f) => f.concepto === 'MUV')?.conIgi).toBeUndefined();
+    expect(filas.filter((f) => !f.conIgi).map((f) => f.concepto)).toEqual(['MUV']);
     expect(filas.find((f) => f.concepto === 'Paquete Gestión')?.precio).toBe(
       'Base, Compras, Ventas y CRM y Fiscal, sin MUV, con 5 usuarios: 259\u00a0€ al mes.',
     );
-    expect(filas[0]).toEqual({ concepto: 'Synentor Base', precio: '149\u00a0€ al mes' });
+    expect(filas[0]).toEqual({ concepto: 'Synentor Base', precio: '149\u00a0€ al mes', conIgi: '155,71\u00a0€ al mes' });
     expect(filas.find((f) => f.ancla === 'gestorias')?.concepto).toBe(TEXTOS.es!.precios.tablas.gestorias);
     expect(filasTarifa('en')[0]!.precio).toBe('€149 a month');
   });

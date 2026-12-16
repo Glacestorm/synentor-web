@@ -98,6 +98,8 @@ export function articulosErp(): ArticuloErp[] {
       `${mod.base.nombre} · ${TARIFA.paquete.incluye.map(nombreModulo).join(' · ')} · ${t.servicios.muv.titulo}; ${TARIFA.paquete.usuariosIncluidos} usuarios incluidos. ${SUITE}`),
     articulo('SYN-PAQ-GESTION-USUARIO', `${tt.paquete}: usuario adicional`, TARIFA.paquete.usuarioAdicional,
       'usuario/mes', SUITE),
+    articulo('SYN-PAQ-MICRO', tt.paqueteMicro, TARIFA.paqueteMicro.cuota, 'mes',
+      `${mod.base.nombre} · ${TARIFA.paqueteMicro.incluye.map(nombreModulo).join(' · ')}; ${TARIFA.paqueteMicro.usuariosIncluidos} usuarios incluidos. Para autónomos y microempresas. Otros módulos, MUV y usuarios adicionales, a la tarifa normal. ${SUITE}`),
     articulo('SYN-PAQ-SUITE-GESTION', tt.paqueteGestion, TARIFA.paqueteGestion.cuota, 'mes',
       `${mod.base.nombre} · ${TARIFA.paqueteGestion.incluye.map(nombreModulo).join(' · ')}; ${TARIFA.paqueteGestion.usuariosIncluidos} usuarios incluidos. Sin MUV. Usuarios adicionales, a la tarifa normal. ${SUITE}`),
     articulo('SYN-PAQ-OBRADOR', tt.paqueteObrador, TARIFA.paqueteObrador.cuota, 'mes',

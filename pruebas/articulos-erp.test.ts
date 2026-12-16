@@ -59,6 +59,7 @@ describe('artículos de la tarifa para el ERP', () => {
     expect(precio('SYN-PAQ-GESTION')).toBe(TARIFA.paquete.cuota);
     expect(precio('SYN-PAQ-GESTION-USUARIO')).toBe(TARIFA.paquete.usuarioAdicional);
     expect(precio('SYN-PAQ-SUITE-GESTION')).toBe(TARIFA.paqueteGestion.cuota);
+    expect(precio('SYN-PAQ-MICRO')).toBe(TARIFA.paqueteMicro.cuota);
     expect(precio('SYN-PAQ-OBRADOR')).toBe(TARIFA.paqueteObrador.cuota);
     expect(precio('SYN-PAQ-OBRADOR-COSTES')).toBe(TARIFA.paqueteObrador.conCostes);
     expect(precio('SYN-GESTORIAS')).toBe(TARIFA.gestorias.cuota);

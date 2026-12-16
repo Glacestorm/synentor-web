@@ -43,7 +43,9 @@ export function llms(): string {
     '',
     '## Precios',
     '',
-    ...filasTarifa(IDIOMA).map((f) => `- ${f.concepto}: ${f.precio}`),
+    ...filasTarifa(IDIOMA).map(
+      (f) => `- ${f.concepto}: ${f.precio}${f.conIgi ? ` (${rellena(t.precios.tablas.conIgi, { porcentaje: pct(TARIFA.igiAndorra) })}: ${f.conIgi})` : ''}`,
+    ),
     '',
     ...t.precios.condiciones.puntos.map((p) => `- ${rellena(p, { igi: pct(TARIFA.igiAndorra), recargo: pct(TARIFA.recargoMensual), ipc: pct(TARIFA.actualizacionAnual.tope) })}`),
     '',

@@ -123,6 +123,7 @@ export function grafoPagina({ idioma, pagina, titulo, descripcion }: Entrada): {
         offers: [
           alMes(s.modulos.base.nombre, TARIFA.base.cuota),
           alMes(tt.paquete, TARIFA.paquete.cuota),
+          alMes(tt.paqueteMicro, TARIFA.paqueteMicro.cuota),
           alMes(tt.paqueteGestion, TARIFA.paqueteGestion.cuota),
           alMes(tt.paqueteObrador, TARIFA.paqueteObrador.cuota),
           alMes(tt.gestorias, TARIFA.gestorias.cuota),

@@ -13,6 +13,7 @@ import { EMPRESA } from '../src/datos/empresa';
 import catalogo from '../src/datos/consultoria.json';
 import { calcula, cuotaGestoria } from '../src/lib/precios/calcula';
 import { EJEMPLO_GESTORIA } from '../src/lib/precios/ejemplos';
+import { conIgiAndorra } from '../src/lib/precios/filasTarifa';
 
 const DIST = fileURLToPath(new URL('../dist', import.meta.url));
 
@@ -36,6 +37,7 @@ const PROHIBIDAS: RegExp[] = [
   /\bblockchain\b/i,
   /\bmarketplace\b/i,
 ];
+
 
 function numerosDe(v: unknown, fuera: Set<number>) {
   if (typeof v === 'number') fuera.add(v);
@@ -62,6 +64,8 @@ function importesPermitidos(): Set<string> {
   );
   // El ejemplo de la tarjeta de gestorías (diseño §18), calculado con el motor.
   n.add(cuotaGestoria(EJEMPLO_GESTORIA.empresas, EJEMPLO_GESTORIA.personas)!);
+  // P8 (16/12/2026): cada importe de la tarifa también con el IGI de Andorra, como sale en la tabla de Precios.
+  for (const x of [...n]) n.add(conIgiAndorra(x));
   return new Set([...n].map((x) => (Number.isInteger(x) ? String(x) : x.toFixed(2).replace('.', ''))));
 }
 

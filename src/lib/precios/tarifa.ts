@@ -63,7 +63,11 @@ export const TARIFA = {
      */
     rrhh: { cuota: 59, porPersona: [{ hasta: 25, precio: 18 }, { hasta: 100, precio: 15 }, { hasta: null, precio: 12 }] },
     fiscal: { cuota: 39 },
-    juridico: { cuota: 79, requiere: 'rrhh' },
+    /**
+     * P1 (gerencia, 16/12/2026): Jurídico ya no exige Recursos humanos. En el ERP no depende de la nómina, y un sujeto
+     * obligado sin plantilla pagaba RRHH solo para poder tener la Prevención del blanqueo.
+     */
+    juridico: { cuota: 79 },
     /**
      * AP10 (gerencia, 15/12/2026): pasa a 69 € cuando haya 3 clientes que la usen. Hasta entonces, 49 €; la web no
      * anuncia la subida. El día que firme el tercero, `cuota: 69` y fuera `subidaPrevista`.
@@ -115,6 +119,16 @@ export const TARIFA = {
     cuota: 259,
     incluye: ['compras', 'ventas_crm', 'fiscal'] as const satisfies readonly ModuloId[],
     usuariosIncluidos: 5,
+  },
+  /**
+   * Paquete Micro (P2, gerencia, 16/12/2026): para autónomos y microempresas, la Base y Fiscal con 2 usuarios. Por
+   * separado serían 188 € (149 + 39) con 5 usuarios; el paquete, 129 € con 2. Usuarios más allá de los incluidos, a la
+   * tarifa normal; otros módulos y MUV, aparte.
+   */
+  paqueteMicro: {
+    cuota: 129,
+    incluye: ['fiscal'] as const satisfies readonly ModuloId[],
+    usuariosIncluidos: 2,
   },
   /**
    * Paquete Obrador (gerencia, 14/11/2026; diseño §18): la Base con sus 5 usuarios y estos módulos. Con el control de

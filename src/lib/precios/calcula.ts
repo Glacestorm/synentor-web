@@ -13,8 +13,8 @@ export interface EmpresaSeleccion {
   tiendas?: number;
 }
 
-/** El paquete elegido: ninguno, «Gestión» (AP7), «Synentor Completo» u «Obrador» (diseño §7.3 y §18). */
-export type Paquete = 'ninguno' | 'gestion' | 'completo' | 'obrador';
+/** El paquete elegido: ninguno, «Micro» (P2), «Gestión» (AP7), «Synentor Completo» u «Obrador» (diseño §7.3 y §18). */
+export type Paquete = 'ninguno' | 'micro' | 'gestion' | 'completo' | 'obrador';
 
 export interface Seleccion {
   pais: Pais;
@@ -159,6 +159,7 @@ export function calcula(sel: Seleccion): Presupuesto {
   const completo = paquete === 'completo';
   const obrador = paquete === 'obrador';
   const gestion = paquete === 'gestion';
+  const micro = paquete === 'micro';
 
   if (sel.suite) {
     const empresas = sel.empresas.length > 0 ? sel.empresas : [{ modulos: [], personas: 0 }];
@@ -177,7 +178,9 @@ export function calcula(sel: Seleccion): Presupuesto {
             ? [...TARIFA.paqueteObrador.incluye, ...(obradorConCostes ? (['costes'] as const) : [])]
             : gestion
               ? TARIFA.paqueteGestion.incluye
-              : [];
+              : micro
+                ? TARIFA.paqueteMicro.incluye
+                : [];
       const pedidos = [...new Set([...empresa.modulos, ...incluidos])];
       const resuelto = resuelveDependencias(pedidos);
       resuelto.anadidos.forEach((m) => anadidos.add(m));
@@ -187,6 +190,7 @@ export function calcula(sel: Seleccion): Presupuesto {
         else if (obradorConCostes) linea('paquete-obrador-costes', 0, 1, cent(TARIFA.paqueteObrador.conCostes));
         else if (obrador) linea('paquete-obrador', 0, 1, cent(TARIFA.paqueteObrador.cuota));
         else if (gestion) linea('paquete-gestion', 0, 1, cent(TARIFA.paqueteGestion.cuota));
+        else if (micro) linea('paquete-micro', 0, 1, cent(TARIFA.paqueteMicro.cuota));
         else linea('base', 0, 1, cent(TARIFA.base.cuota));
       } else {
         linea('empresa-adicional', i, 1, cent(TARIFA.empresaAdicional.cuota));
@@ -225,7 +229,9 @@ export function calcula(sel: Seleccion): Presupuesto {
         ? TARIFA.paqueteObrador.usuariosIncluidos
         : gestion
           ? TARIFA.paqueteGestion.usuariosIncluidos
-          : TARIFA.base.usuariosIncluidos;
+          : micro
+            ? TARIFA.paqueteMicro.usuariosIncluidos
+            : TARIFA.base.usuariosIncluidos;
       const extra = Math.max(0, usuarios - incluidos);
       if (extra > 0) linea('usuarios-adicionales', null, extra, extra * cent(TARIFA.usuarioAdicional));
     }

@@ -48,6 +48,7 @@ export function montaConfigurador(raiz: HTMLElement, idioma: Idioma, paisInicial
   const conCompleto = () => estado.suite && estado.paquete === 'completo';
   const conObrador = () => estado.suite && estado.paquete === 'obrador';
   const conGestion = () => estado.suite && estado.paquete === 'gestion';
+  const conMicro = () => estado.suite && estado.paquete === 'micro';
 
   /** Los módulos de cada empresa: los que la persona marcó, los del paquete y los que se añaden por dependencia. */
   function resuelto(i: number) {
@@ -60,7 +61,9 @@ export function montaConfigurador(raiz: HTMLElement, idioma: Idioma, paisInicial
             ? TARIFA.paqueteObrador.incluye
             : conGestion()
               ? TARIFA.paqueteGestion.incluye
-              : [];
+              : conMicro()
+                ? TARIFA.paqueteMicro.incluye
+                : [];
     const pedidos = estado.empresas[i].modulos;
     const r = resuelveDependencias([...new Set([...pedidos, ...incluidos])]);
     return { modulos: r.modulos, incluidos, anadidos: r.modulos.filter((m) => !pedidos.includes(m) && !incluidos.includes(m)) };
@@ -108,6 +111,7 @@ export function montaConfigurador(raiz: HTMLElement, idioma: Idioma, paisInicial
       html +=
         `<fieldset class="conf-grupo conf-paquetes"><legend>${esc(c.paqueteTitulo)}</legend>
           ${opcion('ninguno', c.sinPaquete, '')}
+          ${opcion('micro', c.paqueteMicro, rellena(c.paqueteMicroTexto, { usuarios: TARIFA.paqueteMicro.usuariosIncluidos, precio: eur(TARIFA.paqueteMicro.cuota) }))}
           ${opcion('gestion', c.paqueteGestion, rellena(c.paqueteGestionTexto, { usuarios: TARIFA.paqueteGestion.usuariosIncluidos, precio: eur(TARIFA.paqueteGestion.cuota) }))}
           ${opcion('completo', c.paquete, rellena(c.paqueteTexto, { usuarios: TARIFA.paquete.usuariosIncluidos, precio: eur(TARIFA.paquete.cuota) }))}
           ${opcion('obrador', c.paqueteObrador, rellena(c.paqueteObradorTexto, { usuarios: o.usuariosIncluidos, precio: eur(o.cuota), conCostes: eur(o.conCostes) }))}
@@ -182,7 +186,7 @@ export function montaConfigurador(raiz: HTMLElement, idioma: Idioma, paisInicial
     if (estado.suite) {
       filas.push(`${c.modalidad}: ${estado.modalidad === 'A' ? c.modalidadA : rellena(c.modalidadB, { precio: eur(TARIFA.modalidadB) })}`);
       if (estado.paquete !== 'ninguno') {
-        const nombres = { completo: c.paquete, obrador: c.paqueteObrador, gestion: c.paqueteGestion } as const;
+        const nombres = { completo: c.paquete, obrador: c.paqueteObrador, gestion: c.paqueteGestion, micro: c.paqueteMicro } as const;
         filas.push(`${c.paqueteTitulo}: ${nombres[estado.paquete]}`);
       }
       filas.push(`${c.usuarios}: ${estado.usuarios}`);
@@ -276,7 +280,16 @@ export function montaConfigurador(raiz: HTMLElement, idioma: Idioma, paisInicial
     else if (k.startsWith('modalidad-')) estado.modalidad = input.value as 'A' | 'B';
     else if (k.startsWith('pago-')) estado.pago = input.value as 'anual' | 'mensual';
     else if (k === 'suite') estado.suite = input.checked;
-    else if (k.startsWith('paquete-')) estado.paquete = input.value as Paquete;
+    else if (k.startsWith('paquete-')) {
+      // P2: con el Micro (2 usuarios), si la persona no había tocado los usuarios, se ponen los del paquete, y al
+      // salir de él, los de la Base. Así el total del Micro no empieza con 3 usuarios de más.
+      const nuevo = input.value as Paquete;
+      const base = TARIFA.base.usuariosIncluidos;
+      const micro = TARIFA.paqueteMicro.usuariosIncluidos;
+      if (nuevo === 'micro' && estado.paquete !== 'micro' && estado.usuarios === base) estado.usuarios = micro;
+      else if (nuevo !== 'micro' && estado.paquete === 'micro' && estado.usuarios === micro) estado.usuarios = base;
+      estado.paquete = nuevo;
+    }
     else if (k === 'usuarios') estado.usuarios = Math.max(1, numero(input.value));
     else if (k === 'muv') estado.muvUsuarios = numero(input.value);
     else if (k.startsWith('personas-')) estado.empresas[Number(k.split('-')[1])].personas = numero(input.value);

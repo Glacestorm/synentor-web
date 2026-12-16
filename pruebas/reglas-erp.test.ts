@@ -35,7 +35,6 @@ describe('reglas de los artículos de la tarifa para el ERP', () => {
       if (req) exige(codigoModulo(m), codigoModulo(req));
       expect(destinos(codigoModulo(m), 'exige')).toHaveLength(req ? 2 : 1);
     }
-    exige('SYN-MOD-JURIDICO', 'SYN-MOD-RRHH');
     exige('SYN-MOD-PBC', 'SYN-MOD-JURIDICO');
     exige('SYN-MOD-PRODUCTOS', 'SYN-MOD-COMPRAS');
     exige('SYN-MOD-COSTES', 'SYN-MOD-COMPRAS');
@@ -48,7 +47,7 @@ describe('reglas de los artículos de la tarifa para el ERP', () => {
 
   it('la Base y los paquetes exigen la implantación con el mínimo de jornadas de la tarifa', () => {
     expect(TARIFA.implantacion.minimoSuite).toBe(2);
-    for (const a of ['SYN-BASE', 'SYN-PAQ-GESTION', 'SYN-PAQ-SUITE-GESTION', 'SYN-PAQ-OBRADOR', 'SYN-PAQ-OBRADOR-COSTES', 'SYN-GESTORIAS']) {
+    for (const a of ['SYN-BASE', 'SYN-PAQ-GESTION', 'SYN-PAQ-SUITE-GESTION', 'SYN-PAQ-MICRO', 'SYN-PAQ-OBRADOR', 'SYN-PAQ-OBRADOR-COSTES', 'SYN-GESTORIAS']) {
       const r = de(a, 'exige').find((x) => x.destinos[0] === 'SYN-IMPLANTACION');
       expect(r?.destinos).toEqual(['SYN-IMPLANTACION']);
       expect(r?.cantidad).toBe(TARIFA.implantacion.minimoSuite);
@@ -70,6 +69,7 @@ describe('reglas de los artículos de la tarifa para el ERP', () => {
     const modulos = (p: readonly string[]) => p.map(codigoModulo);
     const incluye = (a: string) => de(a, 'incluye').map((r) => r.destinos[0]).sort();
     expect(incluye('SYN-PAQ-GESTION')).toEqual(['SYN-BASE', ...modulos(TARIFA.paquete.incluye)].sort());
+    expect(incluye('SYN-PAQ-MICRO')).toEqual(['SYN-BASE', ...modulos(TARIFA.paqueteMicro.incluye)].sort());
     expect(incluye('SYN-PAQ-SUITE-GESTION')).toEqual(['SYN-BASE', ...modulos(TARIFA.paqueteGestion.incluye)].sort());
     expect(incluye('SYN-PAQ-OBRADOR')).toEqual(['SYN-BASE', ...modulos(TARIFA.paqueteObrador.incluye)].sort());
     expect(incluye('SYN-PAQ-OBRADOR-COSTES')).toEqual(

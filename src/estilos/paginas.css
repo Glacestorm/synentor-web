@@ -376,7 +376,9 @@ th, td { text-align: left; padding: 14px; border-bottom: 1px solid var(--syn-cri
 /* Los párrafos no pasan de 64 caracteres por línea aunque el contenedor sea más ancho (6/12/2026, Impeccable). */
 .contenedor.estrecho > p:not(.subtitulo) { max-width: 64ch; }
 /* La celda de texto de una tabla de dos columnas no pasa de 64 caracteres por línea: el espacio sobrante va a la etiqueta. */
-@media (min-width: 900px) { .tabla-simple td { width: 64ch; } }
+@media (min-width: 900px) { .tabla-simple td:not(.con-igi) { width: 64ch; } }
+/* P8: el precio con el IGI de Andorra, en su columna, sin partir la cifra. */
+.tabla-simple td.con-igi { white-space: nowrap; }
 .contenedor.estrecho.centrado > * { margin-left: auto; margin-right: auto; }
 figure { margin: 0; }
 .dos-col:has(> * > h2):has(> * + * > h2) { align-items: start; }
