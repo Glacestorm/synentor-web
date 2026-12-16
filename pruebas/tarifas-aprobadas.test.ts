@@ -122,8 +122,8 @@ describe('Control de costes de compra', () => {
 });
 
 describe('Paquete Gestión (AP7, 14/12/2026)', () => {
-  it('179 € más 19 € por usuario (precio por usuario, 16/12/2026): la Base, Compras, Ventas y CRM y Fiscal, sin MUV; por separado serían 246 €', () => {
-    expect(TARIFA.paqueteGestion).toEqual({ cuota: 179, incluye: ['compras', 'ventas_crm', 'fiscal'], usuariosIncluidos: 0 });
+  it('179 € más 19 € por usuario, mínimo 5 (16/12/2026, 02:37): la Base, Compras, Ventas y CRM y Fiscal, sin MUV; por separado serían 246 €', () => {
+    expect(TARIFA.paqueteGestion).toEqual({ cuota: 179, incluye: ['compras', 'ventas_crm', 'fiscal'], usuariosIncluidos: 0, usuariosMinimos: 5 });
     const suelto = TARIFA.base.cuota + TARIFA.paqueteGestion.incluye.reduce((s, m) => s + TARIFA.modulos[m].cuota, 0);
     expect(suelto).toBe(246);
   });
@@ -142,12 +142,13 @@ describe('Jurídico sin RRHH y paquete Micro (P1 y P2, 16/12/2026)', () => {
 });
 
 describe('Paquete Obrador', () => {
-  it('214 €; con el control de costes, 244 €; Compras, Productos, TPV y RRHH, más 19 € por usuario (16/12/2026)', () => {
+  it('214 €; con el control de costes, 244 €; Compras, Productos, TPV y RRHH, más 19 € por usuario, mínimo 5 (16/12/2026, 02:37)', () => {
     expect(TARIFA.paqueteObrador).toEqual({
       cuota: 214,
       conCostes: 244,
       incluye: ['compras', 'productos', 'tpv', 'rrhh'],
       usuariosIncluidos: 0,
+      usuariosMinimos: 5,
     });
   });
 });
@@ -159,6 +160,7 @@ describe('Paquete Despachos y gestorías', () => {
       incluye: ['compras', 'ventas_crm', 'fiscal', 'rrhh'],
       empresasIncluidas: 10,
       usuariosIncluidos: 0,
+      usuariosMinimos: 1,
       empresaAdicional: 9,
       porNomina: 5,
       maxEmpresas: 25,

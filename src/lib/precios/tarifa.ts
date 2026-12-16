@@ -59,6 +59,7 @@ export const TARIFA = {
    * como usuario adicional; los contratos firmados siguen a 15 € más el IPC. Siempre se cobra al menos `usuariosMinimos`.
    */
   usuarioAdicional: 19,
+  /** Sin paquete y con el Micro, desde 1 usuario; Gestión, Obrador y Completo, 5 (Carlos, 16/12/2026, 02:37). */
   usuariosMinimos: 1,
   empresaAdicional: { cuota: 39, factorModulos: 0.5 },
   /** Con más empresas que estas, la tarifa es por volumen (bajo propuesta). */
@@ -161,6 +162,8 @@ export const TARIFA = {
     cuota: 179,
     incluye: ['compras', 'ventas_crm', 'fiscal'] as const satisfies readonly ModuloId[],
     usuariosIncluidos: 0,
+    /** Carlos (16/12/2026, 02:37): mínimo de 5 usuarios; desde 274 €. */
+    usuariosMinimos: 5,
   },
   /**
    * Paquete Micro (P2, gerencia, 16/12/2026): para autónomos y microempresas, la Base y Fiscal con 2 usuarios. Por
@@ -183,6 +186,8 @@ export const TARIFA = {
     conCostes: 244,
     incluye: ['compras', 'productos', 'tpv', 'rrhh'] as const satisfies readonly ModuloId[],
     usuariosIncluidos: 0,
+    /** Carlos (16/12/2026, 02:37): mínimo de 5 usuarios; desde 309 € (339 € con costes). */
+    usuariosMinimos: 5,
   },
   /**
    * Despachos y gestorías (gerencia, 14/11/2026; diseño §18): solo para despachos que llevan empresas de sus clientes.
@@ -195,6 +200,8 @@ export const TARIFA = {
     incluye: ['compras', 'ventas_crm', 'fiscal', 'rrhh'] as const satisfies readonly ModuloId[],
     empresasIncluidas: 10,
     usuariosIncluidos: 0,
+    /** Los despachos siguen desde 1 usuario (el mínimo de 5 del 16/12/2026 es de la calculadora de empresas). */
+    usuariosMinimos: 1,
     empresaAdicional: 9,
     porNomina: 5,
     maxEmpresas: 25,

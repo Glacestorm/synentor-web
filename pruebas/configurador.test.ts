@@ -210,8 +210,9 @@ describe('configurador', () => {
     expect(raiz.querySelector('[data-k="total"]')!.textContent).toBe(euros(114.95, 'es'));
     const enlace = raiz.querySelector<HTMLAnchorElement>('[data-k="pedido"]')!;
     expect(decodeURIComponent(enlace.getAttribute('href')!.split('seleccion=')[1])).toContain('Paquete: Paquete Micro');
+    // Gestión, Obrador y Completo cobran al menos 5 usuarios (Carlos, 16/12/2026, 02:37)
     elige(raiz, 'gestion');
-    expect(raiz.querySelector<HTMLInputElement>('input[data-k="usuarios"]')!.value).toBe('1');
+    expect(raiz.querySelector<HTMLInputElement>('input[data-k="usuarios"]')!.value).toBe('5');
     // el Completo cobra al menos 5 usuarios (gerencia, 16/12/2026 02:29): al elegirlo, el campo pasa a 5
     elige(raiz, 'completo');
     expect(raiz.querySelector<HTMLInputElement>('input[data-k="usuarios"]')!.value).toBe('5');
@@ -401,7 +402,7 @@ describe('usuarios del programa (Carlos, 16/12/2026)', () => {
     elige(raiz, 'completo');
     expect(usuarios(raiz).value).toBe('5');
     expect(usuarios(raiz).min).toBe('5');
-    expect(raiz.querySelector('[data-k="minimo-usuarios"]')!.textContent).toMatch(/^Mínimo 5 en el paquete Completo\. /);
+    expect(raiz.querySelector('[data-k="minimo-usuarios"]')!.textContent).toMatch(/^Mínimo 5 usuarios con este paquete\. /);
     expect(raiz.querySelector('[data-k="total"]')!.textContent).toBe(euros(729 * 1.045, 'es'));
     raiz.querySelector<HTMLButtonElement>('[data-k="menos-usuarios"]')!.click();
     expect(usuarios(raiz).value).toBe('5');
@@ -409,10 +410,27 @@ describe('usuarios del programa (Carlos, 16/12/2026)', () => {
     u.value = '2';
     u.dispatchEvent(new Event('change', { bubbles: true }));
     expect(usuarios(raiz).value).toBe('5');
-    elige(raiz, 'gestion');
+    elige(raiz, 'micro');
     expect(usuarios(raiz).value).toBe('1');
     expect(usuarios(raiz).min).toBe('1');
     expect(raiz.querySelector('[data-k="minimo-usuarios"]')).toBeNull();
+  });
+
+  // Carlos (16/12/2026, 02:37): Gestión y Obrador también empiezan en 5 y no bajan; sin paquete y el Micro, desde 1.
+  it('Gestión y Obrador suben a 5 con su nota; de uno a otro se quedan en 5; a la carta vuelven a 1', () => {
+    const raiz = monta();
+    for (const p of ['gestion', 'obrador'] as const) {
+      elige(raiz, p);
+      expect(usuarios(raiz).value, p).toBe('5');
+      expect(usuarios(raiz).min, p).toBe('5');
+      expect(raiz.querySelector('[data-k="minimo-usuarios"]')!.textContent, p).toMatch(/^Mínimo 5 usuarios con este paquete\. /);
+    }
+    elige(raiz, 'completo');
+    expect(usuarios(raiz).value).toBe('5');
+    elige(raiz, 'ninguno');
+    expect(usuarios(raiz).value).toBe('1');
+    const gestion = raiz.querySelector('input[name="conf-paquete"][value="gestion"]')!.closest('label')!;
+    expect(gestion.textContent).toContain('con un mínimo de 5');
   });
 
   // Gerencia (16/12/2026, 02:30): junto al mínimo, la permanencia del pago elegido.
@@ -420,7 +438,7 @@ describe('usuarios del programa (Carlos, 16/12/2026)', () => {
     const raiz = monta();
     elige(raiz, 'completo');
     const nota = () => raiz.querySelector('[data-k="minimo-usuarios"]')!.textContent!;
-    expect(nota()).toContain('Mínimo 5 en el paquete Completo.');
+    expect(nota()).toContain('Mínimo 5 usuarios con este paquete.');
     expect(nota()).toContain('compromiso de 12 meses');
     const mensual = raiz.querySelector<HTMLInputElement>('input[name="conf-pago"][value="mensual"]')!;
     mensual.checked = true;
