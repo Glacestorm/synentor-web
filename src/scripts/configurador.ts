@@ -9,6 +9,7 @@ import { euros, porcentaje } from '../lib/formato';
 import { rellena } from '../i18n/rellena';
 import type { Idioma } from '../i18n/idiomas';
 import type { TextosConfigurador } from '../lib/textosConfigurador';
+import type { ClaveIncluye } from '../i18n/incluye';
 import { svgIcono, type NombreIcono } from '../lib/iconos';
 import { enviaEvento } from './eventos';
 
@@ -247,15 +248,46 @@ export function montaConfigurador(
       <button type="button" class="conf-reiniciar" data-k="reiniciar">${esc(c.reiniciar)}</button>`;
   }
 
+  /** Lo que cubre la selección (gerencia, 16/12/2026): la Base, cada módulo de cualquier empresa y MUV, en ese orden. */
+  function clavesIncluye(): ClaveIncluye[] {
+    const claves: ClaveIncluye[] = [];
+    if (estado.suite) {
+      claves.push('base');
+      const enUso = new Set(estado.empresas.flatMap((_, i) => resuelto(i).modulos));
+      claves.push(...MODULOS.filter((m) => enUso.has(m)));
+    }
+    if (estado.muvUsuarios > 0 || conCompleto()) claves.push('muv');
+    return claves;
+  }
+
+  const nombreIncluye = (k: ClaveIncluye) => (k === 'base' ? tx.base : k === 'muv' ? tx.muv : tx.modulos[k]);
+
+  function incluye(claves: ClaveIncluye[]): string {
+    if (claves.length === 0) return '';
+    const inc = tx.incluye;
+    const bloques = claves
+      .map(
+        (k) =>
+          `<details data-incluye="${k}"><summary>${esc(nombreIncluye(k))}</summary><ul>${inc.puntos[k]
+            .map((p) => `<li>${esc(p)}</li>`)
+            .join('')}</ul></details>`,
+      )
+      .join('');
+    return `<h3>${esc(inc.titulo)}</h3>${bloques}<p class="conf-incluye-nota">${esc(inc.nota)}</p>`;
+  }
+
   raiz.innerHTML =
     '<div class="conf-controles"></div><aside class="conf-resumen" id="resumen-configurador">' +
     '<div class="conf-resumen-cuerpo" aria-live="polite"></div><div class="conf-pago"></div></aside>' +
+    '<section class="conf-incluye"></section>' +
     '<div class="conf-barra" aria-hidden="true"></div>';
   const zonaControles = raiz.querySelector<HTMLElement>('.conf-controles')!;
   const zonaResumen = raiz.querySelector<HTMLElement>('.conf-resumen-cuerpo')!;
   const zonaPago = raiz.querySelector<HTMLElement>('.conf-pago')!;
   const barra = raiz.querySelector<HTMLElement>('.conf-barra')!;
+  const zonaIncluye = raiz.querySelector<HTMLElement>('.conf-incluye')!;
   let totalAnterior: number | null = null;
+  let incluyeAnterior = '';
 
   function pinta(todo: boolean) {
     if (todo) {
@@ -265,6 +297,14 @@ export function montaConfigurador(
     }
     zonaResumen.innerHTML = resumen();
     alPintar?.(seleccion(), zonaPago);
+    // Solo se vuelve a pintar si cambian las opciones: así no se cierra lo que la persona tenga abierto.
+    const claves = clavesIncluye();
+    if (claves.join() !== incluyeAnterior) {
+      const abiertos = new Set([...zonaIncluye.querySelectorAll<HTMLDetailsElement>('details[open]')].map((d) => d.dataset.incluye));
+      zonaIncluye.innerHTML = incluye(claves);
+      zonaIncluye.querySelectorAll<HTMLDetailsElement>('details').forEach((d) => (d.open = abiertos.has(d.dataset.incluye)));
+      incluyeAnterior = claves.join();
+    }
     const total = calcula(seleccion()).totalMensual;
     // En móvil, el total siempre a la vista (repite lo del resumen: por eso no se anuncia a los lectores de pantalla).
     barra.innerHTML = `<div><small>${esc(c.total)}</small><strong>${esc(eur(total))}</strong></div>
