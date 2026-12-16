@@ -648,7 +648,7 @@ export const fr: Textos = {
         {
           t: 'Qui est le titulaire du site',
           p: [
-            'Ce site, {web}, appartient à {razon}, société andorrane domiciliée {direccion}. NRT (numéro fiscal andorran) : {nrt}.',
+            'Ce site, {web}, appartient à {razon}, société andorrane domiciliée {direccion}. NRT (numéro fiscal andorran) : {nrt}.',
             'Pour toute question, écrivez-nous à {correo} ou appelez-nous au {telefono}.',
           ],
         },
@@ -725,7 +725,7 @@ export const fr: Textos = {
         {
           t: 'Qui traite vos données',
           p: [
-            'Le responsable du traitement est {razon}, société andorrane domiciliée {direccion}. NRT (numéro fiscal andorran) : {nrt}. E-mail : {correo}. Téléphone : {telefono}.',
+            'Le responsable du traitement est {razon}, société andorrane domiciliée {direccion}. NRT (numéro fiscal andorran) : {nrt}. E-mail : {correo}. Téléphone : {telefono}.',
             'Nous n’avons pas désigné de délégué à la protection des données : pour toute question concernant vos données, écrivez-nous à {correo}.',
           ],
         },

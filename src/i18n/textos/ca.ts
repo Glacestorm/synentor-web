@@ -650,7 +650,7 @@ export const ca = {
         {
           t: 'Qui n’és el titular',
           p: [
-            'Aquest web, {web}, és de {razon}, societat andorrana amb domicili a {direccion}. NRT: {nrt}.',
+            'Aquest web, {web}, és de {razon}, societat andorrana amb domicili a {direccion}. NRT: {nrt}.',
             'Per a qualsevol qüestió, escriu-nos a {correo} o truca’ns al {telefono}.',
           ],
         },
@@ -727,7 +727,7 @@ export const ca = {
         {
           t: 'Qui tracta les teves dades',
           p: [
-            'El responsable és {razon}, societat andorrana amb domicili a {direccion}. NRT: {nrt}. Correu: {correo}. Telèfon: {telefono}.',
+            'El responsable és {razon}, societat andorrana amb domicili a {direccion}. NRT: {nrt}. Correu: {correo}. Telèfon: {telefono}.',
             'No hem designat delegat de protecció de dades: per a qualsevol qüestió sobre les teves dades, escriu-nos a {correo}.',
           ],
         },

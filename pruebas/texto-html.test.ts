@@ -15,6 +15,11 @@ describe('rellenaHtml', () => {
     expect(html).toBe('<a class="enlace" href="https://www.apda.ad/" target="_blank" rel="noopener noreferrer">apda.ad</a>');
   });
 
+  it('un valor sin corte (el NRT) va entero en una línea, y escapado', () => {
+    expect(rellenaHtml('NRT:\u00a0{nrt}.', { nrt: 'L-722993-T' }, {}, ['nrt'])).toBe('NRT:\u00a0<span class="sin-corte">L-722993-T</span>.');
+    expect(rellenaHtml('{a} {b}', { a: '<x>', b: 'y' }, {}, ['a'])).toBe('<span class="sin-corte">&lt;x&gt;</span> y');
+  });
+
   it('un marcador sin valor es un error, nunca sale «{x}»', () => {
     expect(() => rellenaHtml('Hola {x}', {})).toThrow('{x}');
   });

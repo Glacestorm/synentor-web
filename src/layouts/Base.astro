@@ -161,7 +161,7 @@ const opcionesCookies = hayCookies
           <p class="pie-titulo">{tx.contacto.datos}</p>
           <ul>
             <li><a href={`mailto:${EMPRESA.correo}`}>{EMPRESA.correo}</a></li>
-            <li><a href={`tel:${EMPRESA.telefono.enlace}`}>{EMPRESA.telefono.texto}</a></li>
+            <li><a class="sin-corte" href={`tel:${EMPRESA.telefono.enlace}`}>{EMPRESA.telefono.texto}</a></li>
             <li><a href={EMPRESA.redes.linkedin} target="_blank" rel="noopener noreferrer" aria-label={tx.pie.linkedin}>LinkedIn</a></li>
             <li>{EMPRESA.direccion.linea}<br />{EMPRESA.direccion.codigoPostal} {EMPRESA.direccion.localidad} ({EMPRESA.direccion.pais})</li>
           </ul>
@@ -169,7 +169,7 @@ const opcionesCookies = hayCookies
       </div>
       <div class="contenedor pie-legal">
         <p>
-          © {anio} {EMPRESA.razonSocial} · NRT {EMPRESA.nrt} · {tx.pie.estadisticas}
+          © {anio} {EMPRESA.razonSocial} · <span class="sin-corte">NRT {EMPRESA.nrt}</span> · {tx.pie.estadisticas}
         </p>
       </div>
     </footer>

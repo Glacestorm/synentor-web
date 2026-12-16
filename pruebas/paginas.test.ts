@@ -300,6 +300,9 @@ describe('páginas construidas', () => {
       for (const [nombre, html] of [['aviso', aviso], ['privacidad', privacidad]] as const) {
         const texto = desescapa(visible(html));
         expect(texto, `${idioma} ${nombre}`).toContain(EMPRESA.nrt);
+        // Entero en una línea (gerencia, 16/12/2026): el número sin corte y pegado a «NRT…:» con un espacio que no se parte.
+        expect(texto, `${idioma} ${nombre}`).toContain(`:\u00a0<span class="sin-corte">${EMPRESA.nrt}</span>`);
+        if (nombre === 'privacidad') expect(texto, `${idioma} ${nombre}`).toContain(`:\u00a0<span class="sin-corte">${EMPRESA.telefono.texto}</span>`);
         expect(texto, `${idioma} ${nombre}`).toContain(EMPRESA.direccion.linea);
         expect(texto, `${idioma} ${nombre}`).not.toMatch(/NRT[^.<]{0,45}(tr[aà]mit|pending|en cours|em curso|in corso|Bearbeitung)|Carlemany/i);
       }
@@ -311,8 +314,9 @@ describe('páginas construidas', () => {
       for (const pagina of PAGINAS) {
         const texto = desescapa(visible(readFileSync(fichero(ruta(pagina, idioma)), 'utf8')));
         const pie = texto.match(/<footer[\s\S]*?<\/footer>/)![0];
-        expect(pie, `${idioma} ${pagina}`).toContain(`${EMPRESA.razonSocial} · NRT ${EMPRESA.nrt}`);
+        expect(pie, `${idioma} ${pagina}`).toMatch(new RegExp(`${EMPRESA.razonSocial.replace(/[.,]/g, '\\$&')} · <span class="sin-corte"[^>]*>NRT ${EMPRESA.nrt}</span>`));
         expect(pie, `${idioma} ${pagina}`).toContain(EMPRESA.direccion.linea);
+        expect(pie, `${idioma} ${pagina}`).toMatch(new RegExp(`<a class="sin-corte"[^>]*href="tel:\\${EMPRESA.telefono.enlace}"[^>]*>\\${EMPRESA.telefono.texto}</a>`));
         expect(pie, `${idioma} ${pagina}`).not.toMatch(/NRT (en|in|em) |pending|Carlemany/i);
       }
   });

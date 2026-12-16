@@ -460,3 +460,6 @@ figure { margin: 0; }
 /* La etiqueta de estado es larga: aquí puede partirse en dos líneas sin salirse de la tarjeta en el móvil. */
 .tarjeta-gestorias .conf-estado { white-space: normal; border-radius: 12px; }
 .tarjeta-gestorias .boton { margin-top: 8px; }
+
+/* Lo que no se puede partir en dos líneas: el NRT, que lleva guiones, y el teléfono (gerencia, 16/12/2026). */
+.sin-corte { white-space: nowrap; }

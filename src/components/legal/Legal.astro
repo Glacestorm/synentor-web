@@ -40,7 +40,8 @@ const enlaces: Record<string, Enlace> = {
     Object.entries(NAVEGADORES).map(([k, n]) => [k, { href: n.ayuda, texto: n.nombre, externo: true }]),
   ),
 };
-const html = (t: string) => rellenaHtml(t, valores, enlaces);
+// El NRT y el teléfono, enteros en una línea (gerencia, 16/12/2026).
+const html = (t: string) => rellenaHtml(t, valores, enlaces, ['nrt', 'telefono']);
 const fecha = new Date(`${ACTUALIZADO}T12:00:00Z`).toLocaleDateString(idioma, { timeZone: 'UTC' });
 ---
 
