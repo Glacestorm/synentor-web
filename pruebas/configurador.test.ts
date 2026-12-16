@@ -349,3 +349,49 @@ describe('qué incluye tu selección', () => {
     expect(raiz.querySelector<HTMLDetailsElement>('details[data-incluye="compras"]')!.open).toBe(true);
   });
 });
+
+describe('usuarios del programa (Carlos, 16/12/2026)', () => {
+  const usuarios = (raiz: HTMLElement) => raiz.querySelector<HTMLInputElement>('input[data-k="usuarios"]')!;
+
+  it('empiezan en 1 y se puede bajar hasta 1', () => {
+    const raiz = monta();
+    expect(usuarios(raiz).value).toBe('1');
+    expect(usuarios(raiz).min).toBe('1');
+    expect(raiz.querySelector('[data-k="minimo-usuarios"]')).toBeNull();
+  });
+
+  it('con el Completo suben a 5, dice el mínimo y no dejan bajar; al salir, vuelven a 1', () => {
+    const raiz = monta();
+    elige(raiz, 'completo');
+    expect(usuarios(raiz).value).toBe('5');
+    expect(usuarios(raiz).min).toBe('5');
+    expect(raiz.querySelector('[data-k="minimo-usuarios"]')!.textContent).toBe('Mínimo 5 en el paquete Completo.');
+    raiz.querySelector<HTMLButtonElement>('[data-k="menos-usuarios"]')!.click();
+    expect(usuarios(raiz).value).toBe('5');
+    const u = usuarios(raiz);
+    u.value = '2';
+    u.dispatchEvent(new Event('change', { bubbles: true }));
+    expect(usuarios(raiz).value).toBe('5');
+    elige(raiz, 'gestion');
+    expect(usuarios(raiz).value).toBe('1');
+    expect(usuarios(raiz).min).toBe('1');
+    expect(raiz.querySelector('[data-k="minimo-usuarios"]')).toBeNull();
+  });
+
+  it('si la persona cambió los usuarios en el Completo, al salir se quedan los suyos', () => {
+    const raiz = monta();
+    elige(raiz, 'completo');
+    const u = usuarios(raiz);
+    u.value = '8';
+    u.dispatchEvent(new Event('change', { bubbles: true }));
+    elige(raiz, 'ninguno');
+    expect(usuarios(raiz).value).toBe('8');
+  });
+
+  it('«Empezar de nuevo» vuelve a 1 también desde el Completo', () => {
+    const raiz = monta();
+    elige(raiz, 'completo');
+    raiz.querySelector<HTMLButtonElement>('[data-k="reiniciar"]')!.click();
+    expect(usuarios(raiz).value).toBe('1');
+  });
+});

@@ -467,6 +467,7 @@ export const es: Textos = {
       paqueteObradorTexto: 'Base, Compras, Productos, TPV y Recursos humanos: {precio} al mes más {usuario} por usuario; con el control de costes, {conCostes}.',
       conObrador: 'Con el paquete Obrador',
       usuarios: 'Usuarios del programa',
+      usuariosMinimo: 'Mínimo {n} en el paquete Completo.',
       empresa: 'Empresa {n}',
       principal: 'Empresa principal',
       personas: 'Personas en plantilla',
