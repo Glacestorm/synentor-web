@@ -33,7 +33,7 @@ describe('la política', () => {
   it('cierra lo que la auditoría pide: marcos, base, formularios y objetos', () => {
     expect(directiva('frame-ancestors')).toEqual(["'none'"]);
     expect(directiva('base-uri')).toEqual(["'self'"]);
-    expect(directiva('form-action')).toEqual(["'self'"]);
+    expect(directiva('form-action')).toEqual(["'self'", 'https://sis.redsys.es', 'https://sis-t.redsys.es:25443']);
     expect(directiva('object-src')).toEqual(["'none'"]);
     expect(directiva('default-src')).toEqual(["'self'"]);
   });

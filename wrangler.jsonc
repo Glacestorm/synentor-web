@@ -11,8 +11,9 @@
     // Una dirección que no existe da dist/404.html con estado 404 (las de la web anterior las lleva public/_redirects).
     "not_found_handling": "404-page"
   },
-  // Lo único que no es secreto. Las claves (TURNSTILE_SECRET, RESEND_API_KEY) son secretos de Cloudflare:
-  // nunca en este fichero (el repositorio es público).
+  // Lo único que no es secreto. Las claves (TURNSTILE_SECRET, RESEND_API_KEY y las del TPV virtual: REDSYS_COMERCIO,
+  // REDSYS_TERMINAL, REDSYS_CLAVE) son secretos de Cloudflare: nunca en este fichero (el repositorio es público). Sin las
+  // del TPV, el pago con tarjeta está apagado (docs/PAGO-CON-TARJETA.md).
   "vars": {
     "PUBLIC_TURNSTILE_SITEKEY": ""
   },

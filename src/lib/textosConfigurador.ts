@@ -6,7 +6,7 @@ import { MODULOS, type ModuloId } from './precios/tarifa';
 export function textosConfigurador(idioma: Idioma) {
   const tx = textos(idioma);
   const modulos = Object.fromEntries(MODULOS.map((m) => [m, tx.servicios.modulos[m].nombre])) as Record<ModuloId, string>;
-  return { conf: tx.precios.configurador, modulos, base: tx.servicios.modulos.base.nombre, muv: tx.servicios.muv.titulo };
+  return { conf: tx.precios.configurador, pago: tx.precios.pago, modulos, base: tx.servicios.modulos.base.nombre, muv: tx.servicios.muv.titulo };
 }
 
 export type TextosConfigurador = ReturnType<typeof textosConfigurador>;
