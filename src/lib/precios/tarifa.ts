@@ -93,6 +93,19 @@ export const TARIFA = {
    * del alojamiento: si el coste por instalación pasa de 53 € (60 % del precio), se vuelve a mirar.
    */
   modalidadB: 89,
+  /**
+   * IA privada (gerencia, 16/12/2026): mantenimiento del equipo de IA del cliente (el «Completo») y de sus modelos: poner
+   * al día los modelos ya probados, vigilar que el equipo esté encendido en su horario y soporte del equipo a distancia.
+   * Por instalación y al mes; solo con un equipo de IA.
+   */
+  iaPrivada: { cuota: 39 },
+  /**
+   * Vigilancia permanente de la instalación (propuesta del 16/12/2026; en desarrollo inminente hasta la herramienta de
+   * flota, AR7): Synentor recibe cada hora la salud técnica (PL15, formato salud/1, sin datos de negocio), avisa de lo
+   * rojo en 1 hora laborable, responde en 4 horas laborables y manda un informe mensual. No incluye arreglos que pidan
+   * más de media hora (van a la jornada) ni el equipo de IA (va en `iaPrivada`). Por instalación y al mes.
+   */
+  vigilancia: { cuota: 49, avisoHoras: 1, respuestaHoras: 4, arregloIncluidoMin: 30 },
   recargoMensual: 0.2,
   /**
    * Actualización anual (gerencia, 13/12/2026; auditoría de precios, recomendación 3): en cada renovación, la cuota se
@@ -230,7 +243,12 @@ export const TARIFA = {
       { hasta: 100, precio: 79 },
     ],
     maxSinPropuesta: 100,
-    equipos: { basico: 2190, completo: 6490 },
+    /**
+     * Gerencia, 16/12/2026: precios ORIENTATIVOS «desde», no fijos. La memoria y las tarjetas gráficas no paran de subir
+     * (DDR5 en máximos en diciembre de 2026): el presupuesto se da con el precio del proveedor del día, siempre redondeado
+     * al alza y nunca por debajo de estas cifras (antes, 2.190 y 6.490 € fijos; se suben unos 7-9 % de margen).
+     */
+    equipos: { basico: 2390, completo: 6900 },
     /**
      * AP4 (gerencia, 15/12/2026): prueba del precio. El ERP mide las primeras `propuestas` propuestas con MUV enviadas
      * desde el 22/11/2026; si se cierran menos de `cierres`, avisa a gerencia con esta bajada de los tramos (5/15/100

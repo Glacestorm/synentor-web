@@ -325,7 +325,7 @@ export const pt: Textos = {
       familyOffices:
         'Também para family offices: o mapa de cada família num só lugar, com o seu património, as suas sociedades, os seus documentos, as suas decisões e o que vence. Traz cinco modelos de partida: mapa patrimonial, governação familiar e sucessão, operação de investimento, obrigações e vencimentos, e integração de uma nova família. Não avalia carteiras nem se liga a bancos.',
       precio: 'Licença por utilizador por mês, com pagamento anual, desde o primeiro utilizador: do 1.º ao {hasta1}.º, {precio1}; do {desde2}.º ao {hasta2}.º, {precio2}; do {desde3}.º ao {hasta3}.º, {precio3}. Com mais de {max} utilizadores, por medida.',
-      equipos: 'Equipamentos recomendados (pagamento único): Básico, {basico}: não corre a IA que redige. Completo, {completo}: tem placa gráfica e corre toda a IA.',
+      equipos: 'Equipamentos recomendados (pagamento único, preço indicativo): Básico, a partir de {basico}: não corre a IA que redige. Completo, a partir de {completo}: tem placa gráfica e corre toda a IA. O preço final vai no orçamento, com o do fornecedor do dia: a memória e as placas gráficas estão a subir.',
       enDesarrollo: 'Ainda não tem aplicação móvel: em desenvolvimento.',
     },
     consultoria: {
@@ -580,6 +580,13 @@ export const pt: Textos = {
       servicios: 'Energia, migrações, portal e webs',
       verServicios: 'Todos os detalhes, em Serviços',
       implantacion: 'Implementação: {precio} por dia de trabalho',
+      equipoIa: 'Equipamento de IA privada (pagamento único)',
+      equipoIaPrecio: 'A partir de {precio}, indicativo: o preço final vai no orçamento, com o do fornecedor do dia',
+      desde: 'A partir de {precio}',
+      iaPrivada: 'IA privada: manutenção do equipamento e dos modelos',
+      iaPrivadaPrecio: '{precio} por mês por instalação, com um equipamento de IA',
+      vigilancia: 'Vigilância permanente da instalação (em desenvolvimento iminente)',
+      vigilanciaPrecio: '{precio} por mês por instalação: aviso do que é grave em {aviso} h útil, resposta em {respuesta} h úteis e relatório mensal, sem dados de negócio',
     },
     condiciones: {
       titulo: 'Condições',

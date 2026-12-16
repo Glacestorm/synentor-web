@@ -325,7 +325,7 @@ export const es: Textos = {
       familyOffices:
         'También para family offices: el mapa de cada familia en un solo sitio, con su patrimonio, sus sociedades, sus documentos, sus decisiones y lo que vence. Trae cinco plantillas de partida: mapa patrimonial, gobierno familiar y sucesión, operación de inversión, obligaciones y vencimientos, y alta de una familia. No valora carteras ni se conecta con bancos.',
       precio: 'Licencia por usuario y mes, con pago anual, desde el primer usuario: del 1.º al {hasta1}.º, {precio1}; del {desde2}.º al {hasta2}.º, {precio2}; del {desde3}.º al {hasta3}.º, {precio3}. Con más de {max} usuarios, a medida.',
-      equipos: 'Equipos recomendados (pago único): Básico, {basico}: no mueve la IA que redacta. Completo, {completo}: lleva tarjeta gráfica y mueve toda la IA.',
+      equipos: 'Equipos recomendados (pago único, precio orientativo): Básico, desde {basico}: no mueve la IA que redacta. Completo, desde {completo}: lleva tarjeta gráfica y mueve toda la IA. El precio final va en el presupuesto, con el del proveedor del día: la memoria y las tarjetas gráficas están subiendo.',
       enDesarrollo: 'Aún no tiene aplicación móvil: en desarrollo.',
     },
     consultoria: {
@@ -580,6 +580,13 @@ export const es: Textos = {
       servicios: 'Energía, migraciones, portal y webs',
       verServicios: 'Todos los detalles, en Servicios',
       implantacion: 'Implantación: {precio} la jornada',
+      equipoIa: 'Equipo de IA privada (pago único)',
+      equipoIaPrecio: 'Desde {precio}, orientativo: el precio final va en el presupuesto, con el del proveedor del día',
+      desde: 'Desde {precio}',
+      iaPrivada: 'IA privada: mantenimiento del equipo y de los modelos',
+      iaPrivadaPrecio: '{precio} al mes por instalación, con un equipo de IA',
+      vigilancia: 'Vigilancia permanente de la instalación (en desarrollo inminente)',
+      vigilanciaPrecio: '{precio} al mes por instalación: aviso de lo grave en {aviso} h laborable, respuesta en {respuesta} h laborables e informe mensual, sin datos de negocio',
     },
     condiciones: {
       titulo: 'Condiciones',

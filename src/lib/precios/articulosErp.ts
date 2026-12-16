@@ -51,6 +51,7 @@ const SUITE = `Al mes, con pago anual (con pago mensual, ${RECARGO}). ${SIN_IMPU
 const AL_MES = `Al mes. ${SIN_IMPUESTOS}.`;
 const UNICO = `Pago único. ${SIN_IMPUESTOS}.`;
 const DESDE = 'Desde: el precio final, en la propuesta.';
+const EQUIPO_DESDE = 'Desde: el precio final, en el presupuesto, con el del proveedor del día (la memoria sube).';
 
 function articulo(
   code: string,
@@ -117,6 +118,10 @@ export function articulosErp(): ArticuloErp[] {
       'persona/mes', SUITE),
     articulo('SYN-PORTAL-IMPLANTACION', 'Portal del empleado: implantación', TARIFA.portalEmpleado.implantacion, 'ud',
       UNICO),
+    articulo('SYN-IA-PRIVADA', tt.iaPrivada, TARIFA.iaPrivada.cuota, 'instalación/mes',
+      `Modelos al día ya probados, equipo vigilado en su horario y soporte del equipo a distancia. Solo con un equipo de IA. ${SUITE}`),
+    articulo('SYN-VIGILANCIA', 'Vigilancia permanente de la instalación', TARIFA.vigilancia.cuota, 'instalación/mes',
+      `En desarrollo inminente (falta la herramienta de flota): desactivado hasta que se pueda vender. ${SUITE}`, false),
     articulo('SYN-MODALIDAD-B', 'Modalidad alojada por Synentor en Andorra', TARIFA.modalidadB, 'instalación/mes',
       `En desarrollo inminente: desactivado hasta que se pueda vender. ${SUITE}`, false),
     articulo('SYN-IMPLANTACION', `${t.servicios.implantacion.titulo}: jornada`, TARIFA.implantacion.jornada, 'jornada',
@@ -136,9 +141,9 @@ export function articulosErp(): ArticuloErp[] {
         `La licencia se paga desde el primer usuario; cada usuario, al precio de su tramo.${aMedida} ${SUITE}`);
     }),
     articulo('SYN-MUV-EQUIPO-BASICO', `${nombreMuv}: equipo Básico`, TARIFA.muv.equipos.basico, 'ud',
-      `No mueve la IA que redacta. ${UNICO}`),
+      `No mueve la IA que redacta. ${EQUIPO_DESDE} ${UNICO}`),
     articulo('SYN-MUV-EQUIPO-COMPLETO', `${nombreMuv}: equipo Completo`, TARIFA.muv.equipos.completo, 'ud',
-      `Lleva tarjeta gráfica y mueve toda la IA. ${UNICO}`),
+      `Lleva tarjeta gráfica y mueve toda la IA (también la IA privada de la Suite). ${EQUIPO_DESDE} ${UNICO}`),
   ];
 
   const servicios: ArticuloErp[] = [

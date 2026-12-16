@@ -325,7 +325,7 @@ export const it: Textos = {
       familyOffices:
         'Anche per i family office: la mappa di ogni famiglia in un unico posto, con il suo patrimonio, le sue società, i suoi documenti, le sue decisioni e ciò che scade. Include cinque modelli di partenza: mappa patrimoniale, governance familiare e successione, operazione di investimento, obblighi e scadenze, e inserimento di una nuova famiglia. Non valuta portafogli e non si collega alle banche.',
       precio: 'Licenza per utente al mese, con pagamento annuale, dal primo utente: dal 1º al {hasta1}º, {precio1}; dal {desde2}º al {hasta2}º, {precio2}; dal {desde3}º al {hasta3}º, {precio3}. Con più di {max} utenti, su misura.',
-      equipos: 'Computer consigliati (pagamento unico): Base, {basico}: non esegue l’IA che redige i testi. Completo, {completo}: ha la scheda grafica ed esegue tutta l’IA.',
+      equipos: 'Computer consigliati (pagamento unico, prezzo indicativo): Base, da {basico}: non esegue l’IA che redige i testi. Completo, da {completo}: ha la scheda grafica ed esegue tutta l’IA. Il prezzo finale è nel preventivo, con quello del fornitore del giorno: la memoria e le schede grafiche stanno aumentando.',
       enDesarrollo: 'Non ha ancora l’app per dispositivi mobili: in sviluppo.',
     },
     consultoria: {
@@ -580,6 +580,13 @@ export const it: Textos = {
       servicios: 'Energia, migrazioni, portale e siti web',
       verServicios: 'Tutti i dettagli, in Servizi',
       implantacion: 'Implementazione: {precio} a giornata',
+      equipoIa: 'Computer per l’IA privata (pagamento unico)',
+      equipoIaPrecio: 'Da {precio}, indicativo: il prezzo finale è nel preventivo, con quello del fornitore del giorno',
+      desde: 'Da {precio}',
+      iaPrivada: 'IA privata: manutenzione del computer e dei modelli',
+      iaPrivadaPrecio: '{precio} al mese per installazione, con un computer per l’IA',
+      vigilancia: 'Monitoraggio permanente dell’installazione (in sviluppo imminente)',
+      vigilanciaPrecio: '{precio} al mese per installazione: avviso dei problemi gravi entro {aviso} h lavorativa, risposta entro {respuesta} h lavorative e rapporto mensile, senza dati aziendali',
     },
     condiciones: {
       titulo: 'Condizioni',

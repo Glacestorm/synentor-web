@@ -327,7 +327,7 @@ export const ca = {
       familyOffices:
         'També per a family offices: el mapa de cada família en un sol lloc, amb el seu patrimoni, les seves societats, els seus documents, les seves decisions i el que venç. Porta cinc plantilles de partida: mapa patrimonial, govern familiar i successió, operació d’inversió, obligacions i venciments, i alta d’una família. No valora carteres ni es connecta amb bancs.',
       precio: 'Llicència per usuari i mes, amb pagament anual, des del primer usuari: de l’1r al {hasta1}è, {precio1}; del {desde2}è al {hasta2}è, {precio2}; del {desde3}è al {hasta3}è, {precio3}. Amb més de {max} usuaris, a mida.',
-      equipos: 'Equips recomanats (pagament únic): Bàsic, {basico}: no mou la IA que redacta. Complet, {completo}: porta targeta gràfica i mou tota la IA.',
+      equipos: 'Equips recomanats (pagament únic, preu orientatiu): Bàsic, des de {basico}: no mou la IA que redacta. Complet, des de {completo}: porta targeta gràfica i mou tota la IA. El preu final va al pressupost, amb el del proveïdor del dia: la memòria i les targetes gràfiques estan pujant.',
       enDesarrollo: 'Encara no té aplicació mòbil: en desenvolupament.',
     },
     consultoria: {
@@ -582,6 +582,13 @@ export const ca = {
       servicios: 'Energia, migracions, portal i webs',
       verServicios: 'Tots els detalls, a Serveis',
       implantacion: 'Implantació: {precio} la jornada',
+      equipoIa: 'Equip d’IA privada (pagament únic)',
+      equipoIaPrecio: 'Des de {precio}, orientatiu: el preu final va al pressupost, amb el del proveïdor del dia',
+      desde: 'Des de {precio}',
+      iaPrivada: 'IA privada: manteniment de l’equip i dels models',
+      iaPrivadaPrecio: '{precio} al mes per instal·lació, amb un equip d’IA',
+      vigilancia: 'Vigilància permanent de la instal·lació (en desenvolupament imminent)',
+      vigilanciaPrecio: '{precio} al mes per instal·lació: avís del que és greu en {aviso} h laborable, resposta en {respuesta} h laborables i informe mensual, sense dades de negoci',
     },
     condiciones: {
       titulo: 'Condicions',
