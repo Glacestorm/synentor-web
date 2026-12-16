@@ -300,7 +300,7 @@ export const fr: Textos = {
     },
     gestorias: {
       titulo: 'Pack Cabinets comptables et de gestion',
-      estado: 'En développement imminent et adaptation sur mesure au client',
+      estado: 'Disponible en Andorre ; dans les autres pays, sur mesure',
       texto: 'Pour les cabinets qui tiennent la comptabilité, la fiscalité et la paie des entreprises de leurs clients, le tout dans une seule installation.',
       precio: '{precio} par mois',
       puntos: [

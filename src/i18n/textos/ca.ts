@@ -302,7 +302,7 @@ export const ca = {
     },
     gestorias: {
       titulo: 'Paquet Despatxos i gestories',
-      estado: 'En desenvolupament imminent i adaptació a mida del client',
+      estado: 'Disponible a Andorra; en altres països, a mida',
       texto: 'Per a despatxos que porten la comptabilitat, els impostos i les nòmines de les empreses dels seus clients, tot en una sola instal·lació.',
       precio: '{precio} al mes',
       puntos: [

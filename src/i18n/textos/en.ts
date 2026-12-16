@@ -300,7 +300,7 @@ export const en: Textos = {
     },
     gestorias: {
       titulo: 'Accountancy and Advisory Firms Package',
-      estado: 'Coming very soon, with adaptation tailored to the client',
+      estado: 'Available in Andorra; tailored in other countries',
       texto: 'For firms that handle the accounting, taxes and payroll of their clients’ companies, all in a single installation.',
       precio: '{precio} a month',
       puntos: [

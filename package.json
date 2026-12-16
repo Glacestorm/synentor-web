@@ -16,7 +16,8 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "revision-legal": "esbuild scripts/revision-legal.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/revision-legal.mjs && node node_modules/.cache/revision-legal.mjs",
     "articulos-erp": "esbuild scripts/articulos-erp.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/articulos-erp.mjs && node node_modules/.cache/articulos-erp.mjs",
-    "precios-desde-erp": "esbuild scripts/precios-desde-erp.ts --bundle --platform=node --format=esm --log-level=warning --packages=external --outfile=node_modules/.cache/precios-desde-erp.mjs && node node_modules/.cache/precios-desde-erp.mjs"
+    "precios-desde-erp": "esbuild scripts/precios-desde-erp.ts --bundle --platform=node --format=esm --log-level=warning --packages=external --outfile=node_modules/.cache/precios-desde-erp.mjs && node node_modules/.cache/precios-desde-erp.mjs",
+    "marcas-desarrollo": "esbuild scripts/marcas-desarrollo.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/marcas-desarrollo.mjs && node node_modules/.cache/marcas-desarrollo.mjs"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "5.20261030.1",

@@ -300,7 +300,7 @@ export const de: Textos = {
     },
     gestorias: {
       titulo: 'Paket Kanzleien und Steuerbüros',
-      estado: 'Entwicklung steht unmittelbar bevor, mit individueller Anpassung an den Kunden',
+      estado: 'In Andorra verfügbar; in anderen Ländern nach Maß',
       texto: 'Für Kanzleien, die Buchhaltung, Steuern und Lohnabrechnung für die Unternehmen ihrer Mandanten erledigen, alles in einer einzigen Installation.',
       precio: '{precio} pro Monat',
       puntos: [
