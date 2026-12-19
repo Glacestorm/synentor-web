@@ -114,11 +114,11 @@ export const MARCAS: readonly Marca[] = [
   },
   {
     id: 'modalidad-b',
-    titulo: 'Modalidad B: alojado por Synentor en Andorra',
+    titulo: 'Modalidad B: alojado por Synentor en su servidor del Pirineo (España, UE)',
     estado: 'en_desarrollo',
-    condiciones: [{ tipo: 'manual', que: 'El alojamiento en Andorra contratado y probado' }],
+    condiciones: [{ tipo: 'manual', que: 'El alojamiento en el servidor de Synentor preparado y probado' }],
     donde: ['src/lib/precios/tarifa.ts (modalidadB)', 'aviso modalidad-b-inminente', 'FAQ de precios', 'artículo SYN-MODALIDAD-B'],
-    lineas: [/En desarrollo inminente: desactivado hasta que se pueda vender/, /El alojamiento por Synentor está en desarrollo inminente/, /Alojado por Synentor en Andorra: en desarrollo inminente/],
+    lineas: [/En desarrollo inminente: desactivado hasta que se pueda vender/, /El alojamiento por Synentor está en desarrollo inminente/, /Alojado por Synentor en su servidor propio del Pirineo, en España \(Unión Europea\): en desarrollo inminente/],
   },
   {
     id: 'vigilancia',

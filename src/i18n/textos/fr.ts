@@ -95,7 +95,7 @@ export const fr: Textos = {
       muv: {
         titulo: 'MUV',
         texto:
-          'Le cerveau opérationnel de l’entreprise : cartes de connaissances, tâches avec responsables, échéances et dépendances, et une IA privée qui fonctionne dans vos bureaux.',
+          'Le cerveau opérationnel de l’entreprise : cartes de connaissances, tâches avec responsables, échéances et dépendances, et une IA privée qui fonctionne sur un équipement de vos bureaux ou sur ceux de Synentor, sans les grands clouds.',
       },
       consultoria: {
         titulo: 'Conseil en IA et en ventes',
@@ -108,7 +108,7 @@ export const fr: Textos = {
       texto:
         'Dossier du salarié, contrats, affiliation à la CASS, paie et IRPF andorran, congés, horaires, pointage avec portail du salarié et soldes de tout compte. Le tout relié à la comptabilité.',
       puntos: [
-        'Les documents des personnes sont lus par une IA qui fonctionne dans vos locaux.',
+        'Les documents des personnes sont lus par une IA locale, jamais par une IA dans le cloud.',
         'Lecture des pièces d’identité pour remplir le dossier en quelques secondes.',
         'Chaque modification est enregistrée.',
       ],
@@ -129,9 +129,9 @@ export const fr: Textos = {
       puntos: ['Vous payez par entreprise et par utilisateur, pas pour chaque personne de l’effectif.', '{usuario} par utilisateur et par mois, dès le premier.', 'Entreprise supplémentaire : {empresaAdicional} par mois.'],
     },
     ia: {
-      titulo: 'Votre IA, chez vous.',
+      titulo: 'Votre IA, sans les grands clouds.',
       texto:
-        'Les factures des fournisseurs et les documents des personnes sont lus par une IA qui fonctionne sur un équipement de votre entreprise. Ces documents ne partent pas dans le cloud.',
+        'Les factures des fournisseurs et les documents des personnes sont lus par une IA locale : sur un équipement de votre entreprise ou, si nous hébergeons le logiciel, sur les équipements de Synentor. Aucun service d’IA dans le cloud n’est utilisé pour les lire.',
     },
     compras: {
       titulo: 'Les factures se lisent toutes seules.',
@@ -318,7 +318,7 @@ export const fr: Textos = {
     muv: {
       titulo: 'MUV',
       texto:
-        'Le cerveau opérationnel de l’entreprise : cartes de connaissances, tâches avec responsables, échéances et dépendances, et une IA privée qui fonctionne dans vos bureaux.',
+        'Le cerveau opérationnel de l’entreprise : cartes de connaissances, tâches avec responsables, échéances et dépendances, et une IA privée qui fonctionne sur un équipement de vos bureaux ou sur ceux de Synentor, sans les grands clouds.',
       plazos:
         'Il calcule les délais procéduraux et administratifs d’Espagne et d’Andorre avec leurs calendriers officiels et les transforme en tâches de la carte. Si la règle admet deux lectures, il montre les deux et retient la date la plus précoce, et il prévient si le calendrier de l’année n’a pas encore été publié.',
       familyOffices:
@@ -449,7 +449,7 @@ export const fr: Textos = {
       paises: { AD: 'Andorre', ES: 'Espagne', PT: 'Portugal', FR: 'France', IT: 'Italie', DE: 'Allemagne', BE: 'Belgique', LU: 'Luxembourg', CH: 'Suisse', UE: 'Autre pays de l’UE', OTRO: 'Hors UE et Suisse' },
       modalidad: 'Où le souhaitez-vous',
       modalidadA: 'Installé dans votre entreprise',
-      modalidadB: 'Hébergé par Synentor en Andorre (+{precio} par mois)',
+      modalidadB: 'Hébergé par Synentor sur son serveur des Pyrénées, en Espagne (UE) (+{precio} par mois)',
       pago: 'Paiement',
       anual: 'Annuel',
       mensual: 'Mensuel (+{porcentaje})',
@@ -623,11 +623,11 @@ export const fr: Textos = {
         },
         {
           p: 'Où est-il installé ?',
-          r: 'Dans votre entreprise, sur un serveur ou un NAS : disponible aujourd’hui. Hébergé par Synentor en Andorre : en développement imminent.',
+          r: 'Dans votre entreprise, sur un serveur ou un NAS : disponible aujourd’hui. Hébergé par Synentor sur son propre serveur des Pyrénées, en Espagne (Union européenne) : en développement imminent.',
         },
         {
           p: 'Les données partent-elles dans le cloud ?',
-          r: 'Les factures des fournisseurs et les documents des personnes sont lus par une IA qui fonctionne sur un équipement de votre entreprise. Si une fonction utilise un service externe, nous vous l’indiquons dans la proposition.',
+          r: 'Les factures des fournisseurs et les documents des personnes sont lus par une IA locale, sur un équipement de votre entreprise ou sur ceux de Synentor, jamais par un service d’IA dans le cloud. Si une fonction utilise un service externe, nous vous l’indiquons dans la proposition.',
         },
         { p: 'Fonctionne-t-il en Espagne ?', r: 'Oui. Certains modules sont disponibles aujourd’hui et d’autres en développement imminent : le calculateur vous l’indique module par module.' },
         { p: 'Y a-t-il un engagement ?', r: 'Paiement annuel : engagement de 12 mois, renouvelé automatiquement chaque année ; pour résilier, préavis de 60 jours avant le renouvellement. Paiement mensuel (+20 %) : sans engagement, résiliation avec 30 jours de préavis.' },

@@ -96,7 +96,7 @@ export const ca = {
       muv: {
         titulo: 'MUV',
         texto:
-          'El cervell operatiu de l’empresa: mapes de coneixement, tasques amb responsables, dates i dependències, i una IA privada que funciona a la teva oficina.',
+          'El cervell operatiu de l’empresa: mapes de coneixement, tasques amb responsables, dates i dependències, i una IA privada que funciona en un equip de la teva oficina o en els de Synentor, sense grans núvols.',
       },
       consultoria: {
         titulo: 'Consultoria d’IA i vendes',
@@ -110,7 +110,7 @@ export const ca = {
       texto:
         'Fitxa, contractes, alta a la CASS, nòmina i IRPF andorrà, vacances, horaris, fitxatge amb portal de l’empleat i finiquits. Tot connectat amb la comptabilitat.',
       puntos: [
-        'Els documents de les persones es llegeixen amb una IA que funciona a les teves instal·lacions.',
+        'Els documents de les persones es llegeixen amb una IA local, mai amb una IA al núvol.',
         'Lectura dels documents d’identitat per omplir la fitxa en segons.',
         'Cada canvi queda registrat.',
       ],
@@ -131,9 +131,9 @@ export const ca = {
       puntos: ['Pagues per empresa i per usuari, no per cada persona de la plantilla.', '{usuario} per usuari al mes, des del primer.', 'Empresa addicional: {empresaAdicional} al mes.'],
     },
     ia: {
-      titulo: 'La teva IA, a casa teva.',
+      titulo: 'La teva IA, sense grans núvols.',
       texto:
-        'Les factures dels proveïdors i els documents de les persones es llegeixen amb una IA que funciona en un equip de la teva empresa. Aquests documents no surten cap al núvol.',
+        'Les factures dels proveïdors i els documents de les persones es llegeixen amb una IA local: en un equip de la teva empresa o, si t’allotgem el programa, en els equips de Synentor. Per llegir-los no fem servir cap servei d’IA al núvol.',
     },
     compras: {
       titulo: 'Les factures es llegeixen soles.',
@@ -320,7 +320,7 @@ export const ca = {
     muv: {
       titulo: 'MUV',
       texto:
-        'El cervell operatiu de l’empresa: mapes de coneixement, tasques amb responsables, dates i dependències, i una IA privada que funciona a la teva oficina.',
+        'El cervell operatiu de l’empresa: mapes de coneixement, tasques amb responsables, dates i dependències, i una IA privada que funciona en un equip de la teva oficina o en els de Synentor, sense grans núvols.',
       plazos:
         'Calcula terminis processals i administratius d’Espanya i d’Andorra amb els seus calendaris oficials i els converteix en tasques del mapa. Si la norma admet dues lectures, mostra totes dues i pren la data més primerenca, i avisa si el calendari de l’any encara no s’ha publicat.',
       familyOffices:
@@ -451,7 +451,7 @@ export const ca = {
       paises: { AD: 'Andorra', ES: 'Espanya', PT: 'Portugal', FR: 'França', IT: 'Itàlia', DE: 'Alemanya', BE: 'Bèlgica', LU: 'Luxemburg', CH: 'Suïssa', UE: 'Un altre país de la UE', OTRO: 'Fora de la UE i de Suïssa' },
       modalidad: 'On el vols',
       modalidadA: 'Instal·lat a la teva empresa',
-      modalidadB: 'Allotjat per Synentor a Andorra (+{precio} al mes)',
+      modalidadB: 'Allotjat per Synentor al seu servidor del Pirineu, a Espanya (UE) (+{precio} al mes)',
       pago: 'Pagament',
       anual: 'Anual',
       mensual: 'Mensual (+{porcentaje})',
@@ -625,11 +625,11 @@ export const ca = {
         },
         {
           p: 'On s’instal·la?',
-          r: 'A la teva empresa, en un servidor o un NAS: disponible avui. Allotjat per Synentor a Andorra: en desenvolupament imminent.',
+          r: 'A la teva empresa, en un servidor o un NAS: disponible avui. Allotjat per Synentor al seu servidor propi del Pirineu, a Espanya (Unió Europea): en desenvolupament imminent.',
         },
         {
           p: 'Les dades surten al núvol?',
-          r: 'Les factures dels proveïdors i els documents de les persones es llegeixen amb una IA que funciona en un equip de la teva empresa. Si alguna funció fa servir un servei extern, t’ho diem a la proposta.',
+          r: 'Les factures dels proveïdors i els documents de les persones es llegeixen amb una IA local, en un equip de la teva empresa o en els de Synentor, mai amb un servei d’IA al núvol. Si alguna funció fa servir un servei extern, t’ho diem a la proposta.',
         },
         { p: 'Funciona a Espanya?', r: 'Sí. Hi ha mòduls disponibles avui i d’altres en desenvolupament imminent: el calculador t’ho diu mòdul a mòdul.' },
         { p: 'Hi ha permanència?', r: 'Pagament anual: compromís de 12 mesos, que es renova sol cada any; per donar-se de baixa, avís 60 dies abans de la renovació. Pagament mensual (+20 %): sense permanència, baixa amb 30 dies d’avís.' },

@@ -255,7 +255,7 @@ describe('Prevención del blanqueo y garantía de migración (AP10 y AP14)', () 
 
 // AP9 (gerencia, 15/12/2026). Escrito a mano a propósito.
 describe('Modalidad B (AP9)', () => {
-  it('alojado por Synentor en Andorra: 89 € por instalación y mes', () => {
+  it('alojado por Synentor: 89 € por instalación y mes', () => {
     expect(TARIFA.modalidadB).toBe(89);
   });
 });

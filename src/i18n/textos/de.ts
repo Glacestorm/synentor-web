@@ -95,7 +95,7 @@ export const de: Textos = {
       muv: {
         titulo: 'MUV',
         texto:
-          'Das operative Gehirn des Unternehmens: Wissenslandkarten, Aufgaben mit Verantwortlichen, Terminen und Abhängigkeiten sowie eine private KI, die in Ihrem Büro läuft.',
+          'Das operative Gehirn des Unternehmens: Wissenslandkarten, Aufgaben mit Verantwortlichen, Terminen und Abhängigkeiten sowie eine private KI, die auf einem Rechner in Ihrem Büro oder auf denen von Synentor läuft, ohne die großen Clouds.',
       },
       consultoria: {
         titulo: 'KI- und Vertriebsberatung',
@@ -108,7 +108,7 @@ export const de: Textos = {
       texto:
         'Personalakte, Verträge, Anmeldung bei der CASS, Lohnabrechnung und andorranische Einkommensteuer (IRPF), Urlaub, Arbeitszeiten, Zeiterfassung mit Mitarbeiterportal und Abschlussabrechnungen. Alles mit der Buchhaltung verbunden.',
       puntos: [
-        'Die Dokumente der Mitarbeitenden werden von einer KI gelesen, die in Ihren Räumen läuft.',
+        'Die Dokumente der Mitarbeitenden werden von einer lokalen KI gelesen, nie von einer KI in der Cloud.',
         'Ausweisdokumente werden gelesen, um die Personalakte in Sekunden auszufüllen.',
         'Jede Änderung wird protokolliert.',
       ],
@@ -129,9 +129,9 @@ export const de: Textos = {
       puntos: ['Sie zahlen pro Unternehmen und pro Nutzer, nicht für jede Person im Personal.', '{usuario} pro Nutzer und Monat, ab dem ersten.', 'Zusätzliches Unternehmen: {empresaAdicional} pro Monat.'],
     },
     ia: {
-      titulo: 'Ihre KI, bei Ihnen zu Hause.',
+      titulo: 'Ihre KI, ohne die großen Clouds.',
       texto:
-        'Lieferantenrechnungen und Dokumente der Mitarbeitenden werden von einer KI gelesen, die auf einem Rechner in Ihrem Unternehmen läuft. Diese Dokumente gelangen nicht in die Cloud.',
+        'Lieferantenrechnungen und Dokumente der Mitarbeitenden werden von einer lokalen KI gelesen: auf einem Rechner in Ihrem Unternehmen oder, wenn wir die Software für Sie hosten, auf den Rechnern von Synentor. Zum Lesen nutzen wir keinen KI-Dienst in der Cloud.',
     },
     compras: {
       titulo: 'Rechnungen lesen sich von selbst.',
@@ -318,7 +318,7 @@ export const de: Textos = {
     muv: {
       titulo: 'MUV',
       texto:
-        'Das operative Gehirn des Unternehmens: Wissenslandkarten, Aufgaben mit Verantwortlichen, Terminen und Abhängigkeiten sowie eine private KI, die in Ihrem Büro läuft.',
+        'Das operative Gehirn des Unternehmens: Wissenslandkarten, Aufgaben mit Verantwortlichen, Terminen und Abhängigkeiten sowie eine private KI, die auf einem Rechner in Ihrem Büro oder auf denen von Synentor läuft, ohne die großen Clouds.',
       plazos:
         'MUV berechnet Verfahrens- und Verwaltungsfristen für Spanien und Andorra anhand der amtlichen Kalender und macht daraus Aufgaben in der Karte. Lässt eine Vorschrift zwei Lesarten zu, zeigt MUV beide und übernimmt das frühere Datum; ist der Kalender des Jahres noch nicht veröffentlicht, weist MUV darauf hin.',
       familyOffices:
@@ -449,7 +449,7 @@ export const de: Textos = {
       paises: { AD: 'Andorra', ES: 'Spanien', PT: 'Portugal', FR: 'Frankreich', IT: 'Italien', DE: 'Deutschland', BE: 'Belgien', LU: 'Luxemburg', CH: 'Schweiz', UE: 'Anderes EU-Land', OTRO: 'Außerhalb der EU und der Schweiz' },
       modalidad: 'Wo Sie es haben möchten',
       modalidadA: 'Bei Ihnen im Unternehmen installiert',
-      modalidadB: 'Von Synentor in Andorra gehostet (+{precio} pro Monat)',
+      modalidadB: 'Von Synentor auf seinem Server in den Pyrenäen gehostet, in Spanien (EU) (+{precio} pro Monat)',
       pago: 'Zahlung',
       anual: 'Jährlich',
       mensual: 'Monatlich (+{porcentaje})',
@@ -623,11 +623,11 @@ export const de: Textos = {
         },
         {
           p: 'Wo wird es installiert?',
-          r: 'Bei Ihnen im Unternehmen, auf einem Server oder NAS: heute verfügbar. Von Synentor in Andorra gehostet: Entwicklung steht unmittelbar bevor.',
+          r: 'Bei Ihnen im Unternehmen, auf einem Server oder NAS: heute verfügbar. Von Synentor auf seinem eigenen Server in den Pyrenäen gehostet, in Spanien (Europäische Union): Entwicklung steht unmittelbar bevor.',
         },
         {
           p: 'Gelangen die Daten in die Cloud?',
-          r: 'Lieferantenrechnungen und Dokumente der Mitarbeitenden werden von einer KI gelesen, die auf einem Rechner in Ihrem Unternehmen läuft. Falls eine Funktion einen externen Dienst nutzt, sagen wir es Ihnen im Angebot.',
+          r: 'Lieferantenrechnungen und Dokumente der Mitarbeitenden werden von einer lokalen KI gelesen, auf einem Rechner in Ihrem Unternehmen oder auf denen von Synentor, nie von einem KI-Dienst in der Cloud. Falls eine Funktion einen externen Dienst nutzt, sagen wir es Ihnen im Angebot.',
         },
         { p: 'Funktioniert es in Spanien?', r: 'Ja. Einige Module sind heute verfügbar, bei anderen steht die Entwicklung unmittelbar bevor: Der Rechner sagt es Ihnen Modul für Modul.' },
         { p: 'Gibt es eine Vertragsbindung?', r: 'Jährliche Zahlung: 12 Monate Laufzeit, die sich jedes Jahr automatisch verlängert; Kündigung 60 Tage vor der Verlängerung. Monatliche Zahlung (+20 %): ohne Mindestlaufzeit, Kündigung mit 30 Tagen Frist.' },

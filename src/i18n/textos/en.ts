@@ -95,7 +95,7 @@ export const en: Textos = {
       muv: {
         titulo: 'MUV',
         texto:
-          'The operational brain of your business: knowledge maps, tasks with owners, dates and dependencies, and a private AI that runs in your office.',
+          'The operational brain of your business: knowledge maps, tasks with owners, dates and dependencies, and a private AI that runs on a machine in your office or on Synentor’s, without the big clouds.',
       },
       consultoria: {
         titulo: 'AI and sales consultancy',
@@ -108,7 +108,7 @@ export const en: Textos = {
       texto:
         'Employee record, contracts, CASS registration, payroll and Andorran IRPF, holidays, schedules, clocking in through the employee portal, and final settlements. All connected to accounting.',
       puntos: [
-        'Employee documents are read by an AI that runs on your own premises.',
+        'Employee documents are read by a local AI, never by a cloud AI.',
         'Identity documents are read to fill in the employee record in seconds.',
         'Every change is logged.',
       ],
@@ -129,9 +129,9 @@ export const en: Textos = {
       puntos: ['You pay per company and per user, not for every person on the payroll.', '{usuario} per user a month, from the first one.', 'Additional company: {empresaAdicional} a month.'],
     },
     ia: {
-      titulo: 'Your AI, under your own roof.',
+      titulo: 'Your AI, without the big clouds.',
       texto:
-        'Supplier invoices and employee documents are read by an AI that runs on a machine in your company. Those documents never leave for the cloud.',
+        'Supplier invoices and employee documents are read by a local AI: on a machine in your company or, if we host the software for you, on Synentor’s own machines. No cloud AI service is used to read them.',
     },
     compras: {
       titulo: 'Invoices that read themselves.',
@@ -318,7 +318,7 @@ export const en: Textos = {
     muv: {
       titulo: 'MUV',
       texto:
-        'The operational brain of your business: knowledge maps, tasks with owners, dates and dependencies, and a private AI that runs in your office.',
+        'The operational brain of your business: knowledge maps, tasks with owners, dates and dependencies, and a private AI that runs on a machine in your office or on Synentor’s, without the big clouds.',
       plazos:
         'It calculates procedural and administrative deadlines for Spain and Andorra using their official calendars and turns them into tasks on the map. Where a rule can be read two ways, it shows both and takes the earlier date, and it warns you if that year’s calendar has not been published yet.',
       familyOffices:
@@ -449,7 +449,7 @@ export const en: Textos = {
       paises: { AD: 'Andorra', ES: 'Spain', PT: 'Portugal', FR: 'France', IT: 'Italy', DE: 'Germany', BE: 'Belgium', LU: 'Luxembourg', CH: 'Switzerland', UE: 'Another EU country', OTRO: 'Outside the EU and Switzerland' },
       modalidad: 'Where you want it',
       modalidadA: 'Installed at your company',
-      modalidadB: 'Hosted by Synentor in Andorra (+{precio} a month)',
+      modalidadB: 'Hosted by Synentor on its server in the Pyrenees, in Spain (EU) (+{precio} a month)',
       pago: 'Payment',
       anual: 'Annual',
       mensual: 'Monthly (+{porcentaje})',
@@ -623,11 +623,11 @@ export const en: Textos = {
         },
         {
           p: 'Where is it installed?',
-          r: 'At your company, on a server or a NAS: available today. Hosted by Synentor in Andorra: coming very soon.',
+          r: 'At your company, on a server or a NAS: available today. Hosted by Synentor on its own server in the Pyrenees, in Spain (European Union): coming very soon.',
         },
         {
           p: 'Does my data go to the cloud?',
-          r: 'Supplier invoices and employee documents are read by an AI that runs on a machine in your company. If any feature uses an external service, we tell you in the proposal.',
+          r: 'Supplier invoices and employee documents are read by a local AI, on a machine in your company or on Synentor’s, never by a cloud AI service. If any feature uses an external service, we tell you in the proposal.',
         },
         { p: 'Does it work in Spain?', r: 'Yes. Some modules are available today and others are coming very soon: the calculator tells you module by module.' },
         { p: 'Is there a minimum term?', r: 'Annual payment: a 12-month commitment that renews automatically each year; to cancel, give notice 60 days before renewal. Monthly payment (+20%): no minimum term, cancel with 30 days’ notice.' },
