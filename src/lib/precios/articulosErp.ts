@@ -122,7 +122,7 @@ export function articulosErp(): ArticuloErp[] {
       `Modelos al día ya probados, equipo vigilado en su horario y soporte del equipo a distancia. Solo con un equipo de IA. ${SUITE}`),
     articulo('SYN-VIGILANCIA', 'Vigilancia permanente de la instalación', TARIFA.vigilancia.cuota, 'instalación/mes',
       `En desarrollo inminente (falta la herramienta de flota): desactivado hasta que se pueda vender. ${SUITE}`, false),
-    articulo('SYN-MODALIDAD-B', 'Modalidad alojada por Synentor en Andorra', TARIFA.modalidadB, 'instalación/mes',
+    articulo('SYN-MODALIDAD-B', 'Modalidad alojada por Synentor en su servidor del Pirineo (España, UE)', TARIFA.modalidadB, 'instalación/mes',
       `En desarrollo inminente: desactivado hasta que se pueda vender. ${SUITE}`, false),
     articulo('SYN-IMPLANTACION', `${t.servicios.implantacion.titulo}: jornada`, TARIFA.implantacion.jornada, 'jornada',
       `La Suite, desde ${TARIFA.implantacion.minimoSuite} jornadas; MUV, de ${TARIFA.implantacion.minimoMuv} a ${TARIFA.implantacion.maximoMuv}. ${SIN_IMPUESTOS}.`),

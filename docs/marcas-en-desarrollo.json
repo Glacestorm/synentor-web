@@ -132,12 +132,12 @@
     },
     {
       "id": "modalidad-b",
-      "titulo": "Modalidad B: alojado por Synentor en Andorra",
+      "titulo": "Modalidad B: alojado por Synentor en su servidor del Pirineo (España, UE)",
       "estado": "en_desarrollo",
       "condiciones": [
         {
           "tipo": "manual",
-          "que": "El alojamiento en Andorra contratado y probado"
+          "que": "El alojamiento en el servidor de Synentor preparado y probado"
         }
       ],
       "donde": [

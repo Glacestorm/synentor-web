@@ -95,7 +95,7 @@ export const pt: Textos = {
       muv: {
         titulo: 'MUV',
         texto:
-          'O cérebro operativo da empresa: mapas de conhecimento, tarefas com responsáveis, datas e dependências, e uma IA privada que funciona no seu escritório.',
+          'O cérebro operativo da empresa: mapas de conhecimento, tarefas com responsáveis, datas e dependências, e uma IA privada que funciona num equipamento do seu escritório ou nos da Synentor, sem as grandes nuvens.',
       },
       consultoria: {
         titulo: 'Consultoria de IA e vendas',
@@ -108,7 +108,7 @@ export const pt: Textos = {
       texto:
         'Ficha, contratos, inscrição na CASS, salário e IRPF andorrano, férias, horários, registo de ponto com portal do colaborador e acertos finais. Tudo ligado à contabilidade.',
       puntos: [
-        'Os documentos das pessoas são lidos por uma IA que funciona nas suas instalações.',
+        'Os documentos das pessoas são lidos por uma IA local, nunca por uma IA na nuvem.',
         'Leitura dos documentos de identificação para preencher a ficha em segundos.',
         'Cada alteração fica registada.',
       ],
@@ -129,9 +129,9 @@ export const pt: Textos = {
       puntos: ['Paga por empresa e por utilizador, não por cada pessoa do quadro de pessoal.', '{usuario} por utilizador por mês, desde o primeiro.', 'Empresa adicional: {empresaAdicional} por mês.'],
     },
     ia: {
-      titulo: 'A sua IA, em sua casa.',
+      titulo: 'A sua IA, sem as grandes nuvens.',
       texto:
-        'As faturas dos fornecedores e os documentos das pessoas são lidos por uma IA que funciona num equipamento da sua empresa. Esses documentos não saem para a nuvem.',
+        'As faturas dos fornecedores e os documentos das pessoas são lidos por uma IA local: num equipamento da sua empresa ou, se alojarmos o programa, nos equipamentos da Synentor. Para os ler não usamos nenhum serviço de IA na nuvem.',
     },
     compras: {
       titulo: 'As faturas leem-se sozinhas.',
@@ -318,7 +318,7 @@ export const pt: Textos = {
     muv: {
       titulo: 'MUV',
       texto:
-        'O cérebro operativo da empresa: mapas de conhecimento, tarefas com responsáveis, datas e dependências, e uma IA privada que funciona no seu escritório.',
+        'O cérebro operativo da empresa: mapas de conhecimento, tarefas com responsáveis, datas e dependências, e uma IA privada que funciona num equipamento do seu escritório ou nos da Synentor, sem as grandes nuvens.',
       plazos:
         'Calcula prazos processuais e administrativos de Espanha e de Andorra com os respetivos calendários oficiais e converte-os em tarefas do mapa. Se a norma admitir duas leituras, mostra as duas e adota a data que ocorrer primeiro, e avisa se o calendário do ano ainda não tiver sido publicado.',
       familyOffices:
@@ -449,7 +449,7 @@ export const pt: Textos = {
       paises: { AD: 'Andorra', ES: 'Espanha', PT: 'Portugal', FR: 'França', IT: 'Itália', DE: 'Alemanha', BE: 'Bélgica', LU: 'Luxemburgo', CH: 'Suíça', UE: 'Outro país da UE', OTRO: 'Fora da UE e da Suíça' },
       modalidad: 'Onde o quer',
       modalidadA: 'Instalado na sua empresa',
-      modalidadB: 'Alojado pela Synentor em Andorra (+{precio} por mês)',
+      modalidadB: 'Alojado pela Synentor no seu servidor dos Pirenéus, em Espanha (UE) (+{precio} por mês)',
       pago: 'Pagamento',
       anual: 'Anual',
       mensual: 'Mensal (+{porcentaje})',
@@ -623,11 +623,11 @@ export const pt: Textos = {
         },
         {
           p: 'Onde se instala?',
-          r: 'Na sua empresa, num servidor ou num NAS: disponível hoje. Alojado pela Synentor em Andorra: em desenvolvimento iminente.',
+          r: 'Na sua empresa, num servidor ou num NAS: disponível hoje. Alojado pela Synentor no seu próprio servidor dos Pirenéus, em Espanha (União Europeia): em desenvolvimento iminente.',
         },
         {
           p: 'Os dados saem para a nuvem?',
-          r: 'As faturas dos fornecedores e os documentos das pessoas são lidos por uma IA que funciona num equipamento da sua empresa. Se alguma função utilizar um serviço externo, dizemos-lho na proposta.',
+          r: 'As faturas dos fornecedores e os documentos das pessoas são lidos por uma IA local, num equipamento da sua empresa ou nos da Synentor, nunca por um serviço de IA na nuvem. Se alguma função utilizar um serviço externo, dizemos-lho na proposta.',
         },
         { p: 'Funciona em Espanha?', r: 'Sim. Há módulos disponíveis hoje e outros em desenvolvimento iminente: a calculadora diz-lhe módulo a módulo.' },
         { p: 'Há fidelização?', r: 'Pagamento anual: compromisso de 12 meses, renovado automaticamente todos os anos; para cancelar, aviso 60 dias antes da renovação. Pagamento mensal (+20 %): sem fidelização, cancelamento com 30 dias de aviso.' },

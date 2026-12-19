@@ -98,7 +98,7 @@ export const TARIFA = {
     electrica: { cuota: 79 },
   } satisfies Record<ModuloId, DefModulo>,
   /**
-   * Modalidad B: alojado por Synentor en Andorra (en desarrollo inminente), por instalación. AP9 (gerencia, 15/12/2026):
+   * Modalidad B: alojado por Synentor en su servidor del Pirineo, en España (en desarrollo inminente; 19/12/2026 se corrigió «en Andorra»), por instalación. AP9 (gerencia, 15/12/2026):
    * de 50 a 89 € antes de lanzarla; 50 € no cubre servidor, copias y soporte en Andorra. Se revisa con el presupuesto
    * del alojamiento: si el coste por instalación pasa de 53 € (60 % del precio), se vuelve a mirar.
    */
