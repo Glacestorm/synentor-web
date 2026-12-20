@@ -40,7 +40,7 @@ El fichero lleva al final la columna `periodicidad`: `mensual` para lo que se co
 
 ## Las reglas de vinculación (`reglas-synentor.csv`)
 
-Dice qué artículo exige, recomienda o incluye a otro (por ejemplo, cada módulo exige la Base, y la Base exige 2 jornadas de
+Dice qué artículo exige, recomienda o incluye a otro (por ejemplo, cada módulo exige la Base, y la Base exige 3 jornadas de
 implantación). Cabeceras: `articulo,clase,destino,cantidad,por_unidad,orden`. `clase` es `exige`, `recomienda` o `incluye`;
 `destino` es un código o varios separados por `|`, que son alternativas entre sí (una web: Esencial, Profesional o
 Premium); `por_unidad` va escrito `true` o `false` (hoy, siempre `false`).

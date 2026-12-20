@@ -197,8 +197,8 @@ describe('MUV, jornada de implantación y paquete Completo (gerencia, 22/11/2026
     expect(TARIFA.vigilancia).toEqual({ cuota: 49, avisoHoras: 1, respuestaHoras: 4, arregloIncluidoMin: 30 });
   });
 
-  it('jornada de implantación: 790 €; la Suite, desde 2 jornadas; MUV, de 1 a 4', () => {
-    expect(TARIFA.implantacion).toEqual({ jornada: 790, minimoSuite: 2, minimoMuv: 1, maximoMuv: 4 });
+  it('jornada de implantación: 790 €; la Suite, desde 3 jornadas; MUV, de 1 a 4', () => {
+    expect(TARIFA.implantacion).toEqual({ jornada: 790, minimoSuite: 3, minimoMuv: 1, maximoMuv: 4 });
   });
 
   it('paquete Synentor Completo: 234 € más 99 € por usuario, mínimo 5 (16/12/2026, 02:29); Compras, Ventas y CRM y Fiscal', () => {

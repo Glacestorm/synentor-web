@@ -133,8 +133,10 @@ export const TARIFA = {
   /**
    * La jornada la comparten la Suite y MUV (gerencia, 22/11/2026: de 720 a 790 €; los mínimos no cambian). Los precios
    * cerrados de otros servicios (migraciones, convivencia, implantación del portal del empleado) no siguen a la jornada.
+   * Gerencia, 20/12/2026 (tarjeta «¿Subimos por ser Andorra?»): el trabajo a medida andorrano (plan contable, CASS, IGI,
+   * bancos y migración) se cobra en la implantación, no en la cuota: la Suite pasa de 2 a 3 jornadas.
    */
-  implantacion: { jornada: 790, minimoSuite: 2, minimoMuv: 1, maximoMuv: 4 },
+  implantacion: { jornada: 790, minimoSuite: 3, minimoMuv: 1, maximoMuv: 4 },
   /**
    * Paquete «Synentor Completo»: la Base, estos módulos y MUV, con los mismos usuarios en los dos programas. Gerencia,
    * 22/11/2026: con la tarifa nueva de MUV, la cuota pasa de 469 a 1.069 € y el usuario adicional de 45 a 85 €, para
