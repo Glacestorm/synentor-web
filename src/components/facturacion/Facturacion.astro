@@ -59,10 +59,9 @@ function conCifras(texto: string, marcas: Record<string, string>, valores: Recor
 }
 const modulosDe = (g: string) => MODULOS_FACT.filter((m) => grupoDe(m) === g);
 const extraModulo = (m: ModuloFact): Record<string, string | number> => {
-  const def = f.modulos[m] as { incluidas?: number; porFactura?: number; envios?: number };
+  const def = f.modulos[m] as { incluidas?: number; porFactura?: number };
   return {
     ...(def.incluidas !== undefined ? { incluidas: def.incluidas, precio: eur(def.porFactura ?? 0) } : {}),
-    ...(def.envios !== undefined ? { envios: def.envios.toLocaleString(idioma) } : {}),
   };
 };
 const requiereVoz = (m: ModuloFact) => (f.modulos[m] as { requiere?: string }).requiere === 'voz';

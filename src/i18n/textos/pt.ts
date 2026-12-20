@@ -592,7 +592,7 @@ export const pt: Textos = {
           escaner: { nombre: 'Digitalizador de compras', texto: 'Lê as faturas dos fornecedores e os talões e propõe a compra, com as suas verificações.' },
           resumenDiario: { nombre: 'Resumo diário por voz', texto: 'Todos os dias, um resumo falado de recebimentos, pagamentos e avisos.' },
           analisisClientes: { nombre: 'Análise IA de clientes', texto: 'Um relatório de cada cliente: evolução, o que compra, como paga e o seu risco.' },
-          campanas: { nombre: 'Campanhas de marketing', texto: 'E-mails aos seus clientes, com a anulação da subscrição em cada envio. Até {envios} envios por mês.' },
+          campanas: { nombre: 'Campanhas de marketing', texto: 'E-mails aos seus clientes a partir da sua própria conta, com a anulação da subscrição em cada envio. Sem limite da Synentor: são enviados em lotes de acordo com os limites do seu fornecedor de e-mail.' },
         },
         notaIa:
           'A IA privada funciona em equipamentos da Synentor, não em serviços de IA na nuvem. Se em algum momento não estiver disponível, o programa continua a funcionar sem ela e avisa-o.',

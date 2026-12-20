@@ -329,8 +329,9 @@ export const TARIFA = {
       escaner: { cuota: 15, grupo: 'ia' },
       resumenDiario: { cuota: 6, grupo: 'ia', requiere: 'voz', preparacion: true },
       analisisClientes: { cuota: 9, grupo: 'ia', preparacion: true },
-      /** 15 € al mes o 150 € al año; hasta 1.000 envíos al mes, con la baja en cada envío (Llei 29/2021). */
-      campanas: { cuota: 15, grupo: 'todo', envios: 1000, preparacion: true },
+      /** 15 € al mes o 150 € al año; con la baja en cada envío (Llei 29/2021). Sin tope de Synentor (gerencia, 20/12/2026
+       *  13:13): cada empresa envía con su cuenta y el límite es el de su proveedor de correo. */
+      campanas: { cuota: 15, grupo: 'todo', preparacion: true },
     },
     /** Packs: Gestión = el grupo «gestion»; IA privada = el grupo «ia»; Todo incluido = todos los módulos. */
     /** Pack Gestión: 69 € (gerencia, 20/12/2026 12:01; los 95 € del 08:45 superaban la suma de sus módulos, 87 €). */

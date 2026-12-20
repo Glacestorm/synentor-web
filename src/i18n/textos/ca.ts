@@ -594,7 +594,7 @@ export const ca = {
           escaner: { nombre: 'Escàner de compres', texto: 'Llegeix les factures dels proveïdors i els tiquets i proposa la compra, amb les seves comprovacions.' },
           resumenDiario: { nombre: 'Resum diari per veu', texto: 'Cada dia, un resum parlat de cobraments, pagaments i avisos.' },
           analisisClientes: { nombre: 'Anàlisi IA de clients', texto: 'Un informe de cada client: evolució, què compra, com paga i el seu risc.' },
-          campanas: { nombre: 'Campanyes de màrqueting', texto: 'Correus als teus clients, amb la baixa a cada enviament. Fins a {envios} enviaments al mes.' },
+          campanas: { nombre: 'Campanyes de màrqueting', texto: 'Correus als teus clients des del teu propi compte, amb la baixa a cada enviament. Sense límit de Synentor: s’envien per tandes segons els límits del teu proveïdor de correu.' },
         },
         notaIa:
           'La IA privada funciona en equips de Synentor, no en serveis d’IA al núvol. Si en algun moment no està disponible, el programa continua funcionant sense ella i t’avisa.',

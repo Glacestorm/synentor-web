@@ -592,7 +592,7 @@ export const de: Textos = {
           escaner: { nombre: 'Einkaufs-Scanner', texto: 'Liest Lieferantenrechnungen und Kassenbons und schlägt den Einkauf vor, mit Prüfungen.' },
           resumenDiario: { nombre: 'Tägliche Sprachübersicht', texto: 'Jeden Tag eine gesprochene Übersicht über Zahlungseingänge, Zahlungen und Hinweise.' },
           analisisClientes: { nombre: 'KI-Kundenanalyse', texto: 'Ein Bericht zu jedem Kunden: Entwicklung, was er kauft, wie er zahlt und sein Risiko.' },
-          campanas: { nombre: 'Marketingkampagnen', texto: 'E-Mails an Ihre Kunden, mit Abmeldelink in jeder Sendung. Bis zu {envios} Sendungen pro Monat.' },
+          campanas: { nombre: 'Marketingkampagnen', texto: 'E-Mails an Ihre Kunden aus Ihrem eigenen Konto, mit Abmeldelink in jeder Sendung. Kein Limit von Synentor: Der Versand erfolgt in Etappen innerhalb der Grenzen Ihres E-Mail-Anbieters.' },
         },
         notaIa:
           'Die private KI läuft auf Rechnern von Synentor, nicht auf KI-Diensten in der Cloud. Ist sie einmal nicht verfügbar, arbeitet das Programm ohne sie weiter und weist Sie darauf hin.',
