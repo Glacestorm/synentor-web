@@ -9,10 +9,12 @@ export const FACTURACION = {
   planRecomendado: 'empresa',
   /** En public/facturacion/, en el orden de `facturacion.capturas.lista` de los textos. */
   capturas: [
-    { src: '/facturacion/inicio.webp', ancho: 1200, alto: 750 },
+    { src: '/facturacion/inicio.webp', ancho: 1200, alto: 708 },
     { src: '/facturacion/facturas.webp', ancho: 1200, alto: 771 },
+    { src: '/facturacion/comparacion.webp', ancho: 1200, alto: 750 },
+    { src: '/facturacion/recuperar.webp', ancho: 1200, alto: 750 },
+    { src: '/facturacion/campanas.webp', ancho: 1200, alto: 792 },
     { src: '/facturacion/igi.webp', ancho: 1200, alto: 794 },
-    { src: '/facturacion/informes.webp', ancho: 1200, alto: 794 },
     { src: '/facturacion/asistente.webp', ancho: 1200, alto: 771 },
     { src: '/facturacion/remesa.webp', ancho: 1200, alto: 794 },
   ],

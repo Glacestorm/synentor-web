@@ -309,7 +309,7 @@ export const TARIFA = {
     modoArchivo: 5,
     /**
      * Módulos, €/mes. `preparacion`: aprobado pero aún no se puede activar en el programa (catalogo_modulos.disponible =
-     * false el 20/12/2026); la web lo dice con su etiqueta. Recuperar clientes y Campañas aún no están en el programa.
+     * false); la web lo dice con su etiqueta. Desde la 0.60 del programa (20/12/2026) solo queda así el resumen diario por voz.
      */
     modulos: {
       inventario: { cuota: 15, grupo: 'gestion' },
@@ -318,8 +318,8 @@ export const TARIFA = {
       recobro: { cuota: 11, grupo: 'gestion' },
       anomalias: { cuota: 9, grupo: 'gestion' },
       facturaElectronica: { cuota: 11, grupo: 'gestion', incluidas: 20, porFactura: 0.3 },
-      informesAvanzados: { cuota: 9, grupo: 'gestion', preparacion: true },
-      recuperarClientes: { cuota: 11, grupo: 'gestion', preparacion: true },
+      informesAvanzados: { cuota: 9, grupo: 'gestion' },
+      recuperarClientes: { cuota: 11, grupo: 'gestion' },
       asistente: { cuota: 11, grupo: 'ia' },
       agenteDatos: { cuota: 15, grupo: 'ia' },
       agenteNormativo: { cuota: 23, grupo: 'ia' },
@@ -328,10 +328,10 @@ export const TARIFA = {
       facturarPorVoz: { cuota: 9, grupo: 'ia', requiere: 'voz' },
       escaner: { cuota: 15, grupo: 'ia' },
       resumenDiario: { cuota: 6, grupo: 'ia', requiere: 'voz', preparacion: true },
-      analisisClientes: { cuota: 9, grupo: 'ia', preparacion: true },
+      analisisClientes: { cuota: 9, grupo: 'ia' },
       /** 15 € al mes o 150 € al año; con la baja en cada envío (Llei 29/2021). Sin tope de Synentor (gerencia, 20/12/2026
        *  13:13): cada empresa envía con su cuenta y el límite es el de su proveedor de correo. */
-      campanas: { cuota: 15, grupo: 'todo', preparacion: true },
+      campanas: { cuota: 15, grupo: 'todo' },
     },
     /** Packs: Gestión = el grupo «gestion»; IA privada = el grupo «ia»; Todo incluido = todos los módulos. */
     /** Pack Gestión: 69 € (gerencia, 20/12/2026 12:01; los 95 € del 08:45 superaban la suma de sus módulos, 87 €). */
