@@ -463,3 +463,14 @@ figure { margin: 0; }
 
 /* Lo que no se puede partir en dos líneas: el NRT, que lleva guiones, y el teléfono (gerencia, 16/12/2026). */
 .sin-corte { white-space: nowrap; }
+
+/* ---------- Entrada suave de tarjetas al bajar (src/scripts/revela.ts; con «reducir movimiento» no se aplica) ---------- */
+.por-revelar { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.por-revelar.revelada { opacity: 1; transform: none; }
+.por-revelar:nth-child(even) { transition-delay: 0.08s; }
+@media (prefers-reduced-motion: reduce) {
+  .por-revelar { opacity: 1; transform: none; }
+}
+@media print {
+  .por-revelar { opacity: 1; transform: none; }
+}

@@ -62,7 +62,7 @@ Reglas para quien lo lea:
   quitan. Los unidores U+200C y U+200D se conservan, porque hay nombres que los llevan.
 - Cualquier valor puede llegar vacío menos `asunto`, `idioma` y `correo`; también `nombre`, si la persona solo escribió
   caracteres de control.
-- `asunto` es la clave de la lista cerrada del formulario, no su rótulo: `informacion`, `demostracion`, `pedido`,
+- `asunto` es la clave de la lista cerrada del formulario, no su rótulo: `informacion`, `demostracion`, `facturacion`, `pedido`,
   `centralita`, `precios`, `consultoria`, `muv`, `web`, `gestorias` u `otro`.
 - `idioma` es el de la página desde la que se envió: `ca`, `es`, `en`, `fr`, `pt`, `it` o `de`.
 - Largos máximos, los del formulario, en caracteres (no en bytes; un emoji cuenta por dos): `nombre` 120, `correo` 200,

@@ -15,13 +15,22 @@ export const NOMBRE_IDIOMA: Record<Idioma, string> = {
   de: 'Deutsch',
 };
 
-export type Pagina = 'inicio' | 'servicios' | 'precios' | 'contacto' | 'aviso-legal' | 'privacidad' | 'cookies';
-export const PAGINAS: readonly Pagina[] = ['inicio', 'servicios', 'precios', 'contacto', 'aviso-legal', 'privacidad', 'cookies'];
+export type Pagina = 'inicio' | 'servicios' | 'facturacion' | 'precios' | 'contacto' | 'aviso-legal' | 'privacidad' | 'cookies';
+export const PAGINAS: readonly Pagina[] = ['inicio', 'servicios', 'facturacion', 'precios', 'contacto', 'aviso-legal', 'privacidad', 'cookies'];
 
 /** El tramo de la dirección de cada página en cada idioma ('' = la portada del idioma). */
 export const RUTAS: Record<Pagina, Record<Idioma, string>> = {
   inicio: { ca: '', es: '', en: '', fr: '', pt: '', it: '', de: '' },
   servicios: { ca: 'serveis', es: 'servicios', en: 'services', fr: 'services', pt: 'servicos', it: 'servizi', de: 'leistungen' },
+  facturacion: {
+    ca: 'facturacio',
+    es: 'facturacion',
+    en: 'invoicing',
+    fr: 'facturation',
+    pt: 'faturacao',
+    it: 'fatturazione',
+    de: 'rechnungen',
+  },
   precios: { ca: 'preus', es: 'precios', en: 'pricing', fr: 'tarifs', pt: 'precos', it: 'prezzi', de: 'preise' },
   contacto: { ca: 'contacte', es: 'contacto', en: 'contact', fr: 'contact', pt: 'contacto', it: 'contatti', de: 'kontakt' },
   'aviso-legal': {

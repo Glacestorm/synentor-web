@@ -301,7 +301,14 @@ describe('páginas construidas', () => {
       const plano = (h: string) => desescapa(visible(h).replace(/<[^>]+>/g, ' '));
       expect(plano(aviso), idioma).toMatch(/2010\/625|Andorr/);
       expect(plano(aviso).match(/Andorr/g)!.length, idioma).toBeGreaterThanOrEqual(3);
-      expect(aviso.match(/<h2[^>]*>/g)!.length, idioma).toBe(11);
+      // 12 desde el 20/12/2026: el apartado de Synentor Facturación.
+      expect(aviso.match(/<h2[^>]*>/g)!.length, idioma).toBe(12);
+      // El programa, su dirección y el servidor del Pirineo (gerencia, 20/12/2026), en el aviso legal y en la privacidad.
+      for (const html of [aviso, privacidad]) {
+        expect(html, idioma).toContain('href="https://facturacio.synentor.com"');
+        expect(plano(html), idioma).toMatch(/Synentor Factura/);
+      }
+      expect(plano(privacidad), idioma).toMatch(/Google/);
       expect(plano(privacidad), idioma).toContain('2010/625');
       const cookiesHtml = readFileSync(fichero(ruta('cookies', idioma)), 'utf8');
       expect(plano(cookiesHtml), idioma).not.toMatch(/una vez al año|un cop l’any|once a year|une fois par an|uma vez por ano|una volta all’anno|einmal im Jahr/i);

@@ -4,6 +4,7 @@
 import { textos } from '../../i18n/t';
 import { ruta, type Idioma } from '../../i18n/idiomas';
 import { EMPRESA } from '../../datos/empresa';
+import { FACTURACION } from '../../datos/facturacion';
 import { NAVEGADORES, PLAZOS } from '../../datos/legal';
 import { rellenaHtml, type Enlace } from '../../lib/textoHtml';
 import { duracion } from '../../lib/duracion';
@@ -18,7 +19,7 @@ const todo = textos(idioma);
 const lg = todo.legal;
 const tx = pagina === 'aviso-legal' ? lg.aviso : pagina === 'privacidad' ? lg.privacidad : lg.cookies;
 /** Fecha del texto (cámbiala al cambiar el texto). */
-const ACTUALIZADO = '2026-12-16';
+const ACTUALIZADO = '2026-12-20';
 const d = EMPRESA.direccion;
 const fijos = { sesion: lg.tablas.sesion, persistente: lg.tablas.persistente, proveedor: lg.tablas.fijaProveedor };
 const valores = {
@@ -36,6 +37,7 @@ const enlaces: Record<string, Enlace> = {
   privacidad: { href: ruta('privacidad', idioma), texto: lg.enlaces.privacidad },
   cookies: { href: ruta('cookies', idioma), texto: lg.enlaces.cookies },
   apda: { href: 'https://www.apda.ad/', texto: 'apda.ad', externo: true },
+  facturacion: { href: FACTURACION.url, texto: FACTURACION.dominio, externo: true },
   ...Object.fromEntries(
     Object.entries(NAVEGADORES).map(([k, n]) => [k, { href: n.ayuda, texto: n.nombre, externo: true }]),
   ),

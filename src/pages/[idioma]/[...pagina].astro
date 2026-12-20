@@ -3,6 +3,7 @@
 import Base from '../../layouts/Base.astro';
 import Servicios from '../../components/servicios/Servicios.astro';
 import Precios from '../../components/precios/Precios.astro';
+import Facturacion from '../../components/facturacion/Facturacion.astro';
 import Contacto from '../../components/contacto/Contacto.astro';
 import Legal from '../../components/legal/Legal.astro';
 import { TEXTOS, textos } from '../../i18n/t';
@@ -23,7 +24,9 @@ const todo = textos(idioma);
 const meta =
   pagina === 'servicios'
     ? todo.servicios
-    : pagina === 'precios'
+    : pagina === 'facturacion'
+      ? todo.facturacion
+      : pagina === 'precios'
       ? todo.precios
       : pagina === 'contacto'
         ? todo.contacto
@@ -36,6 +39,7 @@ const meta =
 
 <Base idioma={idioma} pagina={pagina} titulo={meta.titulo} descripcion={meta.descripcion}>
   {pagina === 'servicios' && <Servicios idioma={idioma} />}
+  {pagina === 'facturacion' && <Facturacion idioma={idioma} />}
   {pagina === 'precios' && <Precios idioma={idioma} />}
   {pagina === 'contacto' && <Contacto idioma={idioma} />}
   {(pagina === 'aviso-legal' || pagina === 'privacidad' || pagina === 'cookies') && <Legal idioma={idioma} pagina={pagina} />}

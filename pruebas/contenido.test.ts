@@ -14,6 +14,7 @@ import catalogo from '../src/datos/consultoria.json';
 import { calcula, cuotaGestoria } from '../src/lib/precios/calcula';
 import { EJEMPLO_GESTORIA } from '../src/lib/precios/ejemplos';
 import { conIgiAndorra } from '../src/lib/precios/filasTarifa';
+import { cifras, preciosBase } from '../src/lib/precios/facturacion';
 
 const DIST = fileURLToPath(new URL('../dist', import.meta.url));
 
@@ -64,6 +65,9 @@ function importesPermitidos(): Set<string> {
   );
   // El ejemplo de la tarjeta de gestorías (diseño §18), calculado con el motor.
   n.add(cuotaGestoria(EJEMPLO_GESTORIA.empresas, EJEMPLO_GESTORIA.personas, EJEMPLO_GESTORIA.usuarios)!);
+  // Synentor Facturación (20/12/2026): el pago anual y lo que costarían por separado los módulos de cada pack, calculados
+  // de TARIFA.facturacion como los pinta la página.
+  for (const v of Object.values(cifras(preciosBase()))) n.add(v);
   // P8 (16/12/2026): cada importe de la tarifa también con el IGI de Andorra, como sale en la tabla de Precios.
   for (const x of [...n]) n.add(conIgiAndorra(x));
   return new Set([...n].map((x) => (Number.isInteger(x) ? String(x) : x.toFixed(2).replace('.', ''))));

@@ -11,9 +11,11 @@ export const es: Textos = {
   nav: {
     inicio: 'Inicio',
     servicios: 'Servicios',
+    facturacion: 'Facturación',
     precios: 'Precios',
     contacto: 'Contacto',
     demo: 'Pide una demostración',
+    entrar: 'Entrar',
     idioma: 'Idioma',
     menu: 'Menú',
     saltar: 'Ir al contenido',
@@ -194,6 +196,7 @@ export const es: Textos = {
       asuntos: {
         informacion: 'Información general',
         demostracion: 'Pedir una demostración',
+        facturacion: 'Synentor Facturación: información o demo',
         pedido: 'Solicitud de pedido',
         centralita: 'Centralita con IA para consultorios',
         precios: 'Precios y presupuesto',
@@ -439,6 +442,185 @@ export const es: Textos = {
       soporte: 'Soporte por correo y teléfono, de lunes a viernes de 9:00 a 18:00 (hora de Andorra), con respuesta en un día laborable.',
     },
   },
+  facturacion: {
+    titulo: 'Synentor Facturación: facturar en Andorra · Synentor',
+    descripcion:
+      'Facturación en línea para autónomos, pymes y empresas de Andorra: facturas con IGI, presupuestos, cobros, compras, bancos e informes.',
+    antetitulo: 'Synentor Facturación',
+    encabezado: 'Factura en Andorra sin complicarte.',
+    entrada:
+      'Un programa de facturación en línea, hecho para el IGI y el NRT: facturas, presupuestos, cobros, compras, bancos e informes, desde cualquier navegador.',
+    solicitar: 'Solicitar información o demo',
+    entrar: 'Entrar',
+    entrarNota: 'Si ya eres cliente, entra en {url}.',
+    sinDemo: 'La demostración te la hacemos nosotros: no hay una demo abierta al público.',
+    paraQuien: {
+      titulo: 'Para quién es',
+      perfiles: [
+        { t: 'Autónomos', p: 'Facturas y cobros en orden, y el IGI del trimestre preparado para tu gestoría, sin hojas de cálculo.' },
+        { t: 'Pymes', p: 'Cada persona con su usuario y sus permisos, compras y gastos, bancos y remesas de recibos.' },
+        { t: 'Empresas', p: 'Usuarios ilimitados, varias series y plantillas, y contabilidad, inventario o factura electrónica cuando los necesites.' },
+      ],
+      nota: 'Hoy es para empresas y profesionales de Andorra: IGI, NRT y la DTF. Para España, todavía no.',
+    },
+    funciones: {
+      titulo: 'Lo que hace',
+      grupos: [
+        {
+          t: 'Ventas',
+          p: [
+            'Facturas, presupuestos, pedidos y albaranes, y el paso de uno a otro.',
+            'Facturas recurrentes que se hacen solas.',
+            'Rectificativas, cobros y vencimientos.',
+            'PDF con tu logotipo, tus colores y tu plantilla.',
+            'Envío por correo desde tu propia cuenta (Microsoft 365, Gmail u otro servidor de correo).',
+            'Un enlace privado para que tu cliente vea y descargue su factura.',
+          ],
+        },
+        {
+          t: 'Compras',
+          p: ['Compras y gastos con sus documentos adjuntos.', 'Órdenes de compra a los proveedores.', 'Nóminas con la CASS.'],
+        },
+        {
+          t: 'IGI',
+          p: [
+            'IGI repercutido y soportado de cada trimestre, para preparar el modelo 900.',
+            'IGI calculado línea a línea o sobre el total.',
+            'La presentación en la DTF la haces tú o tu gestoría.',
+          ],
+        },
+        {
+          t: 'Bancos',
+          p: [
+            'Cuentas de banco y caja.',
+            'Importas el extracto del banco (CSV) y concilias cada movimiento con su cobro o su pago.',
+            'Remesas de recibos domiciliados en un fichero SEPA.',
+          ],
+        },
+        {
+          t: 'Gestión',
+          p: [
+            'Contactos y productos, con etiquetas, campos propios y tarifas de precio por cliente.',
+            'Series y numeración, con el número siguiente editable.',
+            'Más de 30 informes (ventas por cliente, producto o parroquia, cobros, compras e impuestos), en CSV.',
+            'Un buscador para todo el programa.',
+          ],
+        },
+        {
+          t: 'Equipo y seguridad',
+          p: [
+            'Usuarios con permisos e invitaciones por enlace.',
+            'Doble factor y entrar con Google.',
+            'Acceso con fecha de fin para el personal temporal.',
+            'Registro de la actividad.',
+          ],
+        },
+      ],
+      idiomas: 'Menús en catalán, castellano, inglés, francés y portugués.',
+      importar: 'Si vienes de FacturaDirecta, importamos tu histórico.',
+    },
+    capturas: {
+      titulo: 'Así se ve',
+      nota: 'Capturas de la demostración, con una empresa y unos datos inventados.',
+      lista: [
+        { alt: 'Pantalla de inicio de Synentor Facturación con ingresos, gastos, IGI y lo pendiente de cobro', pie: 'Inicio: ingresos, gastos, IGI y lo pendiente de cobro, de un vistazo.' },
+        { alt: 'Lista de facturas con una factura dictada en preparación', pie: 'Facturas, con una factura dictada (módulo Facturar por voz).' },
+        { alt: 'Resumen del IGI repercutido y soportado de un trimestre', pie: 'El IGI del trimestre, para preparar el modelo 900.' },
+        { alt: 'Lista de informes por temas', pie: 'Informes de ventas, cobros, compras e impuestos.' },
+        { alt: 'Asistente de IA local respondiendo sobre los mejores clientes', pie: 'El asistente de IA privada responde sobre tus cifras (módulos de IA).' },
+        { alt: 'Remesa de recibos domiciliados lista para generar el fichero SEPA', pie: 'Remesas: los recibos domiciliados, en un fichero SEPA.' },
+      ],
+    },
+    datos: {
+      titulo: 'Tus datos, en el servidor de Synentor',
+      puntos: [
+        'El programa funciona en el servidor propio de Synentor, en el Pirineo, dentro de la Unión Europea.',
+        'Cada empresa ve solo sus datos, y nosotros no entramos en ellos sin tu permiso.',
+        'Copias de seguridad cifradas, conexión cifrada y doble factor.',
+      ],
+      mas: 'Más detalle en la {privacidad}.',
+      privacidad: 'política de privacidad',
+    },
+    tarifa: {
+      titulo: 'Tarifa',
+      entrada: 'Precio por empresa y al mes, sin IGI. Pago mensual o anual.',
+      planes: {
+        autonomo: { nombre: 'Autónomo', usuarios: '1 usuario' },
+        pyme: { nombre: 'Pyme', usuarios: '3 usuarios' },
+        empresa: { nombre: 'Empresa', usuarios: 'Usuarios ilimitados' },
+      },
+      recomendado: 'Recomendado',
+      alMes: '{precio} al mes',
+      alAnio: 'o {precio} al año con pago anual',
+      usuarioAdicional: 'Usuario adicional en los planes Autónomo y Pyme: {precio} al mes.',
+      incluyeTitulo: 'Todos los planes incluyen',
+      incluye: [
+        'Todas las funciones de facturación de esta página.',
+        'El alojamiento en el servidor de Synentor y las copias de seguridad.',
+        'Las actualizaciones y el soporte.',
+      ],
+      packs: {
+        titulo: 'Packs de módulos',
+        gestion: { nombre: 'Pack Gestión', texto: 'Todos los módulos de gestión.' },
+        ia: { nombre: 'Pack IA privada', texto: 'Todos los módulos de IA privada.' },
+        todo: { nombre: 'Todo incluido', texto: 'Todos los módulos, también Campañas de marketing.' },
+        porSeparado: 'Por separado: {precio} al mes.',
+        nota: 'Los packs se suman al plan. Los módulos en preparación entran en su pack cuando estén listos, sin coste extra.',
+      },
+      modulos: {
+        titulo: 'Módulos',
+        grupos: { gestion: 'Gestión', ia: 'IA privada', todo: 'Marketing' },
+        modulo: 'Módulo',
+        precio: 'Precio',
+        preparacion: 'En preparación',
+        requiereVoz: 'Requiere el módulo Voz.',
+        lista: {
+          inventario: { nombre: 'Inventario', texto: 'Existencias por almacén, entradas y salidas con las compras y las ventas, traspasos y valoración.' },
+          contabilidad: { nombre: 'Contabilidad', texto: 'Asientos automáticos de facturas, compras, cobros y nóminas, plan de cuentas editable y libros.' },
+          corregir: { nombre: 'Corregir facturas', texto: 'Corriges una factura ya emitida y el programa hace la rectificativa por la diferencia, con el historial.' },
+          recobro: { nombre: 'Recobro automático', texto: 'Recordatorios por correo de las facturas vencidas.' },
+          anomalias: { nombre: 'Detector de anomalías', texto: 'Avisa de compras repetidas, importes fuera de lo normal, huecos en la numeración o un IGI distinto del habitual.' },
+          facturaElectronica: { nombre: 'Factura electrónica', texto: 'PDF firmado para el portal de facturas del Govern y formato UBL para la red Peppol. {incluidas} facturas al mes incluidas; {precio} cada una de más.' },
+          informesAvanzados: { nombre: 'Informes avanzados', texto: 'Comparativas entre años, clientes en riesgo, estacionalidad y panel de indicadores en PDF.' },
+          recuperarClientes: { nombre: 'Recuperar clientes', texto: 'Encuentra los clientes que han dejado de comprar para volver a contactarlos.' },
+          asistente: { nombre: 'Asistente del programa', texto: 'Te explica cómo hacer cada cosa en el programa.' },
+          agenteDatos: { nombre: 'Agente de datos', texto: 'Responde preguntas sobre tus cifras, solo leyendo: nunca cambia nada.' },
+          agenteNormativo: { nombre: 'Agente normativo de Andorra', texto: 'Lee el BOPA cada día y te avisa de lo que afecta a tu facturación; un cambio se aplica solo si lo apruebas.' },
+          coordinador: { nombre: 'Coordinador de agentes', texto: 'Pasa cada pregunta al agente que toca.' },
+          voz: { nombre: 'Voz', texto: 'Hablas con el programa y escuchas sus respuestas.' },
+          facturarPorVoz: { nombre: 'Facturar por voz', texto: 'Dictas la factura y el programa prepara un borrador para que lo revises.' },
+          escaner: { nombre: 'Escáner de compras', texto: 'Lee las facturas de los proveedores y los tiques y propone la compra, con sus comprobaciones.' },
+          resumenDiario: { nombre: 'Resumen diario por voz', texto: 'Cada día, un resumen hablado de cobros, pagos y avisos.' },
+          analisisClientes: { nombre: 'Análisis IA de clientes', texto: 'Un informe de cada cliente: evolución, qué compra, cómo paga y su riesgo.' },
+          campanas: { nombre: 'Campañas de marketing', texto: 'Correos a tus clientes, con la baja en cada envío. Hasta {envios} envíos al mes.' },
+        },
+        notaIa:
+          'La IA privada funciona en equipos de Synentor, no en servicios de IA en la nube. Si en algún momento no está disponible, el programa sigue funcionando sin ella y te avisa.',
+      },
+      condiciones: {
+        titulo: 'Condiciones',
+        puntos: [
+          'Pago mensual: el precio de la tarifa, cada mes. Pago anual: {meses} mensualidades por adelantado ({gratis} meses gratis).',
+          'Permanencia mínima: {permanenciaMensual} meses con pago mensual y {permanenciaAnual} meses con pago anual.',
+          'Renovación automática. Para darse de baja, aviso {preavisoMensual} días antes del final del mes (pago mensual) o {preavisoAnual} días antes del vencimiento (pago anual).',
+          'Subir de plan o añadir módulos, cuando quieras; bajar o quitar, en la siguiente renovación.',
+          'Una vez al año, el precio se actualiza con el IPC de Andorra, como mucho un {tope}, y te lo avisamos {aviso} días antes.',
+          'Al terminar, puedes descargar tus datos. Para conservar las facturas, modo archivo de solo consulta: {archivo} al mes.',
+          'Solo para empresas y profesionales.',
+        ],
+      },
+      servicios: {
+        titulo: 'Servicios',
+        puesta: 'Puesta en marcha (opcional): {precio}, pago único.',
+        desarrollo: 'Desarrollo a medida: {precio} la hora.',
+      },
+      nota: 'Precios sin IGI ({igi}). Lo que vale es el contrato que firmemos contigo.',
+    },
+    cierre: {
+      titulo: '¿Lo vemos juntos?',
+      texto: 'Cuéntanos cómo facturas hoy y te enseñamos el programa con datos de prueba.',
+    },
+  },
   precios: {
     titulo: 'Precios del ERP-CRM y de MUV en Andorra, España y Europa',
     descripcion: 'Elige país, módulos y personas y calcula al momento el precio de Synentor Suite ERP-CRM y de MUV. Sin impuestos y, en Andorra, también con el IGI.',
@@ -661,6 +843,15 @@ export const es: Textos = {
           ],
         },
         {
+          t: 'Synentor Facturación',
+          p: [
+            'Synentor Facturación es un programa de facturación en línea de {razon}, al que se entra desde {facturacion}. Solo se contrata como empresa o profesional.',
+            'Su uso se rige por las condiciones generales y el contrato que se aceptan al darse de alta, que mandan sobre este aviso legal en todo lo que regulen.',
+            'Funciona en el servidor propio de Synentor, en el Pirineo, en España (Unión Europea). Cómo tratamos los datos de las cuentas, también si se entra con Google, lo explica la {privacidad}.',
+            'Las capturas del programa que se ven en esta web son de una demostración, con datos inventados.',
+          ],
+        },
+        {
           t: 'Cómo puedes usarla',
           p: [
             'Quien usa la web es responsable de cómo la usa. No está permitido:',
@@ -753,6 +944,17 @@ export const es: Textos = {
             'Estadísticas de visitas (Cloudflare Web Analytics) y un recuento propio de acciones: cuántas veces se pide una demostración, se usa la calculadora, se envía una selección o el formulario, y desde qué campaña se llega. Sin cookies y sin datos que te identifiquen: solo cifras de conjunto, como las páginas vistas, el país o el tipo de navegador. El recuento propio no guarda la IP ni el navegador.',
             'Cookies de otras empresas, solo si las aceptas: lo explica la {cookies}.',
             'Si nos escribes por correo o nos llamas: tus datos de contacto y lo que nos cuentes, para responderte, con la misma base y el mismo plazo que el formulario.',
+          ],
+        },
+        {
+          t: 'Synentor Facturación (el programa)',
+          p: [
+            'Si usas Synentor Facturación ({facturacion}), tratamos también los datos de tu cuenta: nombre, correo, empresa y permisos; la contraseña, siempre cifrada; la configuración del doble factor, y el registro de accesos y de actividad. Para qué: darte acceso, proteger la cuenta y prestar el servicio contratado. Base: el contrato. Plazo: mientras dure el contrato y, después, los plazos que exija la ley.',
+            'Entrar con Google. Si lo eliges, Google nos confirma tu correo y nada más: no recibimos tu contraseña de Google, ni tus contactos, ni tus archivos. Google es una empresa de los Estados Unidos y trata ese inicio de sesión según su propia política de privacidad.',
+            'Los datos que tu empresa mete en el programa (clientes, proveedores, facturas, nóminas…) son de tu empresa. Los tratamos solo por su encargo y según el contrato, como encargados del tratamiento: no los usamos para nada más, no los cedemos y solo entramos en ellos con su permiso.',
+            'Dónde están. En el servidor propio de Synentor, en el Pirineo, en España (Unión Europea), con copias de seguridad cifradas; la Unión Europea tiene un nivel de protección adecuado según la LQPD. La conexión llega cifrada a través de Cloudflare, que protege y dirige el tráfico hasta nuestro servidor. Los correos del programa (avisos, invitaciones y contraseñas) salen de nuestro correo de Microsoft 365; las facturas que envía tu empresa salen de la cuenta de correo que ella configure.',
+            'La IA del programa, si contratas sus módulos, funciona en equipos de Synentor: para leer documentos no usamos ningún servicio de IA en la nube.',
+            'El programa usa una cookie técnica para mantener la sesión (y otra, temporal, mientras entras con Google o conectas tu correo) y guarda en tu navegador el idioma, el tema y si el menú está plegado. No usa cookies de publicidad ni de estadísticas.',
           ],
         },
         {
@@ -907,7 +1109,7 @@ export const es: Textos = {
     },
     proveedores: {
       cloudflare: {
-        para: 'Alojamiento de la web, comprobación antirrobot del formulario, prueba de los consentimientos, registros técnicos, estadísticas de visitas sin cookies y recuento de acciones.',
+        para: 'Alojamiento de la web, comprobación antirrobot del formulario, prueba de los consentimientos, registros técnicos, estadísticas de visitas sin cookies y recuento de acciones. También, la conexión cifrada hasta Synentor Facturación.',
         donde: 'Su red mundial, con sede en Estados Unidos. Las pruebas de consentimiento se guardan en la Unión Europea.',
         garantia: 'Marco de Privacidad de Datos UE-EE. UU. y cláusulas contractuales tipo.',
       },
@@ -917,7 +1119,7 @@ export const es: Textos = {
         garantia: 'Cláusulas contractuales tipo y Marco de Privacidad de Datos UE-EE. UU.',
       },
       microsoft365: {
-        para: 'El correo de la empresa, donde recibimos y guardamos los mensajes.',
+        para: 'El correo de la empresa, donde recibimos y guardamos los mensajes. También, los correos que envía Synentor Facturación (avisos, invitaciones y contraseñas).',
         donde: 'Unión Europea (región europea de Microsoft). La empresa es de Estados Unidos.',
         garantia: 'Marco de Privacidad de Datos UE-EE. UU. y cláusulas contractuales tipo.',
       },
