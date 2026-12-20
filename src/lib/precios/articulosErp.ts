@@ -91,7 +91,7 @@ export function articulosErp(): ArticuloErp[] {
       const rango = tramo.hasta === null ? `desde la persona ${desde}` : `de la persona ${desde} a la ${tramo.hasta}`;
       return articulo(n === 0 ? 'SYN-MOD-RRHH-PERSONA' : `SYN-MOD-RRHH-PERSONA-${desde}`,
         `Módulo ${nombreModulo('rrhh')}: por persona en plantilla, ${rango}`, tramo.precio, 'persona/mes',
-        `Cada persona paga el precio de su tramo. ${SUITE}`);
+        `Cada persona paga el precio de su tramo; los tramos cuentan las personas de todas las empresas de la instalación. ${SUITE}`);
     }),
     articulo('SYN-MOD-TPV-TIENDA', `Módulo ${nombreModulo('tpv')}: tienda adicional`, TARIFA.modulos.tpv.tiendaAdicional,
       'tienda/mes', `A partir de la segunda tienda: la cuota del módulo incluye una. ${SUITE}`),

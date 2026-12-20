@@ -753,7 +753,7 @@ export const ca = {
       concepto: 'Concepte',
       precio: 'Preu',
       alMes: '{precio} al mes',
-      porPersona: '+ per persona en plantilla: {p1} les primeres {h1}, {p2} fins a {h2} i {p3} a partir d\'aquí',
+      porPersona: '+ per persona en plantilla: {p1} les primeres {h1}, {p2} fins a {h2} i {p3} a partir d\'aquí, sumant les persones de totes les empreses de la instal·lació',
       porTienda: '+ {precio} per botiga a partir de la segona',
       usuarioAdicional: 'Per usuari, des del primer',
       empresaAdicional: 'Empresa addicional',

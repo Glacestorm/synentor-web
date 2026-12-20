@@ -751,7 +751,7 @@ export const es: Textos = {
       concepto: 'Concepto',
       precio: 'Precio',
       alMes: '{precio} al mes',
-      porPersona: '+ por persona en plantilla: {p1} las primeras {h1}, {p2} hasta {h2} y {p3} a partir de ahí',
+      porPersona: '+ por persona en plantilla: {p1} las primeras {h1}, {p2} hasta {h2} y {p3} a partir de ahí, sumando las personas de todas las empresas de la instalación',
       porTienda: '+ {precio} por tienda a partir de la segunda',
       usuarioAdicional: 'Por usuario, desde el primero',
       empresaAdicional: 'Empresa adicional',

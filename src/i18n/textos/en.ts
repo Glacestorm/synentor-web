@@ -751,7 +751,7 @@ export const en: Textos = {
       concepto: 'Item',
       precio: 'Price',
       alMes: '{precio} a month',
-      porPersona: '+ per person on the payroll: {p1} for the first {h1}, {p2} up to {h2} and {p3} beyond that',
+      porPersona: '+ per person on the payroll: {p1} for the first {h1}, {p2} up to {h2} and {p3} beyond that, counting the people of every company in the installation together',
       porTienda: '+ {precio} per shop from the second one',
       usuarioAdicional: 'Per user, from the first one',
       empresaAdicional: 'Additional company',
