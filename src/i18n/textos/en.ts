@@ -592,7 +592,7 @@ export const en: Textos = {
           escaner: { nombre: 'Purchase scanner', texto: 'Reads supplier invoices and receipts and proposes the purchase, with its checks.' },
           resumenDiario: { nombre: 'Daily voice summary', texto: 'Every day, a spoken summary of payments, bills and alerts.' },
           analisisClientes: { nombre: 'AI customer analysis', texto: 'A report on each customer: trend, what they buy, how they pay and their risk.' },
-          campanas: { nombre: 'Marketing campaigns', texto: 'Emails to your customers, with an unsubscribe link in each one. Up to {envios} emails per month.' },
+          campanas: { nombre: 'Marketing campaigns', texto: 'Emails to your customers from your own account, with an unsubscribe link in each one. No limit set by Synentor: they go out in batches within your email provider’s limits.' },
         },
         notaIa:
           'Private AI runs on Synentor’s machines, not on cloud AI services. If at some point it is not available, the program keeps working without it and lets you know.',

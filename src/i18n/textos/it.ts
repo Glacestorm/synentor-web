@@ -592,7 +592,7 @@ export const it: Textos = {
           escaner: { nombre: 'Scanner acquisti', texto: 'Legge le fatture dei fornitori e gli scontrini e propone l’acquisto, con i suoi controlli.' },
           resumenDiario: { nombre: 'Riepilogo giornaliero a voce', texto: 'Ogni giorno, un riepilogo parlato di incassi, pagamenti e avvisi.' },
           analisisClientes: { nombre: 'Analisi IA dei clienti', texto: 'Un report su ogni cliente: andamento, cosa compra, come paga e il suo rischio.' },
-          campanas: { nombre: 'Campagne di marketing', texto: 'E-mail ai tuoi clienti, con la disiscrizione in ogni invio. Fino a {envios} invii al mese.' },
+          campanas: { nombre: 'Campagne di marketing', texto: 'E-mail ai tuoi clienti dal tuo account, con la disiscrizione in ogni invio. Nessun limite di Synentor: partono a blocchi secondo i limiti del tuo provider di posta.' },
         },
         notaIa:
           'L’IA privata funziona su macchine di Synentor, non su servizi di IA nel cloud. Se in un dato momento non è disponibile, il programma continua a funzionare senza e ti avvisa.',
