@@ -290,6 +290,63 @@ export const TARIFA = {
     rebajaPrevista: { precios: [79, 69, 59], propuestas: 5, cierres: 1 },
   },
   /**
+   * Synentor Facturación (programa aparte, en https://facturacio.synentor.com; gerencia, 19/12/2026 21:35 y 22:10, packs
+   * del 20/12/2026 08:45). Euros sin IGI, al mes con pago MENSUAL (el precio de catálogo); el pago anual vale
+   * `mesesAnual` mensualidades. Es la misma tarifa que la tabla `public.tarifa` del programa (migraciones 0036, 0049,
+   * 0052 y 0055): un cambio aquí va también allí. Solo empresas y profesionales.
+   */
+  facturacion: {
+    planes: {
+      /** La cuota incluye 10 € de servicio (alojamiento, copias, actualizaciones y soporte). */
+      autonomo: { cuota: 22, usuarios: 1 },
+      pyme: { cuota: 35, usuarios: 3 },
+      /** `null`: usuarios ilimitados. */
+      empresa: { cuota: 49, usuarios: null },
+    },
+    /** Cada usuario de más en los planes Autónomo y Pyme. */
+    usuarioAdicional: 5,
+    /** Solo consulta, después de dar de baja el servicio (para conservar las facturas). */
+    modoArchivo: 5,
+    /**
+     * Módulos, €/mes. `preparacion`: aprobado pero aún no se puede activar en el programa (catalogo_modulos.disponible =
+     * false el 20/12/2026); la web lo dice con su etiqueta. Recuperar clientes y Campañas aún no están en el programa.
+     */
+    modulos: {
+      inventario: { cuota: 15, grupo: 'gestion' },
+      contabilidad: { cuota: 15, grupo: 'gestion' },
+      corregir: { cuota: 6, grupo: 'gestion' },
+      recobro: { cuota: 11, grupo: 'gestion' },
+      anomalias: { cuota: 9, grupo: 'gestion' },
+      facturaElectronica: { cuota: 11, grupo: 'gestion', incluidas: 20, porFactura: 0.3 },
+      informesAvanzados: { cuota: 9, grupo: 'gestion', preparacion: true },
+      recuperarClientes: { cuota: 11, grupo: 'gestion', preparacion: true },
+      asistente: { cuota: 11, grupo: 'ia' },
+      agenteDatos: { cuota: 15, grupo: 'ia' },
+      agenteNormativo: { cuota: 23, grupo: 'ia' },
+      coordinador: { cuota: 6, grupo: 'ia' },
+      voz: { cuota: 9, grupo: 'ia' },
+      facturarPorVoz: { cuota: 9, grupo: 'ia', requiere: 'voz' },
+      escaner: { cuota: 15, grupo: 'ia' },
+      resumenDiario: { cuota: 6, grupo: 'ia', requiere: 'voz', preparacion: true },
+      analisisClientes: { cuota: 9, grupo: 'ia', preparacion: true },
+      /** 15 € al mes o 150 € al año; hasta 1.000 envíos al mes, con la baja en cada envío (Llei 29/2021). */
+      campanas: { cuota: 15, grupo: 'todo', envios: 1000, preparacion: true },
+    },
+    /** Packs: Gestión = el grupo «gestion»; IA privada = el grupo «ia»; Todo incluido = todos los módulos. */
+    /** Pack Gestión: 69 € (gerencia, 20/12/2026 12:01; los 95 € del 08:45 superaban la suma de sus módulos, 87 €). */
+    packs: { gestion: 69, ia: 75, todo: 159 },
+    /** El pago anual: 10 mensualidades (2 meses gratis). */
+    mesesAnual: 10,
+    /** Permanencia mínima, en meses, y preaviso de baja, en días. */
+    permanencia: { mensual: 3, anual: 12 },
+    preaviso: { mensual: 15, anual: 30 },
+    /** Revisión anual con el IPC de Andorra, como mucho este tope, avisada con estos días. */
+    revision: { tope: 0.05, avisoDias: 60 },
+    /** Servicios: puesta en marcha (pago único) y desarrollo a medida (por hora). */
+    puestaEnMarcha: 120,
+    desarrolloHora: 45,
+  },
+  /**
    * AP13 (gerencia, 15/12/2026): precio por resultado, SOLO en propuestas (no se publica en la web). Modalidad opcional
    * del Control de costes de compra y de la monitorización de energía: la parte fija es `parteFija` de la cuota, más
    * `ahorro` del ahorro medido por el ERP, con un tope de `topeVeces` la cuota. Se liquida cada `liquidacionMeses`

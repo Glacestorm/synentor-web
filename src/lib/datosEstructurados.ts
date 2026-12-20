@@ -117,6 +117,23 @@ export function grafoPagina({ idioma, pagina, titulo, descripcion }: Entrada): {
     );
   }
 
+  if (pagina === 'facturacion') {
+    const f = todo.facturacion;
+    const planes = f.tarifa.planes;
+    grafo.push(
+      servicio(f.antetitulo, f.descripcion, {
+        // Hoy solo para empresas de Andorra (el texto de la página lo dice).
+        areaServed: { '@type': 'Country', name: todo.precios.configurador.paises.AD },
+        url: absoluta(ruta('facturacion', idioma)),
+        offers: [
+          alMes(planes.autonomo.nombre, TARIFA.facturacion.planes.autonomo.cuota),
+          alMes(planes.pyme.nombre, TARIFA.facturacion.planes.pyme.cuota),
+          alMes(planes.empresa.nombre, TARIFA.facturacion.planes.empresa.cuota),
+        ],
+      }),
+    );
+  }
+
   if (pagina === 'precios') {
     const tt = todo.precios.tablas;
     grafo.push(

@@ -30,6 +30,10 @@ entrada) y `/api/*` (formulario); lo demás lo sirve el almacén de ficheros est
   (`wrangler secret put`); en el código solo la clave pública del widget.
 - **Precios**: un único origen, `src/lib/precios/tarifa.ts`. Ninguna cifra de precio escrita a mano en una página o en un
   texto. Un cambio de tarifa es una decisión de gerencia.
+  Excepción: los precios de **Synentor Facturación** los manda el Panel del programa (gerencia, 20/12/2026). La página
+  se construye con `TARIFA.facturacion` y el navegador los repinta con `/api/facturacion/precios`
+  (`worker/tarifaFacturacion.ts`: caché de 5 min → tarifa pública del programa → última buena en D1 → la construcción).
+  Si se cambian en el Panel, conviene poner los mismos en `tarifa.ts` para la próxima construcción.
 - **Formulario**: «enviado» solo si el proveedor del correo lo confirma. Nunca un éxito falso. El mensaje no se guarda.
   El correo lleva una marca fija para la máquina que lo lea (formato `contacto/1`: la cabecera `X-Synentor-Formulario` y un
   bloque de seis claves al principio del cuerpo; `docs/CORREO-DEL-FORMULARIO.md`). Si el bloque cambia de forma, cambia la

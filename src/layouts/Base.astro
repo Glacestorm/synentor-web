@@ -5,6 +5,7 @@ import '@fontsource-variable/manrope';
 import '../estilos/marca.css';
 import '../estilos/paginas.css';
 import { EMPRESA } from '../datos/empresa';
+import { FACTURACION } from '../datos/facturacion';
 import { HERRAMIENTAS, VERSION_POLITICA_COOKIES } from '../datos/analitica';
 import { categoriasConHerramientas } from '../lib/consentimiento';
 import { grafoPagina, jsonParaScript } from '../lib/datosEstructurados';
@@ -25,10 +26,11 @@ const url = (p: Pagina, i: Idioma) => new URL(ruta(p, i), EMPRESA.dominio).toStr
 /** Solo los idiomas que ya tienen sus textos se ofrecen y se anuncian a Google. */
 const idiomasConTextos = IDIOMAS.filter((i) => TEXTOS[i]);
 const anio = new Date().getFullYear();
-const menu: Pagina[] = ['inicio', 'servicios', 'precios', 'contacto'];
+const menu: Pagina[] = ['inicio', 'servicios', 'facturacion', 'precios', 'contacto'];
 const nombreMenu: Record<string, string> = {
   inicio: tx.nav.inicio,
   servicios: tx.nav.servicios,
+  facturacion: tx.nav.facturacion,
   precios: tx.nav.precios,
   contacto: tx.nav.contacto,
 };
@@ -104,6 +106,7 @@ const opcionesCookies = hayCookies
                 {nombreMenu[p]}
               </a>
             ))}
+            <a class="boton boton-contorno menu-movil-entrar" href={FACTURACION.url}>{tx.nav.entrar}</a>
             <a class="boton boton-oro menu-movil-demo" href={ruta('contacto', idioma)}>{tx.nav.demo}</a>
           </nav>
         </details>
@@ -127,6 +130,7 @@ const opcionesCookies = hayCookies
               ))}
             </ul>
           </details>
+          <a class="boton boton-contorno boton-pequeno cabecera-entrar" href={FACTURACION.url}>{tx.nav.entrar}</a>
           <a class="boton boton-oro boton-pequeno cabecera-demo" href={ruta('contacto', idioma)}>{tx.nav.demo}</a>
         </div>
       </div>
@@ -293,7 +297,8 @@ const opcionesCookies = hayCookies
     padding: 8px 14px;
     font-size: 14px;
   }
-  .cabecera-demo {
+  .cabecera-demo,
+  .cabecera-entrar {
     display: none;
   }
   .menu-movil {
@@ -327,7 +332,7 @@ const opcionesCookies = hayCookies
   .menu-movil nav a[aria-current='page'] {
     color: var(--syn-oro);
   }
-  .menu-movil-demo {
+  .menu-movil-entrar {
     margin-top: auto;
   }
   .idiomas {
@@ -366,7 +371,7 @@ const opcionesCookies = hayCookies
   .idiomas a:hover {
     background: var(--syn-cristal-2);
   }
-  @media (min-width: 900px) {
+  @media (min-width: 1200px) {
     .menu {
       display: flex;
     }
@@ -376,7 +381,8 @@ const opcionesCookies = hayCookies
     .cabecera-acciones {
       margin-left: 24px;
     }
-    .cabecera-demo {
+    .cabecera-demo,
+    .cabecera-entrar {
       display: inline-flex;
     }
   }

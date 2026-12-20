@@ -66,7 +66,7 @@ export function llms(): string {
     '## Páginas',
     '',
     ...PAGINAS.filter((p) => !['aviso-legal', 'privacidad', 'cookies'].includes(p)).map(
-      (p) => `- ${t.nav[p as 'inicio' | 'servicios' | 'precios' | 'contacto']}: ${absoluta(ruta(p, IDIOMA))}`,
+      (p) => `- ${t.nav[p as 'inicio' | 'servicios' | 'facturacion' | 'precios' | 'contacto']}: ${absoluta(ruta(p, IDIOMA))}`,
     ),
     `- ${t.pie.avisoLegal}: ${absoluta(ruta('aviso-legal', IDIOMA))}`,
     `- ${t.pie.privacidad}: ${absoluta(ruta('privacidad', IDIOMA))}`,

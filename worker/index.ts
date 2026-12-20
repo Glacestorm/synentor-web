@@ -2,7 +2,8 @@
 // (wrangler.jsonc, run_worker_first). /api/contacto: el formulario (worker/contacto.ts); /api/consentimiento: la prueba
 // del consentimiento de cookies (worker/consentimiento.ts); /api/evento: el contador de acciones (worker/evento.ts);
 // /api/csp: los avisos de la política de contenido (worker/informeCsp.ts); /api/pago/*: el pago con tarjeta del TPV
-// virtual de Creand (Redsys, worker/pago.ts), apagado sin sus secretos. Todo /api/* con límite por IP (worker/limite.ts).
+// virtual de Creand (Redsys, worker/pago.ts), apagado sin sus secretos; /api/facturacion/precios: los precios de Synentor
+// Facturación que salen del Panel del programa (worker/tarifaFacturacion.ts). Todo /api/* con límite por IP (worker/limite.ts).
 import { elegirIdioma, paisConfigurador } from './idioma';
 import { atiendeContacto } from './contacto';
 import { atiendeEvento } from './evento';
@@ -12,6 +13,7 @@ import { conCabeceras } from './cabeceras';
 import { atiendeInformeCsp } from './informeCsp';
 import { demasiadas, dentroDelLimite, type Cubo } from './limite';
 import { atiendePago } from './pago';
+import { atiendePreciosFacturacion } from './tarifaFacturacion';
 
 export interface Env {
   ASSETS: Fetcher;
@@ -48,11 +50,11 @@ function paisDe(request: Request): string | null {
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
     // Lo estático ya lleva las cabeceras de public/_headers; lo que responde el Worker, las de worker/cabeceras.ts.
     if (!(url.pathname === '/' || url.pathname.startsWith('/api/'))) return env.ASSETS.fetch(request);
-    return conCabeceras(await atiende(request, env, url));
+    return conCabeceras(await atiende(request, env, url, ctx));
   },
 
   /** Cada día: borra las pruebas de consentimiento de más de 12 meses. */
@@ -61,7 +63,7 @@ export default {
   },
 } satisfies ExportedHandler<Env>;
 
-async function atiende(request: Request, env: Env, url: URL): Promise<Response> {
+async function atiende(request: Request, env: Env, url: URL, ctx?: ExecutionContext): Promise<Response> {
   if (url.pathname === '/') {
     const idioma = elegirIdioma({
       cookie: request.headers.get('Cookie'),
@@ -87,6 +89,8 @@ async function atiende(request: Request, env: Env, url: URL): Promise<Response> 
       { headers: { 'Cache-Control': 'no-store' } },
     );
   }
+
+  if (url.pathname === '/api/facturacion/precios') return atiendePreciosFacturacion(request, env, ctx);
 
   const cubo = CUBOS[url.pathname];
   if (cubo && request.method === 'POST' && !(await dentroDelLimite(request, env, cubo))) return demasiadas();

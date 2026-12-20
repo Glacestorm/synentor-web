@@ -25,6 +25,9 @@ const COMUNES = new Set([
   'IGI ({porcentaje})',
   'C. Eléctrica',
   'Web Premium',
+  'Synentor Facturación',
+  'IGI',
+  'Marketing',
 ]);
 
 /** Palabras que en ese idioma se escriben igual que en castellano o catalán. */
@@ -38,6 +41,8 @@ const IGUALES: Record<Exclude<Idioma, 'ca' | 'es'>, string[]> = {
     'Contabilizada', '{n} de {max}', 'Compras inteligentes', 'Fiscal', 'Energia', 'Arranque', 'Páginas web',
     'Web Essencial', 'País', 'França', 'Bélgica', 'Luxemburgo', 'Anual', 'Empresa {n}', 'Empresa principal', 'Menos',
     'Empresa adicional', 'Ajuste por país', 'Cancelar', 'de {min} a {max}',
+    'Entrar', 'Empresas', 'Tarifa', 'Packs de módulos', 'Pack IA privada', 'Módulos', 'IA privada', 'Módulo',
+    'Recuperar clientes', 'Agente normativo de Andorra', 'Voz',
   ],
 };
 

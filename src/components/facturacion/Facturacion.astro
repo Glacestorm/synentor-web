@@ -1,0 +1,297 @@
+---
+// Synentor Facturación (gerencia, 20/12/2026): qué hace, para quién, sus funciones, capturas de la demostración (datos
+// inventados), dónde están los datos y su tarifa. Los precios salen de TARIFA.facturacion al construir y el navegador
+// los vuelve a pintar con los del Panel del programa (src/scripts/facturacion.ts). La demostración no está publicada:
+// el botón pide información o una demo por el formulario de Contacto (asunto «facturacion»).
+import { textos, rellena } from '../../i18n/t';
+import { ruta, type Idioma } from '../../i18n/idiomas';
+import { FACTURACION } from '../../datos/facturacion';
+import { TARIFA } from '../../lib/precios/tarifa';
+import {
+  cifras,
+  grupoDe,
+  GRUPOS_FACT,
+  MODULOS_FACT,
+  PACKS_FACT,
+  PLANES_FACT,
+  preciosBase,
+  type ModuloFact,
+} from '../../lib/precios/facturacion';
+import { euros, porcentaje } from '../../lib/formato';
+import { rellenaHtml } from '../../lib/textoHtml';
+
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const tx = textos(idioma).facturacion;
+const t = tx.tarifa;
+const f = TARIFA.facturacion;
+const p = preciosBase();
+const c = cifras(p);
+const eur = (n: number) => euros(n, idioma);
+const solicitar = `${ruta('contacto', idioma)}?asunto=facturacion`;
+
+const esc = (s: string) =>
+  s.replace(/[&<>"']/g, (x) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[x]!);
+/** Un texto con {marcadores}: los de `cifras` van en un <span data-fact> que el navegador puede volver a pintar. */
+function conCifras(texto: string, marcas: Record<string, string>, valores: Record<string, string | number> = {}): string {
+  return texto
+    .split(/(\{[a-zA-Z0-9]+\})/)
+    .map((trozo) => {
+      const m = trozo.match(/^\{([a-zA-Z0-9]+)\}$/);
+      if (!m) return esc(trozo);
+      const k = m[1];
+      if (k in marcas) {
+        const nombre = marcas[k];
+        const v = c[nombre];
+        if (v === undefined) throw new Error(`Cifra desconocida: ${nombre}`);
+        return `<span class="sin-corte" data-fact="${esc(nombre)}">${esc(nombre.startsWith('n.') ? String(v) : eur(v))}</span>`;
+      }
+      if (k in valores) return esc(String(valores[k]));
+      throw new Error(`Falta el valor de {${k}} en «${texto}»`);
+    })
+    .join('');
+}
+const modulosDe = (g: string) => MODULOS_FACT.filter((m) => grupoDe(m) === g);
+const extraModulo = (m: ModuloFact): Record<string, string | number> => {
+  const def = f.modulos[m] as { incluidas?: number; porFactura?: number; envios?: number };
+  return {
+    ...(def.incluidas !== undefined ? { incluidas: def.incluidas, precio: eur(def.porFactura ?? 0) } : {}),
+    ...(def.envios !== undefined ? { envios: def.envios.toLocaleString(idioma) } : {}),
+  };
+};
+const requiereVoz = (m: ModuloFact) => (f.modulos[m] as { requiere?: string }).requiere === 'voz';
+const condicion = (texto: string) =>
+  conCifras(
+    texto,
+    { meses: 'n.mesesAnual', gratis: 'n.mesesGratis', archivo: 'modoArchivo' },
+    {
+      permanenciaMensual: f.permanencia.mensual,
+      permanenciaAnual: f.permanencia.anual,
+      preavisoMensual: f.preaviso.mensual,
+      preavisoAnual: f.preaviso.anual,
+      tope: porcentaje(f.revision.tope, idioma),
+      aviso: f.revision.avisoDias,
+    },
+  );
+const privacidad = rellenaHtml(tx.datos.mas, {}, { privacidad: { href: ruta('privacidad', idioma), texto: tx.datos.privacidad } });
+---
+
+<section class="cabecera-pagina">
+  <div class="contenedor estrecho">
+    <p class="antetitulo">{tx.antetitulo}</p>
+    <h1>{tx.encabezado}</h1>
+    <p class="subtitulo">{tx.entrada}</p>
+    <div class="botones">
+      <a class="boton boton-oro" href={solicitar} data-evento="demostracion">{tx.solicitar}</a>
+      <a class="boton boton-contorno" href={FACTURACION.url}>{tx.entrar}</a>
+    </div>
+    <p class="pequeno">{tx.sinDemo}</p>
+  </div>
+</section>
+
+<section class="bloque claro" id="para-quien">
+  <div class="contenedor">
+    <h2>{tx.paraQuien.titulo}</h2>
+    <div class="rejilla-3">
+      {
+        tx.paraQuien.perfiles.map((perfil) => (
+          <article class="tarjeta">
+            <h3>{perfil.t}</h3>
+            <p>{perfil.p}</p>
+          </article>
+        ))
+      }
+    </div>
+    <p class="pequeno">{tx.paraQuien.nota}</p>
+  </div>
+</section>
+
+<section class="bloque" id="funciones">
+  <div class="contenedor">
+    <h2>{tx.funciones.titulo}</h2>
+    <div class="rejilla-3">
+      {
+        tx.funciones.grupos.map((g) => (
+          <article class="tarjeta">
+            <h3>{g.t}</h3>
+            <ul class="lista-ok">
+              {g.p.map((linea) => <li>{linea}</li>)}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+    <p>{tx.funciones.idiomas} {tx.funciones.importar}</p>
+  </div>
+</section>
+
+<section class="bloque claro" id="capturas">
+  <div class="contenedor">
+    <h2>{tx.capturas.titulo}</h2>
+    <p class="pequeno">{tx.capturas.nota}</p>
+    <div class="rejilla-2 capturas-fact">
+      {
+        FACTURACION.capturas.map((img, i) => (
+          <figure class="captura-fact">
+            <img src={img.src} width={img.ancho} height={img.alto} alt={tx.capturas.lista[i].alt} loading="lazy" decoding="async" />
+            <figcaption>{tx.capturas.lista[i].pie}</figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="bloque" id="datos">
+  <div class="contenedor estrecho">
+    <h2>{tx.datos.titulo}</h2>
+    <ul class="lista-ok">
+      {tx.datos.puntos.map((linea) => <li>{linea}</li>)}
+    </ul>
+    <p class="pequeno" set:html={privacidad} />
+  </div>
+</section>
+
+<section class="bloque claro" id="tarifa" data-idioma={idioma}>
+  <div class="contenedor">
+    <h2>{t.titulo}</h2>
+    <p>{t.entrada}</p>
+    <div class="rejilla-3">
+      {
+        PLANES_FACT.map((plan) => (
+          <article class="tarjeta">
+            <h3>{t.planes[plan].nombre}</h3>
+            <p class="precio-grande" set:html={conCifras(t.alMes, { precio: `plan.${plan}` })} />
+            <p class="pequeno" set:html={conCifras(t.alAnio, { precio: `plan.${plan}.anual` })} />
+            <p>{t.planes[plan].usuarios}</p>
+          </article>
+        ))
+      }
+    </div>
+    <p set:html={conCifras(t.usuarioAdicional, { precio: 'usuarioAdicional' })} />
+    <h3>{t.incluyeTitulo}</h3>
+    <ul class="lista-ok">
+      {t.incluye.map((linea) => <li>{linea}</li>)}
+    </ul>
+
+    <h3>{t.packs.titulo}</h3>
+    <div class="rejilla-3">
+      {
+        PACKS_FACT.map((pack) => (
+          <article class="tarjeta">
+            <h4>{t.packs[pack].nombre}</h4>
+            <p class="precio-grande" set:html={conCifras(t.alMes, { precio: `pack.${pack}` })} />
+            <p class="pequeno" set:html={conCifras(t.alAnio, { precio: `pack.${pack}.anual` })} />
+            <p>{t.packs[pack].texto}</p>
+            <p class="pequeno" set:html={conCifras(t.packs.porSeparado, { precio: `pack.${pack}.suma` })} />
+          </article>
+        ))
+      }
+    </div>
+    <p class="pequeno">{t.packs.nota}</p>
+
+    <h3>{t.modulos.titulo}</h3>
+    {
+      GRUPOS_FACT.map((g) => (
+        <div class="tabla-envoltura" tabindex="0" role="region" aria-label={t.modulos.grupos[g]}>
+          <table class="tabla-simple tabla-fact">
+            <caption>{t.modulos.grupos[g]}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{t.modulos.modulo}</th>
+                <th scope="col" class="con-igi">{t.modulos.precio}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {modulosDe(g).map((m) => (
+                <tr>
+                  <td>
+                    <strong>{t.modulos.lista[m].nombre}</strong>{' '}
+                    <span class="conf-estado estado-inminente" data-fact-preparacion={m} hidden={!p.preparacion[m]}>
+                      {t.modulos.preparacion}
+                    </span>
+                    <br />
+                    <span class="pequeno">
+                      {rellena(t.modulos.lista[m].texto, extraModulo(m))}
+                      {requiereVoz(m) && ` ${t.modulos.requiereVoz}`}
+                    </span>
+                  </td>
+                  <td class="con-igi" set:html={conCifras(t.alMes, { precio: `modulo.${m}` })} />
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ))
+    }
+    <p class="pequeno">{t.modulos.notaIa}</p>
+
+    <div class="dos-col">
+      <div>
+        <h3>{t.condiciones.titulo}</h3>
+        <ul class="lista-ok">
+          {t.condiciones.puntos.map((linea) => <li set:html={condicion(linea)} />)}
+        </ul>
+      </div>
+      <div>
+        <h3>{t.servicios.titulo}</h3>
+        <ul class="lista-ok">
+          <li>{rellena(t.servicios.puesta, { precio: eur(f.puestaEnMarcha) })}</li>
+          <li>{rellena(t.servicios.desarrollo, { precio: eur(f.desarrolloHora) })}</li>
+        </ul>
+        <p class="pequeno">{rellena(t.nota, { igi: porcentaje(TARIFA.igiAndorra, idioma) })}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloque cierre">
+  <div class="contenedor estrecho centrado">
+    <h2>{tx.cierre.titulo}</h2>
+    <p>{tx.cierre.texto}</p>
+    <div class="botones">
+      <a class="boton boton-oro" href={solicitar} data-evento="demostracion">{tx.solicitar}</a>
+      <a class="boton boton-contorno" href={FACTURACION.url}>{tx.entrar}</a>
+    </div>
+    <p class="pequeno" set:html={rellenaHtml(tx.entrarNota, {}, { url: { href: FACTURACION.url, texto: FACTURACION.dominio } })} />
+  </div>
+</section>
+
+<script>
+  import { arrancaFacturacion } from '../../scripts/facturacion';
+  void arrancaFacturacion(document);
+</script>
+
+<style>
+  .capturas-fact {
+    align-items: start;
+  }
+  .captura-fact {
+    margin: 0;
+  }
+  .captura-fact img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--syn-radio);
+    border: 1px solid var(--syn-borde-claro);
+    box-shadow: var(--syn-sombra-clara);
+  }
+  .captura-fact figcaption {
+    margin-top: 10px;
+    font-size: 0.95rem;
+  }
+  .tabla-fact caption {
+    text-align: left;
+    font-weight: 700;
+    padding: 12px 0 6px;
+  }
+  .tabla-fact .conf-estado[hidden] {
+    display: none;
+  }
+  .tabla-fact .conf-estado {
+    white-space: nowrap;
+  }
+</style>
