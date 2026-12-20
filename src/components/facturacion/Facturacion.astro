@@ -19,6 +19,8 @@ import {
 } from '../../lib/precios/facturacion';
 import { euros, porcentaje } from '../../lib/formato';
 import { rellenaHtml } from '../../lib/textoHtml';
+import Icono from '../Icono.astro';
+import type { NombreIcono } from '../../lib/iconos';
 
 interface Props {
   idioma: Idioma;
@@ -30,6 +32,8 @@ const f = TARIFA.facturacion;
 const p = preciosBase();
 const c = cifras(p);
 const eur = (n: number) => euros(n, idioma);
+/** Un icono por grupo de funciones, en el orden de los textos: ventas, compras, IGI, bancos, gestión, equipo. */
+const ICONOS_GRUPO: NombreIcono[] = ['correo', 'compras', 'fiscal', 'bancos', 'productos', 'multiempresa'];
 const solicitar = `${ruta('contacto', idioma)}?asunto=facturacion`;
 
 const esc = (s: string) =>
@@ -97,7 +101,7 @@ const privacidad = rellenaHtml(tx.datos.mas, {}, { privacidad: { href: ruta('pri
     <div class="rejilla-3">
       {
         tx.paraQuien.perfiles.map((perfil) => (
-          <article class="tarjeta">
+          <article class="tarjeta" data-revela>
             <h3>{perfil.t}</h3>
             <p>{perfil.p}</p>
           </article>
@@ -111,11 +115,14 @@ const privacidad = rellenaHtml(tx.datos.mas, {}, { privacidad: { href: ruta('pri
 <section class="bloque" id="funciones">
   <div class="contenedor">
     <h2>{tx.funciones.titulo}</h2>
-    <div class="rejilla-3">
+    <div class="funciones-fact">
       {
-        tx.funciones.grupos.map((g) => (
-          <article class="tarjeta">
-            <h3>{g.t}</h3>
+        tx.funciones.grupos.map((g, i) => (
+          <article class="tarjeta funcion-fact" data-revela>
+            <div class="funcion-cabeza">
+              <span class="icono-caja"><Icono nombre={ICONOS_GRUPO[i] ?? 'base'} /></span>
+              <h3>{g.t}</h3>
+            </div>
             <ul class="lista-ok">
               {g.p.map((linea) => <li>{linea}</li>)}
             </ul>
@@ -131,16 +138,21 @@ const privacidad = rellenaHtml(tx.datos.mas, {}, { privacidad: { href: ruta('pri
   <div class="contenedor">
     <h2>{tx.capturas.titulo}</h2>
     <p class="pequeno">{tx.capturas.nota}</p>
-    <div class="rejilla-2 capturas-fact">
+    <ol class="pila-fact">
       {
         FACTURACION.capturas.map((img, i) => (
-          <figure class="captura-fact">
-            <img src={img.src} width={img.ancho} height={img.alto} alt={tx.capturas.lista[i].alt} loading="lazy" decoding="async" />
-            <figcaption>{tx.capturas.lista[i].pie}</figcaption>
-          </figure>
+          <li class="panel-fact">
+            <figure>
+              <figcaption>
+                <span class="panel-numero" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <span class="panel-pie">{tx.capturas.lista[i].pie}</span>
+              </figcaption>
+              <img src={img.src} width={img.ancho} height={img.alto} alt={tx.capturas.lista[i].alt} loading="lazy" decoding="async" />
+            </figure>
+          </li>
         ))
       }
-    </div>
+    </ol>
   </div>
 </section>
 
@@ -161,7 +173,7 @@ const privacidad = rellenaHtml(tx.datos.mas, {}, { privacidad: { href: ruta('pri
     <div class="rejilla-3">
       {
         PLANES_FACT.map((plan) => (
-          <article class="tarjeta">
+          <article class="tarjeta" data-revela>
             <h3>{t.planes[plan].nombre}</h3>
             <p class="precio-grande" set:html={conCifras(t.alMes, { precio: `plan.${plan}` })} />
             <p class="pequeno" set:html={conCifras(t.alAnio, { precio: `plan.${plan}.anual` })} />
@@ -180,7 +192,7 @@ const privacidad = rellenaHtml(tx.datos.mas, {}, { privacidad: { href: ruta('pri
     <div class="rejilla-3">
       {
         PACKS_FACT.map((pack) => (
-          <article class="tarjeta">
+          <article class="tarjeta" data-revela>
             <h4>{t.packs[pack].nombre}</h4>
             <p class="precio-grande" set:html={conCifras(t.alMes, { precio: `pack.${pack}` })} />
             <p class="pequeno" set:html={conCifras(t.alAnio, { precio: `pack.${pack}.anual` })} />
@@ -261,27 +273,109 @@ const privacidad = rellenaHtml(tx.datos.mas, {}, { privacidad: { href: ruta('pri
 
 <script>
   import { arrancaFacturacion } from '../../scripts/facturacion';
+  import { revelaAlDesplazar } from '../../scripts/revela';
   void arrancaFacturacion(document);
+  revelaAlDesplazar(document);
 </script>
 
 <style>
-  .capturas-fact {
-    align-items: start;
+  /* Funciones: tarjetas anchas de dos en dos, con su icono; en el móvil, una columna. */
+  .funciones-fact {
+    display: grid;
+    gap: 22px;
+    margin: 32px 0;
+    grid-template-columns: 1fr;
   }
-  .captura-fact {
+  @media (min-width: 760px) {
+    .funciones-fact {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .funcion-cabeza {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 8px;
+  }
+  .funcion-cabeza .icono-caja {
+    margin-bottom: 0;
+    flex: none;
+  }
+  .funcion-cabeza h3 {
     margin: 0;
   }
-  .captura-fact img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: var(--syn-radio);
+  .funcion-fact .lista-ok li {
+    margin: 6px 0;
+  }
+  /* Capturas: paneles que se apilan al bajar (cada uno se queda arriba y el siguiente lo tapa). Solo en pantallas
+     anchas; en el móvil van uno debajo del otro. Sin animación: es el propio desplazamiento. */
+  .pila-fact {
+    list-style: none;
+    margin: 32px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 28px;
+  }
+  .panel-fact figure {
+    margin: 0;
+    display: grid;
+    gap: 20px;
+    align-items: center;
+    padding: 24px;
+    border-radius: 24px;
+    background: var(--syn-blanco);
     border: 1px solid var(--syn-borde-claro);
     box-shadow: var(--syn-sombra-clara);
   }
-  .captura-fact figcaption {
-    margin-top: 10px;
-    font-size: 0.95rem;
+  .panel-fact img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    border: 1px solid var(--syn-borde-claro);
+  }
+  .panel-numero {
+    display: block;
+    font: 700 0.9rem var(--syn-fuente-titulos);
+    color: var(--syn-oro-legible);
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+  .panel-pie {
+    display: block;
+    font: 600 clamp(1.15rem, 1.6vw, 1.45rem) / 1.35 var(--syn-fuente-titulos);
+  }
+  @media (min-width: 900px) {
+    .pila-fact {
+      gap: 40vh;
+      padding-bottom: 8vh;
+    }
+    .panel-fact {
+      position: sticky;
+    }
+    .panel-fact:nth-child(1) { top: 96px; }
+    .panel-fact:nth-child(2) { top: 110px; }
+    .panel-fact:nth-child(3) { top: 124px; }
+    .panel-fact:nth-child(4) { top: 138px; }
+    .panel-fact:nth-child(5) { top: 152px; }
+    .panel-fact:nth-child(6) { top: 166px; }
+    .panel-fact figure {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: 36px;
+      padding: 32px 36px;
+      box-shadow: 0 -18px 50px -18px rgba(5, 10, 30, 0.28);
+    }
+    .panel-fact:nth-child(even) figure {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+    .panel-fact:nth-child(even) figcaption {
+      order: 2;
+    }
+    .panel-fact img {
+      max-height: 62vh;
+      object-fit: contain;
+      object-position: top;
+    }
   }
   .tabla-fact caption {
     text-align: left;

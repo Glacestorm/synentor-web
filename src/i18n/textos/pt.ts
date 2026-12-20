@@ -534,12 +534,9 @@ export const pt: Textos = {
     datos: {
       titulo: 'Os seus dados, no servidor da Synentor',
       puntos: [
-        'O programa funciona no servidor próprio da Synentor, nos Pirenéus, em Espanha (União Europeia).',
+        'O programa funciona no servidor próprio da Synentor, nos Pirenéus, dentro da União Europeia.',
         'Cada empresa vê apenas os seus dados, e nós não entramos neles sem a sua autorização.',
-        'Cópias de segurança cifradas.',
-        'Ligação cifrada, autenticação de dois fatores e bloqueio após várias tentativas falhadas.',
-        'Para ler documentos usamos IA privada, não serviços de IA na nuvem.',
-        'Se entrar com o Google, só recebemos o seu e-mail.',
+        'Cópias de segurança cifradas, ligação cifrada e autenticação de dois fatores.',
       ],
       mas: 'Mais detalhes na {privacidad}.',
       privacidad: 'política de privacidade',

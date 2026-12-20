@@ -536,12 +536,9 @@ export const ca = {
     datos: {
       titulo: 'Les teves dades, al servidor de Synentor',
       puntos: [
-        'El programa funciona al servidor propi de Synentor, al Pirineu, a Espanya (Unió Europea).',
+        'El programa funciona al servidor propi de Synentor, al Pirineu, dins de la Unió Europea.',
         'Cada empresa només veu les seves dades, i nosaltres no hi entrem sense el teu permís.',
-        'Còpies de seguretat xifrades.',
-        'Connexió xifrada, doble factor i bloqueig després de diversos intents fallits.',
-        'Per llegir documents fem servir IA privada, no serveis d’IA al núvol.',
-        'Si entres amb Google, només rebem el teu correu.',
+        'Còpies de seguretat xifrades, connexió xifrada i doble factor.',
       ],
       mas: 'Més detall a la {privacidad}.',
       privacidad: 'política de privadesa',

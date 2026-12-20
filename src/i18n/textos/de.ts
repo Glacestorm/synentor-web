@@ -534,12 +534,9 @@ export const de: Textos = {
     datos: {
       titulo: 'Ihre Daten, auf dem Server von Synentor',
       puntos: [
-        'Das Programm läuft auf dem eigenen Server von Synentor in den Pyrenäen, in Spanien (Europäische Union).',
+        'Das Programm läuft auf dem eigenen Server von Synentor in den Pyrenäen, innerhalb der Europäischen Union.',
         'Jedes Unternehmen sieht nur seine eigenen Daten, und wir greifen ohne Ihre Erlaubnis nicht darauf zu.',
-        'Verschlüsselte Sicherungskopien.',
-        'Verschlüsselte Verbindung, Zwei-Faktor-Anmeldung und Sperre nach mehreren Fehlversuchen.',
-        'Zum Lesen von Dokumenten nutzen wir private KI, keine KI-Dienste in der Cloud.',
-        'Wenn Sie sich mit Google anmelden, erhalten wir nur Ihre E-Mail-Adresse.',
+        'Verschlüsselte Sicherungskopien, verschlüsselte Verbindung und Zwei-Faktor-Anmeldung.',
       ],
       mas: 'Mehr dazu in der {privacidad}.',
       privacidad: 'Datenschutzerklärung',
