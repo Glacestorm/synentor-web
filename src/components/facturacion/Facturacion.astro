@@ -173,7 +173,8 @@ const privacidad = rellenaHtml(tx.datos.mas, {}, { privacidad: { href: ruta('pri
     <div class="rejilla-3">
       {
         PLANES_FACT.map((plan) => (
-          <article class="tarjeta" data-revela>
+          <article class={plan === FACTURACION.planRecomendado ? 'tarjeta plan-recomendado' : 'tarjeta'} data-revela>
+            {plan === FACTURACION.planRecomendado && <span class="sello-recomendado">{t.recomendado}</span>}
             <h3>{t.planes[plan].nombre}</h3>
             <p class="precio-grande" set:html={conCifras(t.alMes, { precio: `plan.${plan}` })} />
             <p class="pequeno" set:html={conCifras(t.alAnio, { precio: `plan.${plan}.anual` })} />
@@ -376,6 +377,29 @@ const privacidad = rellenaHtml(tx.datos.mas, {}, { privacidad: { href: ruta('pri
       object-fit: contain;
       object-position: top;
     }
+  }
+  /* El plan recomendado: borde y sello de oro, un poco más alto. */
+  .plan-recomendado {
+    border: 2px solid var(--syn-oro-legible);
+    box-shadow: var(--syn-brillo-oro), var(--syn-sombra-clara);
+  }
+  .claro .plan-recomendado {
+    border-color: var(--syn-oro-legible);
+  }
+  @media (min-width: 760px) {
+    .plan-recomendado {
+      transform: translateY(-10px);
+    }
+  }
+  .sello-recomendado {
+    position: absolute;
+    top: -14px;
+    right: 20px;
+    padding: 4px 14px;
+    border-radius: 999px;
+    font: 700 0.85rem var(--syn-fuente-titulos);
+    color: var(--syn-noche);
+    background: var(--syn-degradado-oro);
   }
   .tabla-fact caption {
     text-align: left;

@@ -549,6 +549,7 @@ export const it: Textos = {
         pyme: { nombre: 'PMI', usuarios: '3 utenti' },
         empresa: { nombre: 'Azienda', usuarios: 'Utenti illimitati' },
       },
+      recomendado: 'Consigliato',
       alMes: '{precio} al mese',
       alAnio: 'o {precio} all’anno con pagamento annuale',
       usuarioAdicional: 'Utente aggiuntivo nei piani Professionista e PMI: {precio} al mese.',

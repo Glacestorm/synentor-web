@@ -5,6 +5,8 @@ export const FACTURACION = {
   url: 'https://facturacio.synentor.com',
   /** Para enseñarla en el texto. */
   dominio: 'facturacio.synentor.com',
+  /** El plan que la tarifa destaca (gerencia, 20/12/2026). */
+  planRecomendado: 'empresa',
   /** En public/facturacion/, en el orden de `facturacion.capturas.lista` de los textos. */
   capturas: [
     { src: '/facturacion/inicio.webp', ancho: 1200, alto: 750 },

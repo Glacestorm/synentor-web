@@ -551,6 +551,7 @@ export const ca = {
         pyme: { nombre: 'Pime', usuarios: '3 usuaris' },
         empresa: { nombre: 'Empresa', usuarios: 'Usuaris il·limitats' },
       },
+      recomendado: 'Recomanat',
       alMes: '{precio} al mes',
       alAnio: 'o {precio} l’any amb pagament anual',
       usuarioAdicional: 'Usuari addicional als plans Autònom i Pime: {precio} al mes.',

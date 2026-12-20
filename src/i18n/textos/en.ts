@@ -549,6 +549,7 @@ export const en: Textos = {
         pyme: { nombre: 'Small business', usuarios: '3 users' },
         empresa: { nombre: 'Company', usuarios: 'Unlimited users' },
       },
+      recomendado: 'Recommended',
       alMes: '{precio} per month',
       alAnio: 'or {precio} per year with annual payment',
       usuarioAdicional: 'Additional user on the Freelancer and Small business plans: {precio} per month.',

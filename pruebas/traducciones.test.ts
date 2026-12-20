@@ -42,7 +42,7 @@ const IGUALES: Record<Exclude<Idioma, 'ca' | 'es'>, string[]> = {
     'Web Essencial', 'País', 'França', 'Bélgica', 'Luxemburgo', 'Anual', 'Empresa {n}', 'Empresa principal', 'Menos',
     'Empresa adicional', 'Ajuste por país', 'Cancelar', 'de {min} a {max}',
     'Entrar', 'Empresas', 'Tarifa', 'Packs de módulos', 'Pack IA privada', 'Módulos', 'IA privada', 'Módulo',
-    'Recuperar clientes', 'Agente normativo de Andorra', 'Voz',
+    'Recuperar clientes', 'Agente normativo de Andorra', 'Voz', 'Recomendado',
   ],
 };
 

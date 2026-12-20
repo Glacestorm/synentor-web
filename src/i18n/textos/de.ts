@@ -549,6 +549,7 @@ export const de: Textos = {
         pyme: { nombre: 'KMU', usuarios: '3 Benutzer' },
         empresa: { nombre: 'Unternehmen', usuarios: 'Unbegrenzt viele Benutzer' },
       },
+      recomendado: 'Empfohlen',
       alMes: '{precio} pro Monat',
       alAnio: 'oder {precio} pro Jahr bei jährlicher Zahlung',
       usuarioAdicional: 'Zusätzlicher Benutzer in den Tarifen Selbstständig und KMU: {precio} pro Monat.',
