@@ -59,6 +59,17 @@ describe('motor de precios', () => {
     expect(cuotaPersonasRrhh(25.9)).toBe(450);
   });
 
+  // AP24 (gerencia, 20/12/2026): en un grupo, los tramos se cuentan por instalación, no por empresa.
+  it('RRHH en un grupo: los tramos siguen de una empresa a la siguiente', () => {
+    const tres = calcula({
+      ...base,
+      empresas: [40, 40, 40].map((personas) => ({ modulos: ['rrhh'] as const, personas })),
+    }).lineas.filter((l) => l.clave === 'personas');
+    expect(tres.map((l) => l.importe)).toEqual([25 * 18 + 15 * 15, 40 * 15, 20 * 15 + 20 * 12]);
+    expect(tres.reduce((a, l) => a + l.importe, 0)).toBe(cuotaPersonasRrhh(120));
+    expect(cuotaPersonasRrhh(120)).toBe(1815);
+  });
+
   // AP6 (gerencia, 15/12/2026): la cuota del TPV incluye una tienda; cada una más, 19 €.
   it('TPV: una tienda en la cuota; a partir de la segunda, 19 € cada una', () => {
     const tpv = (tiendas?: number) => calcula({ ...base, empresas: [{ modulos: ['tpv'], personas: 0, tiendas }] });

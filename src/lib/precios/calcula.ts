@@ -181,6 +181,9 @@ export function calcula(sel: Seleccion): Presupuesto {
     const empresas = sel.empresas.length > 0 ? sel.empresas : [{ modulos: [], personas: 0 }];
     marcaEstado('base');
     let empresasConTpv = 0;
+    // AP24 (gerencia, 20/12/2026): los tramos de RRHH se cuentan por instalación. Las personas de cada empresa siguen a
+    // las de las anteriores, y cada línea cobra solo lo que suma a la cuenta del grupo.
+    let personasAntes = 0;
 
     empresas.forEach((empresa, i) => {
       const principal = i === 0;
@@ -221,7 +224,10 @@ export function calcula(sel: Seleccion): Presupuesto {
 
       if (resuelto.modulos.includes('rrhh')) {
         const personas = entero(empresa.personas);
-        if (personas > 0) linea('personas', i, personas, cuotaPersonas(personas));
+        if (personas > 0) {
+          linea('personas', i, personas, cuotaPersonas(personasAntes + personas) - cuotaPersonas(personasAntes));
+          personasAntes += personas;
+        }
       }
       if (resuelto.modulos.includes('tpv')) {
         empresasConTpv++;

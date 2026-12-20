@@ -751,7 +751,7 @@ export const fr: Textos = {
       concepto: 'Élément',
       precio: 'Prix',
       alMes: '{precio} par mois',
-      porPersona: '+ par personne dans l’effectif : {p1} pour les {h1} premières, {p2} jusqu’à {h2} et {p3} au-delà',
+      porPersona: '+ par personne dans l’effectif : {p1} pour les {h1} premières, {p2} jusqu’à {h2} et {p3} au-delà, en additionnant les personnes de toutes les sociétés de l’installation',
       porTienda: '+ {precio} par boutique à partir de la deuxième',
       usuarioAdicional: 'Par utilisateur, dès le premier',
       empresaAdicional: 'Entreprise supplémentaire',
