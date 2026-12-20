@@ -64,7 +64,7 @@ describe('reglas de los artículos de la tarifa para el ERP', () => {
   });
 
   it('la Base y los paquetes exigen la implantación con el mínimo de jornadas de la tarifa', () => {
-    expect(TARIFA.implantacion.minimoSuite).toBe(2);
+    expect(TARIFA.implantacion.minimoSuite).toBe(3);
     for (const a of ['SYN-BASE', 'SYN-PAQ-GESTION', 'SYN-PAQ-SUITE-GESTION', 'SYN-PAQ-MICRO', 'SYN-PAQ-OBRADOR', 'SYN-PAQ-OBRADOR-COSTES', 'SYN-GESTORIAS']) {
       const r = de(a, 'exige').find((x) => x.destinos[0] === 'SYN-IMPLANTACION');
       expect(r?.destinos).toEqual(['SYN-IMPLANTACION']);

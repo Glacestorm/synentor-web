@@ -231,10 +231,11 @@ describe('motor de precios', () => {
   });
 
   // Gerencia, 22/11/2026: la jornada pasa de 720 a 790 €; los mínimos de jornadas no cambian.
-  it('la implantación empieza en 2 jornadas de 790 €; solo MUV, en 1', () => {
-    expect(calcula(base).implantacionDesde).toBe(1580);
+  // Gerencia, 20/12/2026: la Suite, desde 3 jornadas (lo andorrano a medida va en la implantación).
+  it('la implantación empieza en 3 jornadas de 790 €; solo MUV, en 1', () => {
+    expect(calcula(base).implantacionDesde).toBe(2370);
     expect(calcula({ ...base, suite: false, muvUsuarios: 8 }).implantacionDesde).toBe(790);
-    expect(calcula({ ...base, paquete: 'completo', usuarios: 10 }).implantacionDesde).toBe(1580);
+    expect(calcula({ ...base, paquete: 'completo', usuarios: 10 }).implantacionDesde).toBe(2370);
     expect(calcula({ ...base, suite: false, muvUsuarios: 0 }).implantacionDesde).toBe(0);
   });
 });
