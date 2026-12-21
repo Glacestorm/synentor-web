@@ -588,6 +588,7 @@ export const es: Textos = {
           facturaElectronica: { nombre: 'Factura electrónica', texto: 'PDF firmado para el portal de facturas del Govern y formato UBL para la red Peppol. {incluidas} facturas al mes incluidas; {precio} cada una de más.' },
           informesAvanzados: { nombre: 'Informes avanzados', texto: 'Comparativa de hasta 4 años, clasificación ABC, clientes en riesgo, cohortes, estacionalidad y panel de indicadores en PDF.' },
           recuperarClientes: { nombre: 'Recuperar clientes', texto: 'Detecta los clientes en riesgo o perdidos según el ritmo de compra de cada uno, con un motivo probable sacado de sus datos, el seguimiento, un correo que revisas antes de enviarlo y los euros recuperados.' },
+          archivoDocumentos: { nombre: 'Archivo de documentos', texto: 'Guarda en la ficha de cada cliente presupuestos, contratos y otros documentos en PDF o imagen sin límite de espacio. Sin el módulo, 100 MB por empresa.' },
           asistente: { nombre: 'Asistente del programa', texto: 'Te explica cómo hacer cada cosa en el programa.' },
           agenteDatos: { nombre: 'Agente de datos', texto: 'Responde preguntas sobre tus cifras, solo leyendo: nunca cambia nada.' },
           agenteNormativo: { nombre: 'Agente normativo de Andorra', texto: 'Lee el BOPA cada día y te avisa de lo que afecta a tu facturación; un cambio se aplica solo si lo apruebas.' },

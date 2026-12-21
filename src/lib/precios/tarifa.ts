@@ -322,6 +322,9 @@ export const TARIFA = {
       facturaElectronica: { cuota: 11, grupo: 'gestion', incluidas: 20, porFactura: 0.3 },
       informesAvanzados: { cuota: 9, grupo: 'gestion' },
       recuperarClientes: { cuota: 11, grupo: 'gestion' },
+      /** Gerencia, 21/12/2026: los documentos del cliente tienen 100 MB gratis por empresa; con este módulo, sin límite
+       *  de Synentor (10 MB por fichero). Entra en los packs Gestión y Todo incluido sin cambiar su precio. */
+      archivoDocumentos: { cuota: 4, grupo: 'gestion' },
       asistente: { cuota: 11, grupo: 'ia' },
       agenteDatos: { cuota: 15, grupo: 'ia' },
       agenteNormativo: { cuota: 23, grupo: 'ia' },

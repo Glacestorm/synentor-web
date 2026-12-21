@@ -588,6 +588,7 @@ export const de: Textos = {
           facturaElectronica: { nombre: 'E-Rechnung', texto: 'Signiertes PDF für das Rechnungsportal des Govern und UBL-Format für das Peppol-Netz. {incluidas} Rechnungen pro Monat inklusive; {precio} je weitere Rechnung.' },
           informesAvanzados: { nombre: 'Erweiterte Berichte', texto: 'Vergleich von bis zu 4 Jahren, ABC-Analyse, gefährdete Kunden, Kohorten, Saisonalität und Kennzahlen-Übersicht als PDF.' },
           recuperarClientes: { nombre: 'Kunden zurückgewinnen', texto: 'Erkennt gefährdete oder verlorene Kunden anhand ihres eigenen Kaufrhythmus, mit einem wahrscheinlichen Grund aus ihren Daten, Nachverfolgung, einer E-Mail, die Sie vor dem Versand prüfen, und den zurückgewonnenen Euro.' },
+          archivoDocumentos: { nombre: 'Dokumentenarchiv', texto: 'Bewahren Sie Angebote, Verträge und andere Dokumente als PDF oder Bild ohne Platzbegrenzung in der Akte jedes Kunden auf. Ohne das Modul 100 MB pro Unternehmen.' },
           asistente: { nombre: 'Programm-Assistent', texto: 'Erklärt Ihnen, wie Sie im Programm alles erledigen.' },
           agenteDatos: { nombre: 'Daten-Agent', texto: 'Beantwortet Fragen zu Ihren Zahlen, nur lesend: Er ändert nie etwas.' },
           agenteNormativo: { nombre: 'Agent für andorranische Vorschriften', texto: 'Liest täglich das BOPA und meldet, was Ihre Rechnungsstellung betrifft; eine Änderung gilt nur, wenn Sie sie freigeben.' },

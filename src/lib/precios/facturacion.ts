@@ -62,6 +62,7 @@ export const CLAVES_PROGRAMA = {
   factura_electronica: ['modulos', 'facturaElectronica'],
   informes_avanzados: ['modulos', 'informesAvanzados'],
   recuperar_clientes: ['modulos', 'recuperarClientes'],
+  archivo: ['modulos', 'archivoDocumentos'],
   asistente_ia: ['modulos', 'asistente'],
   agente_datos: ['modulos', 'agenteDatos'],
   agente_normativo: ['modulos', 'agenteNormativo'],
