@@ -590,6 +590,7 @@ export const ca = {
           facturaElectronica: { nombre: 'Factura electrònica', texto: 'PDF signat per al portal de factures del Govern i format UBL per a la xarxa Peppol. {incluidas} factures al mes incloses; {precio} cadascuna de més.' },
           informesAvanzados: { nombre: 'Informes avançats', texto: 'Comparativa de fins a 4 anys, classificació ABC, clients en risc, cohorts, estacionalitat i quadre d’indicadors en PDF.' },
           recuperarClientes: { nombre: 'Recuperar clients', texto: 'Detecta els clients en risc o perduts segons el ritme de compra de cadascun, amb un motiu probable tret de les seves dades, el seguiment, un correu que revises abans d’enviar-lo i els euros recuperats.' },
+          archivoDocumentos: { nombre: 'Arxiu de documents', texto: 'Desa a la fitxa de cada client pressupostos, contractes i altres documents en PDF o imatge sense límit d’espai. Sense el mòdul, 100 MB per empresa.' },
           asistente: { nombre: 'Assistent del programa', texto: 'T’explica com fer cada cosa al programa.' },
           agenteDatos: { nombre: 'Agent de dades', texto: 'Respon preguntes sobre les teves xifres, només llegint: mai no canvia res.' },
           agenteNormativo: { nombre: 'Agent normatiu d’Andorra', texto: 'Llegeix el BOPA cada dia i t’avisa del que afecta la teva facturació; un canvi només s’aplica si l’aproves.' },

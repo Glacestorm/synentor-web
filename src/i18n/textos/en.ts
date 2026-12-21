@@ -588,6 +588,7 @@ export const en: Textos = {
           facturaElectronica: { nombre: 'E-invoicing', texto: 'Signed PDF for the Government’s invoice portal and UBL format for the Peppol network. {incluidas} invoices per month included; {precio} for each extra one.' },
           informesAvanzados: { nombre: 'Advanced reports', texto: 'Comparison of up to 4 years, ABC classification, customers at risk, cohorts, seasonality and a KPI dashboard in PDF.' },
           recuperarClientes: { nombre: 'Win back customers', texto: 'Detects customers at risk or lost according to each one’s buying rhythm, with a likely reason taken from their data, follow-up, an email you review before sending and the euros won back.' },
+          archivoDocumentos: { nombre: 'Document archive', texto: 'Keep quotes, contracts and other documents as PDF or image in each customer’s record with no space limit. Without the module, 100 MB per company.' },
           asistente: { nombre: 'Program assistant', texto: 'Explains how to do each thing in the program.' },
           agenteDatos: { nombre: 'Data agent', texto: 'Answers questions about your figures, read-only: it never changes anything.' },
           agenteNormativo: { nombre: 'Andorran regulations agent', texto: 'Reads the BOPA every day and tells you what affects your invoicing; a change is only applied if you approve it.' },
