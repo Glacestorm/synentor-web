@@ -480,7 +480,7 @@ export const it: Textos = {
     },
   },
   facturacion: {
-    titulo: 'Synentor Facturación: fatturare in Andorra · Synentor',
+    titulo: 'Programma di fatturazione per Andorra con IGI · Synentor',
     descripcion:
       'Fatturazione online per professionisti, PMI e aziende di Andorra: fatture con IGI, preventivi, incassi, acquisti, banche e report.',
     antetitulo: 'Synentor Facturación',

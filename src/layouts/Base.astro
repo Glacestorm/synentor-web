@@ -12,19 +12,26 @@ import { grafoPagina, jsonParaScript } from '../lib/datosEstructurados';
 import { etiquetaLocal } from '../lib/formato';
 import { IDIOMAS, IDIOMA_PRINCIPAL, NOMBRE_IDIOMA, ruta, type Idioma, type Pagina } from '../i18n/idiomas';
 import { TEXTOS, textos } from '../i18n/t';
+import { BUSQUEDAS, TEXTOS_BUSQUEDA, rutaBusqueda, tieneBusquedas, IDIOMAS_BUSQUEDA, type Busqueda } from '../i18n/busquedas';
 
 interface Props {
   idioma: Idioma;
   pagina: Pagina;
   titulo: string;
   descripcion: string;
+  /** Una página por búsqueda (src/i18n/busquedas.ts): solo en catalán y castellano; en los demás idiomas, `pagina`. */
+  busqueda?: Busqueda;
 }
 
-const { idioma, pagina, titulo, descripcion } = Astro.props;
+const { idioma, pagina, titulo, descripcion, busqueda } = Astro.props;
 const tx = textos(idioma);
-const url = (p: Pagina, i: Idioma) => new URL(ruta(p, i), EMPRESA.dominio).toString();
+/** Esta misma página en otro idioma; una página por búsqueda sin versión en ese idioma lleva a `pagina`. */
+const rutaEn = (i: Idioma) => (busqueda && tieneBusquedas(i) ? rutaBusqueda(busqueda, i) : ruta(pagina, i));
+const urlEn = (i: Idioma) => new URL(rutaEn(i), EMPRESA.dominio).toString();
 /** Solo los idiomas que ya tienen sus textos se ofrecen y se anuncian a Google. */
 const idiomasConTextos = IDIOMAS.filter((i) => TEXTOS[i]);
+const idiomasAlternos: readonly Idioma[] = busqueda ? IDIOMAS_BUSQUEDA : idiomasConTextos;
+const actual = (p: Pagina) => (p === pagina && !busqueda ? 'page' : undefined);
 const anio = new Date().getFullYear();
 const menu: Pagina[] = ['inicio', 'servicios', 'facturacion', 'precios', 'contacto'];
 const nombreMenu: Record<string, string> = {
@@ -37,7 +44,7 @@ const nombreMenu: Record<string, string> = {
 // Aviso de cookies (diseño §17): solo si hay alguna herramienta con su identificador.
 const hayCookies = categoriasConHerramientas(HERRAMIENTAS).length > 0;
 // Datos estructurados (schema.org): quién somos, qué página es y, donde se enseñan, servicios, precios y preguntas.
-const datosEstructurados = jsonParaScript(grafoPagina({ idioma, pagina, titulo, descripcion }));
+const datosEstructurados = jsonParaScript(grafoPagina({ idioma, pagina, titulo, descripcion, busqueda }));
 const opcionesCookies = hayCookies
   ? JSON.stringify({ herramientas: HERRAMIENTAS, version: VERSION_POLITICA_COOKIES, politica: ruta('cookies', idioma), textos: tx.cookiesAviso })
   : '';
@@ -50,9 +57,9 @@ const opcionesCookies = hayCookies
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
-    <link rel="canonical" href={url(pagina, idioma)} />
-    {idiomasConTextos.map((i) => <link rel="alternate" hreflang={i} href={url(pagina, i)} />)}
-    <link rel="alternate" hreflang="x-default" href={url(pagina, IDIOMA_PRINCIPAL)} />
+    <link rel="canonical" href={urlEn(idioma)} />
+    {idiomasAlternos.map((i) => <link rel="alternate" hreflang={i} href={urlEn(i)} />)}
+    <link rel="alternate" hreflang="x-default" href={urlEn(IDIOMA_PRINCIPAL)} />
     <link rel="icon" href="/marca/icona-32.png" sizes="32x32" />
     <link rel="icon" href="/marca/icona-64.png" sizes="64x64" />
     <link rel="apple-touch-icon" href="/marca/icona-180.png" />
@@ -62,7 +69,7 @@ const opcionesCookies = hayCookies
     <meta property="og:locale" content={etiquetaLocal(idioma).replace('-', '_')} />
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descripcion} />
-    <meta property="og:url" content={url(pagina, idioma)} />
+    <meta property="og:url" content={urlEn(idioma)} />
     <meta property="og:image" content={new URL('/marca/portada.png', EMPRESA.dominio).toString()} />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1600" />
@@ -102,7 +109,7 @@ const opcionesCookies = hayCookies
           </summary>
           <nav aria-label={tx.nav.menu}>
             {menu.map((p) => (
-              <a href={ruta(p, idioma)} aria-current={p === pagina ? 'page' : undefined}>
+              <a href={ruta(p, idioma)} aria-current={actual(p)}>
                 {nombreMenu[p]}
               </a>
             ))}
@@ -112,7 +119,7 @@ const opcionesCookies = hayCookies
         </details>
         <nav class="menu" aria-label={tx.nav.menu}>
           {menu.map((p) => (
-            <a href={ruta(p, idioma)} aria-current={p === pagina ? 'page' : undefined}>
+            <a href={ruta(p, idioma)} aria-current={actual(p)}>
               {nombreMenu[p]}
             </a>
           ))}
@@ -123,7 +130,7 @@ const opcionesCookies = hayCookies
             <ul>
               {idiomasConTextos.map((i) => (
                 <li>
-                  <a href={ruta(pagina, i)} hreflang={i} lang={i} data-idioma={i} aria-current={i === idioma ? 'true' : undefined}>
+                  <a href={rutaEn(i)} hreflang={i} lang={i} data-idioma={i} aria-current={i === idioma ? 'true' : undefined}>
                     {NOMBRE_IDIOMA[i]}
                   </a>
                 </li>
@@ -150,6 +157,7 @@ const opcionesCookies = hayCookies
           <p class="pie-titulo">{tx.pie.empresa}</p>
           <ul>
             {menu.map((p) => <li><a href={ruta(p, idioma)}>{nombreMenu[p]}</a></li>)}
+            {tieneBusquedas(idioma) && BUSQUEDAS.map((b) => <li><a href={rutaBusqueda(b, idioma)}>{TEXTOS_BUSQUEDA[idioma][b].enlace}</a></li>)}
           </ul>
         </div>
         <div>
@@ -198,7 +206,7 @@ const opcionesCookies = hayCookies
       set:html={jsonParaScript({
         idiomaPagina: idioma,
         disponibles: idiomasConTextos,
-        enlaces: Object.fromEntries(idiomasConTextos.map((i) => [i, ruta(pagina, i)])),
+        enlaces: Object.fromEntries(idiomasConTextos.map((i) => [i, rutaEn(i)])),
         franjas: Object.fromEntries(idiomasConTextos.map((i) => [i, TEXTOS[i]?.franjaIdioma ?? null])),
       })}
     />

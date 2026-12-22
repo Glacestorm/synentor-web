@@ -1,0 +1,21 @@
+---
+// Las páginas por búsqueda, en catalán y castellano (src/i18n/busquedas.ts). Van aparte de [...pagina].astro porque no
+// existen en los siete idiomas.
+import Base from '../../layouts/Base.astro';
+import PaginaBusqueda from '../../components/busqueda/PaginaBusqueda.astro';
+import { BUSQUEDAS, IDIOMAS_BUSQUEDA, TEXTOS_BUSQUEDA, TRAMO_BUSQUEDA, type Busqueda, type IdiomaBusqueda } from '../../i18n/busquedas';
+
+export function getStaticPaths() {
+  return IDIOMAS_BUSQUEDA.flatMap((idioma) =>
+    BUSQUEDAS.map((clave) => ({ params: { idioma, busqueda: TRAMO_BUSQUEDA[clave][idioma] }, props: { clave } })),
+  );
+}
+
+const idioma = Astro.params.idioma as IdiomaBusqueda;
+const { clave } = Astro.props as { clave: Busqueda };
+const { titulo, descripcion } = TEXTOS_BUSQUEDA[idioma][clave];
+---
+
+<Base idioma={idioma} pagina="servicios" busqueda={clave} titulo={titulo} descripcion={descripcion}>
+  <PaginaBusqueda idioma={idioma} busqueda={clave} />
+</Base>
