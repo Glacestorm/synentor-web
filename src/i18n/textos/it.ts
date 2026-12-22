@@ -568,13 +568,13 @@ export const it: Textos = {
         titulo: 'Pacchetti di moduli',
         gestion: { nombre: 'Pacchetto Gestione', texto: 'Tutti i moduli di gestione.' },
         ia: { nombre: 'Pacchetto IA privata', texto: 'Tutti i moduli di IA privata.' },
-        todo: { nombre: 'Tutto incluso', texto: 'Tutti i moduli, anche Campagne di marketing.' },
+        todo: { nombre: 'Tutto incluso', texto: 'Tutti i moduli, anche Campagne di marketing e Vendite online.' },
         porSeparado: 'Separatamente: {precio} al mese.',
         nota: 'I pacchetti si aggiungono al piano. I moduli in preparazione entrano nel loro pacchetto quando sono pronti, senza costi aggiuntivi.',
       },
       modulos: {
         titulo: 'Moduli',
-        grupos: { gestion: 'Gestione', ia: 'IA privata', todo: 'Marketing' },
+        grupos: { gestion: 'Gestione', ia: 'IA privata', todo: 'Marketing e vendite online' },
         modulo: 'Modulo',
         precio: 'Prezzo',
         preparacion: 'In preparazione',
@@ -599,6 +599,7 @@ export const it: Textos = {
           resumenDiario: { nombre: 'Riepilogo giornaliero a voce', texto: 'Ogni giorno, un riepilogo parlato di incassi, pagamenti e avvisi.' },
           analisisClientes: { nombre: 'Analisi IA dei clienti', texto: 'Il programma calcola i numeri di ogni cliente (andamento, cosa compra, come paga e il suo rischio) e l’IA privata li interpreta.' },
           campanas: { nombre: 'Campagne di marketing', texto: 'E-mail ai tuoi clienti dal tuo account, con la disiscrizione e i consensi. Offerte con codice e prenotazione, calendario annuale di Andorra e testi scritti con l’IA e tradotti in 5 lingue. Nessun limite di Synentor: partono a blocchi secondo i limiti del tuo provider di posta.' },
+          ventasEnLinea: { nombre: 'Vendite online', texto: 'I tuoi clienti pagano con carta dal link di ogni fattura, con il POS virtuale della tua banca (Redsys), e l’incasso si registra da solo. Gli ordini pagati del tuo negozio Shopify arrivano come bozze di vendita. Le commissioni della banca sono a parte.' },
         },
         notaIa:
           'L’IA privata funziona su macchine di Synentor, non su servizi di IA nel cloud. Se in un dato momento non è disponibile, il programma continua a funzionare senza e ti avvisa.',

@@ -568,13 +568,13 @@ export const pt: Textos = {
         titulo: 'Packs de módulos',
         gestion: { nombre: 'Pack Gestão', texto: 'Todos os módulos de gestão.' },
         ia: { nombre: 'Pack IA privada', texto: 'Todos os módulos de IA privada.' },
-        todo: { nombre: 'Tudo incluído', texto: 'Todos os módulos, também Campanhas de marketing.' },
+        todo: { nombre: 'Tudo incluído', texto: 'Todos os módulos, também Campanhas de marketing e Vendas online.' },
         porSeparado: 'Em separado: {precio} por mês.',
         nota: 'Os packs somam-se ao plano. Os módulos em preparação entram no seu pack quando estiverem prontos, sem custo adicional.',
       },
       modulos: {
         titulo: 'Módulos',
-        grupos: { gestion: 'Gestão', ia: 'IA privada', todo: 'Marketing' },
+        grupos: { gestion: 'Gestão', ia: 'IA privada', todo: 'Marketing e vendas online' },
         modulo: 'Módulo',
         precio: 'Preço',
         preparacion: 'Em preparação',
@@ -599,6 +599,7 @@ export const pt: Textos = {
           resumenDiario: { nombre: 'Resumo diário por voz', texto: 'Todos os dias, um resumo falado de recebimentos, pagamentos e avisos.' },
           analisisClientes: { nombre: 'Análise IA de clientes', texto: 'O programa calcula os números de cada cliente (evolução, o que compra, como paga e o seu risco) e a IA privada interpreta-os.' },
           campanas: { nombre: 'Campanhas de marketing', texto: 'E-mails aos seus clientes a partir da sua própria conta, com a anulação da subscrição e os consentimentos. Ofertas com código e reserva, calendário anual de Andorra e textos redigidos com IA e traduzidos para 5 idiomas. Sem limite da Synentor: são enviados em lotes de acordo com os limites do seu fornecedor de e-mail.' },
+          ventasEnLinea: { nombre: 'Vendas online', texto: 'Os seus clientes pagam com cartão a partir da ligação de cada fatura, com o TPA virtual do seu banco (Redsys), e o recebimento fica registado automaticamente. As encomendas pagas da sua loja Shopify chegam como rascunhos de venda. As comissões do banco são à parte.' },
         },
         notaIa:
           'A IA privada funciona em equipamentos da Synentor, não em serviços de IA na nuvem. Se em algum momento não estiver disponível, o programa continua a funcionar sem ela e avisa-o.',

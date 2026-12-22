@@ -342,6 +342,9 @@ export const TARIFA = {
       /** 15 € al mes o 150 € al año; con la baja en cada envío (Llei 29/2021). Sin tope de Synentor (gerencia, 20/12/2026
        *  13:13): cada empresa envía con su cuenta y el límite es el de su proveedor de correo. */
       campanas: { cuota: 15, grupo: 'todo' },
+      /** Gerencia, 22/12/2026 (programa 0.78.0): cobro con tarjeta desde el enlace de la factura (Redsys) y tienda Shopify.
+       *  Solo en el pack Todo incluido, sin cambiar su precio. El resto de lo añadido de la 0.65 a la 0.77 va de serie. */
+      ventasEnLinea: { cuota: 9, grupo: 'todo' },
     },
     /** Packs: Gestión = el grupo «gestion»; IA privada = el grupo «ia»; Todo incluido = todos los módulos. */
     /** Pack Gestión: 69 € (gerencia, 20/12/2026 12:01; los 95 € del 08:45 superaban la suma de sus módulos, 87 €). */

@@ -568,13 +568,13 @@ export const en: Textos = {
         titulo: 'Module packs',
         gestion: { nombre: 'Management pack', texto: 'All management modules.' },
         ia: { nombre: 'Private AI pack', texto: 'All private AI modules.' },
-        todo: { nombre: 'All-inclusive', texto: 'All modules, including Marketing campaigns.' },
+        todo: { nombre: 'All-inclusive', texto: 'All modules, including Marketing campaigns and Online sales.' },
         porSeparado: 'Separately: {precio} per month.',
         nota: 'Packs are added to the plan. Modules in preparation join their pack when they are ready, at no extra cost.',
       },
       modulos: {
         titulo: 'Modules',
-        grupos: { gestion: 'Management', ia: 'Private AI', todo: 'Marketing' },
+        grupos: { gestion: 'Management', ia: 'Private AI', todo: 'Marketing and online sales' },
         modulo: 'Module',
         precio: 'Price',
         preparacion: 'In preparation',
@@ -599,6 +599,7 @@ export const en: Textos = {
           resumenDiario: { nombre: 'Daily voice summary', texto: 'Every day, a spoken summary of payments, bills and alerts.' },
           analisisClientes: { nombre: 'AI customer analysis', texto: 'The program calculates each customer’s figures (trend, what they buy, how they pay and their risk) and the private AI interprets them.' },
           campanas: { nombre: 'Marketing campaigns', texto: 'Emails to your customers from your own account, with unsubscribe and consent records. Offers with a code and booking, Andorra’s yearly calendar, and texts drafted with AI and translated into 5 languages. No limit set by Synentor: they go out in batches within your email provider’s limits.' },
+          ventasEnLinea: { nombre: 'Online sales', texto: 'Your customers pay by card from each invoice’s link, through your bank’s virtual POS (Redsys), and the payment is recorded automatically. Paid orders from your Shopify store arrive as sales drafts. Bank fees are separate.' },
         },
         notaIa:
           'Private AI runs on Synentor’s machines, not on cloud AI services. If at some point it is not available, the program keeps working without it and lets you know.',

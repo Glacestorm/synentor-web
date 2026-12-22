@@ -568,13 +568,13 @@ export const de: Textos = {
         titulo: 'Modulpakete',
         gestion: { nombre: 'Paket Verwaltung', texto: 'Alle Verwaltungsmodule.' },
         ia: { nombre: 'Paket Private KI', texto: 'Alle Module der privaten KI.' },
-        todo: { nombre: 'Alles inklusive', texto: 'Alle Module, auch Marketingkampagnen.' },
+        todo: { nombre: 'Alles inklusive', texto: 'Alle Module, auch Marketingkampagnen und Online-Verkauf.' },
         porSeparado: 'Einzeln: {precio} pro Monat.',
         nota: 'Pakete kommen zum Tarif hinzu. Module in Vorbereitung kommen ohne Aufpreis in ihr Paket, sobald sie fertig sind.',
       },
       modulos: {
         titulo: 'Module',
-        grupos: { gestion: 'Verwaltung', ia: 'Private KI', todo: 'Marketing' },
+        grupos: { gestion: 'Verwaltung', ia: 'Private KI', todo: 'Marketing und Online-Verkauf' },
         modulo: 'Modul',
         precio: 'Preis',
         preparacion: 'In Vorbereitung',
@@ -599,6 +599,7 @@ export const de: Textos = {
           resumenDiario: { nombre: 'Tägliche Sprachübersicht', texto: 'Jeden Tag eine gesprochene Übersicht über Zahlungseingänge, Zahlungen und Hinweise.' },
           analisisClientes: { nombre: 'KI-Kundenanalyse', texto: 'Das Programm berechnet die Zahlen jedes Kunden (Entwicklung, was er kauft, wie er zahlt und sein Risiko), und die private KI deutet sie.' },
           campanas: { nombre: 'Marketingkampagnen', texto: 'E-Mails an Ihre Kunden aus Ihrem eigenen Konto, mit Abmeldung und Einwilligungen. Angebote mit Code und Reservierung, Jahreskalender von Andorra und Texte, mit KI verfasst und in 5 Sprachen übersetzt. Kein Limit von Synentor: Der Versand erfolgt in Etappen innerhalb der Grenzen Ihres E-Mail-Anbieters.' },
+          ventasEnLinea: { nombre: 'Online-Verkauf', texto: 'Ihre Kunden zahlen per Karte über den Link jeder Rechnung, mit dem virtuellen POS-Terminal Ihrer Bank (Redsys), und der Zahlungseingang wird automatisch verbucht. Bezahlte Bestellungen aus Ihrem Shopify-Shop kommen als Verkaufsentwürfe an. Bankgebühren fallen gesondert an.' },
         },
         notaIa:
           'Die private KI läuft auf Rechnern von Synentor, nicht auf KI-Diensten in der Cloud. Ist sie einmal nicht verfügbar, arbeitet das Programm ohne sie weiter und weist Sie darauf hin.',

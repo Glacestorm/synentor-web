@@ -570,13 +570,13 @@ export const ca = {
         titulo: 'Packs de mòduls',
         gestion: { nombre: 'Pack Gestió', texto: 'Tots els mòduls de gestió.' },
         ia: { nombre: 'Pack IA privada', texto: 'Tots els mòduls d’IA privada.' },
-        todo: { nombre: 'Tot inclòs', texto: 'Tots els mòduls, també Campanyes de màrqueting.' },
+        todo: { nombre: 'Tot inclòs', texto: 'Tots els mòduls, també Campanyes de màrqueting i Vendes en línia.' },
         porSeparado: 'Per separat: {precio} al mes.',
         nota: 'Els packs se sumen al pla. Els mòduls en preparació entren al seu pack quan estiguin a punt, sense cost addicional.',
       },
       modulos: {
         titulo: 'Mòduls',
-        grupos: { gestion: 'Gestió', ia: 'IA privada', todo: 'Màrqueting' },
+        grupos: { gestion: 'Gestió', ia: 'IA privada', todo: 'Màrqueting i vendes en línia' },
         modulo: 'Mòdul',
         precio: 'Preu',
         preparacion: 'En preparació',
@@ -601,6 +601,7 @@ export const ca = {
           resumenDiario: { nombre: 'Resum diari per veu', texto: 'Cada dia, un resum parlat de cobraments, pagaments i avisos.' },
           analisisClientes: { nombre: 'Anàlisi IA de clients', texto: 'El programa calcula les xifres de cada client (evolució, què compra, com paga i el seu risc) i la IA privada les interpreta.' },
           campanas: { nombre: 'Campanyes de màrqueting', texto: 'Correus als teus clients des del teu propi compte, amb la baixa i els consentiments. Ofertes amb codi i reserva, calendari anual d’Andorra i textos redactats amb IA i traduïts a 5 idiomes. Sense límit de Synentor: s’envien per tandes segons els límits del teu proveïdor de correu.' },
+          ventasEnLinea: { nombre: 'Vendes en línia', texto: 'Els teus clients paguen amb targeta des de l’enllaç de cada factura, amb el TPV virtual del teu banc (Redsys), i el cobrament s’apunta sol. Les comandes pagades de la teva botiga Shopify arriben com a esborranys de venda. Les comissions del banc van a part.' },
         },
         notaIa:
           'La IA privada funciona en equips de Synentor, no en serveis d’IA al núvol. Si en algun moment no està disponible, el programa continua funcionant sense ella i t’avisa.',
