@@ -3,20 +3,23 @@
 // encontraba. Reglas: solo lo que la web ya da por disponible en Andorra (src/i18n/incluye.ts), ningún importe a mano (van
 // como {marcadores} de la tarifa) y nada de porcentajes ni plazos legales. En catalán y castellano, los idiomas en que busca
 // una empresa del país; en los demás idiomas, el selector lleva a Servicios.
+// Talleres (TORKAI; gerencia, 22/12/2026: publicar con precio, buscando el primer taller): es un programa aparte. Solo lo que
+// está hecho sin depender de terceros, y se dice lo que falta y que ningún taller lo usa todavía.
 import type { Idioma } from './idiomas';
 import type { NombreIcono } from '../lib/iconos';
 
 export const IDIOMAS_BUSQUEDA = ['ca', 'es'] as const satisfies readonly Idioma[];
 export type IdiomaBusqueda = (typeof IDIOMAS_BUSQUEDA)[number];
-export const BUSQUEDAS = ['nominas', 'contabilidad', 'gestorias'] as const;
+export const BUSQUEDAS = ['nominas', 'contabilidad', 'gestorias', 'talleres'] as const;
 export type Busqueda = (typeof BUSQUEDAS)[number];
 
 export const TRAMO_BUSQUEDA: Record<Busqueda, Record<IdiomaBusqueda, string>> = {
   nominas: { ca: 'programa-nomines-andorra', es: 'programa-nominas-andorra' },
   contabilidad: { ca: 'programa-comptabilitat-erp-andorra', es: 'programa-contabilidad-erp-andorra' },
   gestorias: { ca: 'programari-gestories-andorra', es: 'software-gestorias-andorra' },
+  talleres: { ca: 'programa-tallers-andorra', es: 'programa-talleres-andorra' },
 };
-export const ICONO_BUSQUEDA: Record<Busqueda, NombreIcono> = { nominas: 'rrhh', contabilidad: 'base', gestorias: 'multiempresa' };
+export const ICONO_BUSQUEDA: Record<Busqueda, NombreIcono> = { nominas: 'rrhh', contabilidad: 'base', gestorias: 'multiempresa', talleres: 'implantacion' };
 export const rutaBusqueda = (b: Busqueda, i: IdiomaBusqueda) => `/${i}/${TRAMO_BUSQUEDA[b][i]}/`;
 export const tieneBusquedas = (i: Idioma): i is IdiomaBusqueda => (IDIOMAS_BUSQUEDA as readonly string[]).includes(i);
 
@@ -29,6 +32,8 @@ export interface TextosBusqueda {
   entrada: string;
   bloques: readonly { t: string; p: string; puntos: readonly string[] }[];
   precio: { t: string; p: string };
+  /** El botón de contacto junto al precio, si no se calcula en la página de Precios. */
+  boton?: string;
   preguntas: readonly { p: string; r: string }[];
 }
 export interface ComunBusqueda {
@@ -47,7 +52,7 @@ export const COMUN_BUSQUEDA: Record<IdiomaBusqueda, ComunBusqueda> = {
     precios: 'Calcula tu precio',
     preguntas: 'Preguntas frecuentes',
     otras: 'También para tu empresa en Andorra',
-    otrasTexto: 'Cada pieza funciona sola y, juntas, comparten los datos.',
+    otrasTexto: 'Empieza por lo que más falta te hace.',
   },
   ca: {
     antetitulo: 'Synentor · Programari fet a Andorra',
@@ -55,7 +60,7 @@ export const COMUN_BUSQUEDA: Record<IdiomaBusqueda, ComunBusqueda> = {
     precios: 'Calcula el teu preu',
     preguntas: 'Preguntes freqüents',
     otras: 'També per a la teva empresa a Andorra',
-    otrasTexto: 'Cada peça funciona sola i, juntes, comparteixen les dades.',
+    otrasTexto: 'Comença pel que et fa més falta.',
   },
 };
 
@@ -219,6 +224,64 @@ export const TEXTOS_BUSQUEDA: Record<IdiomaBusqueda, Record<Busqueda, TextosBusq
         { p: '¿Y si llevo muchas más empresas?', r: 'A partir de {max} empresas te hacemos una propuesta a medida.' },
       ],
     },
+    talleres: {
+      enlace: 'Programa para talleres de Andorra',
+      titulo: 'Programa para talleres de Andorra: TORKAI · Synentor',
+      descripcion: 'TORKAI, el programa para talleres mecánicos y de chapa de Andorra: órdenes, presupuestos, planning, recambios y siniestros. Buscamos el primer taller.',
+      encabezado: 'Programa para talleres mecánicos y de chapa de Andorra.',
+      entrada: 'TORKAI lleva el taller desde que entra el coche hasta que se entrega. El programa está hecho y probado con datos de ejemplo. Ahora buscamos el primer taller que lo use de verdad.',
+      bloques: [
+        {
+          t: 'Del coche que entra a la entrega',
+          p: 'Cada reparación en un solo sitio, sin volver a escribir nada.',
+          puntos: [
+            'Recepción con fotos, lista de daños y firma del cliente.',
+            'Presupuestos que el cliente acepta partida a partida.',
+            'Órdenes de trabajo con piezas, tiempos y quién hizo cada cosa.',
+            'Un enlace para que el cliente siga su reparación.',
+          ],
+        },
+        {
+          t: 'El día organizado',
+          p: 'Quién hace qué, en qué puesto y a qué hora.',
+          puntos: [
+            'Planning de citas por mecánico y puesto.',
+            'Fichaje de cada operación desde el móvil.',
+            'Rentabilidad de cada orden: piezas, horas y margen.',
+          ],
+        },
+        {
+          t: 'Chapa, pintura y compañías',
+          p: 'Lo que paga la compañía y lo que paga el cliente, cada cosa por su lado.',
+          puntos: [
+            'Expediente del siniestro con perito, póliza y franquicia.',
+            'Aceptación y cobro separados de la compañía y del cliente.',
+            'Turnos de cabina y secado.',
+          ],
+        },
+        {
+          t: 'Recambios y almacén',
+          p: 'Lo que has pedido, a quién y a qué precio.',
+          puntos: [
+            'Ficha de cada proveedor con sus condiciones y compras.',
+            'Almacén, reposición y pedido semanal.',
+            'Albaranes de proveedor leídos desde una foto.',
+            'Hotel de neumáticos.',
+          ],
+        },
+      ],
+      precio: {
+        t: 'Cuánto cuesta',
+        p: 'Un taller mecánico o de chapa paga {torkaiUna} al mes. Si haces las dos cosas, {torkaiDos}. Los dos precios son para un taller con hasta {torkaiUsuarios} usuarios, sin impuestos. Las condiciones del primer taller se acuerdan contigo.',
+      },
+      boton: 'Quiero ser el primer taller',
+      preguntas: [
+        { p: '¿Ya lo usa algún taller?', r: 'Todavía no. Está probado con datos de ejemplo, y por eso buscamos un primer taller con el que ponerlo a prueba y ajustarlo.' },
+        { p: '¿Qué le falta?', r: 'Los avisos por WhatsApp, SMS y correo, el pago por enlace y el catálogo de recambios están preparados, pero necesitan contratar cada servicio. La facturación con impuestos de Andorra se revisa con tu gestoría antes de empezar.' },
+        { p: '¿Sirve para motos y autocaravanas?', r: 'Sí. Cada tipo de vehículo tiene sus tiempos y sus puestos, y las autocaravanas llevan su propia lista de revisión.' },
+        { p: '¿En qué idiomas está?', r: 'En catalán, castellano, francés y portugués.' },
+      ],
+    },
   },
   ca: {
     nominas: {
@@ -377,6 +440,64 @@ export const TEXTOS_BUSQUEDA: Record<IdiomaBusqueda, Record<Busqueda, TextosBusq
         { p: 'Les dades dels meus clients es barregen?', r: 'No. Cada empresa està aïllada de les altres, i tu decideixes quin usuari veu quina.' },
         { p: 'Puc passar les meves empreses a poc a poc?', r: 'Sí. Pots començar amb unes quantes i afegir la resta quan vulguis.' },
         { p: 'I si porto moltes més empreses?', r: 'A partir de {max} empreses et fem una proposta a mida.' },
+      ],
+    },
+    talleres: {
+      enlace: 'Programa per a tallers d’Andorra',
+      titulo: 'Programa per a tallers d’Andorra: TORKAI · Synentor',
+      descripcion: 'TORKAI, el programa per a tallers mecànics i de planxa d’Andorra: ordres, pressupostos, planificació, recanvis i sinistres. Busquem el primer taller.',
+      encabezado: 'Programa per a tallers mecànics i de planxa d’Andorra.',
+      entrada: 'TORKAI porta el taller des que entra el cotxe fins que es lliura. El programa està fet i provat amb dades d’exemple. Ara busquem el primer taller que el faci servir de debò.',
+      bloques: [
+        {
+          t: 'Del cotxe que entra al lliurament',
+          p: 'Cada reparació en un sol lloc, sense tornar a escriure res.',
+          puntos: [
+            'Recepció amb fotos, llista de danys i signatura del client.',
+            'Pressupostos que el client accepta partida a partida.',
+            'Ordres de treball amb peces, temps i qui ha fet cada cosa.',
+            'Un enllaç perquè el client segueixi la seva reparació.',
+          ],
+        },
+        {
+          t: 'El dia organitzat',
+          p: 'Qui fa què, en quin lloc i a quina hora.',
+          puntos: [
+            'Planificació de cites per mecànic i lloc de treball.',
+            'Fitxatge de cada operació des del mòbil.',
+            'Rendibilitat de cada ordre: peces, hores i marge.',
+          ],
+        },
+        {
+          t: 'Planxa, pintura i companyies',
+          p: 'El que paga la companyia i el que paga el client, cada cosa pel seu costat.',
+          puntos: [
+            'Expedient del sinistre amb perit, pòlissa i franquícia.',
+            'Acceptació i cobrament separats de la companyia i del client.',
+            'Torns de cabina i assecatge.',
+          ],
+        },
+        {
+          t: 'Recanvis i magatzem',
+          p: 'El que has demanat, a qui i a quin preu.',
+          puntos: [
+            'Fitxa de cada proveïdor amb les seves condicions i compres.',
+            'Magatzem, reposició i comanda setmanal.',
+            'Albarans de proveïdor llegits des d’una foto.',
+            'Hotel de pneumàtics.',
+          ],
+        },
+      ],
+      precio: {
+        t: 'Quant costa',
+        p: 'Un taller mecànic o de planxa paga {torkaiUna} al mes. Si fas les dues coses, {torkaiDos}. Els dos preus són per a un taller amb fins a {torkaiUsuarios} usuaris, sense impostos. Les condicions del primer taller s’acorden amb tu.',
+      },
+      boton: 'Vull ser el primer taller',
+      preguntas: [
+        { p: 'Ja el fa servir algun taller?', r: 'Encara no. Està provat amb dades d’exemple, i per això busquem un primer taller amb qui posar-lo a prova i ajustar-lo.' },
+        { p: 'Què li falta?', r: 'Els avisos per WhatsApp, SMS i correu, el pagament per enllaç i el catàleg de recanvis estan preparats, però cal contractar cada servei. La facturació amb impostos d’Andorra es revisa amb la teva gestoria abans de començar.' },
+        { p: 'Serveix per a motos i autocaravanes?', r: 'Sí. Cada tipus de vehicle té els seus temps i els seus llocs de treball, i les autocaravanes porten la seva pròpia llista de revisió.' },
+        { p: 'En quins idiomes està?', r: 'En català, castellà, francès i portuguès.' },
       ],
     },
   },
