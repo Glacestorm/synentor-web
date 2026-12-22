@@ -328,6 +328,7 @@ export const en: Textos = {
         'Also for family offices: each family’s map in one place, with its assets, its companies, its documents, its decisions and what falls due. It comes with five starter templates: asset map, family governance and succession, investment transaction, obligations and due dates, and onboarding a family. It does not value portfolios or connect to banks.',
       precio: 'Licence per user per month, paid annually, from the first user:users 1 to {hasta1}, {precio1}; users {desde2} to {hasta2}, {precio2}; users {desde3} to {hasta3}, {precio3}. With more than {max} users, bespoke.',
       equipos: 'Recommended hardware (one-off payment, indicative price): Basic, from {basico}: does not run the AI that drafts text. Complete, from {completo}: has a graphics card and runs all the AI. The final price is in the quote, at the supplier’s price on the day: memory and graphics cards are going up.',
+      despachos: 'Small law, accounting and advisory firms, with {min} to {max} people in total: a fixed monthly fee, paid annually. Up to {hasta1} people, {precio1}, with {horas1} hours of support a year; {desde2} to {max} people, {precio2}, with {horas2} hours. Hardware and implementation are separate. For the first {plazas} firms.',
       enDesarrollo: 'It does not yet have a mobile app: in development.',
     },
     consultoria: {
@@ -668,6 +669,7 @@ export const en: Textos = {
       verResumen: 'See the quotation',
       alMes: 'a month',
       muvUsuarios: 'MUV users',
+      muvDespacho: 'Are you a law, accounting or advisory firm with {min} to {max} people in total? There is a fixed fee that this calculator does not apply: {precio1} or {precio2} a month. Ask for it in the form.',
       anadidoPor: 'Added: required by another module',
       incluidoPaquete: 'Included in the package',
       estados: { disponible: 'Available', inminente: 'Coming very soon', a_medida: 'Bespoke' },
@@ -768,6 +770,7 @@ export const en: Textos = {
       gestorias: 'Accountancy and Advisory Firms Package',
       gestoriasPrecio: '{precio} a month with {empresas} companies, plus {usuario} per user; {empresa} per additional company (up to {max}) and {nomina} per payslip',
       muv: 'MUV',
+      muvDespacho: 'MUV, small firm with {desde} to {hasta} people',
       consultoria: 'AI and sales consultancy',
       servicios: 'Energy, migrations, portal and websites',
       verServicios: 'Full details, in Services',

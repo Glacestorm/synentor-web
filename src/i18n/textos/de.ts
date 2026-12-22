@@ -328,6 +328,7 @@ export const de: Textos = {
         'Auch für Family Offices: die Karte jeder Familie an einem Ort, mit ihrem Vermögen, ihren Gesellschaften, ihren Dokumenten, ihren Entscheidungen und allem, was fällig wird. Mit fünf Vorlagen für den Einstieg: Vermögenskarte, Familien-Governance und Nachfolge, Investitionsvorhaben, Pflichten und Fristen sowie Aufnahme einer neuen Familie. MUV bewertet keine Portfolios und verbindet sich nicht mit Banken.',
       precio: 'Lizenz pro Nutzer und Monat bei jährlicher Zahlung, ab dem ersten Nutzer: 1. bis {hasta1}. Nutzer je {precio1}; {desde2}. bis {hasta2}. Nutzer je {precio2}; {desde3}. bis {hasta3}. Nutzer je {precio3}. Bei mehr als {max} Nutzern: individuell.',
       equipos: 'Empfohlene Rechner (Einmalzahlung, Richtpreis): Basis, ab {basico}: Die KI, die Texte verfasst, läuft darauf nicht. Komplett, ab {completo}: mit Grafikkarte, darauf läuft die gesamte KI. Der Endpreis steht im Angebot, zum Tagespreis des Lieferanten: Arbeitsspeicher und Grafikkarten werden teurer.',
+      despachos: 'Kleine Anwalts-, Steuer- und Beratungskanzleien mit insgesamt {min} bis {max} Personen: fester Monatspreis bei jährlicher Zahlung. Bis {hasta1} Personen {precio1}, mit {horas1} Stunden Support pro Jahr; {desde2} bis {max} Personen {precio2}, mit {horas2} Stunden. Rechner und Einführung kommen hinzu. Für die ersten {plazas} Kanzleien.',
       enDesarrollo: 'Noch ohne mobile App: in Entwicklung.',
     },
     consultoria: {
@@ -668,6 +669,7 @@ export const de: Textos = {
       verResumen: 'Angebot ansehen',
       alMes: 'pro Monat',
       muvUsuarios: 'MUV-Nutzer',
+      muvDespacho: 'Sind Sie eine Anwalts-, Steuer- oder Beratungskanzlei mit insgesamt {min} bis {max} Personen? Dafür gibt es einen festen Monatspreis, den dieser Rechner nicht anwendet: {precio1} oder {precio2}. Fragen Sie im Formular danach.',
       anadidoPor: 'Ergänzt: wird von einem anderen Modul vorausgesetzt',
       incluidoPaquete: 'Im Paket enthalten',
       estados: { disponible: 'Verfügbar', inminente: 'Demnächst verfügbar', a_medida: 'Individuell' },
@@ -768,6 +770,7 @@ export const de: Textos = {
       gestorias: 'Paket Kanzleien und Steuerbüros',
       gestoriasPrecio: '{precio} pro Monat mit {empresas} Unternehmen, plus {usuario} pro Nutzer; {empresa} je weiteres Unternehmen (bis {max}) und {nomina} pro Lohnabrechnung',
       muv: 'MUV',
+      muvDespacho: 'MUV, kleine Kanzlei mit {desde} bis {hasta} Personen',
       consultoria: 'KI- und Vertriebsberatung',
       servicios: 'Energie, Migrationen, Portal und Webseiten',
       verServicios: 'Alle Details unter Leistungen',

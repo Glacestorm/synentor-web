@@ -116,11 +116,13 @@ describe('artículos de la tarifa para el ERP', () => {
   describe('MUV (gerencia, 22/11/2026)', () => {
     const muv = articulosErp().filter((a) => a.code.includes('MUV'));
 
-    it('cinco artículos SYN-MUV-…: uno por tramo de la licencia y uno por equipo', () => {
+    it('siete artículos SYN-MUV-…: uno por tramo de la licencia, uno por cuota de despacho y uno por equipo', () => {
       expect(muv.map((a) => a.code)).toEqual([
         'SYN-MUV-TRAMO-1',
         'SYN-MUV-TRAMO-2',
         'SYN-MUV-TRAMO-3',
+        'SYN-MUV-DESPACHO-3',
+        'SYN-MUV-DESPACHO-5',
         'SYN-MUV-EQUIPO-BASICO',
         'SYN-MUV-EQUIPO-COMPLETO',
       ]);
@@ -151,6 +153,14 @@ describe('artículos de la tarifa para el ERP', () => {
       expect(porCodigo.get('SYN-MUV-TRAMO-2')?.name).toBe('MUV: licencia por usuario, del 6.º al 15.º');
       expect(porCodigo.get('SYN-MUV-TRAMO-3')?.name).toBe('MUV: licencia por usuario, del 16.º al 100.º');
       expect(porCodigo.get('SYN-MUV-TRAMO-3')?.description).toContain('Con más de 100 usuarios, a medida');
+    });
+
+    it('despachos pequeños (22/12/2026): 99 y 149 € al mes por despacho', () => {
+      expect(precio('SYN-MUV-DESPACHO-3')).toBe(99);
+      expect(precio('SYN-MUV-DESPACHO-5')).toBe(149);
+      expect(porCodigo.get('SYN-MUV-DESPACHO-3')?.name).toBe('MUV: despacho pequeño, de 2 a 3 personas');
+      expect(porCodigo.get('SYN-MUV-DESPACHO-5')?.name).toBe('MUV: despacho pequeño, de 4 a 5 personas');
+      expect(porCodigo.get('SYN-MUV-DESPACHO-5')?.periodicidad).toBe('mensual');
     });
 
     it('los dos equipos, «desde» (16/12/2026): Básico 2.390 € y Completo 6.900 €, de pago único', () => {

@@ -328,6 +328,7 @@ export const it: Textos = {
         'Anche per i family office: la mappa di ogni famiglia in un unico posto, con il suo patrimonio, le sue società, i suoi documenti, le sue decisioni e ciò che scade. Include cinque modelli di partenza: mappa patrimoniale, governance familiare e successione, operazione di investimento, obblighi e scadenze, e inserimento di una nuova famiglia. Non valuta portafogli e non si collega alle banche.',
       precio: 'Licenza per utente al mese, con pagamento annuale, dal primo utente: dal 1º al {hasta1}º, {precio1}; dal {desde2}º al {hasta2}º, {precio2}; dal {desde3}º al {hasta3}º, {precio3}. Con più di {max} utenti, su misura.',
       equipos: 'Computer consigliati (pagamento unico, prezzo indicativo): Base, da {basico}: non esegue l’IA che redige i testi. Completo, da {completo}: ha la scheda grafica ed esegue tutta l’IA. Il prezzo finale è nel preventivo, con quello del fornitore del giorno: la memoria e le schede grafiche stanno aumentando.',
+      despachos: 'Piccoli studi legali, contabili e di consulenza, da {min} a {max} persone in totale: canone mensile fisso, con pagamento annuale. Fino a {hasta1} persone, {precio1}, con {horas1} ore di assistenza all’anno; da {desde2} a {max} persone, {precio2}, con {horas2} ore. Il computer e l’implementazione sono a parte. Per i primi {plazas} studi.',
       enDesarrollo: 'Non ha ancora l’app per dispositivi mobili: in sviluppo.',
     },
     consultoria: {
@@ -668,6 +669,7 @@ export const it: Textos = {
       verResumen: 'Veda il preventivo',
       alMes: 'al mese',
       muvUsuarios: 'Utenti di MUV',
+      muvDespacho: 'Siete uno studio legale, contabile o di consulenza da {min} a {max} persone in totale? C’è un canone fisso che questo calcolatore non applica: {precio1} o {precio2} al mese. Lo chieda nel modulo.',
       anadidoPor: 'Aggiunto: richiesto da un altro modulo',
       incluidoPaquete: 'Incluso nel pacchetto',
       estados: { disponible: 'Disponibile', inminente: 'In sviluppo imminente', a_medida: 'Su misura' },
@@ -768,6 +770,7 @@ export const it: Textos = {
       gestorias: 'Pacchetto Studi professionali e di consulenza',
       gestoriasPrecio: '{precio} al mese con {empresas} aziende, più {usuario} per utente; {empresa} per ogni azienda in più (fino a {max}) e {nomina} per busta paga',
       muv: 'MUV',
+      muvDespacho: 'MUV, piccolo studio da {desde} a {hasta} persone',
       consultoria: 'Consulenza di IA e vendite',
       servicios: 'Energia, migrazioni, portale e siti web',
       verServicios: 'Tutti i dettagli, in Servizi',

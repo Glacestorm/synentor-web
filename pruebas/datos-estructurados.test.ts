@@ -110,7 +110,7 @@ describe('datos estructurados', () => {
 describe('filas de la tabla de tarifas', () => {
   it('una fila por concepto, con el precio de la tarifa y en el idioma pedido', () => {
     const filas = filasTarifa('es');
-    expect(filas).toHaveLength(3 + Object.keys(TARIFA.modulos).length + 11);
+    expect(filas).toHaveLength(3 + Object.keys(TARIFA.modulos).length + 13);
     // IA privada y vigilancia (16/12/2026): el equipo, «desde» y con IGI.
     expect(filas.find((f) => f.concepto === 'Equipo de IA privada (pago único)')?.conIgi).toBe('Desde 7.210,50\u00a0€');
     expect(filas.find((f) => f.concepto === 'IA privada: mantenimiento del equipo y de los modelos')?.conIgi).toBe('40,76\u00a0€ al mes');
@@ -123,6 +123,11 @@ describe('filas de la tabla de tarifas', () => {
     expect(filas.find((f) => f.concepto === 'Paquete Micro')?.conIgi).toBe('95,10\u00a0€ al mes');
     expect(filas.find((f) => f.concepto === 'MUV')?.conIgi).toBeUndefined();
     expect(filas.filter((f) => !f.conIgi).map((f) => f.concepto)).toEqual(['MUV']);
+    // Cuota cerrada de MUV para despachos pequeños (22/12/2026).
+    expect(filas.filter((f) => f.concepto.startsWith('MUV, despacho'))).toEqual([
+      { concepto: 'MUV, despacho pequeño de 2 a 3 personas', precio: '99\u00a0€ al mes', conIgi: '103,46\u00a0€ al mes' },
+      { concepto: 'MUV, despacho pequeño de 4 a 5 personas', precio: '149\u00a0€ al mes', conIgi: '155,71\u00a0€ al mes' },
+    ]);
     expect(filas.find((f) => f.concepto === 'Paquete Gestión')?.precio).toBe(
       'Base, Compras, Ventas y CRM y Fiscal, sin MUV: 179\u00a0€ al mes más 19\u00a0€ por usuario, con un mínimo de 5.',
     );
