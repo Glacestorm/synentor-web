@@ -161,6 +161,10 @@ export const en: Textos = {
       titulo: 'Born inside a real business.',
       texto:
         'Synentor is not a mock-up: it began by running an Andorran business every day, a bakery with shops. Every screen was built by solving a real problem.',
+      fundador: {
+        titulo: '37 years of banking experience.',
+        texto: 'Synentor’s founder worked in the banking sector for 37 years. Today, that experience is at the service of your business.',
+      },
     },
     precio: {
       titulo: 'Clear pricing, no surprises.',

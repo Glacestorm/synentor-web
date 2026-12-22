@@ -161,6 +161,10 @@ export const es: Textos = {
       titulo: 'Nace dentro de una empresa real.',
       texto:
         'Synentor no es una maqueta: nació gestionando cada día una empresa andorrana, un obrador con tiendas. Cada pantalla se ha hecho resolviendo un problema de verdad.',
+      fundador: {
+        titulo: '37 años de experiencia en banca.',
+        texto: 'El fundador de Synentor trabajó 37 años en el sector bancario. Hoy pone esa experiencia al servicio de tu empresa.',
+      },
     },
     precio: {
       titulo: 'Un precio claro, sin sorpresas.',
