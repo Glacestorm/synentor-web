@@ -201,6 +201,11 @@ describe('MUV, jornada de implantación y paquete Completo (gerencia, 22/11/2026
     expect(TARIFA.implantacion).toEqual({ jornada: 790, minimoSuite: 3, minimoMuv: 1, maximoMuv: 4 });
   });
 
+  // AP21 (gerencia, 22/12/2026): bono de soporte.
+  it('soporte: 2 horas al mes incluidas con la Suite; la hora de más, 99 €', () => {
+    expect(TARIFA.soporte).toEqual({ horasIncluidasMes: 2, hora: 99 });
+  });
+
   it('paquete Synentor Completo: 234 € más 99 € por usuario, mínimo 5 (16/12/2026, 02:29); Compras, Ventas y CRM y Fiscal', () => {
     expect(TARIFA.paquete).toEqual({
       cuota: 234,

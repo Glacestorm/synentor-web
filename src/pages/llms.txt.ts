@@ -6,7 +6,7 @@ import { EMPRESA } from '../datos/empresa';
 import { TEXTOS, textos, rellena } from '../i18n/t';
 import { IDIOMAS, NOMBRE_IDIOMA, PAGINAS, ruta, type Idioma } from '../i18n/idiomas';
 import { filasTarifa } from '../lib/precios/filasTarifa';
-import { porcentaje } from '../lib/formato';
+import { euros, porcentaje } from '../lib/formato';
 import { TARIFA } from '../lib/precios/tarifa';
 
 const IDIOMA: Idioma = 'es';
@@ -59,7 +59,7 @@ export function llms(): string {
     '',
     `- Correo: ${EMPRESA.correo}`,
     `- Teléfono: ${EMPRESA.telefono.texto}`,
-    `- ${s.implantacion.soporte}`,
+    `- ${rellena(s.implantacion.soporte, { horas: TARIFA.soporte.horasIncluidasMes, hora: euros(TARIFA.soporte.hora, IDIOMA) })}`,
     `- Formulario: ${absoluta(ruta('contacto', IDIOMA))}`,
     `- LinkedIn: ${EMPRESA.redes.linkedin}`,
     '',

@@ -126,6 +126,8 @@ export function articulosErp(): ArticuloErp[] {
       `En desarrollo inminente: desactivado hasta que se pueda vender. ${SUITE}`, false),
     articulo('SYN-IMPLANTACION', `${t.servicios.implantacion.titulo}: jornada`, TARIFA.implantacion.jornada, 'jornada',
       `La Suite, desde ${TARIFA.implantacion.minimoSuite} jornadas; MUV, de ${TARIFA.implantacion.minimoMuv} a ${TARIFA.implantacion.maximoMuv}. ${SIN_IMPUESTOS}.`),
+    articulo('SYN-SOPORTE-HORA', 'Soporte: hora adicional', TARIFA.soporte.hora, 'hora',
+      `Por encima de las ${TARIFA.soporte.horasIncluidasMes} horas al mes incluidas con la Suite (no se acumulan). ${SIN_IMPUESTOS}.`),
   ];
 
   // MUV (gerencia, 22/11/2026): un artículo por tramo de la licencia (precio por usuario y mes) y uno por equipo.

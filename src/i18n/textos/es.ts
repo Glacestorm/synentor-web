@@ -439,7 +439,7 @@ export const es: Textos = {
     implantacion: {
       titulo: 'Implantación y soporte',
       texto: 'Instalamos, configuramos, cargamos los datos y formamos a tu equipo: {jornada} la jornada; la Suite, desde {minimo} jornadas.',
-      soporte: 'Soporte por correo y teléfono, de lunes a viernes de 9:00 a 18:00 (hora de Andorra), con respuesta en un día laborable.',
+      soporte: 'Soporte por correo y teléfono, de lunes a viernes de 9:00 a 18:00 (hora de Andorra), con respuesta en un día laborable. Con la Suite, {horas} horas de soporte al mes incluidas (no se acumulan); cada hora de más, {hora} sin impuestos.',
     },
   },
   facturacion: {

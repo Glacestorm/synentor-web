@@ -441,7 +441,7 @@ export const ca = {
     implantacion: {
       titulo: 'Implantació i suport',
       texto: 'Instal·lem, configurem, carreguem les dades i formem el teu equip: {jornada} la jornada; la Suite, des de {minimo} jornades.',
-      soporte: 'Suport per correu i telèfon, de dilluns a divendres de 9:00 a 18:00 (hora d’Andorra), amb resposta en un dia laborable.',
+      soporte: 'Suport per correu i telèfon, de dilluns a divendres de 9:00 a 18:00 (hora d’Andorra), amb resposta en un dia laborable. Amb la Suite, {horas} hores de suport al mes incloses (no s’acumulen); cada hora de més, {hora} sense impostos.',
     },
   },
   facturacion: {

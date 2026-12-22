@@ -357,6 +357,6 @@ const iconoCategoria: Record<Categoria, NombreIcono> = {
       <h2>{tx.implantacion.titulo}</h2>
     </div>
     <p>{rellena(tx.implantacion.texto, { jornada: eur(TARIFA.implantacion.jornada), minimo: TARIFA.implantacion.minimoSuite })}</p>
-    <p>{tx.implantacion.soporte}</p>
+    <p>{rellena(tx.implantacion.soporte, { horas: TARIFA.soporte.horasIncluidasMes, hora: eur(TARIFA.soporte.hora) })}</p>
   </div>
 </section>
