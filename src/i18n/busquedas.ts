@@ -184,7 +184,7 @@ export const TEXTOS_BUSQUEDA: Record<IdiomaBusqueda, Record<Busqueda, TextosBusq
       titulo: 'Software para gestorías de Andorra · Synentor',
       descripcion: 'Contabilidad, IGI y nóminas de todas las empresas de tus clientes en una sola instalación, con un panel del despacho. Para gestorías de Andorra.',
       encabezado: 'Software para gestorías y despachos de Andorra.',
-      entrada: 'La contabilidad, los impuestos y las nóminas de todas las empresas de tus clientes en una sola instalación, con el plan contable, el IGI y la CASS de Andorra.',
+      entrada: 'Lleva todas las empresas de tus clientes en una sola instalación, sin mezclar sus datos. Contabilidad, impuestos y nóminas, con el plan contable, el IGI y la CASS de Andorra.',
       bloques: [
         {
           t: 'Todos los clientes, a la vista',
@@ -221,6 +221,11 @@ export const TEXTOS_BUSQUEDA: Record<IdiomaBusqueda, Record<Busqueda, TextosBusq
       preguntas: [
         { p: '¿Los datos de mis clientes se mezclan?', r: 'No. Cada empresa está aislada de las demás, y tú decides qué usuario ve cuál.' },
         { p: '¿Puedo pasar mis empresas poco a poco?', r: 'Sí. Puedes empezar con unas pocas y añadir el resto cuando quieras.' },
+        {
+          p: '¿Tiene permanencia?',
+          r: 'El paquete va con pago anual: el compromiso es de {permanencia} meses y se renueva solo cada año. Para darte de baja, avisa {avisoBaja} días antes de la renovación.',
+        },
+        { p: '¿Qué pasa con los datos si lo dejo?', r: 'Al terminar, te entregamos el archivo con los datos de las empresas que lleves.' },
         { p: '¿Y si llevo muchas más empresas?', r: 'A partir de {max} empresas te hacemos una propuesta a medida.' },
       ],
     },
@@ -402,7 +407,7 @@ export const TEXTOS_BUSQUEDA: Record<IdiomaBusqueda, Record<Busqueda, TextosBusq
       titulo: 'Programari per a gestories d’Andorra · Synentor',
       descripcion: 'Comptabilitat, IGI i nòmines de totes les empreses dels teus clients en una sola instal·lació, amb un panell del despatx. Per a gestories d’Andorra.',
       encabezado: 'Programari per a gestories i despatxos d’Andorra.',
-      entrada: 'La comptabilitat, els impostos i les nòmines de totes les empreses dels teus clients en una sola instal·lació, amb el pla comptable, l’IGI i la CASS d’Andorra.',
+      entrada: 'Porta totes les empreses dels teus clients en una sola instal·lació, sense barrejar-ne les dades. Comptabilitat, impostos i nòmines, amb el pla comptable, l’IGI i la CASS d’Andorra.',
       bloques: [
         {
           t: 'Tots els clients, a la vista',
@@ -439,6 +444,11 @@ export const TEXTOS_BUSQUEDA: Record<IdiomaBusqueda, Record<Busqueda, TextosBusq
       preguntas: [
         { p: 'Les dades dels meus clients es barregen?', r: 'No. Cada empresa està aïllada de les altres, i tu decideixes quin usuari veu quina.' },
         { p: 'Puc passar les meves empreses a poc a poc?', r: 'Sí. Pots començar amb unes quantes i afegir la resta quan vulguis.' },
+        {
+          p: 'Té permanència?',
+          r: 'El paquet va amb pagament anual: el compromís és de {permanencia} mesos i es renova sol cada any. Per donar-te de baixa, avisa {avisoBaja} dies abans de la renovació.',
+        },
+        { p: 'Què passa amb les dades si ho deixo?', r: 'En acabar, et lliurem l’arxiu amb les dades de les empreses que portis.' },
         { p: 'I si porto moltes més empreses?', r: 'A partir de {max} empreses et fem una proposta a mida.' },
       ],
     },

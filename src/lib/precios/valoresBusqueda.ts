@@ -1,12 +1,14 @@
 // Las cifras de las páginas por búsqueda (src/i18n/busquedas.ts): todas de la tarifa, escritas en su idioma.
 import type { Idioma } from '../../i18n/idiomas';
 import { euros } from '../formato';
+import { condicionesDe } from './condicionesPais';
 import { TARIFA } from './tarifa';
 
 export function valoresBusqueda(idioma: Idioma): Record<string, string | number> {
   const eur = (n: number) => euros(n, idioma);
   const m = TARIFA.modulos;
   const tramo = m.rrhh.porPersona[0];
+  const andorra = condicionesDe('AD');
   return {
     base: eur(TARIFA.base.cuota),
     usuario: eur(TARIFA.usuarioAdicional),
@@ -20,5 +22,7 @@ export function valoresBusqueda(idioma: Idioma): Record<string, string | number>
     torkaiDos: eur(TARIFA.torkai.dosEspecialidades),
     torkaiUsuarios: TARIFA.torkai.usuarios,
     max: TARIFA.gestorias.maxEmpresas,
+    permanencia: andorra.permanenciaMeses,
+    avisoBaja: andorra.avisoBajaDias,
   };
 }
