@@ -480,7 +480,7 @@ export const fr: Textos = {
     },
   },
   facturacion: {
-    titulo: 'Synentor Facturación : facturer en Andorre · Synentor',
+    titulo: 'Logiciel de facturation pour Andorre avec IGI · Synentor',
     descripcion:
       'Facturation en ligne pour indépendants, PME et entreprises d’Andorre : factures avec IGI, devis, encaissements, achats, banques et rapports.',
     antetitulo: 'Synentor Facturación',

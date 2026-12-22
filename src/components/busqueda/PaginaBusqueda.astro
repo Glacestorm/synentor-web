@@ -1,0 +1,88 @@
+---
+// Una página por búsqueda (src/i18n/busquedas.ts): qué resuelve, cuánto cuesta, preguntas y enlaces a las demás.
+import { rellena } from '../../i18n/t';
+import { ruta } from '../../i18n/idiomas';
+import { BUSQUEDAS, COMUN_BUSQUEDA, ICONO_BUSQUEDA, TEXTOS_BUSQUEDA, rutaBusqueda, type Busqueda, type IdiomaBusqueda } from '../../i18n/busquedas';
+import { textos } from '../../i18n/t';
+import { valoresBusqueda } from '../../lib/precios/valoresBusqueda';
+import TarjetaGestorias from '../precios/TarjetaGestorias.astro';
+import Icono from '../Icono.astro';
+
+interface Props {
+  idioma: IdiomaBusqueda;
+  busqueda: Busqueda;
+}
+const { idioma, busqueda } = Astro.props;
+const comun = COMUN_BUSQUEDA[idioma];
+const tx = TEXTOS_BUSQUEDA[idioma][busqueda];
+const valores = valoresBusqueda(idioma);
+const facturacion = textos(idioma).facturacion;
+const demo = `${ruta('contacto', idioma)}?asunto=${busqueda === 'gestorias' ? 'gestorias' : 'demostracion'}`;
+---
+
+<section class="cabecera-pagina">
+  <div class="contenedor estrecho">
+    <p class="antetitulo">{comun.antetitulo}</p>
+    <h1>{tx.encabezado}</h1>
+    <p class="subtitulo">{tx.entrada}</p>
+    <div class="botones">
+      <a class="boton boton-oro" href={demo} data-evento="demostracion">{comun.demo}</a>
+      <a class="boton boton-contorno" href="#precio">{tx.precio.t}</a>
+    </div>
+  </div>
+</section>
+
+<section class="bloque claro">
+  <div class="contenedor">
+    <div class="bloques-busqueda">
+      {
+        tx.bloques.map((b) => (
+          <div>
+            <h2>{b.t}</h2>
+            <p>{b.p}</p>
+            <ul class="lista-ok">
+              {b.puntos.map((p) => <li>{p}</li>)}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="bloque" id="precio">
+  <div class="contenedor estrecho">
+    <div class="fila-icono">
+      <span class="icono-caja"><Icono nombre={ICONO_BUSQUEDA[busqueda]} /></span>
+      <h2>{tx.precio.t}</h2>
+    </div>
+    <p>{rellena(tx.precio.p, valores)}</p>
+    {busqueda === 'gestorias' ? <TarjetaGestorias idioma={idioma} /> : <a class="boton boton-oro" href={`${ruta('precios', idioma)}#configurador`}>{comun.precios}</a>}
+  </div>
+</section>
+
+<section class="bloque claro" id="preguntas">
+  <div class="contenedor estrecho">
+    <h2>{comun.preguntas}</h2>
+    {
+      tx.preguntas.map((q) => (
+        <details class="pregunta">
+          <summary>{q.p}</summary>
+          <p>{rellena(q.r, valores)}</p>
+        </details>
+      ))
+    }
+  </div>
+</section>
+
+<section class="bloque">
+  <div class="contenedor">
+    <h2>{comun.otras}</h2>
+    <p>{comun.otrasTexto}</p>
+    <nav class="enlaces-busqueda" aria-label={comun.otras}>
+      {BUSQUEDAS.filter((b) => b !== busqueda).map((b) => <a class="enlace" href={rutaBusqueda(b, idioma)}>{TEXTOS_BUSQUEDA[idioma][b].enlace} →</a>)}
+      <a class="enlace" href={ruta('facturacion', idioma)}>{facturacion.antetitulo} →</a>
+      <a class="enlace" href={ruta('servicios', idioma)}>{textos(idioma).nav.servicios} →</a>
+    </nav>
+  </div>
+</section>

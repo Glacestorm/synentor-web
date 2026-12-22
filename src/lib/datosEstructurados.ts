@@ -4,6 +4,9 @@
 import { EMPRESA } from '../datos/empresa';
 import { TEXTOS, textos } from '../i18n/t';
 import { IDIOMAS, ruta, type Idioma, type Pagina } from '../i18n/idiomas';
+import { TEXTOS_BUSQUEDA, rutaBusqueda, tieneBusquedas, type Busqueda } from '../i18n/busquedas';
+import { rellena } from '../i18n/rellena';
+import { valoresBusqueda } from './precios/valoresBusqueda';
 import { PAISES } from './precios/disponibilidad';
 import { TARIFA } from './precios/tarifa';
 
@@ -12,6 +15,8 @@ interface Entrada {
   pagina: Pagina;
   titulo: string;
   descripcion: string;
+  /** Una página por búsqueda (src/i18n/busquedas.ts). */
+  busqueda?: Busqueda;
 }
 
 type Nodo = Record<string, unknown>;
@@ -33,9 +38,9 @@ const alMes = (nombre: string, precio: number): Nodo => ({
   },
 });
 
-export function grafoPagina({ idioma, pagina, titulo, descripcion }: Entrada): { '@context': string; '@graph': Nodo[] } {
+export function grafoPagina({ idioma, pagina, titulo, descripcion, busqueda }: Entrada): { '@context': string; '@graph': Nodo[] } {
   const todo = textos(idioma);
-  const url = absoluta(ruta(pagina, idioma));
+  const url = absoluta(busqueda && tieneBusquedas(idioma) ? rutaBusqueda(busqueda, idioma) : ruta(pagina, idioma));
   const paises = PAISES.filter((p) => p !== 'OTRO' && p !== 'UE').map((p) => ({ '@type': 'Country', name: todo.precios.configurador.paises[p] }));
 
   const empresa: Nodo = {
@@ -108,6 +113,24 @@ export function grafoPagina({ idioma, pagina, titulo, descripcion }: Entrada): {
     areaServed: paises,
     ...extra,
   });
+
+  if (busqueda && tieneBusquedas(idioma)) {
+    const b = TEXTOS_BUSQUEDA[idioma][busqueda];
+    const valores = valoresBusqueda(idioma);
+    grafo.push(
+      // Estas páginas son para Andorra, y lo dicen.
+      servicio(b.enlace, b.descripcion, { url, areaServed: { '@type': 'Country', name: todo.precios.configurador.paises.AD } }),
+      {
+        '@type': 'FAQPage',
+        mainEntity: b.preguntas.map((q) => ({
+          '@type': 'Question',
+          name: q.p,
+          acceptedAnswer: { '@type': 'Answer', text: rellena(q.r, valores) },
+        })),
+      },
+    );
+    return { '@context': 'https://schema.org', '@graph': grafo };
+  }
 
   if (pagina === 'servicios') {
     grafo.push(

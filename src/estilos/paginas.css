@@ -481,3 +481,8 @@ figure { margin: 0; }
 @media print {
   .por-revelar { opacity: 1; transform: none; }
 }
+
+/* ---------- Páginas por búsqueda (22/12/2026) ---------- */
+.bloques-busqueda { display: grid; gap: 48px 56px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
+.bloques-busqueda h2 { font-size: clamp(1.5rem, 1.2vw + 1rem, 2rem); }
+.enlaces-busqueda { display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 20px 0 32px; }
