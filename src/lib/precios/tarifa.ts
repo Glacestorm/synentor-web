@@ -138,6 +138,11 @@ export const TARIFA = {
    */
   implantacion: { jornada: 790, minimoSuite: 3, minimoMuv: 1, maximoMuv: 4 },
   /**
+   * Bono de soporte (AP21, gerencia, 22/12/2026): cada contrato de la Suite incluye estas horas de soporte al mes, que no
+   * se acumulan; la hora de más se cobra aparte (la jornada entre 8, redondeada). Solo en contratos nuevos.
+   */
+  soporte: { horasIncluidasMes: 2, hora: 99 },
+  /**
    * Paquete «Synentor Completo»: la Base, estos módulos y MUV, con los mismos usuarios en los dos programas. Gerencia,
    * 22/11/2026: con la tarifa nueva de MUV, la cuota pasa de 469 a 1.069 € y el usuario adicional de 45 a 85 €, para
    * que el paquete siga valiendo alrededor de un 20 % menos que sus piezas por separado (la prueba lo vigila).
