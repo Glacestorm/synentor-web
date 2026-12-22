@@ -151,7 +151,7 @@ export const ca = {
     juridico: {
       titulo: 'La llei andorrana, vigilada.',
       texto:
-        'Vigilància del BOPA, tràmits oficials amb els seus terminis, llibre d’actes societaris i prevenció del blanqueig per a subjectes obligats.',
+        'Vigilància del BOPA, tràmits oficials amb els seus terminis, juntes de socis i prevenció del blanqueig per a subjectes obligats.',
     },
     historia: {
       titulo: 'Neix dins d’una empresa real.',
@@ -261,10 +261,10 @@ export const ca = {
         texto:
           'Fitxa, contractes, alta a la CASS, nòmina i IRPF andorrà, vacances, horaris, fitxatge, portal de l’empleat i finiquits.',
       },
-      fiscal: { nombre: 'Fiscal', texto: 'IGI, impost de societats, presentacions i impresos de la DTF.' },
+      fiscal: { nombre: 'Fiscal', texto: 'IGI, impost de societats, presentacions i impresos de la DTF. Funciona només amb la Base; amb Compres i Vendes, l’IGI es quadra amb les factures.' },
       juridico: {
         nombre: 'Jurídic i tràmits',
-        texto: 'Vigilància del BOPA, tràmits oficials amb els seus terminis, expedients i llibre d’actes societaris.',
+        texto: 'Vigilància del BOPA, tràmits oficials amb els seus terminis, expedients i juntes de socis. El llibre d’actes societaris va a la Base.',
       },
       pbc: {
         nombre: 'Prevenció del blanqueig',

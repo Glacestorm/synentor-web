@@ -149,7 +149,7 @@ export const pt: Textos = {
     juridico: {
       titulo: 'A lei andorrana, vigiada.',
       texto:
-        'Vigilância do BOPA, tramitações oficiais com os respetivos prazos, livro de atos societários e prevenção do branqueamento de capitais para entidades obrigadas.',
+        'Vigilância do BOPA, tramitações oficiais com os respetivos prazos, assembleias de sócios e prevenção do branqueamento de capitais para entidades obrigadas.',
     },
     historia: {
       titulo: 'Nasce dentro de uma empresa real.',
@@ -259,10 +259,10 @@ export const pt: Textos = {
         texto:
           'Ficha, contratos, inscrição na CASS, salário e IRPF andorrano, férias, horários, registo de ponto, portal do colaborador e acertos finais.',
       },
-      fiscal: { nombre: 'Fiscal', texto: 'IGI, imposto sobre as sociedades, declarações e impressos da DTF.' },
+      fiscal: { nombre: 'Fiscal', texto: 'IGI, imposto sobre as sociedades, declarações e impressos da DTF. Funciona só com a Base; com Compras e Vendas, o IGI é conferido com as faturas.' },
       juridico: {
         nombre: 'Jurídico e tramitações',
-        texto: 'Vigilância do BOPA, tramitações oficiais com os respetivos prazos, processos e livro de atos societários.',
+        texto: 'Vigilância do BOPA, tramitações oficiais com os respetivos prazos, processos e assembleias de sócios. O livro de atos societários faz parte da Base.',
       },
       pbc: {
         nombre: 'Prevenção do branqueamento',
