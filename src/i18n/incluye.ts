@@ -45,7 +45,7 @@ export const INCLUYE: Record<Idioma, TextosIncluye> = {
         "Coste de personal por hora, rotación y absentismo por centro.",
       ],
       fiscal: [
-        "IGI con el borrador del Model 900, cuadrado con las facturas.",
+        "IGI con el borrador del Model 900, cuadrado con las facturas (mejor con Compras y Ventas).",
         "Impuesto de sociedades.",
         "Calendario fiscal con aviso antes de cada plazo.",
         "Presentaciones e impresos de la DTF.",
@@ -54,7 +54,7 @@ export const INCLUYE: Record<Idioma, TextosIncluye> = {
       juridico: [
         "Vigilancia del BOPA.",
         "Trámites oficiales con sus plazos y expedientes.",
-        "Libro de actos societarios y juntas.",
+        "Juntas de socios, que se apuntan en el libro de actos (el libro va en la Base).",
         "Contratos con sus vencimientos y aviso.",
         "Protección de datos: registro de tratamientos y derechos de las personas.",
         "Asesor sobre la ley andorrana con IA en tu instalación.",
@@ -140,7 +140,7 @@ export const INCLUYE: Record<Idioma, TextosIncluye> = {
         "Cost de personal per hora, rotació i absentisme per centre.",
       ],
       fiscal: [
-        "IGI amb l’esborrany del Model 900, quadrat amb les factures.",
+        "IGI amb l’esborrany del Model 900, quadrat amb les factures (millor amb Compres i Vendes).",
         "Impost de societats.",
         "Calendari fiscal amb avís abans de cada termini.",
         "Presentacions i impresos de la DTF.",
@@ -149,7 +149,7 @@ export const INCLUYE: Record<Idioma, TextosIncluye> = {
       juridico: [
         "Vigilància del BOPA.",
         "Tràmits oficials amb els seus terminis i expedients.",
-        "Llibre d’actes societaris i juntes.",
+        "Juntes de socis, que s’anoten al llibre d’actes (el llibre va a la Base).",
         "Contractes amb els seus venciments i avís.",
         "Protecció de dades: registre de tractaments i drets de les persones.",
         "Assessor sobre la llei andorrana amb IA a la teva instal·lació.",
@@ -235,7 +235,7 @@ export const INCLUYE: Record<Idioma, TextosIncluye> = {
         "Staff cost per hour, turnover and absenteeism by site.",
       ],
       fiscal: [
-        "IGI with the Model 900 draft, reconciled with the invoices.",
+        "IGI with the Model 900 draft, reconciled with the invoices (best with Purchasing and Sales).",
         "Corporate income tax.",
         "Tax calendar with a reminder before each deadline.",
         "Tax office (DTF) filings and forms.",
@@ -244,7 +244,7 @@ export const INCLUYE: Record<Idioma, TextosIncluye> = {
       juridico: [
         "Monitoring of the BOPA (official gazette).",
         "Official procedures with their deadlines and files.",
-        "Corporate minute book and meetings.",
+        "Shareholder meetings, recorded in the corporate minute book (the book is part of the Base).",
         "Contracts with their expiry dates and reminders.",
         "Data protection: record of processing and people’s rights.",
         "Adviser on Andorran law, with AI in your installation.",
@@ -330,7 +330,7 @@ export const INCLUYE: Record<Idioma, TextosIncluye> = {
         "Coût du personnel par heure, rotation et absentéisme par site.",
       ],
       fiscal: [
-        "IGI avec le brouillon du Model 900, rapproché des factures.",
+        "IGI avec le brouillon du Model 900, rapproché des factures (idéal avec Achats et Ventes).",
         "Impôt sur les sociétés.",
         "Calendrier fiscal avec rappel avant chaque échéance.",
         "Déclarations et formulaires de la DTF.",
@@ -339,7 +339,7 @@ export const INCLUYE: Record<Idioma, TextosIncluye> = {
       juridico: [
         "Veille du BOPA.",
         "Démarches officielles avec leurs délais et dossiers.",
-        "Registre des actes sociaux et assemblées.",
+        "Assemblées d’associés, consignées dans le registre des actes (le registre fait partie de la Base).",
         "Contrats avec leurs échéances et rappels.",
         "Protection des données : registre des traitements et droits des personnes.",
         "Conseiller sur le droit andorran, avec l’IA dans votre installation.",
@@ -425,7 +425,7 @@ export const INCLUYE: Record<Idioma, TextosIncluye> = {
         "Custo de pessoal por hora, rotação e absentismo por centro.",
       ],
       fiscal: [
-        "IGI com o rascunho do Model 900, conferido com as faturas.",
+        "IGI com o rascunho do Model 900, conferido com as faturas (melhor com Compras e Vendas).",
         "Imposto sobre sociedades.",
         "Calendário fiscal com aviso antes de cada prazo.",
         "Declarações e impressos da DTF.",
@@ -434,7 +434,7 @@ export const INCLUYE: Record<Idioma, TextosIncluye> = {
       juridico: [
         "Vigilância do BOPA.",
         "Trâmites oficiais com os seus prazos e processos.",
-        "Livro de atas societárias e assembleias.",
+        "Assembleias de sócios, registadas no livro de atas (o livro faz parte da Base).",
         "Contratos com os seus vencimentos e aviso.",
         "Proteção de dados: registo de tratamentos e direitos das pessoas.",
         "Assessor sobre a lei andorrana com IA na sua instalação.",
@@ -520,7 +520,7 @@ export const INCLUYE: Record<Idioma, TextosIncluye> = {
         "Costo del personale per ora, turnover e assenteismo per sede.",
       ],
       fiscal: [
-        "IGI con la bozza del Model 900, quadrata con le fatture.",
+        "IGI con la bozza del Model 900, quadrata con le fatture (meglio con Acquisti e Vendite).",
         "Imposta sulle società.",
         "Calendario fiscale con avviso prima di ogni scadenza.",
         "Dichiarazioni e moduli della DTF.",
@@ -529,7 +529,7 @@ export const INCLUYE: Record<Idioma, TextosIncluye> = {
       juridico: [
         "Monitoraggio del BOPA.",
         "Pratiche ufficiali con le loro scadenze e i fascicoli.",
-        "Libro degli atti societari e assemblee.",
+        "Assemblee dei soci, annotate nel libro degli atti (il libro fa parte della Base).",
         "Contratti con le loro scadenze e avvisi.",
         "Protezione dei dati: registro dei trattamenti e diritti delle persone.",
         "Consulente sulla legge andorrana con IA nella Sua installazione.",
@@ -615,7 +615,7 @@ export const INCLUYE: Record<Idioma, TextosIncluye> = {
         "Personalkosten pro Stunde, Fluktuation und Fehlzeiten je Standort.",
       ],
       fiscal: [
-        "IGI mit dem Entwurf des Model 900, abgeglichen mit den Rechnungen.",
+        "IGI mit dem Entwurf des Model 900, abgeglichen mit den Rechnungen (am besten mit Einkauf und Verkauf).",
         "Körperschaftsteuer.",
         "Steuerkalender mit Erinnerung vor jeder Frist.",
         "Erklärungen und Formulare der DTF.",
@@ -624,7 +624,7 @@ export const INCLUYE: Record<Idioma, TextosIncluye> = {
       juridico: [
         "Überwachung des BOPA (Amtsblatt).",
         "Behördenverfahren mit ihren Fristen und Akten.",
-        "Protokollbuch der Gesellschaft und Versammlungen.",
+        "Gesellschafterversammlungen, eingetragen im Protokollbuch (das Buch gehört zur Base).",
         "Verträge mit Laufzeiten und Erinnerungen.",
         "Datenschutz: Verarbeitungsverzeichnis und Rechte der Betroffenen.",
         "Berater zum andorranischen Recht, mit KI in Ihrer Installation.",

@@ -149,7 +149,7 @@ export const fr: Textos = {
     juridico: {
       titulo: 'La loi andorrane, sous surveillance.',
       texto:
-        'Veille du BOPA, démarches officielles avec leurs délais, registre des actes de société et prévention du blanchiment pour les assujettis.',
+        'Veille du BOPA, démarches officielles avec leurs délais, assemblées d’associés et prévention du blanchiment pour les assujettis.',
     },
     historia: {
       titulo: 'Né au cœur d’une entreprise réelle.',
@@ -259,10 +259,10 @@ export const fr: Textos = {
         texto:
           'Dossier du salarié, contrats, affiliation à la CASS, paie et IRPF andorran, congés, horaires, pointage, portail du salarié et soldes de tout compte.',
       },
-      fiscal: { nombre: 'Fiscalité', texto: 'IGI, impôt sur les sociétés, déclarations et formulaires de la DTF.' },
+      fiscal: { nombre: 'Fiscalité', texto: 'IGI, impôt sur les sociétés, déclarations et formulaires de la DTF. Fonctionne avec la seule Base ; avec Achats et Ventes, l’IGI est rapproché des factures.' },
       juridico: {
         nombre: 'Juridique et démarches',
-        texto: 'Veille du BOPA, démarches officielles avec leurs délais, dossiers et registre des actes de société.',
+        texto: 'Veille du BOPA, démarches officielles avec leurs délais, dossiers et assemblées d’associés. Le registre des actes de société fait partie de la Base.',
       },
       pbc: {
         nombre: 'Prévention du blanchiment',

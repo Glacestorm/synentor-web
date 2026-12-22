@@ -149,7 +149,7 @@ export const en: Textos = {
     juridico: {
       titulo: 'Andorran law, monitored.',
       texto:
-        'BOPA monitoring, official procedures with their deadlines, a corporate acts register and anti-money-laundering compliance for obliged entities.',
+        'BOPA monitoring, official procedures with their deadlines, shareholder meetings and anti-money-laundering compliance for obliged entities.',
     },
     historia: {
       titulo: 'Born inside a real business.',
@@ -259,10 +259,10 @@ export const en: Textos = {
         texto:
           'Employee record, contracts, CASS registration, payroll and Andorran IRPF, holidays, schedules, clocking in, the employee portal and final settlements.',
       },
-      fiscal: { nombre: 'Tax', texto: 'IGI, corporate tax, filings and DTF forms.' },
+      fiscal: { nombre: 'Tax', texto: 'IGI, corporate tax, filings and DTF forms. It works with the Base alone; with Purchasing and Sales, the IGI is reconciled with the invoices.' },
       juridico: {
         nombre: 'Legal and procedures',
-        texto: 'BOPA monitoring, official procedures with their deadlines, case files and a corporate acts register.',
+        texto: 'BOPA monitoring, official procedures with their deadlines, case files and shareholder meetings. The corporate acts register is part of the Base.',
       },
       pbc: {
         nombre: 'Anti-money-laundering',

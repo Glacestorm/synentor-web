@@ -149,7 +149,7 @@ export const de: Textos = {
     juridico: {
       titulo: 'Das andorranische Recht, im Blick.',
       texto:
-        'Überwachung des BOPA, amtliche Verfahren mit ihren Fristen, Gesellschaftsbeschlussbuch und Geldwäscheprävention für Verpflichtete.',
+        'Überwachung des BOPA, amtliche Verfahren mit ihren Fristen, Gesellschafterversammlungen und Geldwäscheprävention für Verpflichtete.',
     },
     historia: {
       titulo: 'Entstanden in einem echten Unternehmen.',
@@ -259,10 +259,10 @@ export const de: Textos = {
         texto:
           'Personalakte, Verträge, Anmeldung bei der CASS, Lohnabrechnung und andorranische Einkommensteuer (IRPF), Urlaub, Arbeitszeiten, Zeiterfassung, Mitarbeiterportal und Abschlussabrechnungen.',
       },
-      fiscal: { nombre: 'Steuern', texto: 'IGI, Körperschaftsteuer, Steuererklärungen und Formulare der DTF.' },
+      fiscal: { nombre: 'Steuern', texto: 'IGI, Körperschaftsteuer, Steuererklärungen und Formulare der DTF. Funktioniert schon mit der Base; mit Einkauf und Verkauf wird die IGI mit den Rechnungen abgeglichen.' },
       juridico: {
         nombre: 'Recht und Verfahren',
-        texto: 'Überwachung des BOPA, amtliche Verfahren mit ihren Fristen, Akten und Gesellschaftsbeschlussbuch.',
+        texto: 'Überwachung des BOPA, amtliche Verfahren mit ihren Fristen, Akten und Gesellschafterversammlungen. Das Gesellschaftsbeschlussbuch gehört zur Base.',
       },
       pbc: {
         nombre: 'Geldwäscheprävention',

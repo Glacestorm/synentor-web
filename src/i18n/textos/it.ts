@@ -149,7 +149,7 @@ export const it: Textos = {
     juridico: {
       titulo: 'La legge andorrana, sotto controllo.',
       texto:
-        'Monitoraggio del BOPA, pratiche ufficiali con le loro scadenze, libro degli atti societari e prevenzione del riciclaggio per i soggetti obbligati.',
+        'Monitoraggio del BOPA, pratiche ufficiali con le loro scadenze, assemblee dei soci e prevenzione del riciclaggio per i soggetti obbligati.',
     },
     historia: {
       titulo: 'Nasce all’interno di un’azienda reale.',
@@ -259,10 +259,10 @@ export const it: Textos = {
         texto:
           'Scheda, contratti, iscrizione alla CASS, busta paga e IRPF andorrano, ferie, orari, timbratura, portale del dipendente e liquidazioni.',
       },
-      fiscal: { nombre: 'Fiscale', texto: 'IGI, imposta sulle società, dichiarazioni e moduli della DTF.' },
+      fiscal: { nombre: 'Fiscale', texto: 'IGI, imposta sulle società, dichiarazioni e moduli della DTF. Funziona con la sola Base; con Acquisti e Vendite, l’IGI si quadra con le fatture.' },
       juridico: {
         nombre: 'Giuridico e pratiche',
-        texto: 'Monitoraggio del BOPA, pratiche ufficiali con le loro scadenze, fascicoli e libro degli atti societari.',
+        texto: 'Monitoraggio del BOPA, pratiche ufficiali con le loro scadenze, fascicoli e assemblee dei soci. Il libro degli atti societari fa parte della Base.',
       },
       pbc: {
         nombre: 'Prevenzione del riciclaggio',
