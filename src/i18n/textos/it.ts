@@ -105,6 +105,12 @@ export const it: Textos = {
       },
       mas: 'Scopra di più',
     },
+    ciberseguridad: {
+      etiqueta: 'Disponibile a breve',
+      titulo: 'La cibersicurezza, nel Suo programma',
+      texto: 'Password trapelate, accessi insoliti, simulazioni di e-mail false e incidenti con le loro scadenze di legge. E crittografia post-quantistica, in sviluppo.',
+      mas: 'Veda che cosa ci guadagna',
+    },
     rrhh: {
       titulo: 'Risorse umane dell’Andorra, davvero.',
       texto:
@@ -428,6 +434,33 @@ export const it: Textos = {
       tienda: 'Negozio online: su misura, secondo preventivo.',
       extras: 'Pagina aggiuntiva, {pagina}; lingua aggiuntiva, {idioma} (la revisione madrelingua è a parte).',
       mantenimiento: 'Manutenzione: {basico} al mese (1 ora di modifiche) oppure {plus} al mese (3 ore e rapporto mensile delle visite).',
+    },
+    ciberseguridad: {
+      etiqueta: 'Disponibile a breve',
+      titulo: 'Cibersicurezza: Synentor Escudo',
+      texto: 'La sicurezza della Sua azienda, nello stesso programma con cui la gestisce. Quali dispositivi e account ha, che cosa non va e che cosa fare, spiegato con parole semplici.',
+      ventajasTitulo: 'Che cosa ci guadagna',
+      ventajas: [
+        { titulo: 'Niente da installare sui computer', texto: 'Usa ciò che Synentor sa già: account, doppia autenticazione, accessi e copie di sicurezza. Il resto lo annota in un inventario semplice.' },
+        { titulo: 'Password trapelate', texto: 'Verifichi se una password è comparsa in fughe di dati note senza inviarla: la password non esce dal Suo browser.' },
+        { titulo: 'Accessi insoliti', texto: 'Un avviso quando qualcuno entra in Synentor da una rete o da un dispositivo nuovi, o fuori orario.' },
+        { titulo: 'Un team che non abbocca', texto: 'Simulazioni di e-mail false e un corso per chi fa clic sul link. I risultati si mostrano nell’insieme.' },
+        { titulo: 'Incidenti con le scadenze in vista', texto: 'Guida passo per passo e conto alla rovescia per gli avvisi all’autorità: 24 ore, 72 ore e un mese, secondo la legge andorrana (Llei 22/2022) e la direttiva europea NIS2.' },
+        { titulo: 'Prove per chi le chiede', texto: 'Un PDF con ciò che è in regola e ciò che manca, per la Sua assicurazione o i Suoi clienti. Ciò che non si sa compare come «senza dati», mai come a posto.' },
+      ],
+      nota: 'Non sostituisce l’antivirus, e il PDF non è un certificato.',
+      boton: 'Avvisatemi quando sarà disponibile',
+      poscuantica: {
+        etiqueta: 'In sviluppo',
+        titulo: 'Crittografia post-quantistica: protetti anche domani.',
+        texto: 'I computer quantistici potranno violare parte della cifratura che oggi usano tutti. La crittografia post-quantistica usa algoritmi pensati per resistere, e la stiamo preparando per il modulo di Cibersicurezza.',
+        puntos: [
+          { titulo: 'Perché adesso', texto: 'I dati cifrati rubati oggi si possono conservare e decifrare tra qualche anno. Aspettare che il problema arrivi significa arrivare tardi.' },
+          { titulo: 'Con norme pubbliche', texto: 'Partiamo dagli algoritmi pubblicati nel 2024 dal NIST, l’istituto di normazione degli Stati Uniti (FIPS 203 e FIPS 204). Nessuna cifratura fatta in casa.' },
+          { titulo: 'Prima, ciò che deve durare', texto: 'La priorità sono le informazioni che devono restare protette per molti anni: contratti, buste paga e libri contabili.' },
+        ],
+        nota: 'Synentor non la include ancora. Lo diremo qui quando funzionerà.',
+      },
     },
     centralita: {
       titulo: 'Centralino con IA per ambulatori',

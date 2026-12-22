@@ -105,6 +105,12 @@ export const de: Textos = {
       },
       mas: 'Mehr erfahren',
     },
+    ciberseguridad: {
+      etiqueta: 'Bald verfügbar',
+      titulo: 'Cybersicherheit, in Ihrem Programm',
+      texto: 'Geleakte Passwörter, ungewöhnliche Anmeldungen, Übungen mit gefälschten E-Mails und Vorfälle mit ihren gesetzlichen Fristen. Und Post-Quanten-Kryptografie, in Entwicklung.',
+      mas: 'Ihre Vorteile ansehen',
+    },
     rrhh: {
       titulo: 'Personalwesen für Andorra, wirklich.',
       texto:
@@ -428,6 +434,33 @@ export const de: Textos = {
       tienda: 'Onlineshop: individuell, nach Angebot.',
       extras: 'Zusätzliche Seite, {pagina}; zusätzliche Sprache, {idioma} (muttersprachliche Prüfung gesondert).',
       mantenimiento: 'Wartung: {basico} pro Monat (1 Stunde Änderungen) oder {plus} pro Monat (3 Stunden und monatlicher Besucherbericht).',
+    },
+    ciberseguridad: {
+      etiqueta: 'Bald verfügbar',
+      titulo: 'Cybersicherheit: Synentor Escudo',
+      texto: 'Die Sicherheit Ihres Unternehmens, in demselben Programm, mit dem Sie es führen. Welche Geräte und Konten Sie haben, wo es hakt und was zu tun ist, verständlich erklärt.',
+      ventajasTitulo: 'Ihre Vorteile',
+      ventajas: [
+        { titulo: 'Nichts auf den Rechnern zu installieren', texto: 'Das Modul nutzt, was Synentor bereits weiß: Konten, Zwei-Faktor-Anmeldung, Zugriffe und Datensicherungen. Den Rest tragen Sie in ein einfaches Inventar ein.' },
+        { titulo: 'Geleakte Passwörter', texto: 'Prüfen Sie, ob ein Passwort in bekannten Datenlecks aufgetaucht ist, ohne es zu versenden: Es verlässt Ihren Browser nicht.' },
+        { titulo: 'Ungewöhnliche Anmeldungen', texto: 'Eine Meldung, wenn sich jemand aus einem neuen Netzwerk, mit einem neuen Gerät oder außerhalb der Arbeitszeit bei Synentor anmeldet.' },
+        { titulo: 'Ein Team, das nicht darauf hereinfällt', texto: 'Übungen mit gefälschten E-Mails und ein Kurs für alle, die auf den Link klicken. Die Ergebnisse werden nur gesammelt gezeigt.' },
+        { titulo: 'Vorfälle mit den Fristen im Blick', texto: 'Eine Schritt-für-Schritt-Anleitung und ein Countdown für die Meldungen an die Behörde: 24 Stunden, 72 Stunden und ein Monat, nach andorranischem Recht (Llei 22/2022) und der europäischen NIS2-Richtlinie.' },
+        { titulo: 'Nachweise für alle, die danach fragen', texto: 'Ein PDF mit dem, was Sie erfüllen und was noch fehlt, für Ihre Versicherung oder Ihre Kunden. Was nicht bekannt ist, erscheint als „keine Daten“, nie als in Ordnung.' },
+      ],
+      nota: 'Es ersetzt keinen Virenschutz, und das PDF ist kein Zertifikat.',
+      boton: 'Informieren Sie mich, sobald es verfügbar ist',
+      poscuantica: {
+        etiqueta: 'In Entwicklung',
+        titulo: 'Post-Quanten-Kryptografie: auch morgen geschützt.',
+        texto: 'Quantencomputer werden einen Teil der Verschlüsselung brechen können, die heute alle nutzen. Post-Quanten-Kryptografie verwendet Algorithmen, die ihnen standhalten sollen, und wir bereiten sie für das Modul Cybersicherheit vor.',
+        puntos: [
+          { titulo: 'Warum jetzt', texto: 'Heute gestohlene verschlüsselte Daten lassen sich aufbewahren und in einigen Jahren entschlüsseln. Wer wartet, bis das Problem da ist, kommt zu spät.' },
+          { titulo: 'Mit öffentlichen Standards', texto: 'Wir gehen von den Algorithmen aus, die das NIST, das US-amerikanische Normungsinstitut, 2024 veröffentlicht hat (FIPS 203 und FIPS 204). Keine selbst erfundene Verschlüsselung.' },
+          { titulo: 'Zuerst, was lange halten muss', texto: 'Vorrang haben Informationen, die viele Jahre lang geschützt bleiben müssen: Verträge, Lohnabrechnungen und Geschäftsbücher.' },
+        ],
+        nota: 'Synentor enthält sie noch nicht. Wir sagen es hier, sobald sie funktioniert.',
+      },
     },
     centralita: {
       titulo: 'KI-Telefonzentrale für Arztpraxen',

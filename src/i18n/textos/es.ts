@@ -105,6 +105,12 @@ export const es: Textos = {
       },
       mas: 'Descúbrelo',
     },
+    ciberseguridad: {
+      etiqueta: 'En breve disponible',
+      titulo: 'Ciberseguridad, dentro de tu programa',
+      texto: 'Contraseñas filtradas, accesos raros, simulacros de correos falsos e incidentes con sus plazos legales. Y criptografía poscuántica, en desarrollo.',
+      mas: 'Mira qué ganas',
+    },
     rrhh: {
       titulo: 'Recursos humanos de Andorra, de verdad.',
       texto:
@@ -428,6 +434,33 @@ export const es: Textos = {
       tienda: 'Tienda en línea: a medida, según presupuesto.',
       extras: 'Página adicional, {pagina}; idioma adicional, {idioma} (la revisión nativa, aparte).',
       mantenimiento: 'Mantenimiento: {basico} al mes (1 hora de cambios) o {plus} al mes (3 horas e informe mensual de visitas).',
+    },
+    ciberseguridad: {
+      etiqueta: 'En breve disponible',
+      titulo: 'Ciberseguridad: Synentor Escudo',
+      texto: 'La seguridad de tu empresa, dentro del mismo programa con el que la gestionas. Qué equipos y cuentas tienes, qué falla y qué hacer, explicado en palabras normales.',
+      ventajasTitulo: 'Qué ganas',
+      ventajas: [
+        { titulo: 'Nada que instalar en los equipos', texto: 'Aprovecha lo que Synentor ya sabe: cuentas, doble factor, accesos y copias de seguridad. El resto lo apuntas en un inventario sencillo.' },
+        { titulo: 'Contraseñas filtradas', texto: 'Comprueba si una contraseña ha salido en filtraciones conocidas sin enviarla: la contraseña no sale de tu navegador.' },
+        { titulo: 'Accesos raros', texto: 'Un aviso cuando alguien entra en Synentor desde una red o un aparato nuevos, o fuera del horario.' },
+        { titulo: 'Un equipo que no pica', texto: 'Simulacros de correos falsos y un curso para quien pulse el enlace. Los resultados se enseñan en conjunto.' },
+        { titulo: 'Incidentes con los plazos a la vista', texto: 'Guía paso a paso y cuenta atrás de los avisos a la autoridad: 24 horas, 72 horas y un mes, según la ley andorrana (Llei 22/2022) y la directiva europea NIS2.' },
+        { titulo: 'Pruebas para quien las pida', texto: 'Un PDF con lo que cumples y lo que falta, para tu aseguradora o tus clientes. Lo que no se sabe sale como «sin datos», nunca como bueno.' },
+      ],
+      nota: 'No sustituye al antivirus, y el PDF no es un certificado.',
+      boton: 'Avísame cuando esté disponible',
+      poscuantica: {
+        etiqueta: 'En desarrollo',
+        titulo: 'Criptografía poscuántica: protegidos también mañana.',
+        texto: 'Los ordenadores cuánticos podrán romper parte del cifrado que hoy usa todo el mundo. La criptografía poscuántica usa algoritmos pensados para resistirlos, y la estamos preparando para el módulo de Ciberseguridad.',
+        puntos: [
+          { titulo: 'Por qué ahora', texto: 'Lo que hoy se roba cifrado se puede guardar y descifrar dentro de unos años. Esperar a que llegue el problema es llegar tarde.' },
+          { titulo: 'Con normas públicas', texto: 'Partimos de los algoritmos que el NIST, el instituto de normas de Estados Unidos, publicó en 2024 (FIPS 203 y FIPS 204). Nada de cifrados inventados.' },
+          { titulo: 'Primero, lo que tiene que durar', texto: 'La prioridad es la información que debe seguir protegida dentro de muchos años: contratos, nóminas y libros contables.' },
+        ],
+        nota: 'Synentor todavía no la incluye. Lo diremos aquí cuando funcione.',
+      },
     },
     centralita: {
       titulo: 'Centralita con IA para consultorios',

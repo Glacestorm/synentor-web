@@ -72,6 +72,15 @@ const pilares = [
         ))
       }
     </div>
+    <article class="tarjeta tarjeta-pronto">
+      <p class="etiqueta-proximamente etiqueta-pronto">{tx.ciberseguridad.etiqueta}</p>
+      <div class="fila-icono">
+        <span class="icono-caja"><Icono nombre="ciberseguridad" /></span>
+        <h3>{tx.ciberseguridad.titulo}</h3>
+      </div>
+      <p>{tx.ciberseguridad.texto}</p>
+      <a class="enlace" href={`${servicios}#ciberseguridad`}>{tx.ciberseguridad.mas} →</a>
+    </article>
   </div>
 </section>
 

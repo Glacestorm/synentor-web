@@ -247,6 +247,30 @@ describe('páginas construidas', () => {
     expect(llms).toContain(TEXTOS.es!.servicios.muv.familyOffices);
   });
 
+  it('Ciberseguridad (gerencia, 22/12/2026): ventajas, «en breve disponible», y la criptografía poscuántica en desarrollo', () => {
+    for (const idioma of idiomas) {
+      const servicios = desescapa(readFileSync(fichero(ruta('servicios', idioma)), 'utf8'));
+      const seccion = (id: string) => servicios.match(new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`))![0];
+      const t = TEXTOS[idioma]!.servicios.ciberseguridad;
+      const modulo = seccion('ciberseguridad');
+      for (const x of [t.etiqueta, t.titulo, t.nota, ...t.ventajas.flatMap((v) => [v.titulo, v.texto])]) expect(modulo, idioma).toContain(x);
+      expect(modulo, idioma).toContain(`${ruta('contacto', idioma)}?asunto=informacion`);
+      const pq = seccion('poscuantica');
+      // Lo que aún no existe se dice: su etiqueta y la frase «todavía no la incluye» van juntas.
+      for (const x of [t.poscuantica.etiqueta, t.poscuantica.nota, ...t.poscuantica.puntos.map((v) => v.texto)]) expect(pq, idioma).toContain(x);
+      expect(t.poscuantica.etiqueta, idioma).not.toBe(t.etiqueta);
+      // Es criptografía poscuántica (algoritmos), no «cuántica» (equipos), y no promete nada inviolable.
+      expect(t.poscuantica.titulo, idioma).toMatch(/p[oó]st?[- ]?(cu|qu)/i);
+      expect(modulo + pq, idioma).not.toMatch(/inviolable|invulnerable|unbreakable|incassable|inviolabile|unknackbar|100\s?%/i);
+      const inicio = desescapa(readFileSync(fichero(ruta('inicio', idioma)), 'utf8'));
+      const ti = TEXTOS[idioma]!.inicio.ciberseguridad;
+      for (const x of [ti.etiqueta, ti.titulo, ti.texto, `${ruta('servicios', idioma)}#ciberseguridad`]) expect(inicio, idioma).toContain(x);
+    }
+    const llms = readFileSync(join(DIST, 'llms.txt'), 'utf8');
+    const es = TEXTOS.es!.servicios.ciberseguridad;
+    for (const x of [`(${es.etiqueta})`, `(${es.poscuantica.etiqueta})`, es.poscuantica.nota]) expect(llms).toContain(x);
+  });
+
   it('Precios lleva las filas del Obrador y de las gestorías y la tarjeta de gestorías (diseño §18)', () => {
     for (const idioma of idiomas) {
       const html = readFileSync(fichero(ruta('precios', idioma)), 'utf8');

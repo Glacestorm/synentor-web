@@ -105,6 +105,12 @@ export const pt: Textos = {
       },
       mas: 'Descubra',
     },
+    ciberseguridad: {
+      etiqueta: 'Disponível em breve',
+      titulo: 'Cibersegurança, dentro do seu programa',
+      texto: 'Palavras-passe divulgadas, acessos estranhos, simulacros de correios falsos e incidentes com os seus prazos legais. E criptografia pós-quântica, em desenvolvimento.',
+      mas: 'Veja o que ganha',
+    },
     rrhh: {
       titulo: 'Recursos humanos de Andorra, a sério.',
       texto:
@@ -428,6 +434,33 @@ export const pt: Textos = {
       tienda: 'Loja online: por medida, conforme orçamento.',
       extras: 'Página adicional, {pagina}; idioma adicional, {idioma} (a revisão nativa, à parte).',
       mantenimiento: 'Manutenção: {basico} por mês (1 hora de alterações) ou {plus} por mês (3 horas e relatório mensal de visitas).',
+    },
+    ciberseguridad: {
+      etiqueta: 'Disponível em breve',
+      titulo: 'Cibersegurança: Synentor Escudo',
+      texto: 'A segurança da sua empresa, dentro do mesmo programa com que a gere. Que equipamentos e contas tem, o que falha e o que fazer, explicado em palavras simples.',
+      ventajasTitulo: 'O que ganha',
+      ventajas: [
+        { titulo: 'Nada para instalar nos equipamentos', texto: 'Aproveita o que o Synentor já sabe: contas, autenticação de dois fatores, acessos e cópias de segurança. O resto regista-o num inventário simples.' },
+        { titulo: 'Palavras-passe divulgadas', texto: 'Verifique se uma palavra-passe apareceu em fugas conhecidas sem a enviar: a palavra-passe não sai do seu navegador.' },
+        { titulo: 'Acessos estranhos', texto: 'Um aviso quando alguém entra no Synentor a partir de uma rede ou de um aparelho novos, ou fora do horário.' },
+        { titulo: 'Uma equipa que não cai no engano', texto: 'Simulacros de correios falsos e um curso para quem clicar na ligação. Os resultados são mostrados em conjunto.' },
+        { titulo: 'Incidentes com os prazos à vista', texto: 'Guia passo a passo e contagem decrescente dos avisos à autoridade: 24 horas, 72 horas e um mês, segundo a lei andorrana (Llei 22/2022) e a diretiva europeia NIS2.' },
+        { titulo: 'Provas para quem as pedir', texto: 'Um PDF com o que cumpre e o que falta, para a sua seguradora ou os seus clientes. O que não se sabe aparece como «sem dados», nunca como bom.' },
+      ],
+      nota: 'Não substitui o antivírus, e o PDF não é um certificado.',
+      boton: 'Avisem-me quando estiver disponível',
+      poscuantica: {
+        etiqueta: 'Em desenvolvimento',
+        titulo: 'Criptografia pós-quântica: protegidos também amanhã.',
+        texto: 'Os computadores quânticos poderão quebrar parte da cifra que hoje toda a gente usa. A criptografia pós-quântica usa algoritmos pensados para lhes resistir, e estamos a prepará-la para o módulo de Cibersegurança.',
+        puntos: [
+          { titulo: 'Porquê agora', texto: 'O que hoje se rouba cifrado pode ser guardado e decifrado daqui a uns anos. Esperar que o problema chegue é chegar tarde.' },
+          { titulo: 'Com normas públicas', texto: 'Partimos dos algoritmos que o NIST, o instituto de normas dos Estados Unidos, publicou em 2024 (FIPS 203 e FIPS 204). Nada de cifras inventadas.' },
+          { titulo: 'Primeiro, o que tem de durar', texto: 'A prioridade é a informação que deve continuar protegida daqui a muitos anos: contratos, recibos de vencimento e livros contabilísticos.' },
+        ],
+        nota: 'O Synentor ainda não a inclui. Diremos aqui quando funcionar.',
+      },
     },
     centralita: {
       titulo: 'Central telefónica com IA para consultórios',

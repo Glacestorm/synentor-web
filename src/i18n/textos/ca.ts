@@ -107,6 +107,12 @@ export const ca = {
       },
       mas: 'Descobreix-ho',
     },
+    ciberseguridad: {
+      etiqueta: 'Disponible ben aviat',
+      titulo: 'Ciberseguretat, dins del teu programa',
+      texto: 'Contrasenyes filtrades, accessos estranys, simulacres de correus falsos i incidents amb els seus terminis legals. I criptografia postquàntica, en desenvolupament.',
+      mas: 'Mira què hi guanyes',
+    },
     rrhh: {
       titulo: 'Recursos humans d’Andorra, de debò.',
       texto:
@@ -430,6 +436,33 @@ export const ca = {
       tienda: 'Botiga en línia: a mida, segons pressupost.',
       extras: 'Pàgina addicional, {pagina}; idioma addicional, {idioma} (la revisió nativa, a part).',
       mantenimiento: 'Manteniment: {basico} al mes (1 hora de canvis) o {plus} al mes (3 hores i informe mensual de visites).',
+    },
+    ciberseguridad: {
+      etiqueta: 'Disponible ben aviat',
+      titulo: 'Ciberseguretat: Synentor Escudo',
+      texto: 'La seguretat de la teva empresa, dins del mateix programa amb què la gestiones. Quins equips i comptes tens, què falla i què cal fer, explicat amb paraules normals.',
+      ventajasTitulo: 'Què hi guanyes',
+      ventajas: [
+        { titulo: 'Res per instal·lar als equips', texto: 'Aprofita el que Synentor ja sap: comptes, doble factor, accessos i còpies de seguretat. La resta l’apuntes en un inventari senzill.' },
+        { titulo: 'Contrasenyes filtrades', texto: 'Comprova si una contrasenya ha sortit en filtracions conegudes sense enviar-la: la contrasenya no surt del teu navegador.' },
+        { titulo: 'Accessos estranys', texto: 'Un avís quan algú entra a Synentor des d’una xarxa o un aparell nous, o fora de l’horari.' },
+        { titulo: 'Un equip que no hi cau', texto: 'Simulacres de correus falsos i un curs per a qui premi l’enllaç. Els resultats es mostren en conjunt.' },
+        { titulo: 'Incidents amb els terminis a la vista', texto: 'Guia pas a pas i compte enrere dels avisos a l’autoritat: 24 hores, 72 hores i un mes, segons la llei andorrana (Llei 22/2022) i la directiva europea NIS2.' },
+        { titulo: 'Proves per a qui les demani', texto: 'Un PDF amb el que compleixes i el que falta, per a la teva asseguradora o els teus clients. El que no se sap surt com a «sense dades», mai com a bo.' },
+      ],
+      nota: 'No substitueix l’antivirus, i el PDF no és un certificat.',
+      boton: 'Avisa’m quan estigui disponible',
+      poscuantica: {
+        etiqueta: 'En desenvolupament',
+        titulo: 'Criptografia postquàntica: protegits també demà.',
+        texto: 'Els ordinadors quàntics podran trencar part del xifratge que avui fa servir tothom. La criptografia postquàntica utilitza algoritmes pensats per resistir-los, i l’estem preparant per al mòdul de Ciberseguretat.',
+        puntos: [
+          { titulo: 'Per què ara', texto: 'El que avui es roba xifrat es pot guardar i desxifrar d’aquí a uns anys. Esperar que arribi el problema és fer tard.' },
+          { titulo: 'Amb normes públiques', texto: 'Partim dels algoritmes que el NIST, l’institut de normes dels Estats Units, va publicar el 2024 (FIPS 203 i FIPS 204). Res de xifratges inventats.' },
+          { titulo: 'Primer, el que ha de durar', texto: 'La prioritat és la informació que ha de continuar protegida d’aquí a molts anys: contractes, nòmines i llibres comptables.' },
+        ],
+        nota: 'Synentor encara no la inclou. Ho direm aquí quan funcioni.',
+      },
     },
     centralita: {
       titulo: 'Centraleta amb IA per a consultoris',

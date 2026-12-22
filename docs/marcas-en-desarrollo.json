@@ -192,6 +192,36 @@
         "textos: servicios.muv.enDesarrollo",
         "src/i18n/incluye.ts (muv)"
       ]
+    },
+    {
+      "id": "ciberseguridad",
+      "titulo": "Ciberseguridad: Synentor Escudo",
+      "estado": "en_desarrollo",
+      "condiciones": [
+        {
+          "tipo": "erp",
+          "capacidad": "ciberseguridad.escudo"
+        }
+      ],
+      "donde": [
+        "textos: inicio.ciberseguridad.etiqueta",
+        "textos: servicios.ciberseguridad.etiqueta y boton"
+      ]
+    },
+    {
+      "id": "ciberseguridad-poscuantica",
+      "titulo": "Ciberseguridad: criptografía poscuántica",
+      "estado": "en_desarrollo",
+      "condiciones": [
+        {
+          "tipo": "erp",
+          "capacidad": "ciberseguridad.poscuantica"
+        }
+      ],
+      "donde": [
+        "textos: inicio.ciberseguridad.texto",
+        "textos: servicios.ciberseguridad.poscuantica"
+      ]
     }
   ]
 }

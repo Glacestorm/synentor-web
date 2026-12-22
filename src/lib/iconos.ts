@@ -13,6 +13,9 @@ export const ICONOS = {
   juridico:
     '<path d="M12 3.5v17M7 20.5h10"/><path d="M5 7h14"/><path d="m5 7-2.5 6a2.8 2.8 0 0 0 5 0z"/><path d="m19 7-2.5 6a2.8 2.8 0 0 0 5 0z"/>',
   pbc: '<path d="M12 3 5 6v5.5c0 4.3 2.9 7.8 7 9.5 4.1-1.7 7-5.2 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/>',
+  // Ciberseguridad (Synentor Escudo): un escudo con cerradura (el del PBC lleva la marca de comprobado).
+  ciberseguridad:
+    '<path d="M12 3 5 6v5.5c0 4.3 2.9 7.8 7 9.5 4.1-1.7 7-5.2 7-9.5V6z"/><circle cx="12" cy="10.5" r="1.8"/><path d="M12 12.3v3.2"/>',
   productos:
     '<path d="m12 3 8 4.2v9.6L12 21l-8-4.2V7.2z"/><path d="m4 7.2 8 4.3 8-4.3M12 11.5V21"/>',
   // Control de costes de compra: una etiqueta de precio.

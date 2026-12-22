@@ -105,6 +105,12 @@ export const fr: Textos = {
       },
       mas: 'Découvrir',
     },
+    ciberseguridad: {
+      etiqueta: 'Bientôt disponible',
+      titulo: 'La cybersécurité, dans votre programme',
+      texto: 'Mots de passe divulgués, accès inhabituels, exercices de faux e-mails et incidents avec leurs délais légaux. Et la cryptographie post-quantique, en développement.',
+      mas: 'Voir ce que vous y gagnez',
+    },
     rrhh: {
       titulo: 'Les ressources humaines de l’Andorre, pour de vrai.',
       texto:
@@ -428,6 +434,33 @@ export const fr: Textos = {
       tienda: 'Boutique en ligne : sur mesure, sur devis.',
       extras: 'Page supplémentaire, {pagina} ; langue supplémentaire, {idioma} (la relecture native en sus).',
       mantenimiento: 'Maintenance : {basico} par mois (1 heure de modifications) ou {plus} par mois (3 heures et rapport mensuel des visites).',
+    },
+    ciberseguridad: {
+      etiqueta: 'Bientôt disponible',
+      titulo: 'Cybersécurité : Synentor Escudo',
+      texto: 'La sécurité de votre entreprise, dans le programme avec lequel vous la gérez. Quels équipements et comptes vous avez, ce qui ne va pas et ce qu’il faut faire, expliqué simplement.',
+      ventajasTitulo: 'Ce que vous y gagnez',
+      ventajas: [
+        { titulo: 'Rien à installer sur les postes', texto: 'Le module utilise ce que Synentor sait déjà : comptes, double authentification, accès et sauvegardes. Vous notez le reste dans un inventaire simple.' },
+        { titulo: 'Mots de passe divulgués', texto: 'Vérifiez si un mot de passe figure dans des fuites connues sans l’envoyer : il ne quitte pas votre navigateur.' },
+        { titulo: 'Accès inhabituels', texto: 'Une alerte quand quelqu’un entre dans Synentor depuis un réseau ou un appareil nouveau, ou en dehors des horaires.' },
+        { titulo: 'Une équipe qui ne se fait pas piéger', texto: 'Des exercices de faux e-mails et un cours pour ceux qui cliquent sur le lien. Les résultats sont présentés dans leur ensemble.' },
+        { titulo: 'Des incidents avec les délais sous les yeux', texto: 'Un guide pas à pas et un compte à rebours pour prévenir l’autorité : 24 heures, 72 heures et un mois, selon la loi andorrane (Llei 22/2022) et la directive européenne NIS2.' },
+        { titulo: 'Des preuves pour qui les demande', texto: 'Un PDF avec ce que vous respectez et ce qui manque, pour votre assureur ou vos clients. Ce qui est inconnu apparaît comme « sans données », jamais comme conforme.' },
+      ],
+      nota: 'Il ne remplace pas l’antivirus, et le PDF n’est pas un certificat.',
+      boton: 'Prévenez-moi dès qu’il est disponible',
+      poscuantica: {
+        etiqueta: 'En développement',
+        titulo: 'Cryptographie post-quantique : protégés demain aussi.',
+        texto: 'Les ordinateurs quantiques pourront casser une partie du chiffrement que tout le monde utilise aujourd’hui. La cryptographie post-quantique utilise des algorithmes conçus pour leur résister, et nous la préparons pour le module de Cybersécurité.',
+        puntos: [
+          { titulo: 'Pourquoi maintenant', texto: 'Des données chiffrées volées aujourd’hui peuvent être conservées puis déchiffrées dans quelques années. Attendre que le problème arrive, c’est arriver trop tard.' },
+          { titulo: 'Avec des normes publiques', texto: 'Nous partons des algorithmes publiés en 2024 par le NIST, l’institut de normalisation des États-Unis (FIPS 203 et FIPS 204). Aucun chiffrement maison.' },
+          { titulo: 'D’abord, ce qui doit durer', texto: 'La priorité va aux informations qui doivent rester protégées pendant de longues années : contrats, bulletins de paie et livres comptables.' },
+        ],
+        nota: 'Synentor ne l’inclut pas encore. Nous le dirons ici quand elle fonctionnera.',
+      },
     },
     centralita: {
       titulo: 'Standard téléphonique avec IA pour cabinets médicaux',
