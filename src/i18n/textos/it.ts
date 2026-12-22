@@ -161,6 +161,10 @@ export const it: Textos = {
       titulo: 'Nasce all’interno di un’azienda reale.',
       texto:
         'Synentor non è un prototipo: è nato gestendo ogni giorno un’azienda andorrana, un laboratorio con negozi. Ogni schermata è stata realizzata risolvendo un problema vero.',
+      fundador: {
+        titulo: '37 anni di esperienza in banca.',
+        texto: 'Il fondatore di Synentor ha lavorato 37 anni nel settore bancario. Oggi mette questa esperienza al servizio della Sua azienda.',
+      },
     },
     precio: {
       titulo: 'Un prezzo chiaro, senza sorprese.',

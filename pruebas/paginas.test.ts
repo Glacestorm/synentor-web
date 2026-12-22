@@ -93,6 +93,16 @@ describe('páginas construidas', () => {
     }
   });
 
+  it('la portada cuenta los 37 años de banca del fundador, sin su nombre ni la entidad, en todos los idiomas (gerencia, 22/12/2026)', () => {
+    for (const i of idiomas) {
+      const { titulo, texto } = TEXTOS[i]!.inicio.historia.fundador;
+      const html = desescapa(readFileSync(fichero(ruta('inicio', i)), 'utf8'));
+      expect(html, i).toContain(`<h3>${titulo}</h3>`);
+      expect(html, i).toContain(texto);
+      expect(`${titulo} ${texto}`.match(/\d+/g), i).toEqual(['37', '37']);
+    }
+  });
+
   it('P06 ninguna página lleva la baliza de Cloudflare escrita en el HTML ni Umami; solo la añade el cargador', () => {
     for (const idioma of idiomas) {
       for (const pagina of PAGINAS) {

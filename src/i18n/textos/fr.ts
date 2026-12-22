@@ -161,6 +161,10 @@ export const fr: Textos = {
       titulo: 'Né au cœur d’une entreprise réelle.',
       texto:
         'Synentor n’est pas une maquette : il est né en gérant chaque jour une entreprise andorrane, un atelier avec des boutiques. Chaque écran a été conçu pour résoudre un vrai problème.',
+      fundador: {
+        titulo: '37 ans d’expérience dans la banque.',
+        texto: 'Le fondateur de Synentor a travaillé 37 ans dans le secteur bancaire. Aujourd’hui, il met cette expérience au service de votre entreprise.',
+      },
     },
     precio: {
       titulo: 'Un prix clair, sans surprise.',

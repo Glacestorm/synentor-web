@@ -163,6 +163,10 @@ export const ca = {
       titulo: 'Neix dins d’una empresa real.',
       texto:
         'Synentor no és una maqueta: va néixer gestionant cada dia una empresa andorrana, un obrador amb botigues. Cada pantalla s’ha fet resolent un problema de veritat.',
+      fundador: {
+        titulo: '37 anys d’experiència en banca.',
+        texto: 'El fundador de Synentor va treballar 37 anys en el sector bancari. Avui posa aquesta experiència al servei de la teva empresa.',
+      },
     },
     precio: {
       titulo: 'Un preu clar, sense sorpreses.',

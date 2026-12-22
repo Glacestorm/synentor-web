@@ -161,6 +161,10 @@ export const pt: Textos = {
       titulo: 'Nasce dentro de uma empresa real.',
       texto:
         'A Synentor não é uma maqueta: nasceu a gerir todos os dias uma empresa andorrana, uma oficina com lojas. Cada ecrã foi feito a resolver um problema verdadeiro.',
+      fundador: {
+        titulo: '37 anos de experiência na banca.',
+        texto: 'O fundador da Synentor trabalhou 37 anos no setor bancário. Hoje põe essa experiência ao serviço da sua empresa.',
+      },
     },
     precio: {
       titulo: 'Um preço claro, sem surpresas.',

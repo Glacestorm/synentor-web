@@ -161,6 +161,10 @@ export const de: Textos = {
       titulo: 'Entstanden in einem echten Unternehmen.',
       texto:
         'Synentor ist kein Modell: Es entstand, indem es jeden Tag ein andorranisches Unternehmen verwaltete, eine Backstube mit Filialen. Jeder Bildschirm wurde gebaut, um ein echtes Problem zu lösen.',
+      fundador: {
+        titulo: '37 Jahre Erfahrung im Bankwesen.',
+        texto: 'Der Gründer von Synentor hat 37 Jahre im Bankensektor gearbeitet. Heute stellt er diese Erfahrung in den Dienst Ihres Unternehmens.',
+      },
     },
     precio: {
       titulo: 'Ein klarer Preis, ohne Überraschungen.',
