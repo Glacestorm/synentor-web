@@ -271,6 +271,11 @@ export const TARIFA = {
     minutoAdicional: 0.15,
   },
   /**
+   * TORKAI, el programa para talleres (gerencia, 20/12/2026; publicado el 22/12/2026, «solo TORKAI, buscando taller
+   * piloto»). Por taller y mes, sin impuestos: mecánica o chapa, o las dos. La red y la marca blanca, con propuesta.
+   */
+  torkai: { unaEspecialidad: 79, dosEspecialidades: 119, usuarios: 5 },
+  /**
    * MUV (gerencia, 22/11/2026). La licencia se paga desde el primer usuario: por usuario y mes, con pago anual, cada
    * usuario al precio de su tramo (`hasta` es el último usuario del tramo); con más de `maxSinPropuesta`, a medida. No
    * hay usuarios gratis, piloto ni evaluación gratuita. Equipos, de pago único: el Básico no mueve la IA que redacta;

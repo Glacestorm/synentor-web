@@ -57,7 +57,7 @@ const demo = `${ruta('contacto', idioma)}?asunto=${busqueda === 'gestorias' ? 'g
       <h2>{tx.precio.t}</h2>
     </div>
     <p>{rellena(tx.precio.p, valores)}</p>
-    {busqueda === 'gestorias' ? <TarjetaGestorias idioma={idioma} /> : <a class="boton boton-oro" href={`${ruta('precios', idioma)}#configurador`}>{comun.precios}</a>}
+    {busqueda === 'gestorias' ? <TarjetaGestorias idioma={idioma} /> : tx.boton ? <a class="boton boton-oro" href={demo} data-evento="demostracion">{tx.boton}</a> : <a class="boton boton-oro" href={`${ruta('precios', idioma)}#configurador`}>{comun.precios}</a>}
   </div>
 </section>
 

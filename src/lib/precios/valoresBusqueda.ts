@@ -16,6 +16,9 @@ export function valoresBusqueda(idioma: Idioma): Record<string, string | number>
     fiscal: eur(m.fiscal.cuota),
     compras: eur(m.compras.cuota),
     ventas: eur(m.ventas_crm.cuota),
+    torkaiUna: eur(TARIFA.torkai.unaEspecialidad),
+    torkaiDos: eur(TARIFA.torkai.dosEspecialidades),
+    torkaiUsuarios: TARIFA.torkai.usuarios,
     max: TARIFA.gestorias.maxEmpresas,
   };
 }

@@ -73,6 +73,7 @@ describe('páginas por búsqueda', () => {
       for (const o of BUSQUEDAS.filter((x) => x !== b)) expect(c).toContain(`href="${rutaBusqueda(o, i)}"`);
       expect(c).toContain(`href="${ruta('contacto', i)}?asunto=${b === 'gestorias' ? 'gestorias' : 'demostracion'}"`);
       if (b === 'gestorias') expect(c).toContain('id="gestorias"');
+      else if (t.boton) expect(c).toContain(`>${t.boton}</a>`);
       else expect(c).toContain(`href="${ruta('precios', i)}#configurador"`);
     });
 
@@ -108,6 +109,14 @@ describe('páginas por búsqueda', () => {
     expect(v.persona).toContain(String(TARIFA.modulos.rrhh.porPersona[0].precio));
     expect(v.hasta).toBe(String(TARIFA.modulos.rrhh.porPersona[0].hasta));
     expect(v.max).toBe(TARIFA.gestorias.maxEmpresas);
+  });
+
+  it('talleres (TORKAI): los precios aprobados, y dice que aún no lo usa nadie y lo que falta', () => {
+    expect(TARIFA.torkai).toEqual({ unaEspecialidad: 79, dosEspecialidades: 119, usuarios: 5 });
+    const es = cuerpo(lee(rutaBusqueda('talleres', 'es')));
+    const v = valoresBusqueda('es');
+    for (const x of [`${v.torkaiUna} al mes`, String(v.torkaiDos), 'Todavía no. Está probado con datos de ejemplo', 'necesitan contratar cada servicio']) expect(es).toContain(x);
+    expect(cuerpo(lee(rutaBusqueda('talleres', 'ca')))).toContain('Encara no. Està provat amb dades d’exemple');
   });
 
   it('se llega desde el pie de cada página y desde Servicios, solo en catalán y castellano', () => {
