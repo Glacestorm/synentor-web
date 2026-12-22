@@ -568,13 +568,13 @@ export const fr: Textos = {
         titulo: 'Packs de modules',
         gestion: { nombre: 'Pack Gestion', texto: 'Tous les modules de gestion.' },
         ia: { nombre: 'Pack IA privée', texto: 'Tous les modules d’IA privée.' },
-        todo: { nombre: 'Tout compris', texto: 'Tous les modules, y compris Campagnes marketing.' },
+        todo: { nombre: 'Tout compris', texto: 'Tous les modules, y compris Campagnes marketing et Ventes en ligne.' },
         porSeparado: 'Séparément : {precio} par mois.',
         nota: 'Les packs s’ajoutent à la formule. Les modules en préparation entrent dans leur pack dès qu’ils sont prêts, sans coût supplémentaire.',
       },
       modulos: {
         titulo: 'Modules',
-        grupos: { gestion: 'Gestion', ia: 'IA privée', todo: 'Marketing' },
+        grupos: { gestion: 'Gestion', ia: 'IA privée', todo: 'Marketing et ventes en ligne' },
         modulo: 'Module',
         precio: 'Prix',
         preparacion: 'En préparation',
@@ -599,6 +599,7 @@ export const fr: Textos = {
           resumenDiario: { nombre: 'Résumé quotidien vocal', texto: 'Chaque jour, un résumé parlé des encaissements, paiements et alertes.' },
           analisisClientes: { nombre: 'Analyse IA des clients', texto: 'Le logiciel calcule les chiffres de chaque client (évolution, ce qu’il achète, comment il paie et son risque) et l’IA privée les interprète.' },
           campanas: { nombre: 'Campagnes marketing', texto: 'E-mails à vos clients depuis votre propre compte, avec le désabonnement et les consentements. Offres avec code et réservation, calendrier annuel d’Andorre et textes rédigés avec l’IA et traduits en 5 langues. Aucune limite fixée par Synentor : ils partent par lots selon les limites de votre fournisseur de messagerie.' },
+          ventasEnLinea: { nombre: 'Ventes en ligne', texto: 'Vos clients paient par carte depuis le lien de chaque facture, via le TPE virtuel de votre banque (Redsys), et l’encaissement est enregistré automatiquement. Les commandes payées de votre boutique Shopify arrivent en brouillons de vente. Les commissions de la banque sont en sus.' },
         },
         notaIa:
           'L’IA privée fonctionne sur des machines de Synentor, pas sur des services d’IA dans le cloud. Si elle n’est pas disponible à un moment donné, le logiciel continue de fonctionner sans elle et vous prévient.',

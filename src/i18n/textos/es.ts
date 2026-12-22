@@ -568,13 +568,13 @@ export const es: Textos = {
         titulo: 'Packs de módulos',
         gestion: { nombre: 'Pack Gestión', texto: 'Todos los módulos de gestión.' },
         ia: { nombre: 'Pack IA privada', texto: 'Todos los módulos de IA privada.' },
-        todo: { nombre: 'Todo incluido', texto: 'Todos los módulos, también Campañas de marketing.' },
+        todo: { nombre: 'Todo incluido', texto: 'Todos los módulos, también Campañas de marketing y Ventas en línea.' },
         porSeparado: 'Por separado: {precio} al mes.',
         nota: 'Los packs se suman al plan. Los módulos en preparación entran en su pack cuando estén listos, sin coste extra.',
       },
       modulos: {
         titulo: 'Módulos',
-        grupos: { gestion: 'Gestión', ia: 'IA privada', todo: 'Marketing' },
+        grupos: { gestion: 'Gestión', ia: 'IA privada', todo: 'Marketing y ventas en línea' },
         modulo: 'Módulo',
         precio: 'Precio',
         preparacion: 'En preparación',
@@ -599,6 +599,7 @@ export const es: Textos = {
           resumenDiario: { nombre: 'Resumen diario por voz', texto: 'Cada día, un resumen hablado de cobros, pagos y avisos.' },
           analisisClientes: { nombre: 'Análisis IA de clientes', texto: 'El programa calcula las cifras de cada cliente (evolución, qué compra, cómo paga y su riesgo) y la IA privada las interpreta.' },
           campanas: { nombre: 'Campañas de marketing', texto: 'Correos a tus clientes desde tu propia cuenta, con la baja y los consentimientos. Ofertas con código y reserva, calendario anual de Andorra y textos redactados con IA y traducidos a 5 idiomas. Sin límite de Synentor: se envían en tandas según los límites de tu proveedor de correo.' },
+          ventasEnLinea: { nombre: 'Ventas en línea', texto: 'Tus clientes pagan con tarjeta desde el enlace de cada factura, con el TPV virtual de tu banco (Redsys), y el cobro se apunta solo. Los pedidos pagados de tu tienda Shopify llegan como borradores de venta. Las comisiones del banco van aparte.' },
         },
         notaIa:
           'La IA privada funciona en equipos de Synentor, no en servicios de IA en la nube. Si en algún momento no está disponible, el programa sigue funcionando sin ella y te avisa.',

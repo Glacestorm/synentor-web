@@ -72,7 +72,9 @@ export const CLAVES_PROGRAMA = {
   escaner_ia: ['modulos', 'escaner'],
   resumen_diario_voz: ['modulos', 'resumenDiario'],
   analisis_ia_clientes: ['modulos', 'analisisClientes'],
-  campanas_marketing: ['modulos', 'campanas'],
+  // La clave del programa es `campanas` (0068); con `campanas_marketing` el precio del Panel no llegaba a la web.
+  campanas: ['modulos', 'campanas'],
+  ventas_online: ['modulos', 'ventasEnLinea'],
 } as const satisfies Record<string, readonly string[]>;
 
 /** Un precio creíble: un número de 0 a 100.000 con dos decimales como mucho (la misma regla que el programa). */
