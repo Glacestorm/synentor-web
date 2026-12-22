@@ -16,12 +16,12 @@ function ficheros(dir: string): string[] {
   });
 }
 
-/** Las líneas en castellano que dicen «en desarrollo» (las de los otros idiomas tienen las mismas claves y posiciones). */
+/** Las líneas en castellano que dicen «en desarrollo» o «en breve» (las de los otros idiomas tienen las mismas claves y posiciones). */
 const LINEAS = ficheros('src').flatMap((f) =>
   readFileSync(f, 'utf8')
     .split('\n')
     .map((texto, i) => ({ donde: `${f}:${i + 1}`, texto }))
-    .filter((l) => /en desarrollo/i.test(l.texto)),
+    .filter((l) => /en desarrollo|en breve/i.test(l.texto)),
 );
 
 const deMarca = (texto: string) => MARCAS.filter((m) => m.lineas.some((r) => r.test(texto)));

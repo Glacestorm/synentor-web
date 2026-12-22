@@ -105,6 +105,12 @@ export const en: Textos = {
       },
       mas: 'Find out more',
     },
+    ciberseguridad: {
+      etiqueta: 'Available soon',
+      titulo: 'Cybersecurity, inside your program',
+      texto: 'Leaked passwords, unusual logins, fake-email drills and incidents with their legal deadlines. And post-quantum cryptography, in development.',
+      mas: 'See what you gain',
+    },
     rrhh: {
       titulo: 'Genuine Andorran HR.',
       texto:
@@ -428,6 +434,33 @@ export const en: Textos = {
       tienda: 'Online shop: bespoke, quoted individually.',
       extras: 'Additional page, {pagina}; additional language, {idioma} (native proofreading extra).',
       mantenimiento: 'Maintenance: {basico} a month (1 hour of changes) or {plus} a month (3 hours and a monthly visits report).',
+    },
+    ciberseguridad: {
+      etiqueta: 'Available soon',
+      titulo: 'Cybersecurity: Synentor Escudo',
+      texto: 'Your company’s security, inside the same program you run it with. Which devices and accounts you have, what is wrong and what to do about it, in plain words.',
+      ventajasTitulo: 'What you gain',
+      ventajas: [
+        { titulo: 'Nothing to install on your computers', texto: 'It uses what Synentor already knows: accounts, two-factor sign-in, logins and backups. You note the rest in a simple inventory.' },
+        { titulo: 'Leaked passwords', texto: 'Check whether a password has appeared in known leaks without sending it: the password never leaves your browser.' },
+        { titulo: 'Unusual logins', texto: 'An alert when someone signs in to Synentor from a new network or device, or outside working hours.' },
+        { titulo: 'A team that does not take the bait', texto: 'Fake-email drills and a course for anyone who clicks the link. Results are shown as a group.' },
+        { titulo: 'Incidents with the deadlines in sight', texto: 'A step-by-step guide and a countdown for reporting to the authority: 24 hours, 72 hours and one month, under Andorran law (Llei 22/2022) and the European NIS2 directive.' },
+        { titulo: 'Evidence for whoever asks', texto: 'A PDF with what you meet and what is missing, for your insurer or your clients. Whatever is unknown is shown as “no data”, never as fine.' },
+      ],
+      nota: 'It does not replace your antivirus, and the PDF is not a certificate.',
+      boton: 'Tell me when it is available',
+      poscuantica: {
+        etiqueta: 'In development',
+        titulo: 'Post-quantum cryptography: protected tomorrow too.',
+        texto: 'Quantum computers will be able to break part of the encryption everyone uses today. Post-quantum cryptography uses algorithms designed to withstand them, and we are preparing it for the Cybersecurity module.',
+        puntos: [
+          { titulo: 'Why now', texto: 'Encrypted data stolen today can be stored and decrypted years from now. Waiting for the problem to arrive means being too late.' },
+          { titulo: 'Built on public standards', texto: 'We start from the algorithms published in 2024 by NIST, the United States standards institute (FIPS 203 and FIPS 204). No home-made encryption.' },
+          { titulo: 'First, what has to last', texto: 'The priority is information that must stay protected for many years: contracts, payslips and accounting books.' },
+        ],
+        nota: 'Synentor does not include it yet. We will say so here when it works.',
+      },
     },
     centralita: {
       titulo: 'AI switchboard for medical practices',

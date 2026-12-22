@@ -130,6 +130,49 @@ const iconoCategoria: Record<Categoria, NombreIcono> = {
   </div>
 </section>
 
+<section class="bloque" id="ciberseguridad">
+  <div class="contenedor">
+    <p class="etiqueta-proximamente etiqueta-pronto">{tx.ciberseguridad.etiqueta}</p>
+    <div class="fila-icono">
+      <span class="icono-caja"><Icono nombre="ciberseguridad" /></span>
+      <h2>{tx.ciberseguridad.titulo}</h2>
+    </div>
+    <p class="subtitulo">{tx.ciberseguridad.texto}</p>
+    <h3>{tx.ciberseguridad.ventajasTitulo}</h3>
+    <div class="rejilla-3 ventajas">
+      {
+        tx.ciberseguridad.ventajas.map((v) => (
+          <article class="tarjeta">
+            <h4>{v.titulo}</h4>
+            <p>{v.texto}</p>
+          </article>
+        ))
+      }
+    </div>
+    <p class="pequeno">{tx.ciberseguridad.nota}</p>
+    <a class="boton boton-oro" href={`${contacto}?asunto=informacion`}>{tx.ciberseguridad.boton}</a>
+  </div>
+</section>
+
+<section class="bloque claro" id="poscuantica">
+  <div class="contenedor">
+    <p class="etiqueta-proximamente">{tx.ciberseguridad.poscuantica.etiqueta}</p>
+    <h2>{tx.ciberseguridad.poscuantica.titulo}</h2>
+    <p>{tx.ciberseguridad.poscuantica.texto}</p>
+    <div class="rejilla-3">
+      {
+        tx.ciberseguridad.poscuantica.puntos.map((v) => (
+          <article class="tarjeta">
+            <h3>{v.titulo}</h3>
+            <p>{v.texto}</p>
+          </article>
+        ))
+      }
+    </div>
+    <p><strong>{tx.ciberseguridad.poscuantica.nota}</strong></p>
+  </div>
+</section>
+
 <section class="bloque" id="muv">
   <div class="contenedor dos-col">
     <div>

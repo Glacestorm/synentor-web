@@ -4,7 +4,7 @@
 //
 // Cada marca dice qué la quita: una CAPACIDAD del ERP (la declara el ERP en su manifiesto y el vigilante del NAS mira si
 // está desplegada en la 3050) o algo MANUAL que solo puede confirmar gerencia (el alojamiento, MUV, que no tiene
-// repositorio). La prueba pruebas/marcas-desarrollo.test.ts obliga a que toda línea en castellano que diga «en desarrollo»
+// repositorio). La prueba pruebas/marcas-desarrollo.test.ts obliga a que toda línea en castellano que diga «en desarrollo» o «en breve»
 // pertenezca a una marca de este registro (o sea una etiqueta genérica), y a que una marca ya `disponible` no deje ninguna
 // línea. El castellano manda: los otros seis idiomas tienen las mismas claves y posiciones (pruebas/textos.test.ts e
 // incluye.test.ts), así que una marca quitada en castellano se quita en todos.
@@ -143,6 +143,23 @@ export const MARCAS: readonly Marca[] = [
     condiciones: [{ tipo: 'manual', que: 'App móvil de MUV (MU3) instalada en el NAS' }],
     donde: ['textos: servicios.muv.enDesarrollo', 'src/i18n/incluye.ts (muv)'],
     lineas: [/Aún no tiene aplicación móvil: en desarrollo/, /Aún sin aplicación móvil: en desarrollo/],
+  },
+  {
+    // Gerencia (22/12/2026): «destácalo, que en breve disponible». La 5.13.0 lo trae y falta instalarla y darlo por listo.
+    id: 'ciberseguridad',
+    titulo: 'Ciberseguridad: Synentor Escudo',
+    estado: 'en_desarrollo',
+    condiciones: [{ tipo: 'erp', capacidad: 'ciberseguridad.escudo' }],
+    donde: ['textos: inicio.ciberseguridad.etiqueta', 'textos: servicios.ciberseguridad.etiqueta y boton'],
+    lineas: [/^\s*etiqueta: 'En breve disponible',$/],
+  },
+  {
+    id: 'ciberseguridad-poscuantica',
+    titulo: 'Ciberseguridad: criptografía poscuántica',
+    estado: 'en_desarrollo',
+    condiciones: [{ tipo: 'erp', capacidad: 'ciberseguridad.poscuantica' }],
+    donde: ['textos: inicio.ciberseguridad.texto', 'textos: servicios.ciberseguridad.poscuantica'],
+    lineas: [/Y criptografía poscuántica, en desarrollo\./, /^\s*etiqueta: 'En desarrollo',$/],
   },
 ];
 
