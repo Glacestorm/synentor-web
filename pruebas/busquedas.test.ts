@@ -10,6 +10,7 @@ import { IDIOMAS, PAGINAS, RUTAS, ruta } from '../src/i18n/idiomas';
 import { valoresBusqueda } from '../src/lib/precios/valoresBusqueda';
 import { rellena } from '../src/i18n/rellena';
 import { estadoModulo, type Producto } from '../src/lib/precios/disponibilidad';
+import { condicionesDe } from '../src/lib/precios/condicionesPais';
 import { TARIFA } from '../src/lib/precios/tarifa';
 import { grafoPagina } from '../src/lib/datosEstructurados';
 
@@ -109,6 +110,16 @@ describe('páginas por búsqueda', () => {
     expect(v.persona).toContain(String(TARIFA.modulos.rrhh.porPersona[0].precio));
     expect(v.hasta).toBe(String(TARIFA.modulos.rrhh.porPersona[0].hasta));
     expect(v.max).toBe(TARIFA.gestorias.maxEmpresas);
+  });
+
+  it('gestorías: la permanencia es la de las condiciones de Andorra, la misma que enseña Precios', () => {
+    const c = condicionesDe('AD');
+    expect(c.renovacion).toBe('tacita');
+    const es = cuerpo(lee(rutaBusqueda('gestorias', 'es')));
+    expect(es).toContain(`compromiso es de ${c.permanenciaMeses} meses y se renueva solo cada año. Para darte de baja, avisa ${c.avisoBajaDias} días antes`);
+    expect(cuerpo(lee(rutaBusqueda('gestorias', 'ca')))).toContain(`avisa ${c.avisoBajaDias} dies abans de la renovació`);
+    const precios = cuerpo(lee(ruta('precios', 'es')));
+    for (const x of [`compromiso de ${c.permanenciaMeses} meses`, `aviso ${c.avisoBajaDias} días antes`, 'te entregamos el archivo con los datos']) expect(precios).toContain(x);
   });
 
   it('talleres (TORKAI): los precios aprobados, y dice que aún no lo usa nadie y lo que falta', () => {
