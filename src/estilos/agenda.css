@@ -1,0 +1,49 @@
+/* La agenda de demostraciones (src/components/agenda/Agenda.astro). */
+.ag-bloque { padding-top: 24px; }
+.agenda { display: grid; grid-template-columns: 250px minmax(0, 1fr) 190px; border: 1px solid var(--syn-cristal-borde); border-radius: 22px; background: var(--syn-noche-2); overflow: hidden; scroll-margin-top: 90px; }
+.agenda[hidden] { display: none; }
+.ag-datos { display: flex; flex-direction: column; gap: 18px; padding: 30px; border-right: 1px solid var(--syn-linea); }
+.ag-datos h2 { margin: 0; font-size: 1.35rem; line-height: 1.2; }
+.ag-datos ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; color: var(--syn-gris); }
+.ag-eleccion { display: grid; gap: 4px; margin: auto 0 0; }
+.ag-eleccion[hidden] { display: none; }
+.ag-eleccion span { font-size: 0.9rem; color: var(--syn-tenue); }
+.ag-eleccion strong { font-family: var(--syn-fuente-titulos); }
+.ag-eleccion-hora { color: var(--syn-oro); }
+.ag-calendario { padding: 30px; }
+.ag-mes { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; font: 700 1.1rem var(--syn-fuente-titulos); }
+.ag-mes button { width: 44px; height: 44px; border: 1px solid var(--syn-borde-control); border-radius: 12px; background: none; color: var(--syn-blanco); font-size: 1.2rem; cursor: pointer; }
+.ag-mes button:disabled { opacity: 0.35; cursor: default; }
+.ag-rejilla { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; text-align: center; }
+.ag-semana { padding: 6px 0; font-size: 0.85rem; color: var(--syn-tenue); }
+.ag-dia { height: 46px; padding: 0; border: 1px solid transparent; border-radius: 12px; background: var(--syn-cristal-2); color: var(--syn-blanco); font: 600 1rem var(--syn-fuente); cursor: pointer; }
+.ag-dia:hover:not(:disabled) { border-color: var(--syn-oro-borde); }
+.ag-dia:disabled { background: none; color: var(--syn-tenue); opacity: 0.5; cursor: default; }
+.ag-dia[aria-pressed='true'] { background: var(--syn-degradado-oro); color: var(--syn-noche); }
+.ag-horas { padding: 30px 24px 30px 0; }
+.ag-horas > strong { display: flex; align-items: center; min-height: 44px; margin-bottom: 18px; font-family: var(--syn-fuente-titulos); line-height: 1.2; }
+.ag-horas-lista { display: grid; gap: 10px; }
+.ag-hora { height: 50px; border: 1px solid var(--syn-borde-control); border-radius: 12px; background: none; color: var(--syn-blanco); font: 600 1.05rem var(--syn-fuente); cursor: pointer; }
+.ag-hora:hover, .ag-hora[aria-pressed='true'] { border-color: var(--syn-oro); background: var(--syn-oro-suave); color: var(--syn-oro); }
+.agenda button:focus-visible { outline: 3px solid var(--syn-hielo); outline-offset: 2px; }
+.ag-formulario { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 14px; align-items: center; padding: 24px 30px; border-top: 1px solid var(--syn-linea); }
+.ag-formulario .boton:disabled { opacity: 0.5; cursor: default; }
+.ag-consentimiento, .ag-formulario .cf-turnstile, .ag-formulario .estado-envio { grid-column: 1 / -1; }
+.ag-formulario .estado-envio:empty { display: none; }
+.ag-consentimiento { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; font-size: 0.92rem; }
+.ag-consentimiento input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--syn-oro); }
+.ag-consentimiento a, .ag-otra a, .ag-aviso a { color: var(--syn-blanco); text-decoration: underline; }
+.ag-otra { margin-top: 18px; color: var(--syn-tenue); }
+.ag-hecho { grid-column: 1 / -1; padding: 56px 30px; text-align: center; }
+.ag-hecho h2 { max-width: none; margin: 0 0 12px; color: var(--syn-oro); outline: none; }
+.ag-hecho p { max-width: 60ch; margin: 0 auto; overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+  .agenda, .ag-formulario { grid-template-columns: minmax(0, 1fr); }
+  .ag-datos { padding: 24px 16px; border-right: 0; }
+  .ag-eleccion { margin-top: 0; }
+  .ag-calendario { padding: 0 16px 20px; }
+  .ag-horas { padding: 0 16px 24px; }
+  .ag-horas > strong { margin-bottom: 8px; }
+  .ag-formulario { padding: 20px 16px; }
+  .ag-formulario .boton { order: 1; }
+}

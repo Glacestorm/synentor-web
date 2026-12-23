@@ -4,11 +4,11 @@
 // protegido por Turnstile y el origen, y un fallo de Cloudflare no puede dejar la web sin formulario.
 import type { Env } from './index';
 
-export type Cubo = 'contacto' | 'consentimiento' | 'evento' | 'csp' | 'pago' | 'kyc' | 'kyc-abre';
+export type Cubo = 'contacto' | 'consentimiento' | 'evento' | 'csp' | 'pago' | 'agenda' | 'reserva' | 'kyc' | 'kyc-abre';
 
-/** El formulario, el pago (que firma una operación) y abrir un KYC (un código) tienen el contador estricto; lo demás comparte uno más holgado. */
+/** El formulario, el pago (que firma una operación), la reserva de una demostración y abrir un KYC (un código) tienen el contador estricto; lo demás comparte uno más holgado. */
 function enlaceDe(env: Env, cubo: Cubo): RateLimit | undefined {
-  return cubo === 'contacto' || cubo === 'pago' || cubo === 'kyc-abre' ? env.LIMITE_FORMULARIO : env.LIMITE_API;
+  return cubo === 'contacto' || cubo === 'pago' || cubo === 'reserva' || cubo === 'kyc-abre' ? env.LIMITE_FORMULARIO : env.LIMITE_API;
 }
 
 /** true = la petición puede seguir; false = esta IP ya ha gastado su cupo en este minuto (se contesta 429). */

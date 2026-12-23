@@ -1,0 +1,90 @@
+---
+// La agenda de demostraciones (docs/AGENDA-DEMOSTRACIONES.md): el armazón; el mes, las horas y la reserva, en src/scripts/agenda.ts.
+import { textos, rellena } from '../../i18n/t';
+import { ruta } from '../../i18n/idiomas';
+import { TEXTOS_AGENDA, type IdiomaAgenda } from '../../i18n/agenda';
+import { AGENDA } from '../../datos/agenda';
+import { TURNSTILE_SITEKEY } from '../../datos/turnstile';
+import { jsonParaScript } from '../../lib/datosEstructurados';
+import '../../estilos/agenda.css';
+
+interface Props {
+  idioma: IdiomaAgenda;
+}
+const { idioma } = Astro.props;
+const tx = TEXTOS_AGENDA[idioma];
+const f = textos(idioma).contacto.formulario;
+const sitekey = (import.meta.env.PUBLIC_TURNSTILE_SITEKEY as string | undefined) || TURNSTILE_SITEKEY;
+const contacto = `${ruta('contacto', idioma)}?asunto=demostracion`;
+const enlace = `<a href="${contacto}">${tx.otraEnlace}</a>`;
+const politica = `<a href="${ruta('privacidad', idioma)}" target="_blank" rel="noopener">${f.politica}</a>`;
+---
+
+<section class="cabecera-pagina">
+  <div class="contenedor estrecho">
+    <h1>{tx.encabezado}</h1>
+    <p class="subtitulo">{tx.entrada}</p>
+  </div>
+</section>
+
+<section class="bloque ag-bloque">
+  <div class="contenedor" id="agenda">
+    <p class="ag-aviso" role="status">{tx.cargando}</p>
+    <noscript><p set:html={rellena(tx.errores.apagada, { enlace })} /></noscript>
+    <div class="agenda" hidden>
+      <div class="ag-datos">
+        <h2>{tx.nombre}</h2>
+        <ul>{tx.datos.map((d) => <li>{rellena(d, { minutos: AGENDA.duracionMin })}</li>)}</ul>
+        <p class="ag-eleccion" aria-live="polite" hidden>
+          <span>{tx.eleccion}</span>
+          <strong class="ag-eleccion-dia"></strong>
+          <strong class="ag-eleccion-hora"></strong>
+        </p>
+      </div>
+      <div class="ag-calendario">
+        <div class="ag-mes">
+          <button type="button" class="ag-anterior" aria-label={tx.anterior}>‹</button>
+          <strong aria-live="polite"></strong>
+          <button type="button" class="ag-siguiente" aria-label={tx.siguiente}>›</button>
+        </div>
+        <div class="ag-rejilla"></div>
+      </div>
+      <div class="ag-horas">
+        <strong></strong>
+        <div class="ag-horas-lista"></div>
+      </div>
+      <form class="ag-formulario" novalidate>
+        <div class="campo">
+          <input id="ag-nombre" name="nombre" autocomplete="name" required maxlength="120" placeholder=" " />
+          <label for="ag-nombre">{f.nombre}</label>
+        </div>
+        <div class="campo">
+          <input id="ag-correo" name="correo" type="email" autocomplete="email" required maxlength="200" placeholder=" " />
+          <label for="ag-correo">{f.correo}</label>
+        </div>
+        <div class="campo">
+          <input id="ag-empresa" name="empresa" autocomplete="organization" maxlength="160" placeholder=" " />
+          <label for="ag-empresa">{f.empresa}</label>
+        </div>
+        <button class="boton boton-oro" type="submit" disabled>{tx.confirmar}</button>
+        <label class="trampa" aria-hidden="true">Web<input name="web" tabindex="-1" autocomplete="off" /></label>
+        <label class="ag-consentimiento">
+          <input name="consentimiento" type="checkbox" required />
+          <span set:html={rellena(tx.consentimiento, { politica })} />
+        </label>
+        {sitekey && <div class="cf-turnstile" data-sitekey={sitekey} data-language={idioma} data-theme="dark"></div>}
+        <p class="estado-envio" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <p class="pequeno ag-otra" set:html={rellena(tx.otra, { enlace })} />
+  </div>
+</section>
+
+{sitekey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+<script type="application/json" id="datos-agenda" is:inline set:html={jsonParaScript({ idioma, textos: tx, duracionMin: AGENDA.duracionMin, contacto })} />
+<script>
+  import { montaAgenda } from '../../scripts/agenda';
+  const raiz = document.getElementById('agenda');
+  const datos = document.getElementById('datos-agenda')?.textContent;
+  if (raiz && datos) void montaAgenda(raiz, JSON.parse(datos));
+</script>

@@ -4,6 +4,7 @@ import { rellena } from '../../i18n/t';
 import { ruta } from '../../i18n/idiomas';
 import { BUSQUEDAS, COMUN_BUSQUEDA, ICONO_BUSQUEDA, TEXTOS_BUSQUEDA, asuntoBusqueda, rutaBusqueda, type Busqueda, type IdiomaBusqueda } from '../../i18n/busquedas';
 import { textos } from '../../i18n/t';
+import { enlaceDemostracion } from '../../i18n/agenda';
 import { valoresBusqueda } from '../../lib/precios/valoresBusqueda';
 import TarjetaGestorias from '../precios/TarjetaGestorias.astro';
 import Icono from '../Icono.astro';
@@ -17,7 +18,8 @@ const comun = COMUN_BUSQUEDA[idioma];
 const tx = TEXTOS_BUSQUEDA[idioma][busqueda];
 const valores = valoresBusqueda(idioma);
 const facturacion = textos(idioma).facturacion;
-const demo = `${ruta('contacto', idioma)}?asunto=${asuntoBusqueda(busqueda)}`;
+const asunto = asuntoBusqueda(busqueda);
+const demo = asunto === 'demostracion' ? enlaceDemostracion(idioma) : `${ruta('contacto', idioma)}?asunto=${asunto}`;
 // La consultoría no tiene demostración que pedir: su botón lo dice y no cuenta como una.
 const consultoria = busqueda === 'consultoria';
 const evento = consultoria ? undefined : 'demostracion';

@@ -1,6 +1,8 @@
 // Textos en catalán (idioma principal). Reglas: nada que el producto no haga hoy (diseño §6); «en desarrollo inminente
 // y adaptación a medida del cliente» solo donde el §7.0 lo dice; ningún precio escrito a mano (los pone la plantilla
 // desde la tarifa con {marcadores}).
+import { AGENDA } from '../../datos/agenda';
+
 export const ca = {
   meta: {
     marca: 'Synentor',
@@ -990,6 +992,8 @@ export const ca = {
             'Registres tècnics de l’allotjament (Cloudflare). Dades: l’adreça IP, la data i l’hora, la pàgina demanada i els errors. Per a què: la seguretat i el bon funcionament del web. Base: el nostre interès legítim. Termini: fins a {plazoRegistros}.',
             'Estadístiques de visites (Cloudflare Web Analytics) i un recompte propi d’accions: quantes vegades es demana una demostració, es fa servir la calculadora, s’envia una selecció o el formulari, i des de quina campanya s’arriba. Sense galetes i sense dades que t’identifiquin: només xifres de conjunt, com les pàgines vistes, el país o el tipus de navegador. El recompte propi no guarda la IP ni el navegador.',
             'Galetes d’altres empreses, només si les acceptes: ho explica la {cookies}.',
+            // Solo con la agenda encendida (src/datos/agenda.ts): la política dice lo que la web hace.
+            ...(AGENDA.activa ? ['Reserva d’una demostració. Dades: nom, correu, l’empresa si l’escrius i l’hora triada. Per a què: apuntar la cita al nostre calendari de Microsoft 365, enviar-te la invitació amb l’enllaç de la videotrucada de Teams i avisar-nos per correu. Base: el teu consentiment, que dones en marcar la casella. Termini: el mateix que el formulari. La pàgina només ensenya les hores lliures, mai les cites d’altres persones, i passa la mateixa comprovació antirobots.'] : []),
             'Si ens escrius per correu o ens truques: les teves dades de contacte i el que ens expliquis, per respondre’t, amb la mateixa base i el mateix termini que el formulari.',
           ],
         },
@@ -1166,7 +1170,7 @@ export const ca = {
         garantia: 'Clàusules contractuals tipus i Marc de Privadesa de Dades UE-EUA.',
       },
       microsoft365: {
-        para: 'El correu de l’empresa, on rebem i guardem els missatges. També, els correus que envia Synentor Facturació (avisos, invitacions i contrasenyes).',
+        para: `El correu de l’empresa, on rebem i guardem els missatges. També, els correus que envia Synentor Facturació (avisos, invitacions i contrasenyes).${AGENDA.activa ? ' També, el calendari i les videotrucades de les demostracions que es reserven al web.' : ''}`,
         donde: 'Unió Europea (regió europea de Microsoft). L’empresa és dels Estats Units.',
         garantia: 'Marc de Privadesa de Dades UE-EUA i clàusules contractuals tipus.',
       },

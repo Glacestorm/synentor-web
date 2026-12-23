@@ -5,6 +5,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { BUSQUEDAS, IDIOMAS_BUSQUEDA } from '../src/i18n/busquedas';
+import { AGENDA } from '../src/datos/agenda';
+import { IDIOMAS_AGENDA } from '../src/i18n/agenda';
 import { IDIOMAS, PAGINAS } from '../src/i18n/idiomas';
 import { TEXTOS } from '../src/i18n/t';
 
@@ -79,8 +81,9 @@ describe('mapa del sitio, robots y «no existe»', () => {
   it('el mapa del sitio lleva cada página de cada idioma con sus versiones', () => {
     const xml = readFileSync(raiz('dist/sitemap.xml'), 'utf8');
     const idiomas = Object.keys(TEXTOS).length;
-    expect(xml.match(/<url>/g)?.length).toBe(PAGINAS.length * idiomas + BUSQUEDAS.length * IDIOMAS_BUSQUEDA.length);
-    expect(xml.match(/hreflang="x-default"/g)?.length).toBe(PAGINAS.length * idiomas + BUSQUEDAS.length * IDIOMAS_BUSQUEDA.length);
+    const paginas = PAGINAS.length * idiomas + BUSQUEDAS.length * IDIOMAS_BUSQUEDA.length + (AGENDA.activa ? IDIOMAS_AGENDA.length : 0);
+    expect(xml.match(/<url>/g)?.length).toBe(paginas);
+    expect(xml.match(/hreflang="x-default"/g)?.length).toBe(paginas);
     expect(xml).toContain('<loc>https://synentor.com/ca/preus/</loc>');
     expect(xml).toContain('<loc>https://synentor.com/de/impressum/</loc>');
   });

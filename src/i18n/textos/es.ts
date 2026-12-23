@@ -1,4 +1,5 @@
 // Textos en castellano. Mismas claves que el catalán (lo comprueba pruebas/textos.test.ts) y las mismas reglas.
+import { AGENDA } from '../../datos/agenda';
 import type { Textos } from './ca';
 
 export const es: Textos = {
@@ -988,6 +989,8 @@ export const es: Textos = {
             'Registros técnicos del alojamiento (Cloudflare). Datos: la dirección IP, la fecha y la hora, la página pedida y los errores. Para qué: la seguridad y el buen funcionamiento de la web. Base: nuestro interés legítimo. Plazo: hasta {plazoRegistros}.',
             'Estadísticas de visitas (Cloudflare Web Analytics) y un recuento propio de acciones: cuántas veces se pide una demostración, se usa la calculadora, se envía una selección o el formulario, y desde qué campaña se llega. Sin cookies y sin datos que te identifiquen: solo cifras de conjunto, como las páginas vistas, el país o el tipo de navegador. El recuento propio no guarda la IP ni el navegador.',
             'Cookies de otras empresas, solo si las aceptas: lo explica la {cookies}.',
+            // Solo con la agenda encendida (src/datos/agenda.ts): la política dice lo que la web hace.
+            ...(AGENDA.activa ? ['Reserva de una demostración. Datos: nombre, correo, la empresa si la escribes y la hora elegida. Para qué: apuntar la cita en nuestro calendario de Microsoft 365, mandarte la invitación con el enlace de la videollamada de Teams y avisarnos por correo. Base: tu consentimiento, que das al marcar la casilla. Plazo: el mismo que el formulario. La página solo enseña las horas libres, nunca las citas de otras personas, y pasa la misma comprobación antirrobot.'] : []),
             'Si nos escribes por correo o nos llamas: tus datos de contacto y lo que nos cuentes, para responderte, con la misma base y el mismo plazo que el formulario.',
           ],
         },
@@ -1164,7 +1167,7 @@ export const es: Textos = {
         garantia: 'Cláusulas contractuales tipo y Marco de Privacidad de Datos UE-EE. UU.',
       },
       microsoft365: {
-        para: 'El correo de la empresa, donde recibimos y guardamos los mensajes. También, los correos que envía Synentor Facturación (avisos, invitaciones y contraseñas).',
+        para: `El correo de la empresa, donde recibimos y guardamos los mensajes. También, los correos que envía Synentor Facturación (avisos, invitaciones y contraseñas).${AGENDA.activa ? ' También, el calendario y las videollamadas de las demostraciones que se reservan en la web.' : ''}`,
         donde: 'Unión Europea (región europea de Microsoft). La empresa es de Estados Unidos.',
         garantia: 'Marco de Privacidad de Datos UE-EE. UU. y cláusulas contractuales tipo.',
       },

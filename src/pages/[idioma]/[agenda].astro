@@ -1,0 +1,18 @@
+---
+// La agenda de demostraciones, en catalán y castellano. Apagada (src/datos/agenda.ts), nadie la enlaza y va sin índice.
+import Base from '../../layouts/Base.astro';
+import Agenda from '../../components/agenda/Agenda.astro';
+import { AGENDA } from '../../datos/agenda';
+import { IDIOMAS_AGENDA, TEXTOS_AGENDA, TRAMO_AGENDA, type IdiomaAgenda } from '../../i18n/agenda';
+
+export function getStaticPaths() {
+  return IDIOMAS_AGENDA.map((idioma) => ({ params: { idioma, agenda: TRAMO_AGENDA[idioma] } }));
+}
+const idioma = Astro.params.idioma as IdiomaAgenda;
+const tx = TEXTOS_AGENDA[idioma];
+---
+
+<Base idioma={idioma} pagina="contacto" agenda titulo={tx.titulo} descripcion={tx.descripcion}>
+  {!AGENDA.activa && <meta slot="cabeza" name="robots" content="noindex" />}
+  <Agenda idioma={idioma} />
+</Base>
