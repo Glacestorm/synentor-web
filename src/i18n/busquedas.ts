@@ -5,12 +5,13 @@
 // una empresa del país; en los demás idiomas, el selector lleva a Servicios.
 // Talleres (TORKAI; gerencia, 22/12/2026: publicar con precio, buscando el primer taller): es un programa aparte. Solo lo que
 // está hecho sin depender de terceros, y se dice lo que falta y que ningún taller lo usa todavía.
+// Consultoría de IA (23/12/2026): los servicios del catálogo del ERP (src/datos/consultoria.json), con sus precios «desde».
 import type { Idioma } from './idiomas';
 import type { NombreIcono } from '../lib/iconos';
 
 export const IDIOMAS_BUSQUEDA = ['ca', 'es'] as const satisfies readonly Idioma[];
 export type IdiomaBusqueda = (typeof IDIOMAS_BUSQUEDA)[number];
-export const BUSQUEDAS = ['nominas', 'contabilidad', 'gestorias', 'talleres'] as const;
+export const BUSQUEDAS = ['nominas', 'contabilidad', 'gestorias', 'talleres', 'consultoria'] as const;
 export type Busqueda = (typeof BUSQUEDAS)[number];
 
 export const TRAMO_BUSQUEDA: Record<Busqueda, Record<IdiomaBusqueda, string>> = {
@@ -18,8 +19,11 @@ export const TRAMO_BUSQUEDA: Record<Busqueda, Record<IdiomaBusqueda, string>> = 
   contabilidad: { ca: 'programa-comptabilitat-erp-andorra', es: 'programa-contabilidad-erp-andorra' },
   gestorias: { ca: 'programari-gestories-andorra', es: 'software-gestorias-andorra' },
   talleres: { ca: 'programa-tallers-andorra', es: 'programa-talleres-andorra' },
+  consultoria: { ca: 'consultoria-ia-andorra', es: 'consultoria-inteligencia-artificial-andorra' },
 };
-export const ICONO_BUSQUEDA: Record<Busqueda, NombreIcono> = { nominas: 'rrhh', contabilidad: 'base', gestorias: 'multiempresa', talleres: 'implantacion' };
+export const ICONO_BUSQUEDA: Record<Busqueda, NombreIcono> = { nominas: 'rrhh', contabilidad: 'base', gestorias: 'multiempresa', talleres: 'implantacion', consultoria: 'consultoria' };
+/** Lo que se marca en el formulario al pulsar el botón de la página. */
+export const asuntoBusqueda = (b: Busqueda) => (b === 'gestorias' || b === 'consultoria' ? b : 'demostracion');
 export const rutaBusqueda = (b: Busqueda, i: IdiomaBusqueda) => `/${i}/${TRAMO_BUSQUEDA[b][i]}/`;
 export const tieneBusquedas = (i: Idioma): i is IdiomaBusqueda => (IDIOMAS_BUSQUEDA as readonly string[]).includes(i);
 
@@ -287,6 +291,63 @@ export const TEXTOS_BUSQUEDA: Record<IdiomaBusqueda, Record<Busqueda, TextosBusq
         { p: '¿En qué idiomas está?', r: 'En catalán, castellano, francés y portugués.' },
       ],
     },
+    consultoria: {
+      enlace: 'Consultoría de IA para empresas de Andorra',
+      titulo: 'Consultoría de IA para empresas de Andorra · Synentor',
+      descripcion: 'Consultoría de inteligencia artificial en Andorra: diagnóstico, formación, asistentes y automatizaciones para tu empresa. Con precios de partida públicos.',
+      encabezado: 'Consultoría de inteligencia artificial para empresas de Andorra.',
+      entrada: 'Te ayudamos a saber dónde te ahorra trabajo la IA y a ponerla en marcha. Puedes empezar por algo pequeño, sin cambiar de programa.',
+      bloques: [
+        {
+          t: 'Saber por dónde empezar',
+          p: 'Antes de gastar, conviene ver qué merece la pena en tu empresa.',
+          puntos: [
+            'Diagnóstico exprés de tu empresa.',
+            'Hoja de ruta con las oportunidades ordenadas.',
+            'Prueba piloto de un caso concreto antes de decidir.',
+          ],
+        },
+        {
+          t: 'Tu equipo, preparado',
+          p: 'La herramienta sirve si la gente sabe usarla.',
+          puntos: [
+            'Taller para dirección.',
+            'Formación práctica en IA generativa para equipos.',
+            'Normas internas de uso de la IA.',
+          ],
+        },
+        {
+          t: 'Menos trabajo repetitivo',
+          p: 'Lo que hoy se copia a mano o se contesta una y otra vez.',
+          puntos: [
+            'Lectura de facturas, albaranes y otros documentos.',
+            'Clasificación del correo con respuestas preparadas para revisar.',
+            'Asistentes para la web, WhatsApp y el teléfono.',
+            'Buscador sobre los documentos de tu empresa.',
+          ],
+        },
+        {
+          t: 'Con tus datos protegidos',
+          p: 'La protección de datos se mira al principio, no al final.',
+          puntos: [
+            'IA privada, en un servidor propio o en Andorra.',
+            'Protección de datos del proyecto, con la ley andorrana y el RGPD.',
+            'Adecuación al Reglamento europeo de IA.',
+          ],
+        },
+      ],
+      precio: {
+        t: 'Cuánto cuesta',
+        p: 'El diagnóstico exprés cuesta desde {iaDiagnostico}; la formación, desde {iaFormacion}; y una automatización, desde {iaAutomatizacion} más una cuota desde {iaAutomatizacionCuota} al mes. Son precios para una microempresa, sin impuestos. Si tu empresa es más grande o el trabajo es a medida, te hacemos un presupuesto.',
+      },
+      boton: 'Cuéntanos tu caso',
+      preguntas: [
+        { p: '¿Tengo que contratar vuestro programa?', r: 'No. La consultoría se contrata por separado y puede trabajar con los programas que ya usas.' },
+        { p: '¿Mis datos salen de la empresa?', r: 'Depende del trabajo. Si no quieres que salgan, se puede montar una IA privada en un servidor tuyo o en Andorra.' },
+        { p: '¿La IA decide sola?', r: 'Tú decides qué hace sola y qué tiene que revisar una persona. En facturas o respuestas a clientes, lo normal es empezar revisándolo todo.' },
+        { p: '¿Y si no sé qué necesito?', r: 'Para eso está el diagnóstico exprés: miramos cómo trabajas y te decimos qué merece la pena y qué no.' },
+      ],
+    },
   },
   ca: {
     nominas: {
@@ -508,6 +569,63 @@ export const TEXTOS_BUSQUEDA: Record<IdiomaBusqueda, Record<Busqueda, TextosBusq
         { p: 'Què li falta?', r: 'Els avisos per WhatsApp, SMS i correu, el pagament per enllaç i el catàleg de recanvis estan preparats, però cal contractar cada servei. La facturació amb impostos d’Andorra es revisa amb la teva gestoria abans de començar.' },
         { p: 'Serveix per a motos i autocaravanes?', r: 'Sí. Cada tipus de vehicle té els seus temps i els seus llocs de treball, i les autocaravanes porten la seva pròpia llista de revisió.' },
         { p: 'En quins idiomes està?', r: 'En català, castellà, francès i portuguès.' },
+      ],
+    },
+    consultoria: {
+      enlace: 'Consultoria d’IA per a empreses d’Andorra',
+      titulo: 'Consultoria d’IA per a empreses d’Andorra · Synentor',
+      descripcion: 'Consultoria d’intel·ligència artificial a Andorra: diagnòstic, formació, assistents i automatitzacions per a la teva empresa. Amb preus de partida públics.',
+      encabezado: 'Consultoria d’intel·ligència artificial per a empreses d’Andorra.',
+      entrada: 'T’ajudem a saber on t’estalvia feina la IA i a posar-la en marxa. Pots començar per una cosa petita, sense canviar de programa.',
+      bloques: [
+        {
+          t: 'Saber per on començar',
+          p: 'Abans de gastar, convé veure què val la pena a la teva empresa.',
+          puntos: [
+            'Diagnòstic exprés de la teva empresa.',
+            'Full de ruta amb les oportunitats ordenades.',
+            'Prova pilot d’un cas concret abans de decidir.',
+          ],
+        },
+        {
+          t: 'El teu equip, preparat',
+          p: 'L’eina serveix si la gent la sap fer servir.',
+          puntos: [
+            'Taller per a direcció.',
+            'Formació pràctica en IA generativa per a equips.',
+            'Normes internes d’ús de la IA.',
+          ],
+        },
+        {
+          t: 'Menys feina repetitiva',
+          p: 'El que avui es copia a mà o es contesta una vegada i una altra.',
+          puntos: [
+            'Lectura de factures, albarans i altres documents.',
+            'Classificació del correu amb respostes preparades per revisar.',
+            'Assistents per al web, WhatsApp i el telèfon.',
+            'Cercador sobre els documents de la teva empresa.',
+          ],
+        },
+        {
+          t: 'Amb les teves dades protegides',
+          p: 'La protecció de dades es mira al principi, no al final.',
+          puntos: [
+            'IA privada, en un servidor propi o a Andorra.',
+            'Protecció de dades del projecte, amb la llei andorrana i l’RGPD.',
+            'Adequació al Reglament europeu d’IA.',
+          ],
+        },
+      ],
+      precio: {
+        t: 'Quant costa',
+        p: 'El diagnòstic exprés costa des de {iaDiagnostico}; la formació, des de {iaFormacion}; i una automatització, des de {iaAutomatizacion} més una quota des de {iaAutomatizacionCuota} al mes. Són preus per a una microempresa, sense impostos. Si la teva empresa és més gran o la feina és a mida, et fem un pressupost.',
+      },
+      boton: 'Explica’ns el teu cas',
+      preguntas: [
+        { p: 'He de contractar el vostre programa?', r: 'No. La consultoria es contracta a part i pot treballar amb els programes que ja fas servir.' },
+        { p: 'Les meves dades surten de l’empresa?', r: 'Depèn de la feina. Si no vols que en surtin, es pot muntar una IA privada en un servidor teu o a Andorra.' },
+        { p: 'La IA decideix sola?', r: 'Tu decideixes què fa sola i què ha de revisar una persona. En factures o respostes a clients, el més normal és començar revisant-ho tot.' },
+        { p: 'I si no sé què necessito?', r: 'Per a això hi ha el diagnòstic exprés: mirem com treballes i et diem què val la pena i què no.' },
       ],
     },
   },
