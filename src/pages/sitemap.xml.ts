@@ -4,6 +4,8 @@ import type { APIRoute } from 'astro';
 import { TEXTOS } from '../i18n/t';
 import { IDIOMA_PRINCIPAL, PAGINAS, ruta, type Idioma } from '../i18n/idiomas';
 import { BUSQUEDAS, IDIOMAS_BUSQUEDA, rutaBusqueda } from '../i18n/busquedas';
+import { IDIOMAS_AGENDA, rutaAgenda, type IdiomaAgenda } from '../i18n/agenda';
+import { AGENDA } from '../datos/agenda';
 import { EMPRESA } from '../datos/empresa';
 
 const absoluta = (camino: string) => new URL(camino, EMPRESA.dominio).toString();
@@ -20,6 +22,7 @@ export const GET: APIRoute = () => {
   const urls = [
     ...PAGINAS.flatMap((pagina) => entradas(idiomas, (i) => ruta(pagina, i))),
     ...BUSQUEDAS.flatMap((b) => entradas(IDIOMAS_BUSQUEDA, (i) => rutaBusqueda(b, i as (typeof IDIOMAS_BUSQUEDA)[number]))),
+    ...(AGENDA.activa ? entradas(IDIOMAS_AGENDA, (i) => rutaAgenda(i as IdiomaAgenda)) : []),
   ];
   const xml =
     '<?xml version="1.0" encoding="UTF-8"?>\n' +

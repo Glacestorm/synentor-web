@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { TEXTOS } from '../src/i18n/t';
+import { enlaceDemostracion } from '../src/i18n/agenda';
 import { TARIFA } from '../src/lib/precios/tarifa';
 import { PAGINAS, ruta, type Idioma } from '../src/i18n/idiomas';
 import { TURNSTILE_SITEKEY } from '../src/datos/turnstile';
@@ -89,7 +90,7 @@ describe('páginas construidas', () => {
       const html = readFileSync(fichero(ruta('inicio', idioma)), 'utf8');
       const botones = html.match(/<a\b[^>]*data-evento="demostracion"[^>]*>/g) ?? [];
       expect(botones.length, idioma).toBe(2);
-      for (const b of botones) expect(b, idioma).toContain('asunto=demostracion');
+      for (const b of botones) expect(b, idioma).toContain(`href="${enlaceDemostracion(idioma)}"`);
     }
   });
 

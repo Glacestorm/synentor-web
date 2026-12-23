@@ -5,6 +5,7 @@ import { EMPRESA } from '../datos/empresa';
 import { TEXTOS, textos } from '../i18n/t';
 import { IDIOMAS, ruta, type Idioma, type Pagina } from '../i18n/idiomas';
 import { TEXTOS_BUSQUEDA, rutaBusqueda, tieneBusquedas, type Busqueda } from '../i18n/busquedas';
+import { rutaAgenda, tieneAgenda } from '../i18n/agenda';
 import { rellena } from '../i18n/rellena';
 import { valoresBusqueda } from './precios/valoresBusqueda';
 import { PAISES } from './precios/disponibilidad';
@@ -17,6 +18,8 @@ interface Entrada {
   descripcion: string;
   /** Una página por búsqueda (src/i18n/busquedas.ts). */
   busqueda?: Busqueda;
+  /** La agenda de demostraciones (src/i18n/agenda.ts). */
+  agenda?: boolean;
 }
 
 type Nodo = Record<string, unknown>;
@@ -38,9 +41,11 @@ const alMes = (nombre: string, precio: number): Nodo => ({
   },
 });
 
-export function grafoPagina({ idioma, pagina, titulo, descripcion, busqueda }: Entrada): { '@context': string; '@graph': Nodo[] } {
+export function grafoPagina({ idioma, pagina, titulo, descripcion, busqueda, agenda }: Entrada): { '@context': string; '@graph': Nodo[] } {
   const todo = textos(idioma);
-  const url = absoluta(busqueda && tieneBusquedas(idioma) ? rutaBusqueda(busqueda, idioma) : ruta(pagina, idioma));
+  const url = absoluta(
+    busqueda && tieneBusquedas(idioma) ? rutaBusqueda(busqueda, idioma) : agenda && tieneAgenda(idioma) ? rutaAgenda(idioma) : ruta(pagina, idioma),
+  );
   const paises = PAISES.filter((p) => p !== 'OTRO' && p !== 'UE').map((p) => ({ '@type': 'Country', name: todo.precios.configurador.paises[p] }));
 
   const empresa: Nodo = {
@@ -69,7 +74,7 @@ export function grafoPagina({ idioma, pagina, titulo, descripcion, busqueda }: E
       email: EMPRESA.correo,
       telephone: EMPRESA.telefono.enlace,
       // El horario de respuesta solo donde se lee: la página de Contacto.
-      ...(pagina === 'contacto'
+      ...(pagina === 'contacto' && !agenda
         ? {
             hoursAvailable: {
               '@type': 'OpeningHoursSpecification',

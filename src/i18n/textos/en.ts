@@ -1,4 +1,5 @@
 // Textos en inglés británico. Mismas claves que el catalán (lo comprueba pruebas/textos.test.ts). Traducción de Claude, pendiente de una lectura nativa (diseño §3).
+import { AGENDA } from '../../datos/agenda';
 import type { Textos } from './ca';
 
 export const en: Textos = {
@@ -988,6 +989,8 @@ export const en: Textos = {
             'Technical logs from our hosting (Cloudflare). Data: the IP address, the date and time, the page requested and any errors. Purpose: the security and proper functioning of the website. Legal basis: our legitimate interest. Retention: up to {plazoRegistros}.',
             'Visit statistics (Cloudflare Web Analytics) and our own count of actions: how many times a demonstration is requested, the calculator is used, a selection or the form is sent, and which campaign brought you here. No cookies and no data that identifies you: only aggregate figures, such as the pages viewed, the country or the type of browser. Our own count does not store the IP address or the browser.',
             'Cookies from other companies, only if you accept them: these are explained in the {cookies}.',
+            // Solo con la agenda encendida (src/datos/agenda.ts): la política dice lo que la web hace.
+            ...(AGENDA.activa ? ['Booking a demonstration. Data: name, email, your company if you enter it, and the time you choose. Purpose: to add the appointment to our Microsoft 365 calendar, to send you the invitation with the link to the Teams video call and to notify us by email. Legal basis: your consent, which you give by ticking the box. Retention: the same as for the form. The page only shows free times, never other people’s appointments, and uses the same anti-bot check.'] : []),
             'If you email or call us: your contact details and what you tell us, in order to reply to you, with the same legal basis and retention period as the form.',
           ],
         },
@@ -1164,7 +1167,7 @@ export const en: Textos = {
         garantia: 'Standard contractual clauses and EU-U.S. Data Privacy Framework.',
       },
       microsoft365: {
-        para: 'The company email, where we receive and keep messages. Also, the emails sent by Synentor Facturación (alerts, invitations and passwords).',
+        para: `The company email, where we receive and keep messages. Also, the emails sent by Synentor Facturación (alerts, invitations and passwords).${AGENDA.activa ? ' Also, the calendar and video calls for demonstrations booked on the website.' : ''}`,
         donde: 'European Union (Microsoft’s European region). The company is based in the United States.',
         garantia: 'EU-U.S. Data Privacy Framework and standard contractual clauses.',
       },

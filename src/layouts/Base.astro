@@ -12,6 +12,8 @@ import { grafoPagina, jsonParaScript } from '../lib/datosEstructurados';
 import { etiquetaLocal } from '../lib/formato';
 import { IDIOMAS, IDIOMA_PRINCIPAL, NOMBRE_IDIOMA, ruta, type Idioma, type Pagina } from '../i18n/idiomas';
 import { TEXTOS, textos } from '../i18n/t';
+import { enlaceDemostracion, IDIOMAS_AGENDA, rutaAgenda, tieneAgenda } from '../i18n/agenda';
+import { AGENDA } from '../datos/agenda';
 import { BUSQUEDAS, TEXTOS_BUSQUEDA, rutaBusqueda, tieneBusquedas, IDIOMAS_BUSQUEDA, type Busqueda } from '../i18n/busquedas';
 
 interface Props {
@@ -21,17 +23,22 @@ interface Props {
   descripcion: string;
   /** Una página por búsqueda (src/i18n/busquedas.ts): solo en catalán y castellano; en los demás idiomas, `pagina`. */
   busqueda?: Busqueda;
+  /** La agenda de demostraciones (src/i18n/agenda.ts): solo en catalán y castellano; en los demás idiomas, `pagina`. */
+  agenda?: boolean;
 }
 
-const { idioma, pagina, titulo, descripcion, busqueda } = Astro.props;
+const { idioma, pagina, titulo, descripcion, busqueda, agenda } = Astro.props;
 const tx = textos(idioma);
 /** Esta misma página en otro idioma; una página por búsqueda sin versión en ese idioma lleva a `pagina`. */
-const rutaEn = (i: Idioma) => (busqueda && tieneBusquedas(i) ? rutaBusqueda(busqueda, i) : ruta(pagina, i));
+const rutaEn = (i: Idioma) =>
+  busqueda && tieneBusquedas(i) ? rutaBusqueda(busqueda, i) : agenda && tieneAgenda(i) ? rutaAgenda(i) : ruta(pagina, i);
 const urlEn = (i: Idioma) => new URL(rutaEn(i), EMPRESA.dominio).toString();
 /** Solo los idiomas que ya tienen sus textos se ofrecen y se anuncian a Google. */
 const idiomasConTextos = IDIOMAS.filter((i) => TEXTOS[i]);
-const idiomasAlternos: readonly Idioma[] = busqueda ? IDIOMAS_BUSQUEDA : idiomasConTextos;
-const actual = (p: Pagina) => (p === pagina && !busqueda ? 'page' : undefined);
+const idiomasAlternos: readonly Idioma[] = busqueda ? IDIOMAS_BUSQUEDA : agenda ? IDIOMAS_AGENDA : idiomasConTextos;
+const actual = (p: Pagina) => (p === pagina && !busqueda && !agenda ? 'page' : undefined);
+// El botón de la cabecera: a Contacto, sin marcar el asunto, mientras la agenda esté apagada.
+const demo = AGENDA.activa ? enlaceDemostracion(idioma) : ruta('contacto', idioma);
 const anio = new Date().getFullYear();
 const menu: Pagina[] = ['inicio', 'servicios', 'facturacion', 'precios', 'contacto'];
 const nombreMenu: Record<string, string> = {
@@ -44,7 +51,7 @@ const nombreMenu: Record<string, string> = {
 // Aviso de cookies (diseño §17): solo si hay alguna herramienta con su identificador.
 const hayCookies = categoriasConHerramientas(HERRAMIENTAS).length > 0;
 // Datos estructurados (schema.org): quién somos, qué página es y, donde se enseñan, servicios, precios y preguntas.
-const datosEstructurados = jsonParaScript(grafoPagina({ idioma, pagina, titulo, descripcion, busqueda }));
+const datosEstructurados = jsonParaScript(grafoPagina({ idioma, pagina, titulo, descripcion, busqueda, agenda }));
 const opcionesCookies = hayCookies
   ? JSON.stringify({ herramientas: HERRAMIENTAS, version: VERSION_POLITICA_COOKIES, politica: ruta('cookies', idioma), textos: tx.cookiesAviso })
   : '';
@@ -114,7 +121,7 @@ const opcionesCookies = hayCookies
               </a>
             ))}
             <a class="boton boton-contorno menu-movil-entrar" href={FACTURACION.url}>{tx.nav.entrar}</a>
-            <a class="boton boton-oro menu-movil-demo" href={ruta('contacto', idioma)}>{tx.nav.demo}</a>
+            <a class="boton boton-oro menu-movil-demo" href={demo}>{tx.nav.demo}</a>
           </nav>
         </details>
         <nav class="menu" aria-label={tx.nav.menu}>
@@ -138,7 +145,7 @@ const opcionesCookies = hayCookies
             </ul>
           </details>
           <a class="boton boton-contorno boton-pequeno cabecera-entrar" href={FACTURACION.url}>{tx.nav.entrar}</a>
-          <a class="boton boton-oro boton-pequeno cabecera-demo" href={ruta('contacto', idioma)}>{tx.nav.demo}</a>
+          <a class="boton boton-oro boton-pequeno cabecera-demo" href={demo}>{tx.nav.demo}</a>
         </div>
       </div>
     </header>

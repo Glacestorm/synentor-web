@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { BUSQUEDAS, IDIOMAS_BUSQUEDA, TEXTOS_BUSQUEDA, TRAMO_BUSQUEDA, asuntoBusqueda, rutaBusqueda, tieneBusquedas } from '../src/i18n/busquedas';
+import { enlaceDemostracion } from '../src/i18n/agenda';
 import { IDIOMAS, PAGINAS, RUTAS, ruta } from '../src/i18n/idiomas';
 import { valoresBusqueda } from '../src/lib/precios/valoresBusqueda';
 import catalogo from '../src/datos/consultoria.json';
@@ -74,7 +75,7 @@ describe('páginas por búsqueda', () => {
         expect(c).toContain(x);
       expect(c.replace(/<script[\s\S]*?<\/script>/g, '')).not.toMatch(/\{[a-zA-Z]+\}|undefined|NaN/);
       for (const o of BUSQUEDAS.filter((x) => x !== b)) expect(c).toContain(`href="${rutaBusqueda(o, i)}"`);
-      expect(c).toContain(`href="${ruta('contacto', i)}?asunto=${asuntoBusqueda(b)}"`);
+      expect(c).toContain(`href="${asuntoBusqueda(b) === 'demostracion' ? enlaceDemostracion(i) : `${ruta('contacto', i)}?asunto=${asuntoBusqueda(b)}`}"`);
       if (b === 'gestorias') expect(c).toContain('id="gestorias"');
       else if (t.boton) expect(c).toContain(`>${t.boton}</a>`);
       else expect(c).toContain(`href="${ruta('precios', i)}#configurador"`);

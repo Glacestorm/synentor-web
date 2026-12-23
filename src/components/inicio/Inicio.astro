@@ -1,6 +1,7 @@
 ---
 // Portada (diseño §8; rediseño visual del 14/11/2026): una idea por bloque, oscuro y claro alternos, cristal con medida.
 // Los precios, de la tarifa; la cifra del portal, medida (src/datos/portal.ts).
+import { enlaceDemostracion } from '../../i18n/agenda';
 import { textos, rellena } from '../../i18n/t';
 import { ruta, type Idioma } from '../../i18n/idiomas';
 import { TARIFA } from '../../lib/precios/tarifa';
@@ -34,7 +35,7 @@ const pilares = [
       <h1><span class="antetitulo">{tx.portada.antetitulo}</span> <span class="texto-oro">{tx.portada.titulo}</span></h1>
       <p class="subtitulo">{tx.portada.subtitulo}</p>
       <div class="botones">
-        <a class="boton boton-oro" href={`${contacto}?asunto=demostracion`} data-evento="demostracion">{tx.portada.botonDemo}</a>
+        <a class="boton boton-oro" href={enlaceDemostracion(idioma)} data-evento="demostracion">{tx.portada.botonDemo}</a>
         <a class="boton boton-contorno" href={precios}>{tx.portada.botonPrecio}</a>
       </div>
       <p class="nota">{nota}</p>
@@ -177,7 +178,7 @@ const pilares = [
     <h2>{tx.final.titulo}</h2>
     <p class="subtitulo">{tx.final.texto}</p>
     <div class="botones" style="justify-content:center">
-      <a class="boton boton-oro" href={`${contacto}?asunto=demostracion`} data-evento="demostracion">{tx.final.boton}</a>
+      <a class="boton boton-oro" href={enlaceDemostracion(idioma)} data-evento="demostracion">{tx.final.boton}</a>
     </div>
   </div>
 </section>

@@ -1,4 +1,5 @@
 // Textos en francés de Francia. Mismas claves que el catalán (lo comprueba pruebas/textos.test.ts). Traducción de Claude, pendiente de una lectura nativa (diseño §3).
+import { AGENDA } from '../../datos/agenda';
 import type { Textos } from './ca';
 
 export const fr: Textos = {
@@ -988,6 +989,8 @@ export const fr: Textos = {
             'Journaux techniques de l’hébergement (Cloudflare). Données : l’adresse IP, la date et l’heure, la page demandée et les erreurs. Finalité : la sécurité et le bon fonctionnement du site. Base légale : notre intérêt légitime. Durée : jusqu’à {plazoRegistros}.',
             'Statistiques de visites (Cloudflare Web Analytics) et un comptage propre des actions : combien de fois une démonstration est demandée, le calculateur est utilisé, une sélection ou le formulaire est envoyé, et de quelle campagne vous venez. Sans cookies et sans données qui vous identifient : uniquement des chiffres globaux, comme les pages vues, le pays ou le type de navigateur. Le comptage propre ne conserve ni l’IP ni le navigateur.',
             'Cookies d’autres entreprises, uniquement si vous les acceptez : tout est expliqué dans la {cookies}.',
+            // Solo con la agenda encendida (src/datos/agenda.ts): la política dice lo que la web hace.
+            ...(AGENDA.activa ? ['Réservation d’une démonstration. Données : nom, e-mail, l’entreprise si vous l’indiquez et l’heure choisie. Finalité : inscrire le rendez-vous dans notre calendrier Microsoft 365, vous envoyer l’invitation avec le lien de l’appel vidéo Teams et nous prévenir par e-mail. Base légale : votre consentement, que vous donnez en cochant la case. Durée : la même que pour le formulaire. La page ne montre que les heures libres, jamais les rendez-vous d’autres personnes, et applique la même vérification anti-robots.'] : []),
             'Si vous nous écrivez par e-mail ou nous appelez : vos coordonnées et ce que vous nous dites, pour vous répondre, avec la même base légale et la même durée que pour le formulaire.',
           ],
         },
@@ -1164,7 +1167,7 @@ export const fr: Textos = {
         garantia: 'Clauses contractuelles types et cadre de protection des données UE-États-Unis.',
       },
       microsoft365: {
-        para: 'La messagerie de l’entreprise, où nous recevons et conservons les messages. Aussi, les e-mails envoyés par Synentor Facturación (alertes, invitations et mots de passe).',
+        para: `La messagerie de l’entreprise, où nous recevons et conservons les messages. Aussi, les e-mails envoyés par Synentor Facturación (alertes, invitations et mots de passe).${AGENDA.activa ? ' Aussi, le calendrier et les appels vidéo des démonstrations réservées sur le site.' : ''}`,
         donde: 'Union européenne (région européenne de Microsoft). L’entreprise est américaine.',
         garantia: 'Cadre de protection des données UE-États-Unis et clauses contractuelles types.',
       },
