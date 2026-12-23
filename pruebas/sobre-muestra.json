@@ -1,0 +1,14 @@
+{
+ "nota": "Llaves de mentira, creadas solo para esta prueba. La misma muestra está en la web (pruebas/sobre-muestra.json).",
+ "fichero_sha256": "0f5fcc97d90d957a416ce461cf6a2e93689609a63f6a7f0eb263d0c61a0e9dc8",
+ "enlace": "1212121212121212121212121212121212121212121212121212121212121212",
+ "llaves": {
+  "publica": "BO8s80XMEuuzIVK1esuuMmvbAcSm-HqmT3TEA87sx5PXS-O7GQjTdgaZQvJt-TkeXPdT_WcmxgbUckuTJaGuHdM",
+  "privada": "MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgGkCRtGBK7E8XM2HDejo1OISocpgXnNXVpaKnstXi0pWhRANCAATvLPNFzBLrsyFStXrLrjJr2wHEpvh6pk90xAPO7MeT10vjuxkI03YGmULybfk5Hlz3U_1nJsYG1HJLkyWhrh3T"
+ },
+ "marca": "21e176080ac17cb056949ea05ae24c00",
+ "efimera": "BH8uPnkAd83CFj62wdEs50zCglRUXGeT2n1rjO4LdY1J49j9eOtpZiHmbxwgYoNxPSzVo_P7cB-vIR6VsRTD_vg",
+ "trozos": [
+  "3J8y0rUDqtw181nVHlalIm31x-JENAXpFh_ah9-e1MKMBGWcNOCrle9p5xQrALqU6Mtfv7yjZyjd9BnmcEHZzr1g0Sib85SZvi7cwEK2Y1T_QbAdl2yDC_Rc0hRdx10cCalgMLyfn2NFyFfyrhyIxEs-a6qd9758ZlHJkgzEVPGOWLf4kKznT2Gzy6iL-9ie8L5sqQ-ETztsF7-sjukEKQIO9s-KfZsjL5wEhrjr-kQjjHLehw"
+ ]
+}

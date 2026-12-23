@@ -16,3 +16,16 @@
 # guarda un año sin volver a preguntar. Lo demás (páginas, /marca/, /imagenes/) sigue con la caché por defecto.
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# El KYC a distancia (docs/BUZON-KYC.md): su política de contenido es obligatoria, solo con lo de la propia web (POLITICA_KYC en
+# worker/csp.ts). «!» quita la general, en modo informe. Sin copia en el navegador y sin índice en los buscadores.
+/ca/kyc/*
+  ! Content-Security-Policy-Report-Only
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+/es/kyc/*
+  ! Content-Security-Policy-Report-Only
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
