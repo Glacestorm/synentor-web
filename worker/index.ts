@@ -3,7 +3,8 @@
 // del consentimiento de cookies (worker/consentimiento.ts); /api/evento: el contador de acciones (worker/evento.ts);
 // /api/csp: los avisos de la política de contenido (worker/informeCsp.ts); /api/pago/*: el pago con tarjeta del TPV
 // virtual de Creand (Redsys, worker/pago.ts), apagado sin sus secretos; /api/facturacion/precios: los precios de Synentor
-// Facturación que salen del Panel del programa (worker/tarifaFacturacion.ts). Todo /api/* con límite por IP (worker/limite.ts).
+// Facturación que salen del Panel del programa (worker/tarifaFacturacion.ts); /api/kyc/*: el buzón cifrado del KYC a distancia
+// (worker/buzon.ts), apagado sin su base y su secreto. Todo /api/* con límite por IP (worker/limite.ts).
 import { elegirIdioma, paisConfigurador } from './idioma';
 import { atiendeContacto } from './contacto';
 import { atiendeEvento } from './evento';
@@ -12,6 +13,7 @@ import { ruta } from '../src/i18n/idiomas';
 import { conCabeceras } from './cabeceras';
 import { atiendeInformeCsp } from './informeCsp';
 import { demasiadas, dentroDelLimite, type Cubo } from './limite';
+import { atiendeBuzon, borraCaducados } from './buzon';
 import { atiendePago } from './pago';
 import { atiendePreciosFacturacion } from './tarifaFacturacion';
 
@@ -34,6 +36,10 @@ export interface Env {
   REDSYS_TERMINAL?: string;
   REDSYS_CLAVE?: string;
   REDSYS_ENTORNO?: string;
+  /** Buzón cifrado del KYC a distancia (docs/BUZON-KYC.md): su base D1, aparte de la otra, y el secreto con las huellas de las
+   *  claves de cada instalación. Sin los dos, está apagado. */
+  BUZON?: D1Database;
+  BUZON_INSTALACIONES?: string;
 }
 
 const CUBOS: Readonly<Record<string, Cubo>> = {
@@ -57,9 +63,10 @@ export default {
     return conCabeceras(await atiende(request, env, url, ctx));
   },
 
-  /** Cada día: borra las pruebas de consentimiento de más de 12 meses. */
+  /** Cada día: borra las pruebas de consentimiento de más de 12 meses y lo caducado del buzón del KYC. */
   async scheduled(_evento: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
     ctx.waitUntil(borraAntiguos(env, new Date()));
+    ctx.waitUntil(borraCaducados(env, new Date()));
   },
 } satisfies ExportedHandler<Env>;
 
@@ -91,6 +98,8 @@ async function atiende(request: Request, env: Env, url: URL, ctx?: ExecutionCont
   }
 
   if (url.pathname === '/api/facturacion/precios') return atiendePreciosFacturacion(request, env, ctx);
+
+  if (url.pathname.startsWith('/api/kyc/')) return atiendeBuzon(request, env, url);
 
   const cubo = CUBOS[url.pathname];
   if (cubo && request.method === 'POST' && !(await dentroDelLimite(request, env, cubo))) return demasiadas();

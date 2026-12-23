@@ -1,0 +1,31 @@
+/* La página del KYC a distancia (src/pages/[idioma]/kyc.astro). El formulario lo pinta src/scripts/kyc.ts: por eso estos
+   estilos no van con ámbito de componente. */
+#kyc h2 { font-size: 1.4rem; max-width: none; margin: 0 0 12px; }
+#kyc input:not([type='radio'], [type='checkbox']), #kyc select, #kyc textarea {
+  width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid var(--syn-borde-control); border-radius: 10px;
+  background: var(--syn-noche-2); color: var(--syn-blanco); font: inherit;
+}
+.kyc-puerta { display: grid; gap: 12px; max-width: 420px; }
+.kyc-puerta label { font-weight: 700; }
+#kyc #kyc-codigo { font-size: 1.4rem; letter-spacing: 0.18em; text-transform: uppercase; }
+.kyc-seccion { margin: 28px 0; padding: 22px; border: 1px solid var(--syn-cristal-borde); border-radius: var(--syn-radio); background: var(--syn-cristal); }
+.kyc-fila + .kyc-fila { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--syn-cristal-borde); }
+.kyc-campo { margin: 0 0 18px; padding: 0; border: 0; min-width: 0; }
+.kyc-campo > label, .kyc-campo > legend { display: block; padding: 0; margin: 0 0 6px; font-weight: 700; }
+.kyc-campo .pequeno { margin: 6px 0 0; }
+.kyc-fijo { white-space: pre-line; }
+.kyc-opciones { display: grid; gap: 4px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.kyc-opcion { display: flex; gap: 8px; align-items: center; min-height: 40px; }
+.kyc-opcion input { width: 20px; height: 20px; flex: none; }
+.kyc-falta { padding-left: 12px; border-left: 3px solid var(--syn-oro); }
+.kyc-fallo { margin: 6px 0 0; color: var(--syn-oro); }
+.kyc-fallo:empty { display: none; }
+.obligatorio { font-weight: 400; color: var(--syn-tenue-2); }
+.kyc-paises { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; padding: 0; list-style: none; }
+.kyc-paises:empty { display: none; }
+.kyc-paises li { padding: 4px 6px 4px 12px; border: 1px solid var(--syn-borde-control); border-radius: 999px; }
+.kyc-paises button { min-width: 32px; min-height: 32px; border: 0; background: none; color: inherit; font-size: 1.2rem; cursor: pointer; }
+.kyc-quita { padding: 8px 0; border: 0; background: none; color: var(--syn-gris); font: inherit; text-decoration: underline; cursor: pointer; }
+.kyc-quita[hidden], #kyc .boton[hidden] { display: none; }
+.kyc-pie { margin-top: 40px; }
+#kyc .boton:disabled { opacity: 0.6; cursor: default; }

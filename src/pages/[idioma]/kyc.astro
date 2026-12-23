@@ -1,0 +1,53 @@
+---
+// El KYC a distancia (docs/BUZON-KYC.md): donde contesta el cliente de una empresa que usa Synentor. Solo se llega con un
+// enlace. A propósito sin la plantilla común: ni menú, ni estadísticas, ni cookies, ni nada de fuera; sin índice en los
+// buscadores y fuera del mapa del sitio. Su política de contenido es obligatoria y más estricta (public/_headers).
+import '@fontsource-variable/manrope';
+import '../../estilos/marca.css';
+import '../../estilos/paginas.css';
+import '../../estilos/kyc.css';
+import { EMPRESA } from '../../datos/empresa';
+import { IDIOMAS_KYC, TEXTOS_KYC, type IdiomaKyc } from '../../i18n/kyc';
+import { jsonParaScript } from '../../lib/datosEstructurados';
+import { ruta } from '../../i18n/idiomas';
+import { textos } from '../../i18n/t';
+
+export function getStaticPaths() {
+  return IDIOMAS_KYC.map((idioma) => ({ params: { idioma } }));
+}
+const idioma = Astro.params.idioma as IdiomaKyc;
+const tx = TEXTOS_KYC[idioma];
+---
+
+<!doctype html>
+<html lang={idioma}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{`${tx.titulo} · ${EMPRESA.marca}`}</title>
+    <link rel="icon" href="/marca/icona-32.png" sizes="32x32" />
+  </head>
+  <body>
+    <main class="bloque">
+      <div class="contenedor estrecho">
+        <img src="/marca/or-fosc-sense-descriptor-336.webp" alt={EMPRESA.marca} width="160" height="43" />
+        <h1>{tx.encabezado}</h1>
+        <div id="kyc"><noscript><p>{tx.sinJs}</p></noscript></div>
+        <p class="pequeno kyc-pie"><a href={ruta('privacidad', idioma)} target="_blank" rel="noopener">{textos(idioma).pie.privacidad}</a></p>
+      </div>
+    </main>
+    <script type="application/json" id="textos-kyc" is:inline set:html={jsonParaScript({ idioma, textos: tx })} />
+    <script>
+      import { montaKyc } from '../../scripts/kyc';
+      const raiz = document.getElementById('kyc');
+      const datos = document.getElementById('textos-kyc')?.textContent;
+      if (raiz && datos) {
+        const { idioma, textos } = JSON.parse(datos);
+        montaKyc(raiz, location.hash, idioma, textos);
+        // Otro enlace pegado en la misma pestaña es otro cuestionario.
+        window.addEventListener('hashchange', () => montaKyc(raiz, location.hash, idioma, textos));
+      }
+    </script>
+  </body>
+</html>

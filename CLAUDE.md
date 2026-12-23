@@ -53,6 +53,11 @@ entrada) y `/api/*` (formulario); lo demás lo sirve el almacén de ficheros est
   en un bloque `<script type="application/json">` y el código en `src/scripts/`. Una herramienta de fuera nueva lleva su
   origen en `worker/csp.ts`. Los `/api/*` que escriben exigen el origen de la web y tienen límite por IP
   (`docs/SEGURIDAD-CSP.md`).
+- **Buzón del KYC a distancia** (`worker/buzon.ts`, `src/lib/buzon/`, `/ca/kyc/` y `/es/kyc/`; `docs/BUZON-KYC.md`):
+  **apagado** mientras no estén la base `BUZON` y el secreto `BUZON_INSTALACIONES`, y encenderlo pide el sí de gerencia. Solo
+  guarda sobres cifrados: la llave está en el ERP del cliente. El testigo y el código van siempre en el cuerpo, nunca en una
+  dirección ni en una cabecera. `src/lib/buzon/sobre.ts` y su prueba con muestra son copia literal de los del ERP: un cambio
+  va en los dos. Su página no lleva nada de fuera, ni estadísticas, ni enlaces que lleguen a ella.
 
 ## Órdenes
 

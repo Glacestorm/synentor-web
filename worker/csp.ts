@@ -52,3 +52,9 @@ export const POLITICA_CSP = DIRECTIVAS.map(([d, v]) => `${d} ${v.join(' ')}`).jo
 
 /** Dónde manda el navegador los avisos con la API de informes moderna (la directiva report-to). */
 export const PUNTOS_DE_INFORME = 'csp="/api/csp"';
+
+/** La política de la página del KYC a distancia (docs/BUZON-KYC.md): OBLIGATORIA y solo con lo de la propia web, sin ninguna
+ *  herramienta de fuera. La pone public/_headers en /ca/kyc/ y /es/kyc/ (tiene que ser igual: pruebas/kyc-pagina.test.ts). */
+export const POLITICA_KYC =
+  "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self' data:; connect-src 'self'; " +
+  "base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
