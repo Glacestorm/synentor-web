@@ -5,9 +5,11 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { BUSQUEDAS, IDIOMAS_BUSQUEDA, TEXTOS_BUSQUEDA, TRAMO_BUSQUEDA, rutaBusqueda, tieneBusquedas } from '../src/i18n/busquedas';
+import { BUSQUEDAS, IDIOMAS_BUSQUEDA, TEXTOS_BUSQUEDA, TRAMO_BUSQUEDA, asuntoBusqueda, rutaBusqueda, tieneBusquedas } from '../src/i18n/busquedas';
 import { IDIOMAS, PAGINAS, RUTAS, ruta } from '../src/i18n/idiomas';
 import { valoresBusqueda } from '../src/lib/precios/valoresBusqueda';
+import catalogo from '../src/datos/consultoria.json';
+import { euros } from '../src/lib/formato';
 import { rellena } from '../src/i18n/rellena';
 import { estadoModulo, type Producto } from '../src/lib/precios/disponibilidad';
 import { condicionesDe } from '../src/lib/precios/condicionesPais';
@@ -72,7 +74,7 @@ describe('páginas por búsqueda', () => {
         expect(c).toContain(x);
       expect(c.replace(/<script[\s\S]*?<\/script>/g, '')).not.toMatch(/\{[a-zA-Z]+\}|undefined|NaN/);
       for (const o of BUSQUEDAS.filter((x) => x !== b)) expect(c).toContain(`href="${rutaBusqueda(o, i)}"`);
-      expect(c).toContain(`href="${ruta('contacto', i)}?asunto=${b === 'gestorias' ? 'gestorias' : 'demostracion'}"`);
+      expect(c).toContain(`href="${ruta('contacto', i)}?asunto=${asuntoBusqueda(b)}"`);
       if (b === 'gestorias') expect(c).toContain('id="gestorias"');
       else if (t.boton) expect(c).toContain(`>${t.boton}</a>`);
       else expect(c).toContain(`href="${ruta('precios', i)}#configurador"`);
@@ -120,6 +122,22 @@ describe('páginas por búsqueda', () => {
     expect(cuerpo(lee(rutaBusqueda('gestorias', 'ca')))).toContain(`avisa ${c.avisoBajaDias} dies abans de la renovació`);
     const precios = cuerpo(lee(ruta('precios', 'es')));
     for (const x of [`compromiso de ${c.permanenciaMeses} meses`, `aviso ${c.avisoBajaDias} días antes`, 'te entregamos el archivo con los datos']) expect(precios).toContain(x);
+  });
+
+  it('consultoría de IA: los precios son los del catálogo, con su cuota, y su botón no cuenta como demostración', () => {
+    const de = (nombre: RegExp) => catalogo.servicios.find((s) => nombre.test(s.nombre))!;
+    const v = valoresBusqueda('es');
+    expect(v.iaDiagnostico).toBe(euros(de(/^Diagnóstico exprés/).precioDesde, 'es'));
+    const autos = catalogo.servicios.filter((s) => s.categoria === 'automatizacion');
+    expect(v.iaAutomatizacion).toBe(euros(Math.min(...autos.map((s) => s.precioDesde)), 'es'));
+    expect(v.iaAutomatizacionCuota).toBe(euros(Math.min(...autos.map((s) => s.cuotaDesde)), 'es'));
+    expect(v.iaFormacion).toBe(euros(Math.min(...catalogo.servicios.filter((s) => s.categoria === 'formacion').map((s) => s.precioDesde)), 'es'));
+    expect(asuntoBusqueda('consultoria')).toBe('consultoria');
+    for (const i of IDIOMAS_BUSQUEDA) {
+      const c = cuerpo(lee(rutaBusqueda('consultoria', i)));
+      expect(c).not.toContain('data-evento="demostracion"');
+      expect(c.split('?asunto=consultoria"')).toHaveLength(3);
+    }
   });
 
   it('talleres (TORKAI): los precios aprobados, y dice que aún no lo usa nadie y lo que falta', () => {
