@@ -239,7 +239,7 @@ export const en: Textos = {
     titulo: 'ERP-CRM, AI and websites in Andorra, Spain and Europe',
     descripcion:
       'Synentor Suite ERP-CRM module by module and what is available in Andorra, Spain and Europe. MUV, AI and sales consultancy, energy, migrations and websites.',
-    encabezado: 'Everything we do, no small print.',
+    encabezado: 'Management software, AI and websites, no small print.',
     entrada:
       'Our own software and consultancy. For each module we tell you whether it works today in your country, is coming very soon, or is adapted to order.',
     columnas: { andorra: 'Andorra', espana: 'Spain', otros: 'Portugal, France, Italy and Germany' },
@@ -670,7 +670,7 @@ export const en: Textos = {
   precios: {
     titulo: 'ERP-CRM and MUV pricing in Andorra, Spain and Europe',
     descripcion: 'Choose the country, modules and people and see the price of Synentor Suite ERP-CRM and MUV instantly. Excluding taxes and, in Andorra, with IGI too.',
-    encabezado: 'Work out your price.',
+    encabezado: 'Price your management software.',
     entrada: 'Choose the country, the modules and the number of people. The total appears instantly, excluding taxes; in Andorra, also with IGI.',
     configurador: {
       pais: 'Country',

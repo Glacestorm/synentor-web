@@ -239,7 +239,7 @@ export const fr: Textos = {
     titulo: 'ERP-CRM, IA et sites web : Andorre, Espagne et Europe',
     descripcion:
       'Synentor Suite ERP-CRM module par module et ce qui est disponible en Andorre, en Espagne et en Europe. MUV, conseil en IA et en ventes, énergie et sites web.',
-    encabezado: 'Tout ce que nous faisons, sans lignes en petits caractères.',
+    encabezado: 'Logiciel de gestion, IA et sites web, sans petits caractères.',
     entrada:
       'Logiciel propre et conseil. Pour chaque module, nous vous disons s’il fonctionne aujourd’hui dans votre pays, s’il est en développement imminent ou s’il s’adapte sur mesure.',
     columnas: { andorra: 'Andorre', espana: 'Espagne', otros: 'Portugal, France, Italie et Allemagne' },
@@ -670,7 +670,7 @@ export const fr: Textos = {
   precios: {
     titulo: 'Tarifs ERP-CRM et MUV : Andorre, Espagne et Europe',
     descripcion: 'Choisissez pays, modules et personnes : le prix de Synentor Suite ERP-CRM et de MUV s’affiche à l’instant. Hors taxes et, en Andorre, avec l’IGI.',
-    encabezado: 'Calculez votre prix.',
+    encabezado: 'Calculez le prix de votre logiciel de gestion.',
     entrada: 'Choisissez le pays, les modules et le nombre de personnes. Le total s’affiche à l’instant, hors taxes ; en Andorre, également avec l’IGI.',
     configurador: {
       pais: 'Pays',
