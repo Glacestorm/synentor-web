@@ -145,9 +145,8 @@ function leeReserva(d: Record<string, unknown>): Reserva | null {
 /**
  * Crea la cita con reunión de Teams; Outlook manda la invitación a la persona. En la invitación no va NADA de lo que ha
  * escrito salvo su nombre como asistente: si no, cualquiera podría mandar sus textos a otro en nuestro nombre.
- * Devuelve si la cita lleva el enlace de Teams: sin licencia de Teams, Outlook la crea sin él y no da ningún error.
  */
-async function creaCita(a: Acceso, r: Reserva, t: Tramo): Promise<boolean> {
+async function creaCita(a: Acceso, r: Reserva, t: Tramo): Promise<void> {
   const tx = TEXTOS_AGENDA[r.idioma];
   const enUtc = (d: Date) => ({ dateTime: d.toISOString().slice(0, 19), timeZone: 'UTC' });
   const d = await pide(`${a.base}/events`, {
@@ -166,7 +165,6 @@ async function creaCita(a: Acceso, r: Reserva, t: Tramo): Promise<boolean> {
     }),
   });
   if (typeof d.id !== 'string') throw new Error('Outlook no ha confirmado la cita');
-  return Boolean((d.onlineMeeting as { joinUrl?: string } | null | undefined)?.joinUrl);
 }
 
 async function reserva(request: Request, env: Env, ahora: Date): Promise<Response> {
@@ -194,8 +192,7 @@ async function reserva(request: Request, env: Env, ahora: Date): Promise<Respons
   if (!(await cogeTurno(env, t.inicio.toISOString(), ahora))) return falla('ocupado');
   // Con el turno cogido se vuelve a mirar el calendario: es él quien manda.
   if (!deEsteDia(huecos(ahora, await ocupado(acceso, t)))) return falla('ocupado');
-  const conEnlace = await creaCita(acceso, r, t);
-  if (!conEnlace) console.error('agenda: la cita ha salido sin enlace de Teams');
+  await creaCita(acceso, r, t);
 
   cuentaEvento(env, 'contacto-enviado');
 
@@ -207,9 +204,7 @@ async function reserva(request: Request, env: Env, ahora: Date): Promise<Respons
       correo: r.correo,
       empresa: r.empresa || undefined,
       asunto: 'demostracion',
-      mensaje:
-        rellena('Demostración reservada desde la agenda de la web: {fecha} a las {hora} (hora de Andorra). La cita ya está en Outlook.', { fecha: r.fecha, hora: r.hora }) +
-        (conEnlace ? '' : ' ATENCIÓN: ha salido SIN enlace de Teams. Hay que mandárselo a la persona antes de la cita.'),
+      mensaje: rellena('Demostración reservada desde la agenda de la web: {fecha} a las {hora} (hora de Andorra). La cita ya está en Outlook.', { fecha: r.fecha, hora: r.hora }),
       idioma: r.idioma,
     });
   } catch {

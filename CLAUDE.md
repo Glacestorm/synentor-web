@@ -53,8 +53,8 @@ entrada) y `/api/*` (formulario); lo demás lo sirve el almacén de ficheros est
   en un bloque `<script type="application/json">` y el código en `src/scripts/`. Una herramienta de fuera nueva lleva su
   origen en `worker/csp.ts`. Los `/api/*` que escriben exigen el origen de la web y tienen límite por IP
   (`docs/SEGURIDAD-CSP.md`).
-- **Agenda de demostraciones** (`worker/agenda.ts`, `src/lib/agenda.ts`; `docs/AGENDA-DEMOSTRACIONES.md`): **encendida**
-  por gerencia el 24/12/2026 (`AGENDA.activa`); sin los secretos `AGENDA_*` no ofrece horas. Del calendario de Outlook
+- **Agenda de demostraciones** (`worker/agenda.ts`, `src/lib/agenda.ts`; `docs/AGENDA-DEMOSTRACIONES.md`): **apagada** mientras
+  no estén los secretos `AGENDA_*` y `AGENDA.activa` sea `false`; encenderla pide el sí de gerencia. Del calendario de Outlook
   solo se lee el principio, el fin y si está libre; nunca sale nada de una cita. «Reservada» solo si Outlook lo confirma, y en la
   invitación no va ningún texto escrito por la persona salvo su nombre. El permiso de Microsoft, solo sobre un buzón.
 - **Buzón del KYC a distancia** (`worker/buzon.ts`, `src/lib/buzon/`, `/ca/kyc/` y `/es/kyc/`; `docs/BUZON-KYC.md`):

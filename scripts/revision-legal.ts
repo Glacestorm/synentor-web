@@ -6,7 +6,6 @@ import { textos } from '../src/i18n/t';
 import type { Idioma } from '../src/i18n/idiomas';
 import { EMPRESA } from '../src/datos/empresa';
 import { COOKIES, PROVEEDORES, NAVEGADORES, PLAZOS } from '../src/datos/legal';
-import { FACTURACION } from '../src/datos/facturacion';
 import { duracion } from '../src/lib/duracion';
 import { rellena } from '../src/i18n/rellena';
 import { CLOUDFLARE_WEB_ANALYTICS, HERRAMIENTAS } from '../src/datos/analitica';
@@ -30,7 +29,6 @@ function md(idioma: Idioma): string {
     privacidad: lg.enlaces.privacidad,
     cookies: lg.enlaces.cookies,
     apda: 'apda.ad',
-    facturacion: FACTURACION.dominio,
     ...Object.fromEntries(Object.entries(NAVEGADORES).map(([k, n]) => [k, `${n.nombre} (${n.ayuda})`])),
   };
   const r = (t: string) => rellena(t, valores);

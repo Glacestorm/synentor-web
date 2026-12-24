@@ -4,8 +4,8 @@ La persona elige día y hora entre los huecos libres del calendario de Outlook d
 la videollamada de Teams y la invitación que le manda Microsoft. Páginas: `/ca/reserva-demostracio/` y
 `/es/reserva-demostracion/`.
 
-**Encendida el 24/12/2026** por orden de gerencia. Si falta alguno de los cuatro secretos del Worker, no ofrece
-horas; y nadie la enlaza si `AGENDA.activa` es `false` en `src/datos/agenda.ts`.
+**Está apagada** mientras falte alguno de los cuatro secretos del Worker, y nadie la enlaza mientras `AGENDA.activa` sea
+`false` en `src/datos/agenda.ts`.
 
 ## Qué horas se ofrecen
 
@@ -28,8 +28,6 @@ horas; y nadie la enlaza si `AGENDA.activa` es `false` en `src/datos/agenda.ts`.
 - «Reservada» solo si Outlook confirma la cita. Si Microsoft falla, no se ofrece ninguna hora.
 - Dos personas a la vez: la tabla `agenda_bloqueos` guarda dos minutos la hora que se está reservando, sin ningún dato de la
   persona. La tarea diaria borra los turnos viejos.
-- El buzón necesita **licencia de Teams**. Sin ella, Outlook crea la cita sin enlace y sin dar error (visto el 24/12/2026); la
-  reserva vale, y el aviso por correo dice que hay que mandar el enlace a mano.
 - La invitación lleva solo textos nuestros y el nombre de la persona, que no puede contener direcciones web: así nadie usa la
   agenda para mandar publicidad en nuestro nombre.
 - Límite: cinco reservas por minuto y dirección IP, el mismo contador del formulario.
@@ -54,8 +52,6 @@ horas; y nadie la enlaza si `AGENDA.activa` es `false` en `src/datos/agenda.ts`.
 
    La última orden tiene que decir `InScope: True` con el buzón de la agenda y `False` con otro. El cambio puede tardar entre
    30 minutos y 2 horas en notarse.
-   Si Exchange dice que ya hay un ámbito con los mismos valores, se usa ese en `-CustomResourceScope`. Es lo que pasó el
-   24/12/2026: la agenda comparte el ámbito «Synentor correo del sistema». No borrarlo.
 5. **La tabla**: `npx wrangler d1 migrations apply synentor-consentimientos --remote` (migración `0003_agenda.sql`).
 6. **Cloudflare** → Worker `synentor-web` → Variables y secretos, los cuatro como secretos: `AGENDA_INQUILINO`,
    `AGENDA_CLIENTE`, `AGENDA_SECRETO` y `AGENDA_BUZON`. Nunca en el repositorio ni por un chat.

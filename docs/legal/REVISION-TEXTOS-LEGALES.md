@@ -95,16 +95,6 @@ El que diu el web, inclosos els preus i la calculadora, és informació orientat
 
 Enviar el formulari o una selecció de la calculadora no crea cap contracte. Podem canviar els serveis, els preus i els continguts del web en qualsevol moment.
 
-#### Synentor Facturació
-
-Synentor Facturació és un programa de facturació en línia de SYNENTOR, S.L.U., al qual s’entra des de facturacio.synentor.com. Només es contracta com a empresa o professional.
-
-El seu ús es regeix per les condicions generals i el contracte que s’accepten en donar-se d’alta, que prevalen sobre aquest avís legal en tot el que regulin.
-
-Funciona al servidor propi de Synentor, al Pirineu, a Espanya (Unió Europea). Com tractem les dades dels comptes, també si s’hi entra amb Google, ho explica la política de privadesa.
-
-Les captures del programa que es veuen en aquest web són d’una demostració, amb dades inventades.
-
 #### Com el pots fer servir
 
 Qui fa servir el web és responsable de l’ús que en fa. No està permès:
@@ -174,22 +164,7 @@ Només les que calen per a cada cosa:
 - Registres tècnics de l’allotjament (Cloudflare). Dades: l’adreça IP, la data i l’hora, la pàgina demanada i els errors. Per a què: la seguretat i el bon funcionament del web. Base: el nostre interès legítim. Termini: fins a 7 dies.
 - Estadístiques de visites (Cloudflare Web Analytics) i un recompte propi d’accions: quantes vegades es demana una demostració, es fa servir la calculadora, s’envia una selecció o el formulari, i des de quina campanya s’arriba. Sense galetes i sense dades que t’identifiquin: només xifres de conjunt, com les pàgines vistes, el país o el tipus de navegador. El recompte propi no guarda la IP ni el navegador.
 - Galetes d’altres empreses, només si les acceptes: ho explica la política de galetes.
-- Reserva d’una demostració. Dades: nom, correu, l’empresa si l’escrius i l’hora triada. Per a què: apuntar la cita al nostre calendari de Microsoft 365, enviar-te la invitació amb l’enllaç de la videotrucada de Teams i avisar-nos per correu. Base: el teu consentiment, que dones en marcar la casella. Termini: el mateix que el formulari. La pàgina només ensenya les hores lliures, mai les cites d’altres persones, i passa la mateixa comprovació antirobots.
 - Si ens escrius per correu o ens truques: les teves dades de contacte i el que ens expliquis, per respondre’t, amb la mateixa base i el mateix termini que el formulari.
-
-#### Synentor Facturació (el programa)
-
-Si fas servir Synentor Facturació (facturacio.synentor.com), també tractem les dades del teu compte: nom, correu, empresa i permisos; la contrasenya, sempre xifrada; la configuració del doble factor, i el registre d’accessos i d’activitat. Per a què: donar-te accés, protegir el compte i prestar el servei contractat. Base: el contracte. Termini: mentre duri el contracte i, després, els terminis que exigeixi la llei.
-
-Entrar amb Google. Si ho tries, Google ens confirma el teu correu i res més: no rebem la teva contrasenya de Google, ni els teus contactes, ni els teus fitxers. Google és una empresa dels Estats Units i tracta aquest inici de sessió segons la seva pròpia política de privadesa.
-
-Les dades que la teva empresa posa al programa (clients, proveïdors, factures, nòmines…) són de la teva empresa. Les tractem només per encàrrec seu i segons el contracte, com a encarregats del tractament: no les fem servir per a res més, no les cedim i només hi entrem amb el seu permís.
-
-On són. Al servidor propi de Synentor, al Pirineu, a Espanya (Unió Europea), amb còpies de seguretat xifrades; la Unió Europea té un nivell de protecció adequat segons la LQPD. La connexió arriba xifrada a través de Cloudflare, que protegeix i dirigeix el trànsit fins al nostre servidor. Els correus del programa (avisos, invitacions i contrasenyes) surten del nostre correu de Microsoft 365; les factures que envia la teva empresa surten del compte de correu que ella configuri.
-
-La IA del programa, si en contractes els mòduls, funciona en equips de Synentor: per llegir documents no fem servir cap servei d’IA al núvol.
-
-El programa fa servir una galeta tècnica per mantenir la sessió (i una altra, temporal, mentre entres amb Google o connectes el teu correu) i guarda al teu navegador l’idioma, el tema i si el menú està plegat. No fa servir galetes de publicitat ni d’estadístiques.
 
 #### Qui més veu les teves dades
 
@@ -197,9 +172,9 @@ No venem ni cedim les teves dades. Només les tracten, per encàrrec nostre, els
 
 | Proveïdor | Per a què | On tracta les dades | Garantia | Herramienta |
 |---|---|---|---|---|
-| Cloudflare | Allotjament del web, comprovació antirobots del formulari, prova dels consentiments, registres tècnics, estadístiques de visites sense galetes i recompte d’accions. També, la connexió xifrada fins a Synentor Facturació. | La seva xarxa mundial, amb seu als Estats Units. Les proves de consentiment es guarden a la Unió Europea. | Marc de Privadesa de Dades UE-EUA i clàusules contractuals tipus. | siempre |
+| Cloudflare | Allotjament del web, comprovació antirobots del formulari, prova dels consentiments, registres tècnics, estadístiques de visites sense galetes i recompte d’accions. | La seva xarxa mundial, amb seu als Estats Units. Les proves de consentiment es guarden a la Unió Europea. | Marc de Privadesa de Dades UE-EUA i clàusules contractuals tipus. | siempre |
 | Resend | Enviar a la nostra bústia el missatge del formulari. | Estats Units. | Clàusules contractuals tipus i Marc de Privadesa de Dades UE-EUA. | siempre |
-| Microsoft | El correu de l’empresa, on rebem i guardem els missatges. També, els correus que envia Synentor Facturació (avisos, invitacions i contrasenyes). També, el calendari i les videotrucades de les demostracions que es reserven al web. | Unió Europea (regió europea de Microsoft). L’empresa és dels Estats Units. | Marc de Privadesa de Dades UE-EUA i clàusules contractuals tipus. | siempre |
+| Microsoft | El correu de l’empresa, on rebem i guardem els missatges. | Unió Europea (regió europea de Microsoft). L’empresa és dels Estats Units. | Marc de Privadesa de Dades UE-EUA i clàusules contractuals tipus. | siempre |
 | Google | Estadístiques de visites (Google Analytics), si les acceptes. | Estats Units i altres països. | Marc de Privadesa de Dades UE-EUA i clàusules contractuals tipus. | ga4 |
 | Microsoft | Veure com es fa servir el web (Microsoft Clarity), si ho acceptes. | Estats Units. | Marc de Privadesa de Dades UE-EUA. | clarity |
 | Meta | Mesurar i mostrar anuncis (píxel de Meta), si ho acceptes. | Irlanda i Estats Units. | Marc de Privadesa de Dades UE-EUA i clàusules contractuals tipus. | metaPixel |
@@ -323,16 +298,6 @@ Lo que dice la web, incluidos los precios y la calculadora, es información orie
 
 Enviar el formulario o una selección de la calculadora no crea ningún contrato. Podemos cambiar los servicios, los precios y los contenidos de la web en cualquier momento.
 
-#### Synentor Facturación
-
-Synentor Facturación es un programa de facturación en línea de SYNENTOR, S.L.U., al que se entra desde facturacio.synentor.com. Solo se contrata como empresa o profesional.
-
-Su uso se rige por las condiciones generales y el contrato que se aceptan al darse de alta, que mandan sobre este aviso legal en todo lo que regulen.
-
-Funciona en el servidor propio de Synentor, en el Pirineo, en España (Unión Europea). Cómo tratamos los datos de las cuentas, también si se entra con Google, lo explica la política de privacidad.
-
-Las capturas del programa que se ven en esta web son de una demostración, con datos inventados.
-
 #### Cómo puedes usarla
 
 Quien usa la web es responsable de cómo la usa. No está permitido:
@@ -402,22 +367,7 @@ Solo los que hacen falta para cada cosa:
 - Registros técnicos del alojamiento (Cloudflare). Datos: la dirección IP, la fecha y la hora, la página pedida y los errores. Para qué: la seguridad y el buen funcionamiento de la web. Base: nuestro interés legítimo. Plazo: hasta 7 días.
 - Estadísticas de visitas (Cloudflare Web Analytics) y un recuento propio de acciones: cuántas veces se pide una demostración, se usa la calculadora, se envía una selección o el formulario, y desde qué campaña se llega. Sin cookies y sin datos que te identifiquen: solo cifras de conjunto, como las páginas vistas, el país o el tipo de navegador. El recuento propio no guarda la IP ni el navegador.
 - Cookies de otras empresas, solo si las aceptas: lo explica la política de cookies.
-- Reserva de una demostración. Datos: nombre, correo, la empresa si la escribes y la hora elegida. Para qué: apuntar la cita en nuestro calendario de Microsoft 365, mandarte la invitación con el enlace de la videollamada de Teams y avisarnos por correo. Base: tu consentimiento, que das al marcar la casilla. Plazo: el mismo que el formulario. La página solo enseña las horas libres, nunca las citas de otras personas, y pasa la misma comprobación antirrobot.
 - Si nos escribes por correo o nos llamas: tus datos de contacto y lo que nos cuentes, para responderte, con la misma base y el mismo plazo que el formulario.
-
-#### Synentor Facturación (el programa)
-
-Si usas Synentor Facturación (facturacio.synentor.com), tratamos también los datos de tu cuenta: nombre, correo, empresa y permisos; la contraseña, siempre cifrada; la configuración del doble factor, y el registro de accesos y de actividad. Para qué: darte acceso, proteger la cuenta y prestar el servicio contratado. Base: el contrato. Plazo: mientras dure el contrato y, después, los plazos que exija la ley.
-
-Entrar con Google. Si lo eliges, Google nos confirma tu correo y nada más: no recibimos tu contraseña de Google, ni tus contactos, ni tus archivos. Google es una empresa de los Estados Unidos y trata ese inicio de sesión según su propia política de privacidad.
-
-Los datos que tu empresa mete en el programa (clientes, proveedores, facturas, nóminas…) son de tu empresa. Los tratamos solo por su encargo y según el contrato, como encargados del tratamiento: no los usamos para nada más, no los cedemos y solo entramos en ellos con su permiso.
-
-Dónde están. En el servidor propio de Synentor, en el Pirineo, en España (Unión Europea), con copias de seguridad cifradas; la Unión Europea tiene un nivel de protección adecuado según la LQPD. La conexión llega cifrada a través de Cloudflare, que protege y dirige el tráfico hasta nuestro servidor. Los correos del programa (avisos, invitaciones y contraseñas) salen de nuestro correo de Microsoft 365; las facturas que envía tu empresa salen de la cuenta de correo que ella configure.
-
-La IA del programa, si contratas sus módulos, funciona en equipos de Synentor: para leer documentos no usamos ningún servicio de IA en la nube.
-
-El programa usa una cookie técnica para mantener la sesión (y otra, temporal, mientras entras con Google o conectas tu correo) y guarda en tu navegador el idioma, el tema y si el menú está plegado. No usa cookies de publicidad ni de estadísticas.
 
 #### Quién más ve tus datos
 
@@ -425,9 +375,9 @@ No vendemos ni cedemos tus datos. Solo los tratan, por encargo nuestro, los prov
 
 | Proveedor | Para qué | Dónde trata los datos | Garantía | Herramienta |
 |---|---|---|---|---|
-| Cloudflare | Alojamiento de la web, comprobación antirrobot del formulario, prueba de los consentimientos, registros técnicos, estadísticas de visitas sin cookies y recuento de acciones. También, la conexión cifrada hasta Synentor Facturación. | Su red mundial, con sede en Estados Unidos. Las pruebas de consentimiento se guardan en la Unión Europea. | Marco de Privacidad de Datos UE-EE. UU. y cláusulas contractuales tipo. | siempre |
+| Cloudflare | Alojamiento de la web, comprobación antirrobot del formulario, prueba de los consentimientos, registros técnicos, estadísticas de visitas sin cookies y recuento de acciones. | Su red mundial, con sede en Estados Unidos. Las pruebas de consentimiento se guardan en la Unión Europea. | Marco de Privacidad de Datos UE-EE. UU. y cláusulas contractuales tipo. | siempre |
 | Resend | Enviar a nuestro buzón el mensaje del formulario. | Estados Unidos. | Cláusulas contractuales tipo y Marco de Privacidad de Datos UE-EE. UU. | siempre |
-| Microsoft | El correo de la empresa, donde recibimos y guardamos los mensajes. También, los correos que envía Synentor Facturación (avisos, invitaciones y contraseñas). También, el calendario y las videollamadas de las demostraciones que se reservan en la web. | Unión Europea (región europea de Microsoft). La empresa es de Estados Unidos. | Marco de Privacidad de Datos UE-EE. UU. y cláusulas contractuales tipo. | siempre |
+| Microsoft | El correo de la empresa, donde recibimos y guardamos los mensajes. | Unión Europea (región europea de Microsoft). La empresa es de Estados Unidos. | Marco de Privacidad de Datos UE-EE. UU. y cláusulas contractuales tipo. | siempre |
 | Google | Estadísticas de visitas (Google Analytics), si las aceptas. | Estados Unidos y otros países. | Marco de Privacidad de Datos UE-EE. UU. y cláusulas contractuales tipo. | ga4 |
 | Microsoft | Ver cómo se usa la web (Microsoft Clarity), si lo aceptas. | Estados Unidos. | Marco de Privacidad de Datos UE-EE. UU. | clarity |
 | Meta | Medir y mostrar anuncios (píxel de Meta), si lo aceptas. | Irlanda y Estados Unidos. | Marco de Privacidad de Datos UE-EE. UU. y cláusulas contractuales tipo. | metaPixel |
