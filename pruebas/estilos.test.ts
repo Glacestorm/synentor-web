@@ -18,4 +18,10 @@ describe('estilos', () => {
     expect(cuerpo).toMatch(/background-color:\s*var\(--syn-noche-2\)/);
     expect(cuerpo).toMatch(/(^|[;\s])color:\s*var\(--syn-blanco\)/);
   });
+
+  it('nada empuja la página al cargar: la franja de idioma flota y la calculadora guarda su sitio', () => {
+    const plantilla = readFileSync(fileURLToPath(new URL('../src/layouts/Base.astro', import.meta.url)), 'utf8');
+    expect(plantilla.match(/\n  \.franja \{([^}]*)\}/)?.[1]).toMatch(/position:\s*absolute/);
+    expect(css).toMatch(/\(scripting: enabled\)\s*\{\s*\.configurador\s*\{\s*min-height:\s*100vh/);
+  });
 });

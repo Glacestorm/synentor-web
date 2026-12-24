@@ -237,7 +237,13 @@ const opcionesCookies = hayCookies
     background: var(--syn-oro);
     color: var(--syn-noche);
   }
+  /* Flota debajo de la cabecera (68 px + 1 de línea): si ocupara sitio, al salir empujaría toda la página. */
   .franja {
+    position: absolute;
+    top: 69px;
+    left: 0;
+    right: 0;
+    z-index: 10;
     background: var(--syn-noche-2);
     border-bottom: 1px solid var(--syn-linea);
     font-size: 14px;
