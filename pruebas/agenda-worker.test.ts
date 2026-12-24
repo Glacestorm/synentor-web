@@ -18,6 +18,7 @@ let citas: Cita[];
 let peticiones: { url: string; o: RequestInit }[];
 let falla: string; // el trozo de dirección que falla
 let registro: string[];
+let conTeams: boolean;
 
 beforeEach(() => {
   d1 = baseD1('migraciones/0003_agenda.sql');
@@ -29,6 +30,7 @@ beforeEach(() => {
   peticiones = [];
   falla = '';
   registro = [];
+  conTeams = true;
   vi.spyOn(console, 'error').mockImplementation((...a) => void registro.push(a.join(' ')));
   vi.stubGlobal('fetch', vi.fn(async (u: string | URL | Request, o: RequestInit = {}) => {
     const url = String(u instanceof Request ? u.url : u);
@@ -45,7 +47,7 @@ beforeEach(() => {
     if (url.endsWith('/events')) {
       const e = JSON.parse(String(o.body)) as { start: { dateTime: string }; end: { dateTime: string } };
       citas.push({ inicio: e.start.dateTime.slice(0, 16), fin: e.end.dateTime.slice(0, 16) });
-      return Response.json({ id: 'cita-1' }, { status: 201 });
+      return Response.json({ id: 'cita-1', onlineMeeting: conTeams ? { joinUrl: 'https://teams.microsoft.com/meet/1' } : null }, { status: 201 });
     }
     return Response.json({ id: 'correo-1' });
   }));
@@ -149,7 +151,15 @@ describe('la reserva', () => {
     // Lo que escribe la persona no viaja en el texto de la invitación.
     expect(e.subject + e.body.content).not.toMatch(/Zq/);
     expect(a('resend')).toHaveLength(1);
+    expect(String(a('resend')[0]!.o.body)).not.toContain('SIN enlace');
     expect(registro).toEqual([]);
+  });
+
+  it('si Outlook no pone el enlace de Teams, la reserva vale y el aviso a la empresa lo dice', async () => {
+    conTeams = false;
+    expect(await reserva()).toEqual({ status: 200, d: { ok: true } });
+    expect(String(a('resend')[0]!.o.body)).toContain('SIN enlace de Teams');
+    expect(registro).toEqual(['agenda: la cita ha salido sin enlace de Teams']);
   });
 
   it('en la base no queda nada de la persona, y los turnos viejos se borran', async () => {

@@ -28,6 +28,8 @@ horas; y nadie la enlaza si `AGENDA.activa` es `false` en `src/datos/agenda.ts`.
 - «Reservada» solo si Outlook confirma la cita. Si Microsoft falla, no se ofrece ninguna hora.
 - Dos personas a la vez: la tabla `agenda_bloqueos` guarda dos minutos la hora que se está reservando, sin ningún dato de la
   persona. La tarea diaria borra los turnos viejos.
+- El buzón necesita **licencia de Teams**. Sin ella, Outlook crea la cita sin enlace y sin dar error (visto el 24/12/2026); la
+  reserva vale, y el aviso por correo dice que hay que mandar el enlace a mano.
 - La invitación lleva solo textos nuestros y el nombre de la persona, que no puede contener direcciones web: así nadie usa la
   agenda para mandar publicidad en nuestro nombre.
 - Límite: cinco reservas por minuto y dirección IP, el mismo contador del formulario.
