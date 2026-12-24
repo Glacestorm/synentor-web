@@ -209,6 +209,8 @@ th, td { text-align: left; padding: 14px; border-bottom: 1px solid var(--syn-cri
 /* ---------- Configurador ---------- */
 .configurador { display: grid; gap: 32px; grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr); align-items: start; }
 @media (max-width: 900px) { .configurador { grid-template-columns: 1fr; } }
+/* Guarda el sitio mientras llega el país: si no, lo de debajo se ve un instante y salta al pintarse la calculadora. */
+@media (scripting: enabled) { .configurador { min-height: 100vh; } }
 .conf-controles { display: grid; gap: 20px; }
 /* Sin tarjeta dentro de tarjeta (6/12/2026): los bloques del configurador se separan con una línea; las tarjetas son los paquetes y los módulos. */
 .conf-panel { padding: 22px 0 0; border-top: 1px solid var(--syn-cristal-borde); }
