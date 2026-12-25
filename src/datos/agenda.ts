@@ -2,7 +2,7 @@
 // días de 15 a 17 h, menos domingos y festivos, media hora. El descanso, la antelación y el plazo son una propuesta.
 export const AGENDA = {
   /** false = la página existe, pero nadie la enlaza ni sale en los buscadores, y los botones siguen llevando a Contacto. */
-  activa: false as boolean,
+  activa: true as boolean,
   zona: 'Europe/Andorra',
   abre: '15:00',
   cierra: '17:00',
