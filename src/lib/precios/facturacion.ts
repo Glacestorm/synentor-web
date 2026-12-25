@@ -26,6 +26,8 @@ export interface PreciosFact {
   preparacion: Record<ModuloFact, boolean>;
   usuarioAdicional: number;
   modoArchivo: number;
+  pausaTemporada: number;
+  tpvCajaExtra: number;
   mesesAnual: number;
 }
 
@@ -40,6 +42,8 @@ export function preciosBase(): PreciosFact {
     preparacion: Object.fromEntries(MODULOS_FACT.map((m) => [m, mod[m].preparacion === true])) as Record<ModuloFact, boolean>,
     usuarioAdicional: f.usuarioAdicional,
     modoArchivo: f.modoArchivo,
+    pausaTemporada: f.pausaTemporada,
+    tpvCajaExtra: f.tpvCajaExtra,
     mesesAnual: f.mesesAnual,
   };
 }
@@ -51,6 +55,8 @@ export const CLAVES_PROGRAMA = {
   empresa: ['planes', 'empresa'],
   usuario_extra: ['usuarioAdicional'],
   modo_archivo: ['modoArchivo'],
+  pausa_temporada: ['pausaTemporada'],
+  tpv_caja_extra: ['tpvCajaExtra'],
   pack_gestion: ['packs', 'gestion'],
   pack_ia: ['packs', 'ia'],
   pack_todo: ['packs', 'todo'],
@@ -75,6 +81,8 @@ export const CLAVES_PROGRAMA = {
   // La clave del programa es `campanas` (0068); con `campanas_marketing` el precio del Panel no llegaba a la web.
   campanas: ['modulos', 'campanas'],
   ventas_online: ['modulos', 'ventasEnLinea'],
+  proyectos: ['modulos', 'proyectos'],
+  tpv: ['modulos', 'tpv'],
 } as const satisfies Record<string, readonly string[]>;
 
 /** Un precio creíble: un número de 0 a 100.000 con dos decimales como mucho (la misma regla que el programa). */
@@ -140,6 +148,8 @@ export function cifras(p: PreciosFact): Record<string, number> {
   const c: Record<string, number> = {
     usuarioAdicional: p.usuarioAdicional,
     modoArchivo: p.modoArchivo,
+    pausaTemporada: p.pausaTemporada,
+    tpvCajaExtra: p.tpvCajaExtra,
     'n.mesesAnual': p.mesesAnual,
     'n.mesesGratis': 12 - p.mesesAnual,
   };
