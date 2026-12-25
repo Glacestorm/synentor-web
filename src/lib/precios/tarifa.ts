@@ -357,10 +357,10 @@ export const TARIFA = {
       ventasEnLinea: { cuota: 9, grupo: 'todo' },
       /** Gerencia, 25/12/2026 (programa 0.96.0): proyectos, horas con cronómetro, horas a factura y margen. Precio fijo con
        *  todos los usuarios. Solo en el pack Todo incluido, sin cambiar su precio. */
-      proyectos: { cuota: 12, grupo: 'todo' },
+      proyectos: { cuota: 12, grupo: 'todo', preparacion: true },
       /** Gerencia, 25/12/2026 (programa 0.97.0): venta en el mostrador con tickets y cierre de caja. Incluye una caja; cada
        *  caja más, `tpvCajaExtra`. Solo en el pack Todo incluido, sin cambiar su precio. */
-      tpv: { cuota: 15, grupo: 'todo' },
+      tpv: { cuota: 15, grupo: 'todo', preparacion: true },
     },
     /** Packs: Gestión = el grupo «gestion»; IA privada = el grupo «ia»; Todo incluido = todos los módulos. */
     /** Pack Gestión: 69 € (gerencia, 20/12/2026 12:01; los 95 € del 08:45 superaban la suma de sus módulos, 87 €). */
