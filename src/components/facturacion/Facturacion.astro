@@ -62,13 +62,14 @@ const extraModulo = (m: ModuloFact): Record<string, string | number> => {
   const def = f.modulos[m] as { incluidas?: number; porFactura?: number };
   return {
     ...(def.incluidas !== undefined ? { incluidas: def.incluidas, precio: eur(def.porFactura ?? 0) } : {}),
+    ...(m === 'tpv' ? { cajaExtra: eur(f.tpvCajaExtra) } : {}),
   };
 };
 const requiereVoz = (m: ModuloFact) => (f.modulos[m] as { requiere?: string }).requiere === 'voz';
 const condicion = (texto: string) =>
   conCifras(
     texto,
-    { meses: 'n.mesesAnual', gratis: 'n.mesesGratis', archivo: 'modoArchivo' },
+    { meses: 'n.mesesAnual', gratis: 'n.mesesGratis', archivo: 'modoArchivo', pausa: 'pausaTemporada' },
     {
       permanenciaMensual: f.permanencia.mensual,
       permanenciaAnual: f.permanencia.anual,
