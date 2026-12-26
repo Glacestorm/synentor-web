@@ -342,6 +342,7 @@ export const ca = {
         'També per a family offices: el mapa de cada família en un sol lloc, amb el seu patrimoni, les seves societats, els seus documents, les seves decisions i el que venç. Porta cinc plantilles de partida: mapa patrimonial, govern familiar i successió, operació d’inversió, obligacions i venciments, i alta d’una família. No valora carteres ni es connecta amb bancs.',
       precio: 'Llicència per usuari i mes, amb pagament anual, des del primer usuari: de l’1r al {hasta1}è, {precio1}; del {desde2}è al {hasta2}è, {precio2}; del {desde3}è al {hasta3}è, {precio3}. Amb més de {max} usuaris, a mida.',
       equipos: 'Equips recomanats (pagament únic, preu orientatiu): Bàsic, des de {basico}: no mou la IA que redacta. Complet, des de {completo}: porta targeta gràfica i mou tota la IA. El preu final va al pressupost, amb el del proveïdor del dia: la memòria i les targetes gràfiques estan pujant.',
+      despachos: 'Despatxos petits d’advocats, gestories i assessories, de {min} a {max} persones en total: quota tancada al mes, amb pagament anual. Fins a {hasta1} persones, {precio1}, amb {horas1} hores de suport l’any; de {desde2} a {max} persones, {precio2}, amb {horas2} hores. L’equip i la implantació van a part. Per als {plazas} primers despatxos.',
       enDesarrollo: 'Encara no té aplicació mòbil: en desenvolupament.',
     },
     consultoria: {
@@ -709,6 +710,7 @@ export const ca = {
       verResumen: 'Veure el pressupost',
       alMes: 'al mes',
       muvUsuarios: 'Usuaris de MUV',
+      muvDespacho: 'Sou un despatx d’advocats, gestoria o assessoria de {min} a {max} persones en total? Hi ha una quota tancada que aquesta calculadora no aplica: {precio1} o {precio2} al mes. Demaneu-la al formulari.',
       anadidoPor: 'Afegit: el requereix un altre mòdul',
       incluidoPaquete: 'Inclòs al paquet',
       estados: { disponible: 'Disponible', inminente: 'En desenvolupament imminent', a_medida: 'A mida' },
@@ -809,6 +811,7 @@ export const ca = {
       gestorias: 'Paquet Despatxos i gestories',
       gestoriasPrecio: '{precio} al mes amb {empresas} empreses, més {usuario} per usuari; {empresa} per empresa més (fins a {max}) i {nomina} per nòmina',
       muv: 'MUV',
+      muvDespacho: 'MUV, despatx petit de {desde} a {hasta} persones',
       consultoria: 'Consultoria d’IA i vendes',
       servicios: 'Energia, migracions, portal i webs',
       verServicios: 'Tots els detalls, a Serveis',

@@ -6,6 +6,7 @@ import { euros, porcentaje } from '../formato';
 import { porCategoria } from '../consultoria';
 import { TARIFA, type DefModulo } from './tarifa';
 import { valoresTramosPersona } from './calcula';
+import { valoresMuvDespacho } from './muvDespacho';
 
 export interface FilaTarifa {
   concepto: string;
@@ -52,6 +53,11 @@ export function equiposMuv(idioma: Idioma): string {
     basico: euros(e.basico, idioma),
     completo: euros(e.completo, idioma),
   });
+}
+
+/** La cuota cerrada de MUV para despachos pequeños, en una frase (Servicios). */
+export function despachosMuv(idioma: Idioma): string {
+  return rellena(textos(idioma).servicios.muv.despachos, valoresMuvDespacho(idioma));
 }
 
 export function filasTarifa(idioma: Idioma): FilaTarifa[] {
@@ -132,6 +138,11 @@ export function filasTarifa(idioma: Idioma): FilaTarifa[] {
       }),
     },
     { concepto: tt.muv, precio: licenciaMuv(idioma) },
+    ...TARIFA.muv.despachos.cuotas.map((c, i, todas) => ({
+      concepto: rellena(tt.muvDespacho, { desde: i === 0 ? TARIFA.muv.despachos.minimo : todas[i - 1]!.hasta + 1, hasta: c.hasta }),
+      precio: alMes(c.precio),
+      conIgi: igiAlMes(c.precio),
+    })),
     {
       concepto: tt.consultoria,
       precio: rellena(todo.servicios.consultoria.desde, { precio: eur(consultoriaDesde) }),
