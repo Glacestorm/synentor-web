@@ -167,6 +167,9 @@ th, td { text-align: left; padding: 14px; border-bottom: 1px solid var(--syn-cri
 .pregunta summary { cursor: pointer; font-weight: 700; font-family: var(--syn-fuente-titulos); font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
 .pregunta summary::after { content: '+'; color: var(--syn-oro-legible); font-size: 1.4rem; line-height: 1; }
 .pregunta[open] summary::after { content: '–'; }
+/* Sobre fondo oscuro (Servicios), el oro claro y la raya suave. */
+.bloque:not(.claro) > .contenedor > .pregunta { border-bottom-color: var(--syn-borde-control); }
+.bloque:not(.claro) > .contenedor > .pregunta summary::after { color: var(--syn-oro); }
 
 /* ---------- Controles comunes de formulario (sobre lo oscuro) ---------- */
 .campo { position: relative; }
