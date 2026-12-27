@@ -102,8 +102,8 @@ describe('datos estructurados', () => {
         expect(o.priceSpecification).toMatchObject({ priceCurrency: 'EUR', unitCode: 'MON', valueAddedTaxIncluded: false });
       }
     }
-    // Las preguntas frecuentes, solo en Precios.
-    for (const pagina of PAGINAS.filter((p) => p !== 'precios')) expect(JSON.stringify(grafo('es', pagina))).not.toContain('FAQPage');
+    // Las preguntas frecuentes, solo en Precios y en Servicios (pruebas/preguntas-servicios.test.ts): son las que las enseñan.
+    for (const pagina of PAGINAS.filter((p) => p !== 'precios' && p !== 'servicios')) expect(JSON.stringify(grafo('es', pagina))).not.toContain('FAQPage');
   });
 });
 

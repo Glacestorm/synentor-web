@@ -7,6 +7,7 @@ import { IDIOMAS, ruta, type Idioma, type Pagina } from '../i18n/idiomas';
 import { TEXTOS_BUSQUEDA, rutaBusqueda, tieneBusquedas, type Busqueda } from '../i18n/busquedas';
 import { rutaAgenda, tieneAgenda } from '../i18n/agenda';
 import { rellena } from '../i18n/rellena';
+import { preguntasServicios } from '../i18n/preguntasServicios';
 import { valoresBusqueda } from './precios/valoresBusqueda';
 import { PAISES } from './precios/disponibilidad';
 import { TARIFA } from './precios/tarifa';
@@ -143,6 +144,18 @@ export function grafoPagina({ idioma, pagina, titulo, descripcion, busqueda, age
       servicio(s.muv.titulo, s.muv.texto),
       servicio(s.consultoria.titulo, s.consultoria.texto),
     );
+    const faq = preguntasServicios(idioma);
+    if (faq) {
+      grafo.push({
+        '@type': 'FAQPage',
+        inLanguage: idioma,
+        mainEntity: faq.preguntas.map((q) => ({
+          '@type': 'Question',
+          name: q.p,
+          acceptedAnswer: { '@type': 'Answer', text: q.r },
+        })),
+      });
+    }
   }
 
   if (pagina === 'facturacion') {
