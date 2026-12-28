@@ -1,0 +1,55 @@
+---
+// La portada que amanece (gerencia, 28/12/2026): el valle de Andorra la Vella, dibujado con el relieve real, con la luz y el
+// mensaje de la hora de Andorra. El H1 no cambia con la hora (Google lee siempre lo mismo). Guía: docs/PORTADA-AMANECE.md.
+import '../../estilos/amanece.css';
+import { AMANECE } from '../../i18n/amanece';
+import { enlaceDemostracion } from '../../i18n/agenda';
+import { ruta, type Idioma } from '../../i18n/idiomas';
+import { rellena, textos } from '../../i18n/t';
+import { TRAMOS } from '../../lib/amanece';
+import { jsonParaScript } from '../../lib/datosEstructurados';
+import { euros } from '../../lib/formato';
+import { TARIFA } from '../../lib/precios/tarifa';
+
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const tx = textos(idioma).inicio.portada;
+const am = AMANECE[idioma];
+const nota = rellena(tx.nota, { base: euros(TARIFA.base.cuota, idioma), usuario: euros(TARIFA.usuarioAdicional, idioma) });
+// Sin JavaScript se ve la de las nueve de la mañana, sin reloj.
+const fija = am.mensajes[1];
+---
+
+<section class="portada amanece" data-amanece>
+  <div class="am-escena" aria-hidden="true">
+    {TRAMOS.map((_, i) => <div class={`am-cielo am-cielo-${i}`} />)}
+    <div class="am-estrellas"></div>
+    <div class="am-halo"></div>
+    <div class="am-anillo"></div>
+    {TRAMOS.map(() => <img class="am-tierra" alt="" width="2000" height="1100" decoding="async" />)}
+    <noscript><img class="am-tierra am-fija" src="/imagenes/valle/d09.webp" alt="" width="2000" height="1100" /></noscript>
+  </div>
+  <div class="contenedor am-dentro">
+    <h1><span class="antetitulo">{tx.antetitulo}</span> <span class="texto-oro">{tx.titulo}</span></h1>
+    <p class="am-mensaje"><span>{fija.t[0]}</span> <span>{fija.t[1]}</span></p>
+    <p class="subtitulo am-detalle">{fija.d}</p>
+    <div class="botones">
+      <a class="boton boton-oro" href={enlaceDemostracion(idioma)} data-evento="demostracion">{tx.botonDemo}</a>
+      <a class="boton boton-contorno" href={ruta('precios', idioma)}>{tx.botonPrecio}</a>
+    </div>
+    <p class="nota">{nota}</p>
+    <div class="am-reloj">
+      <p class="am-hora"><span class="am-cifra">09:00</span> <span class="am-donde">{am.enAndorra}</span></p>
+      <input class="am-barra" type="range" min="0" max="1439" value="540" aria-label={am.hora} autocomplete="off" />
+      <button type="button" class="am-boton am-volver" hidden>{am.volver}</button>
+      <button type="button" class="am-boton am-ver">{am.verDia}</button>
+    </div>
+  </div>
+</section>
+<script type="application/json" id="datos-amanece" is:inline set:html={jsonParaScript(am)} />
+<script>
+  import { montaAmanece } from '../../scripts/amanece';
+  montaAmanece(document);
+</script>

@@ -17,6 +17,20 @@
   --syn-degradado-oro: linear-gradient(90deg, var(--syn-oro-inicio), var(--syn-oro) 50%, var(--syn-oro-final));
   --syn-degradado-alt: linear-gradient(90deg, var(--syn-azul), var(--syn-violeta));
 
+  /* La portada que amanece (28/12/2026): el cielo del valle a las 5, las 9, las 13, las 18 y las 22 h de Andorra. */
+  --syn-cielo-0: linear-gradient(#060a22, #2a2456 55%, #e0785a 82%);
+  --syn-cielo-1: linear-gradient(#1c4f96, #6fa3d8 50%, #ffd9a0 82%);
+  --syn-cielo-2: linear-gradient(#0b4a9e, #2f7fd0 50%, #a9d3f2 82%);
+  --syn-cielo-3: linear-gradient(#2a1b55, #b2436a 45%, #ffb25a 82%);
+  --syn-cielo-4: linear-gradient(#030614, #0a1434 50%, #1d2c58 82%);
+  --syn-anillo: conic-gradient(var(--syn-oro-final), var(--syn-oro) 40%, var(--syn-oro-inicio) 70%, var(--syn-oro-final));
+  --syn-halo: radial-gradient(closest-side, rgba(255, 206, 120, 0.75), rgba(255, 206, 120, 0.22) 45%, transparent);
+  --syn-velo-ancho: linear-gradient(90deg, rgba(5, 9, 24, 0.74), rgba(5, 9, 24, 0.44) 42%, transparent 66%),
+    linear-gradient(0deg, rgba(5, 9, 24, 0.78), transparent 26%);
+  --syn-velo-movil: linear-gradient(0deg, rgba(5, 9, 24, 0.84), rgba(5, 9, 24, 0.62) 62%, transparent 86%);
+  --syn-sombra-titular: 0 1px 18px rgba(5, 9, 24, 0.5);
+  --syn-dia: linear-gradient(90deg, #22305e 0 17%, #e0785a 24%, #6fa3d8 38%, #a9d3f2 54%, #ffb25a 73%, #b2436a 79%, #22305e 92%);
+
   /* Superficies claras (secciones de contenido; gerencia, 14/11/2026: alternar oscuro y claro). */
   --syn-claro: #f5f7fb;
   --syn-claro-2: #ebf0f8;
