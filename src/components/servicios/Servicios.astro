@@ -10,6 +10,7 @@ import { porCategoria, FECHA_CATALOGO } from '../../lib/consultoria';
 import { euros, porcentaje } from '../../lib/formato';
 import { BUSQUEDAS, COMUN_BUSQUEDA, TEXTOS_BUSQUEDA, rutaBusqueda, tieneBusquedas } from '../../i18n/busquedas';
 import { preguntasServicios } from '../../i18n/preguntasServicios';
+import { TEXTOS_EXAMEN } from '../../i18n/examen/pagina';
 import Icono from '../Icono.astro';
 import CifraPortal from '../visual/CifraPortal.astro';
 import TarjetaGestorias from '../precios/TarjetaGestorias.astro';
@@ -161,6 +162,7 @@ const iconoCategoria: Record<Categoria, NombreIcono> = {
     </div>
     <p class="pequeno">{tx.ciberseguridad.nota}</p>
     <a class="boton boton-oro" href={`${contacto}?asunto=informacion`}>{tx.ciberseguridad.boton}</a>
+    <p><a class="enlace" href={ruta('examen', idioma)}>{TEXTOS_EXAMEN[idioma].servicios} →</a></p>
   </div>
 </section>
 

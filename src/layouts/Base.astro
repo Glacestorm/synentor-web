@@ -14,6 +14,7 @@ import { IDIOMAS, IDIOMA_PRINCIPAL, NOMBRE_IDIOMA, ruta, type Idioma, type Pagin
 import { TEXTOS, textos } from '../i18n/t';
 import { enlaceDemostracion, IDIOMAS_AGENDA, rutaAgenda, tieneAgenda } from '../i18n/agenda';
 import { AGENDA } from '../datos/agenda';
+import { TEXTOS_EXAMEN } from '../i18n/examen/pagina';
 import { BUSQUEDAS, TEXTOS_BUSQUEDA, rutaBusqueda, tieneBusquedas, IDIOMAS_BUSQUEDA, type Busqueda } from '../i18n/busquedas';
 
 interface Props {
@@ -164,6 +165,7 @@ const opcionesCookies = hayCookies
           <p class="pie-titulo">{tx.pie.empresa}</p>
           <ul>
             {menu.map((p) => <li><a href={ruta(p, idioma)}>{nombreMenu[p]}</a></li>)}
+            <li><a href={ruta('examen', idioma)}>{TEXTOS_EXAMEN[idioma].enlace}</a></li>
             {tieneBusquedas(idioma) && BUSQUEDAS.map((b) => <li><a href={rutaBusqueda(b, idioma)}>{TEXTOS_BUSQUEDA[idioma][b].enlace}</a></li>)}
           </ul>
         </div>

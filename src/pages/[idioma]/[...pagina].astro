@@ -4,9 +4,11 @@ import Base from '../../layouts/Base.astro';
 import Servicios from '../../components/servicios/Servicios.astro';
 import Precios from '../../components/precios/Precios.astro';
 import Facturacion from '../../components/facturacion/Facturacion.astro';
+import Examen from '../../components/examen/Examen.astro';
 import Contacto from '../../components/contacto/Contacto.astro';
 import Legal from '../../components/legal/Legal.astro';
 import { TEXTOS, textos } from '../../i18n/t';
+import { TEXTOS_EXAMEN } from '../../i18n/examen/pagina';
 import { PAGINAS, RUTAS, type Idioma, type Pagina } from '../../i18n/idiomas';
 
 export function getStaticPaths() {
@@ -28,6 +30,8 @@ const meta =
       ? todo.facturacion
       : pagina === 'precios'
       ? todo.precios
+      : pagina === 'examen'
+      ? TEXTOS_EXAMEN[idioma]
       : pagina === 'contacto'
         ? todo.contacto
         : pagina === 'aviso-legal'
@@ -41,6 +45,7 @@ const meta =
   {pagina === 'servicios' && <Servicios idioma={idioma} />}
   {pagina === 'facturacion' && <Facturacion idioma={idioma} />}
   {pagina === 'precios' && <Precios idioma={idioma} />}
+  {pagina === 'examen' && <Examen idioma={idioma} />}
   {pagina === 'contacto' && <Contacto idioma={idioma} />}
   {(pagina === 'aviso-legal' || pagina === 'privacidad' || pagina === 'cookies') && <Legal idioma={idioma} pagina={pagina} />}
 </Base>

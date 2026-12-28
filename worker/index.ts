@@ -5,7 +5,7 @@
 // virtual de Creand (Redsys, worker/pago.ts), apagado sin sus secretos; /api/facturacion/precios: los precios de Synentor
 // Facturación que salen del Panel del programa (worker/tarifaFacturacion.ts); /api/kyc/*: el buzón cifrado del KYC a distancia
 // (worker/buzon.ts), apagado sin su base y su secreto; /api/agenda/*: la agenda de demostraciones (worker/agenda.ts), apagada
-// sin sus secretos. Todo /api/* con límite por IP (worker/limite.ts).
+// sin sus secretos; /api/examen y /api/examen/informe: el examen público de una web (worker/examen.ts). Todo /api/* con límite por IP (worker/limite.ts).
 import { elegirIdioma, paisConfigurador } from './idioma';
 import { atiendeContacto } from './contacto';
 import { atiendeEvento } from './evento';
@@ -16,6 +16,7 @@ import { atiendeInformeCsp } from './informeCsp';
 import { demasiadas, dentroDelLimite, type Cubo } from './limite';
 import { atiendeBuzon, borraCaducados } from './buzon';
 import { atiendeAgenda, borraTurnos } from './agenda';
+import { atiendeExamen } from './examen';
 import { atiendePago } from './pago';
 import { atiendePreciosFacturacion } from './tarifaFacturacion';
 
@@ -113,6 +114,11 @@ async function atiende(request: Request, env: Env, url: URL, ctx?: ExecutionCont
   if (url.pathname.startsWith('/api/agenda/')) {
     if (!(await dentroDelLimite(request, env, request.method === 'POST' ? 'reserva' : 'agenda'))) return demasiadas();
     return atiendeAgenda(request, env, url);
+  }
+
+  if (url.pathname === '/api/examen' || url.pathname.startsWith('/api/examen/')) {
+    if (!(await dentroDelLimite(request, env, 'examen'))) return demasiadas();
+    return atiendeExamen(request, env, url);
   }
 
   const cubo = CUBOS[url.pathname];
