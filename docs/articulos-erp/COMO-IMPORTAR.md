@@ -32,7 +32,7 @@ ficha del ERP**, para que no se puedan vender con el precio viejo. Los nuevos so
 2. Productos → Importar/Exportar → elegir `articulos-synentor.csv`.
 3. Revisar la vista previa: si alguna fila dice «la empresa no tiene el impuesto IGI_GEN», no se importa nada de esa fila
    (la empresa tiene que tener los impuestos de Andorra; los crea la migración `20261114a`).
-4. Importar y comprobar en la lista que salen 119 artículos con código `SYN-`.
+4. Importar y comprobar en la lista que salen 121 artículos con código `SYN-`.
 5. Desactivar a mano los artículos antiguos de MUV (ver «Los artículos antiguos de MUV»).
 
 El fichero lleva al final la columna `periodicidad`: `mensual` para lo que se cobra al mes (la unidad es `mes` o acaba en
@@ -60,4 +60,7 @@ exigen la Base. El fichero no se edita a mano: sale de `tarifa.ts` y de la consu
 
 Con la tarifa de MUV del 22/11/2026 entra una regla más, y solo una: la licencia de MUV exige 1 jornada de implantación
 (el mínimo de MUV de la tarifa). Va en `SYN-MUV-TRAMO-1`, el tramo que lleva toda licencia porque se paga desde el
-primer usuario. Los demás artículos de MUV no llevan reglas.
+primer usuario. Los demás artículos de esa tarifa no llevan reglas.
+
+La cuota cerrada de MUV para despachos pequeños (gerencia, 22/12/2026) son dos artículos, `SYN-MUV-DESPACHO-3` y
+`SYN-MUV-DESPACHO-5`, por despacho y mes. Cada uno exige también 1 jornada. No se juntan con los tramos.

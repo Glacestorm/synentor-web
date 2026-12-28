@@ -289,6 +289,21 @@ export const TARIFA = {
     ],
     maxSinPropuesta: 100,
     /**
+     * Cuota cerrada para despachos pequeños (gerencia, 22/12/2026; orden U10): abogados, gestorías y asesorías de
+     * `minimo` a 5 personas EN TOTAL (no una parte de un despacho mayor, ni oficinas familiares). Por despacho y mes,
+     * con pago anual; `soporteHoras`, al año (la hora de más, `soporte.hora`). Equipo y jornada, aparte. No se suma al
+     * descuento de cliente de referencia. Para los `plazas` primeros despachos: después se revisa. La calculadora no
+     * la aplica (no sabe si es un despacho): avisa de que existe.
+     */
+    despachos: {
+      minimo: 2,
+      cuotas: [
+        { hasta: 3, precio: 99, soporteHoras: 6 },
+        { hasta: 5, precio: 149, soporteHoras: 9 },
+      ],
+      plazas: 10,
+    },
+    /**
      * Gerencia, 16/12/2026: precios ORIENTATIVOS «desde», no fijos. La memoria y las tarjetas gráficas no paran de subir
      * (DDR5 en máximos en diciembre de 2026): el presupuesto se da con el precio del proveedor del día, siempre redondeado
      * al alza y nunca por debajo de estas cifras (antes, 2.190 y 6.490 € fijos; se suben unos 7-9 % de margen).

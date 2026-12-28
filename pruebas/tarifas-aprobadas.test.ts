@@ -180,11 +180,19 @@ describe('MUV, jornada de implantación y paquete Completo (gerencia, 22/11/2026
   });
 
   it('nada gratis: la tarifa de MUV no lleva usuarios gratis ni ningún precio a cero', () => {
-    expect(Object.keys(TARIFA.muv).sort()).toEqual(['equipos', 'maxSinPropuesta', 'rebajaPrevista', 'tramos']);
+    expect(Object.keys(TARIFA.muv).sort()).toEqual(['despachos', 'equipos', 'maxSinPropuesta', 'rebajaPrevista', 'tramos']);
     expect(JSON.stringify(TARIFA.muv)).not.toMatch(/gratis/i);
     for (const tramo of TARIFA.muv.tramos) expect(tramo.precio).toBeGreaterThan(0);
     const muv = (muvUsuarios: number) => calcula({ ...base, suite: false, muvUsuarios }).cuotaMensual;
     for (const n of [1, 2, 3, 4, 5]) expect(muv(n)).toBe(n * 99);
+  });
+
+  it('despachos pequeños (22/12/2026): 99 € de 2 a 3 personas y 149 € de 4 a 5, por despacho', () => {
+    expect(TARIFA.muv.despachos).toEqual({
+      minimo: 2,
+      cuotas: [{ hasta: 3, precio: 99, soporteHoras: 6 }, { hasta: 5, precio: 149, soporteHoras: 9 }],
+      plazas: 10,
+    });
   });
 
   // Gerencia, 16/12/2026: «desde», no fijos (la memoria sube); antes, 2.190 y 6.490 €.

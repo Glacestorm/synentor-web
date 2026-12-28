@@ -339,6 +339,7 @@ export const fr: Textos = {
         'Aussi pour les family offices : la carte de chaque famille en un seul endroit, avec son patrimoine, ses sociétés, ses documents, ses décisions et ce qui arrive à échéance. Il propose cinq modèles de départ : carte patrimoniale, gouvernance familiale et succession, opération d’investissement, obligations et échéances, et accueil d’une nouvelle famille. Il n’évalue pas les portefeuilles et ne se connecte pas aux banques.',
       precio: 'Licence par utilisateur et par mois, en paiement annuel, dès le premier utilisateur : du 1er au {hasta1}e, {precio1} ; du {desde2}e au {hasta2}e, {precio2} ; du {desde3}e au {hasta3}e, {precio3}. Au-delà de {max} utilisateurs, sur mesure.',
       equipos: 'Équipements recommandés (paiement unique, prix indicatif) : Basique, à partir de {basico} : ne fait pas tourner l’IA qui rédige. Complet, à partir de {completo} : doté d’une carte graphique, il fait tourner toute l’IA. Le prix final figure dans le devis, au prix du fournisseur du jour : la mémoire et les cartes graphiques augmentent.',
+      despachos: 'Petits cabinets d’avocats, de gestion et de conseil, de {min} à {max} personnes au total : forfait mensuel fixe, en paiement annuel. Jusqu’à {hasta1} personnes, {precio1}, avec {horas1} heures d’assistance par an ; de {desde2} à {max} personnes, {precio2}, avec {horas2} heures. L’équipement et la mise en place sont en sus. Pour les {plazas} premiers cabinets.',
       enDesarrollo: 'Pas encore d’application mobile : en développement.',
     },
     consultoria: {
@@ -706,6 +707,7 @@ export const fr: Textos = {
       verResumen: 'Voir le devis',
       alMes: 'par mois',
       muvUsuarios: 'Utilisateurs de MUV',
+      muvDespacho: 'Vous êtes un cabinet d’avocats, de gestion ou de conseil de {min} à {max} personnes au total ? Il existe un forfait fixe que ce calculateur n’applique pas : {precio1} ou {precio2} par mois. Demandez-le dans le formulaire.',
       anadidoPor: 'Ajouté : requis par un autre module',
       incluidoPaquete: 'Inclus dans le pack',
       estados: { disponible: 'Disponible', inminente: 'En développement imminent', a_medida: 'Sur mesure' },
@@ -806,6 +808,7 @@ export const fr: Textos = {
       gestorias: 'Pack Cabinets comptables et de gestion',
       gestoriasPrecio: '{precio} par mois avec {empresas} entreprises, plus {usuario} par utilisateur ; {empresa} par entreprise supplémentaire (jusqu’à {max}) et {nomina} par bulletin de paie',
       muv: 'MUV',
+      muvDespacho: 'MUV, petit cabinet de {desde} à {hasta} personnes',
       consultoria: 'Conseil en IA et en ventes',
       servicios: 'Énergie, migrations, portail et sites web',
       verServicios: 'Tous les détails, dans Services',

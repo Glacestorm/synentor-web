@@ -5,6 +5,7 @@
 import { calcula, resuelveDependencias, usuariosMinimosDe, type ModuloId, type Paquete, type Pais, type Seleccion } from '../lib/precios/calcula';
 import { estadoModulo, PAISES } from '../lib/precios/disponibilidad';
 import { MODULOS, TARIFA } from '../lib/precios/tarifa';
+import { valoresMuvDespacho } from '../lib/precios/muvDespacho';
 import { euros, porcentaje } from '../lib/formato';
 import { rellena } from '../i18n/rellena';
 import type { Idioma } from '../i18n/idiomas';
@@ -179,7 +180,8 @@ export function montaConfigurador(
     }
 
     if (!conCompleto()) {
-      html += `<div class="conf-panel">${numeroConPasos('muv', c.muvUsuarios, estado.muvUsuarios, 0)}</div>`;
+      html += `<div class="conf-panel">${numeroConPasos('muv', c.muvUsuarios, estado.muvUsuarios, 0)}
+        <p class="pequeno">${esc(rellena(c.muvDespacho, valoresMuvDespacho(idioma)))}</p></div>`;
     }
     return html;
   }

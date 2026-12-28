@@ -339,6 +339,7 @@ export const es: Textos = {
         'También para family offices: el mapa de cada familia en un solo sitio, con su patrimonio, sus sociedades, sus documentos, sus decisiones y lo que vence. Trae cinco plantillas de partida: mapa patrimonial, gobierno familiar y sucesión, operación de inversión, obligaciones y vencimientos, y alta de una familia. No valora carteras ni se conecta con bancos.',
       precio: 'Licencia por usuario y mes, con pago anual, desde el primer usuario: del 1.º al {hasta1}.º, {precio1}; del {desde2}.º al {hasta2}.º, {precio2}; del {desde3}.º al {hasta3}.º, {precio3}. Con más de {max} usuarios, a medida.',
       equipos: 'Equipos recomendados (pago único, precio orientativo): Básico, desde {basico}: no mueve la IA que redacta. Completo, desde {completo}: lleva tarjeta gráfica y mueve toda la IA. El precio final va en el presupuesto, con el del proveedor del día: la memoria y las tarjetas gráficas están subiendo.',
+      despachos: 'Despachos pequeños de abogados, gestorías y asesorías, de {min} a {max} personas en total: cuota cerrada al mes, con pago anual. Hasta {hasta1} personas, {precio1}, con {horas1} horas de soporte al año; de {desde2} a {max} personas, {precio2}, con {horas2} horas. El equipo y la implantación van aparte. Para los {plazas} primeros despachos.',
       enDesarrollo: 'Aún no tiene aplicación móvil: en desarrollo.',
     },
     consultoria: {
@@ -706,6 +707,7 @@ export const es: Textos = {
       verResumen: 'Ver el presupuesto',
       alMes: 'al mes',
       muvUsuarios: 'Usuarios de MUV',
+      muvDespacho: '¿Sois un despacho de abogados, gestoría o asesoría de {min} a {max} personas en total? Hay una cuota cerrada que esta calculadora no aplica: {precio1} o {precio2} al mes. Pídela en el formulario.',
       anadidoPor: 'Añadido: lo requiere otro módulo',
       incluidoPaquete: 'Incluido en el paquete',
       estados: { disponible: 'Disponible', inminente: 'En desarrollo inminente', a_medida: 'A medida' },
@@ -806,6 +808,7 @@ export const es: Textos = {
       gestorias: 'Paquete Despachos y gestorías',
       gestoriasPrecio: '{precio} al mes con {empresas} empresas, más {usuario} por usuario; {empresa} por empresa más (hasta {max}) y {nomina} por nómina',
       muv: 'MUV',
+      muvDespacho: 'MUV, despacho pequeño de {desde} a {hasta} personas',
       consultoria: 'Consultoría de IA y ventas',
       servicios: 'Energía, migraciones, portal y webs',
       verServicios: 'Todos los detalles, en Servicios',

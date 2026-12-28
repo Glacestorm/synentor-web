@@ -27,6 +27,9 @@ export const codigoDeModulo = (m: ModuloId) => `SYN-MOD-${m.toUpperCase().replac
 /** El código del artículo de un tramo de la licencia de MUV, contando desde 1 (también lo usan las reglas). */
 export const codigoDeTramoMuv = (n: number) => `SYN-MUV-TRAMO-${n}`;
 
+/** El código de la cuota cerrada de MUV para un despacho de hasta `n` personas (también lo usan las reglas). */
+export const codigoDeMuvDespacho = (n: number) => `SYN-MUV-DESPACHO-${n}`;
+
 export const RUTA_CSV = 'docs/articulos-erp/articulos-synentor.csv';
 
 /** El IGI general (4,5 %) en el ERP; la empresa lo tiene desde la migración 20261114a. */
@@ -141,6 +144,12 @@ export function articulosErp(): ArticuloErp[] {
       return articulo(codigoDeTramoMuv(i + 1), `${nombreMuv}: licencia por usuario, del ${desde}.º al ${tramo.hasta}.º`,
         tramo.precio, 'usuario/mes',
         `La licencia se paga desde el primer usuario; cada usuario, al precio de su tramo.${aMedida} ${SUITE}`);
+    }),
+    ...TARIFA.muv.despachos.cuotas.map((c, i, todas) => {
+      const desde = i === 0 ? TARIFA.muv.despachos.minimo : todas[i - 1]!.hasta + 1;
+      return articulo(codigoDeMuvDespacho(c.hasta), `${nombreMuv}: despacho pequeño, de ${desde} a ${c.hasta} personas`,
+        c.precio, 'mes',
+        `Cuota cerrada por despacho, solo abogados, gestorías y asesorías con ese número de personas en total; no para oficinas familiares. Incluye ${c.soporteHoras} horas de soporte al año. Sin sumar el descuento de cliente de referencia. Para los ${TARIFA.muv.despachos.plazas} primeros despachos. ${SUITE}`);
     }),
     articulo('SYN-MUV-EQUIPO-BASICO', `${nombreMuv}: equipo Básico`, TARIFA.muv.equipos.basico, 'ud',
       `No mueve la IA que redacta. ${EQUIPO_DESDE} ${UNICO}`),

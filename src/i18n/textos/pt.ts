@@ -339,6 +339,7 @@ export const pt: Textos = {
         'Também para family offices: o mapa de cada família num só lugar, com o seu património, as suas sociedades, os seus documentos, as suas decisões e o que vence. Traz cinco modelos de partida: mapa patrimonial, governação familiar e sucessão, operação de investimento, obrigações e vencimentos, e integração de uma nova família. Não avalia carteiras nem se liga a bancos.',
       precio: 'Licença por utilizador por mês, com pagamento anual, desde o primeiro utilizador: do 1.º ao {hasta1}.º, {precio1}; do {desde2}.º ao {hasta2}.º, {precio2}; do {desde3}.º ao {hasta3}.º, {precio3}. Com mais de {max} utilizadores, por medida.',
       equipos: 'Equipamentos recomendados (pagamento único, preço indicativo): Básico, a partir de {basico}: não corre a IA que redige. Completo, a partir de {completo}: tem placa gráfica e corre toda a IA. O preço final vai no orçamento, com o do fornecedor do dia: a memória e as placas gráficas estão a subir.',
+      despachos: 'Pequenos escritórios de advogados, de contabilidade e de consultoria, de {min} a {max} pessoas no total: mensalidade fixa, com pagamento anual. Até {hasta1} pessoas, {precio1}, com {horas1} horas de suporte por ano; de {desde2} a {max} pessoas, {precio2}, com {horas2} horas. O equipamento e a implementação são à parte. Para os {plazas} primeiros escritórios.',
       enDesarrollo: 'Ainda não tem aplicação móvel: em desenvolvimento.',
     },
     consultoria: {
@@ -706,6 +707,7 @@ export const pt: Textos = {
       verResumen: 'Ver o orçamento',
       alMes: 'por mês',
       muvUsuarios: 'Utilizadores do MUV',
+      muvDespacho: 'É um escritório de advogados, de contabilidade ou de consultoria com {min} a {max} pessoas no total? Há uma mensalidade fixa que esta calculadora não aplica: {precio1} ou {precio2} por mês. Peça-a no formulário.',
       anadidoPor: 'Adicionado: é exigido por outro módulo',
       incluidoPaquete: 'Incluído no pacote',
       estados: { disponible: 'Disponível', inminente: 'Em desenvolvimento iminente', a_medida: 'Por medida' },
@@ -806,6 +808,7 @@ export const pt: Textos = {
       gestorias: 'Pacote Gabinetes de contabilidade e gestão',
       gestoriasPrecio: '{precio} por mês com {empresas} empresas, mais {usuario} por utilizador; {empresa} por cada empresa a mais (até {max}) e {nomina} por recibo de vencimento',
       muv: 'MUV',
+      muvDespacho: 'MUV, pequeno escritório de {desde} a {hasta} pessoas',
       consultoria: 'Consultoria de IA e vendas',
       servicios: 'Energia, migrações, portal e webs',
       verServicios: 'Todos os detalhes, em Serviços',
