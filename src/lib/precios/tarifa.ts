@@ -319,6 +319,11 @@ export const TARIFA = {
     usuarioAdicional: 5,
     /** Solo consulta, después de dar de baja el servicio (para conservar las facturas). */
     modoArchivo: 5,
+    /** Pausa de temporada (gerencia, 25/12/2026; programa 0.95.0): solo consulta y numeración intacta, de 1 a 6 meses al año,
+     *  solo con pago mensual. Cada mes en pausa se cobra esto en lugar del plan y los módulos. */
+    pausaTemporada: 5,
+    /** Cada caja del TPV de mostrador más allá de la primera, que va con el módulo (gerencia, 25/12/2026; programa 0.97.0). */
+    tpvCajaExtra: 9,
     /**
      * Módulos, €/mes. `preparacion`: aprobado pero aún no se puede activar en el programa (catalogo_modulos.disponible =
      * false); la web lo dice con su etiqueta. Desde la 0.60 del programa (20/12/2026) solo queda así el resumen diario por voz.
@@ -350,6 +355,12 @@ export const TARIFA = {
       /** Gerencia, 22/12/2026 (programa 0.78.0): cobro con tarjeta desde el enlace de la factura (Redsys) y tienda Shopify.
        *  Solo en el pack Todo incluido, sin cambiar su precio. El resto de lo añadido de la 0.65 a la 0.77 va de serie. */
       ventasEnLinea: { cuota: 9, grupo: 'todo' },
+      /** Gerencia, 25/12/2026 (programa 0.96.0): proyectos, horas con cronómetro, horas a factura y margen. Precio fijo con
+       *  todos los usuarios. Solo en el pack Todo incluido, sin cambiar su precio. */
+      proyectos: { cuota: 12, grupo: 'todo', preparacion: true },
+      /** Gerencia, 25/12/2026 (programa 0.97.0): venta en el mostrador con tickets y cierre de caja. Incluye una caja; cada
+       *  caja más, `tpvCajaExtra`. Solo en el pack Todo incluido, sin cambiar su precio. */
+      tpv: { cuota: 15, grupo: 'todo', preparacion: true },
     },
     /** Packs: Gestión = el grupo «gestion»; IA privada = el grupo «ia»; Todo incluido = todos los módulos. */
     /** Pack Gestión: 69 € (gerencia, 20/12/2026 12:01; los 95 € del 08:45 superaban la suma de sus módulos, 87 €). */
