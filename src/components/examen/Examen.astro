@@ -78,7 +78,7 @@ const { mira, nota, limites, guarda } = tx.explica;
 <section class="bloque claro">
   <div class="contenedor">
     <h2>{tx.explica.titulo}</h2>
-    <div class="rejilla-2">
+    <div class="rejilla-2 ex-explica">
       {
         [mira, { ...nota, texto: rellena(nota.texto, { tope: TOPE_GRAVE }) }, limites, guarda].map((x) => (
           <article class="tarjeta">

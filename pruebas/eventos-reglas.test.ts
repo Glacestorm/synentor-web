@@ -10,9 +10,9 @@ import {
 } from '../src/lib/eventos';
 
 describe('reglas del contador', () => {
-  it('L01 las acciones son las cinco y la página no manda contacto-enviado', () => {
-    expect([...ACCIONES]).toEqual(['demostracion', 'calculadora', 'pedido-calculadora', 'contacto-enviado', 'llegada-campana']);
-    expect(ACCIONES_DE_LA_PAGINA).not.toContain('contacto-enviado');
+  it('L01 las acciones son las siete, y la página no manda las que confirma el Worker', () => {
+    expect([...ACCIONES]).toEqual(['demostracion', 'calculadora', 'pedido-calculadora', 'contacto-enviado', 'llegada-campana', 'examen', 'examen-informe']);
+    for (const a of ['contacto-enviado', 'examen', 'examen-informe'] as const) expect(ACCIONES_DE_LA_PAGINA).not.toContain(a);
     expect(ACCIONES_DE_LA_PAGINA).toHaveLength(4);
   });
 

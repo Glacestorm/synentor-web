@@ -47,7 +47,7 @@ export const it: Textos = {
     guardar: 'Salva la mia scelta',
     siempre: 'Sempre attivi',
     flotante: 'Impostazioni dei cookie',
-    necesarias: { nombre: 'Necessari', texto: 'La lingua che sceglie (cookie «lang», 1 anno), la sua scelta sui cookie («synentor_consentimiento», 12 mesi) e la verifica antirobot del modulo di contatto (Cloudflare). Non si possono disattivare.' },
+    necesarias: { nombre: 'Necessari', texto: 'La lingua che sceglie (cookie «lang», 1 anno), la sua scelta sui cookie («synentor_consentimiento», 12 mesi) e la verifica antirobot dei moduli (Cloudflare). Non si possono disattivare.' },
     estadisticas: { nombre: 'Statistiche', texto: 'Quali pagine si visitano e come si naviga, per migliorare il sito. Clarity registra la sessione oscurando ciò che si scrive.', finalidad: 'misurare le visite' },
     publicidad: { nombre: 'Pubblicità', texto: 'Per mostrare annunci di Synentor a chi ha già visitato il sito e sapere se funzionano.', finalidad: 'mostrarle annunci di Synentor su altri siti' },
     herramientas: {
@@ -984,13 +984,14 @@ export const it: Textos = {
           ],
           lista: [
             'Modulo di contatto. Dati: nome, e-mail, oggetto e messaggio e, se li indica, l’azienda e il telefono. Finalità: risponderLe e, se lo richiede, prepararLe una proposta. Base giuridica: il Suo consenso, che presta spuntando la casella, e, se richiede una proposta, le misure precontrattuali. Durata: il messaggio ci arriva per e-mail e il sito non lo conserva; lo conserviamo per {plazoContacto} dall’ultimo contatto se non diventa cliente e, se lo diventa, per tutta la durata del rapporto e per i termini previsti dalla legge.',
-            'Verifica antirobot del modulo (Cloudflare Turnstile). Dati: l’indirizzo IP e dati tecnici del browser. Finalità: verificare che il modulo sia inviato da una persona. Base giuridica: il nostro legittimo interesse a proteggere il sito dagli abusi. Noi non li conserviamo.',
+            'Verifica antirobot dei moduli (Cloudflare Turnstile). Dati: l’indirizzo IP e dati tecnici del browser. Finalità: verificare che siano inviati da una persona. Base giuridica: il nostro legittimo interesse a proteggere il sito dagli abusi. Noi non li conserviamo.',
             'Prova della Sua scelta sui cookie. Dati: un identificativo casuale che non La identifica, la versione dell’informativa, ciò che ha deciso e la data; mai l’IP. Finalità: poter dimostrare il Suo consenso. Base giuridica: l’obbligo di poterlo dimostrare. Durata: 12 mesi.',
             'Log tecnici dell’hosting (Cloudflare). Dati: l’indirizzo IP, la data e l’ora, la pagina richiesta e gli errori. Finalità: la sicurezza e il corretto funzionamento del sito. Base giuridica: il nostro legittimo interesse. Durata: fino a {plazoRegistros}.',
-            'Statistiche delle visite (Cloudflare Web Analytics) e un conteggio proprio delle azioni: quante volte si chiede una dimostrazione, si usa il calcolatore, si invia una selezione o il modulo, e da quale campagna si arriva. Senza cookie e senza dati che La identifichino: solo dati aggregati, come le pagine viste, il Paese o il tipo di browser. Il conteggio proprio non conserva né l’IP né il browser.',
+            'Statistiche delle visite (Cloudflare Web Analytics) e un conteggio proprio delle azioni: quante volte si chiede una dimostrazione, si usa il calcolatore, si invia una selezione o il modulo, si esamina un sito o se ne chiede la relazione, e da quale campagna si arriva. Senza cookie e senza dati che La identifichino: solo dati aggregati, come le pagine viste, il Paese o il tipo di browser. Il conteggio proprio non conserva né l’IP né il browser.',
             'Cookie di altre aziende, solo se li accetta: è spiegato nella {cookies}.',
             // Solo con la agenda encendida (src/datos/agenda.ts): la política dice lo que la web hace.
             ...(AGENDA.activa ? ['Prenotazione di una dimostrazione. Dati: nome, e-mail, l’azienda se la indica e l’orario scelto. Finalità: segnare l’appuntamento nel nostro calendario Microsoft 365, inviarLe l’invito con il link della videochiamata Teams e avvisarci per e-mail. Base giuridica: il Suo consenso, che dà spuntando la casella. Durata: la stessa del modulo. La pagina mostra solo gli orari liberi, mai gli appuntamenti di altre persone, e usa la stessa verifica antirobot.'] : []),
+            'Esame di un sito. Dati: il dominio che scrive. Finalità: guardare che cosa si vede da fuori e mostrarLe il voto; il sito non conserva né il dominio né il risultato. Se chiede la relazione, la Sua e-mail, per inviarGliela; il servizio che invia le e-mail ne conserva una copia per 30 giorni. Se spunta la casella perché Le scriviamo, riceviamo la Sua e-mail, il dominio e il voto, per aiutarLa a sistemare, con la stessa durata del modulo. Base giuridica: il Suo consenso, che dà chiedendo l’esame e spuntando ogni casella. Usa la stessa verifica antirobot.',
             'Se ci scrive per e-mail o ci telefona: i Suoi dati di contatto e ciò che ci racconta, per risponderLe, con la stessa base giuridica e la stessa durata del modulo.',
           ],
         },
@@ -1157,12 +1158,12 @@ export const it: Textos = {
     },
     proveedores: {
       cloudflare: {
-        para: 'Hosting del sito, verifica antirobot del modulo, prova dei consensi, log tecnici, statistiche delle visite senza cookie e conteggio delle azioni. Inoltre, la connessione cifrata fino a Synentor Facturación.',
+        para: 'Hosting del sito, verifica antirobot dei moduli, prova dei consensi, log tecnici, statistiche delle visite senza cookie e conteggio delle azioni. Inoltre, la connessione cifrata fino a Synentor Facturación.',
         donde: 'La sua rete mondiale, con sede negli Stati Uniti. Le prove del consenso sono conservate nell’Unione europea.',
         garantia: 'Quadro UE-USA per la protezione dei dati personali e clausole contrattuali standard.',
       },
       resend: {
-        para: 'Inviare alla nostra casella di posta il messaggio del modulo.',
+        para: 'Inviare alla nostra casella di posta il messaggio del modulo e, a chi la chiede, la relazione sull’esame del suo sito. Conserva gli invii per 30 giorni.',
         donde: 'Stati Uniti.',
         garantia: 'Clausole contrattuali standard e quadro UE-USA per la protezione dei dati personali.',
       },

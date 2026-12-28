@@ -39,6 +39,11 @@ describe('wrangler.jsonc', () => {
     expect(config.previews.analytics_engine_datasets ?? []).toEqual([]);
   });
 
+  it('el examen público puede mirar synentor.com, y las trazas (que guardarían los dominios examinados) están apagadas', () => {
+    expect(config.compatibility_flags).toContain('global_fetch_strictly_public');
+    expect(config.observability.traces).toEqual({ enabled: false });
+  });
+
   it('no guarda ningún secreto en las variables (el repositorio es público)', () => {
     const nombres = Object.keys(config.vars ?? {});
     expect(nombres.filter((n) => /SECRET|KEY|TOKEN|PASSWORD/i.test(n) && !n.startsWith('PUBLIC_'))).toEqual([]);

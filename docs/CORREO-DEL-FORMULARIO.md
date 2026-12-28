@@ -10,7 +10,8 @@ lee una persona (el asunto y el cuerpo de siempre) queda igual.
 ## Cómo se reconoce
 
 - Cabecera `X-Synentor-Formulario: contacto/1`. El número es la versión del formato: si el bloque cambia de forma, cambia.
-- Remitente `web@synentor.com`. Esa dirección solo la usa el formulario: ningún otro sistema debe enviar con ella. Lo
+- Remitente `web@synentor.com`. Esa dirección solo la usan el formulario y los avisos que siguen este mismo formato (la agenda y
+  el examen de webs): ningún otro sistema debe enviar con ella. Los informes del examen salen de `examen@synentor.com`. Lo
   fiable es el remitente autenticado (SPF y DKIM del proveedor del envío), no el texto del asunto.
 - `Reply-To`: el correo que escribió la persona.
 
@@ -61,7 +62,7 @@ Reglas para quien lo lea:
   (U+202A a U+202E y U+2066 a U+2069), el espacio de anchura cero, el unidor de palabras y la marca de orden de bytes se
   quitan. Los unidores U+200C y U+200D se conservan, porque hay nombres que los llevan.
 - Cualquier valor puede llegar vacío menos `asunto`, `idioma` y `correo`; también `nombre`, si la persona solo escribió
-  caracteres de control.
+  caracteres de control o si el aviso viene del examen de webs, que no lo pide.
 - `asunto` es la clave de la lista cerrada del formulario, no su rótulo: `informacion`, `demostracion`, `facturacion`, `pedido`,
   `centralita`, `precios`, `consultoria`, `muv`, `web`, `gestorias` u `otro`.
 - `idioma` es el de la página desde la que se envió: `ca`, `es`, `en`, `fr`, `pt`, `it` o `de`.
