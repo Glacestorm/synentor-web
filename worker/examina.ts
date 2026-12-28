@@ -222,6 +222,18 @@ interface Web {
   puntos: Partial<Medidas>;
 }
 
+const NO_ABRE: readonly string[] = ['rechaza', 'no_contesta', 'sin_tls'];
+
+/** La portada, cifrada y sin cifrar. La de sin cifrar solo se sigue hasta que pasa a https: lo de después ya lo mira la otra. */
+async function visita(host: string, visitante: Visitante) {
+  const las2 = await Promise.allSettled([
+    visitante.sigue(`https://${host}/`),
+    visitante.sigue(`http://${host}/`, (siguiente) => siguiente.protocol === 'https:'),
+  ]);
+  if (las2[1].status === 'fulfilled') await las2[1].value.cadena.at(-1)!.r.body?.cancel().catch(() => {});
+  return las2;
+}
+
 async function miraWeb(dominio: string, visitante: Visitante): Promise<Web> {
   const puntos: Partial<Medidas> = {};
   let host = dominio;
@@ -236,13 +248,18 @@ async function miraWeb(dominio: string, visitante: Visitante): Promise<Web> {
     return { estado: codigoDe(e), puntos };
   }
 
-  // La visita sin cifrar solo se sigue hasta que pasa a https: lo de después ya lo mira la otra.
-  const [cifrada, plana] = await Promise.allSettled([
-    visitante.sigue(`https://${host}/`),
-    visitante.sigue(`http://${host}/`, (siguiente) => siguiente.protocol === 'https:'),
-  ]);
-  if (plana.status === 'fulfilled') await plana.value.cadena.at(-1)!.r.body?.cancel().catch(() => {});
-  const redirige = plana.status === 'fulfilled' && plana.value.siguiente !== undefined;
+  let [cifrada, plana] = await visita(host, visitante);
+  let redirige = plana.status === 'fulfilled' && plana.value.siguiente !== undefined;
+  // Hay dominios que a secas no abren cifrados y solo llevan a «www.»: la web de verdad está ahí.
+  if (cifrada.status === 'rejected' && NO_ABRE.includes(codigoDe(cifrada.reason)) && host === dominio && (plana.status === 'rejected' || redirige)) {
+    const conWww = await visitante.comprueba(`www.${dominio}`).catch((e) => (codigoDe(e), []));
+    const otra = conWww.length ? await visita(`www.${dominio}`, visitante) : undefined;
+    if (otra?.some((x) => x.status === 'fulfilled')) {
+      ips = conWww;
+      [cifrada, plana] = otra;
+      redirige = plana.status === 'fulfilled' && plana.value.siguiente !== undefined;
+    }
+  }
   const motivoPlana = plana.status === 'rejected' ? codigoDe(plana.reason) : '';
   const conHttps = (): Medida =>
     redirige ? mide('cumple', 'redirige')
@@ -255,7 +272,7 @@ async function miraWeb(dominio: string, visitante: Visitante): Promise<Web> {
     if (motivo === 'certificado') {
       puntos.certificado = mide('falta', 'no_vale');
       puntos.https = conHttps();
-    } else if (plana.status === 'fulfilled' && !redirige && ['rechaza', 'no_contesta', 'sin_tls'].includes(motivo)) {
+    } else if (plana.status === 'fulfilled' && !redirige && NO_ABRE.includes(motivo)) {
       puntos.https = mide('falta', 'sin_https');
       return { estado: 'sin_https', puntos };
     }

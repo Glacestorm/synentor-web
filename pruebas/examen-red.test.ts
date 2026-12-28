@@ -65,6 +65,30 @@ describe('un dominio en orden', () => {
     expect((await examina('empresa.ad', pide)).web).toBe('bien');
     expect(pedidas.every((x) => x.includes('//www.empresa.ad/'))).toBe(true);
   });
+
+  it.each([521, 522, 525])('si a secas no abre cifrado (%i) pero lleva a «www.», mira «www.»', async (fallo) => {
+    const web: Web = (u) => {
+      if (u.hostname === 'empresa.ad') return u.protocol === 'https:' ? new Response('', { status: fallo }) : va('https://www.empresa.ad/');
+      return u.protocol === 'http:' ? aHttps(u) : new Response('<p>', { headers: BUENAS });
+    };
+    const e = await examina('empresa.ad', mundo({ web }).pide);
+    expect(e).toMatchObject({ dominio: 'empresa.ad', web: 'bien' });
+    expect(codigos(e)).toMatchObject({ https: 'cumple:redirige', certificado: 'cumple:vale', hsts: 'cumple:esta' });
+  });
+
+  it('si «www.» tampoco abre, o no existe, el motivo es el del dominio', async () => {
+    const web: Web = (u) => new Response('', { status: u.hostname === 'empresa.ad' ? 521 : 522 });
+    expect((await examina('empresa.ad', mundo({ web }).pide)).web).toBe('rechaza');
+    const sinWww = mundo({ web, ips: { 'www.empresa.ad': null } });
+    expect((await examina('empresa.ad', sinWww.pide)).web).toBe('rechaza');
+    expect(sinWww.pedidas.some((x) => x.includes('www.'))).toBe(false);
+  });
+
+  it('y si «www.» es una dirección interna, no se abre', async () => {
+    const { pide, pedidas } = mundo({ web: () => new Response('', { status: 522 }), ips: { 'www.empresa.ad': ['10.0.0.5'] } });
+    expect((await examina('empresa.ad', pide)).web).toBe('no_contesta');
+    expect(pedidas.some((x) => x.includes('www.'))).toBe(false);
+  });
 });
 
 describe('nunca a una dirección interna', () => {

@@ -19,6 +19,7 @@ como tal, no suma ni resta, y con menos del 60 % del peso mirado no hay nota.
 
 - **Cuándo caduca el certificado, quién lo emite ni qué le pasa.** Un Worker solo sabe si Cloudflare lo da por bueno. La página lo dice.
 - **Si la web examinada pasa por Cloudflare, ni eso**: sale «no se comprueba».
+- Si el dominio a secas no existe o no abre cifrado, se mira «www.».
 - El DKIM se busca con 24 nombres habituales: si no aparece, sale «no se ha encontrado», no «falta».
 
 ## Cómo funciona
@@ -42,6 +43,9 @@ como tal, no suma ni resta, y con menos del 60 % del peso mirado no hay nota.
 - **Límite**: cinco por minuto y visitante (el contador del formulario), más la comprobación antirrobot. Para los informes, también
   cinco por minuto y buzón de destino.
 - **Topes**: 46 peticiones hacia fuera como mucho (el plan gratuito de Workers admite 50), 20 segundos y 1 MB leído.
+
+Medido en local el 28/12/2026, con el DNS público de verdad: synentor.com, boe.es, aepd.es, apda.ad, incibe.es e ine.es, entre 1 y 4
+segundos, y el SPF y el DMARC coinciden con lo que publica cada una.
 
 ## Qué se guarda
 
