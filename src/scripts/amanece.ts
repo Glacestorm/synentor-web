@@ -45,8 +45,8 @@ export function montaAmanece(doc: Document, win: Window & typeof globalThis = wi
       }
     });
     for (const a of anillo) {
-      a.style.left = `${e.anillo[0]}%`;
-      a.style.top = `${e.anillo[1]}%`;
+      a.style.setProperty('--am-x', String(e.anillo[0]));
+      a.style.setProperty('--am-y', String(e.anillo[1]));
     }
     anillo[1]!.style.opacity = String(e.halo);
     estrellas.style.opacity = String(e.estrellas);
