@@ -108,6 +108,8 @@ describe('el reloj', () => {
     mueve(1140);
     expect(q('.am-mensaje').textContent).toBe('El precio, a la vista. Antes de la reunión.');
     expect(q('.am-detalle').textContent).toBe(AMANECE.es.mensajes[3].d);
+    const [x, y] = escena(1140, false).anillo;
+    expect(q('.am-anillo').getAttribute('style')).toBe(`--am-x: ${x}; --am-y: ${y};`);
     expect(q('.am-barra').getAttribute('aria-valuetext')).toBe('19:00, El precio, a la vista. Antes de la reunión.');
     expect(q('.am-donde').textContent).toBe('en Andorra');
     vi.advanceTimersByTime(60_000);
