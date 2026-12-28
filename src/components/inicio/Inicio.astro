@@ -2,11 +2,13 @@
 // Portada (diseño §8; rediseño visual del 14/11/2026): una idea por bloque, oscuro y claro alternos, cristal con medida.
 // Los precios, de la tarifa; la cifra del portal, medida (src/datos/portal.ts).
 import { enlaceDemostracion } from '../../i18n/agenda';
+import { AMANECE } from '../../i18n/amanece';
 import { textos, rellena } from '../../i18n/t';
 import { ruta, type Idioma } from '../../i18n/idiomas';
 import { TARIFA } from '../../lib/precios/tarifa';
 import { euros } from '../../lib/formato';
 import Icono from '../Icono.astro';
+import PortadaAmanece from './PortadaAmanece.astro';
 import IlustracionPortada from '../visual/IlustracionPortada.astro';
 import Flujo from '../visual/Flujo.astro';
 import CifraPortal from '../visual/CifraPortal.astro';
@@ -17,10 +19,11 @@ interface Props {
 const { idioma } = Astro.props;
 const tx = textos(idioma).inicio;
 const eur = (n: number) => euros(n, idioma);
+const amanece = AMANECE[idioma];
+const nota = rellena(tx.portada.nota, { base: eur(TARIFA.base.cuota), usuario: eur(TARIFA.usuarioAdicional) });
 const contacto = ruta('contacto', idioma);
 const servicios = ruta('servicios', idioma);
 const precios = ruta('precios', idioma);
-const nota = rellena(tx.portada.nota, { base: eur(TARIFA.base.cuota), usuario: eur(TARIFA.usuarioAdicional) });
 const pilares = [
   { k: 'suite', icono: 'base', ia: false },
   { k: 'muv', icono: 'muv', ia: true },
@@ -28,17 +31,15 @@ const pilares = [
 ] as const;
 ---
 
-<section class="portada">
+<PortadaAmanece idioma={idioma} />
+
+<!-- El cerebro (gerencia, 14/11/2026) sigue íntegro, justo debajo del valle (gerencia, 28/12/2026). -->
+<section class="bloque conecta">
   <div class="contenedor portada-dentro">
     <div>
-      <!-- El antetítulo va dentro del H1: el H1 dice qué hacemos y dónde (guía SEO, 15/11/2026); se ve igual que antes. -->
-      <h1><span class="antetitulo">{tx.portada.antetitulo}</span> <span class="texto-oro">{tx.portada.titulo}</span></h1>
+      <h2>{amanece.conectaTitulo}</h2>
       <p class="subtitulo">{tx.portada.subtitulo}</p>
-      <div class="botones">
-        <a class="boton boton-oro" href={enlaceDemostracion(idioma)} data-evento="demostracion">{tx.portada.botonDemo}</a>
-        <a class="boton boton-contorno" href={precios}>{tx.portada.botonPrecio}</a>
-      </div>
-      <p class="nota">{nota}</p>
+      <a class="enlace" href={servicios}>{tx.pilares.mas} →</a>
     </div>
     <IlustracionPortada idioma={idioma} />
   </div>

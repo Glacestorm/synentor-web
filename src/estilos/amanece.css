@@ -1,0 +1,80 @@
+/* La portada que amanece (docs/PORTADA-AMANECE.md). Colores: solo las variables de marca.css. */
+.portada.amanece { padding: 0; isolation: isolate; }
+.portada.amanece::before { z-index: 1; background: var(--syn-velo-ancho); -webkit-mask-image: none; mask-image: none; }
+.portada.amanece::after { display: none; }
+
+/* La escena guarda su proporción: así el anillo cae siempre en el mismo punto de las montañas. */
+.am-escena { position: absolute; z-index: 0; top: 0; right: 0; aspect-ratio: 20 / 11; min-width: 100%; min-height: 100%; }
+.am-escena > * { position: absolute; }
+.am-cielo, .am-tierra { inset: 0; width: 100%; height: 100%; opacity: 0; }
+.am-cielo { height: 46%; }
+.am-cielo-0 { background: var(--syn-cielo-0); }
+.am-cielo-1 { background: var(--syn-cielo-1); opacity: 1; }
+.am-cielo-2 { background: var(--syn-cielo-2); }
+.am-cielo-3 { background: var(--syn-cielo-3); }
+.am-cielo-4 { background: var(--syn-cielo-4); }
+.am-cielo.am-encima { z-index: 1; }
+.am-estrellas { z-index: 2; inset: 0 0 60%; opacity: 0; background: url('/imagenes/valle/estrellas.svg') top / cover no-repeat; }
+.am-anillo, .am-halo { z-index: 3; left: 76%; top: 22%; aspect-ratio: 1; transform: translate(-50%, -50%); }
+.am-halo { width: 46%; background: var(--syn-halo); }
+.am-anillo { width: 12%; border-radius: 50%; background: var(--syn-anillo);
+  -webkit-mask: radial-gradient(closest-side, transparent 91.5%, black 92.5% 98.5%, transparent 100%);
+  mask: radial-gradient(closest-side, transparent 91.5%, black 92.5% 98.5%, transparent 100%); }
+.am-tierra { z-index: 5; max-width: none; }
+.am-tierra.am-encima { z-index: 6; }
+.am-tierra.am-fija { opacity: 1; }
+
+.am-dentro { position: relative; z-index: 2; display: flex; flex-direction: column; min-height: min(calc(100svh - 70px), 820px); padding-top: clamp(40px, 8svh, 84px); padding-bottom: 20px; }
+.portada.amanece h1 { margin: 0 0 14px; font-size: clamp(1.3rem, 1.1rem + 0.7vw, 1.75rem); line-height: 1.2; letter-spacing: -0.02em; }
+.portada.amanece h1 .antetitulo { margin-bottom: 6px; color: var(--syn-blanco); }
+.am-mensaje { margin: 0 0 14px; max-width: none; min-height: 2.08em; font: 800 clamp(2.15rem, 1.1rem + 3.4vw, 4.1rem) / 1.04 var(--syn-fuente-titulos); letter-spacing: -0.035em; text-shadow: var(--syn-sombra-titular); }
+.am-mensaje span { display: block; }
+.portada.amanece .am-detalle { margin: 0; min-height: 3.2em; max-width: 34em; color: var(--syn-blanco); }
+.portada.amanece .botones { margin: 18px 0 12px; }
+.portada.amanece .nota { margin: 0; color: var(--syn-gris); }
+
+/* El mensaje espera a saber qué hora es; si el JavaScript no llega, aparece solo al cabo de un momento. */
+@media (scripting: enabled) {
+  .am-mensaje, .am-detalle { animation: am-aparece 0.01s 2.5s both; }
+  .am-lista .am-mensaje, .am-lista .am-detalle { animation: none; }
+}
+@keyframes am-aparece { from { opacity: 0; } }
+
+.am-reloj { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 8px 18px; margin-top: auto; padding-top: 28px; }
+@media (scripting: none) { .am-reloj { visibility: hidden; } }
+.am-hora { margin: 0; white-space: nowrap; font-weight: 700; font-family: var(--syn-fuente-titulos); }
+.am-cifra { display: inline-block; min-width: 2.9em; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.am-barra { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; }
+.am-barra::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--syn-dia); }
+.am-barra::-moz-range-track { height: 6px; border-radius: 3px; background: var(--syn-dia); }
+.am-barra::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -10px; border: 4px solid var(--syn-oro); border-radius: 50%; background: var(--syn-noche); }
+.am-barra::-moz-range-thumb { width: 18px; height: 18px; border: 4px solid var(--syn-oro); border-radius: 50%; background: var(--syn-noche); }
+.am-boton { min-height: 44px; padding: 0 16px; border: 1px solid var(--syn-gris); border-radius: 22px; background: var(--syn-noche-velo); color: var(--syn-blanco); font: 700 0.95rem var(--syn-fuente-titulos); cursor: pointer; }
+.am-boton[hidden] { display: none; }
+.am-barra:focus-visible, .am-boton:focus-visible { outline: 3px solid var(--syn-hielo); outline-offset: 2px; }
+
+@media (max-width: 760px) {
+  .portada.amanece::before { background: var(--syn-velo-movil); }
+  .am-escena { aspect-ratio: 2 / 3; }
+  .am-anillo { width: 25%; }
+  .am-halo { width: 74%; }
+  /* El texto se apoya abajo: el anillo y las cumbres se quedan con el cielo. */
+  .am-dentro { min-height: max(calc(100svh - 70px), 640px); padding-top: 20svh; }
+  .portada.amanece h1 { margin-top: auto; }
+  .portada.amanece h1 .antetitulo { font-size: 0.68rem; letter-spacing: 0.06em; }
+  .portada.amanece h1 .antetitulo::before { display: none; }
+  /* Las dos líneas caben enteras en los siete idiomas: al mover el reloj, la página no cambia de alto. */
+  .am-mensaje { font-size: 6.9vw; }
+  .portada.amanece .am-detalle { font-size: 1.05rem; line-height: 1.45; min-height: 2.9em; }
+  .am-reloj { margin-top: 0; padding-top: 18px; }
+  .am-reloj { grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 10px; }
+  /* A la izquierda queda el sitio del botón de cookies. */
+  .am-barra { grid-column: 1 / -1; grid-row: 2; width: auto; margin-left: 48px; }
+  .am-donde { display: block; font-size: 0.8rem; }
+  .am-boton { padding: 0 12px; font-size: 0.85rem; }
+}
+@media (max-width: 380px) { .portada.amanece .am-detalle { min-height: 4.35em; } }
+
+/* El cerebro, justo debajo: la misma aurora que tenía en la portada. */
+.conecta { overflow: hidden; background: var(--syn-aurora), var(--syn-noche); }
+.conecta .subtitulo { margin-bottom: 18px; }
