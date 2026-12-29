@@ -6,10 +6,10 @@ import { EMPRESA } from '../datos/empresa';
 import { TEXTOS, textos, rellena } from '../i18n/t';
 import { IDIOMAS, NOMBRE_IDIOMA, PAGINAS, ruta, type Idioma } from '../i18n/idiomas';
 import { BUSQUEDAS, TEXTOS_BUSQUEDA, rutaBusqueda } from '../i18n/busquedas';
-import { TEXTOS_CALCULADORA, rutaCalculadora } from '../i18n/calculadora';
 import { filasTarifa } from '../lib/precios/filasTarifa';
 import { euros, porcentaje } from '../lib/formato';
 import { TARIFA } from '../lib/precios/tarifa';
+import { TEXTOS_CALCULADORA, rutaCalculadora } from '../i18n/calculadora';
 
 const IDIOMA: Idioma = 'es';
 const absoluta = (camino: string) => new URL(camino, EMPRESA.dominio).toString();
