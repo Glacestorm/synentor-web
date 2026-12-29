@@ -1,0 +1,106 @@
+---
+// Calculadora de la nómina andorrana (src/lib/nominaAndorra.ts). Sin JavaScript se ven el ejemplo y la tabla.
+import { rellena } from '../../i18n/rellena';
+import { enlaceDemostracion } from '../../i18n/agenda';
+import { rutaBusqueda } from '../../i18n/busquedas';
+import { TEXTOS_CALCULADORA, valoresCalculadora, type IdiomaCalculadora } from '../../i18n/calculadora';
+import { EJEMPLO_MES, EJEMPLOS_MES, fechaConsulta } from '../../lib/calculadoraPagina';
+import { euros } from '../../lib/formato';
+import { calculaNomina, SITUACIONES } from '../../lib/nominaAndorra';
+
+interface Props {
+  idioma: IdiomaCalculadora;
+}
+const { idioma } = Astro.props;
+const tx = TEXTOS_CALCULADORA[idioma];
+const v = { ...valoresCalculadora(idioma), fecha: fechaConsulta(idioma) };
+const eur = (n: number) => euros(n, idioma);
+const n = calculaNomina(EJEMPLO_MES * 12, 'general');
+const r = tx.resultado;
+---
+
+<section class="cabecera-pagina">
+  <div class="contenedor estrecho">
+    <p class="antetitulo">{tx.antetitulo}</p>
+    <h1>{tx.encabezado}</h1>
+    <p class="subtitulo">{tx.entrada}</p>
+  </div>
+</section>
+
+<section class="bloque calculadora" id="calculadora" data-idioma={idioma} data-clarity-mask="true">
+  <div class="contenedor">
+    <div class="calc-rejilla">
+      <form class="calc-form" novalidate autocomplete="off">
+        <label class="conf-campo">{tx.sueldo}<input name="sueldo" type="text" inputmode="decimal" maxlength="14" value={EJEMPLO_MES} aria-describedby="calc-error" /></label>
+        <p class="calc-error" id="calc-error" data-error role="alert" hidden>{tx.error}</p>
+        <label class="conf-campo">{tx.periodo}
+          <select name="periodo"><option value="mes">{tx.periodos.mes}</option><option value="anio">{tx.periodos.anio}</option></select>
+        </label>
+        <label class="conf-campo">{tx.situacion}
+          <select name="situacion">{SITUACIONES.map((s) => <option value={s}>{tx.situaciones[s]}</option>)}</select>
+        </label>
+      </form>
+      <div class="tarjeta calc-resultado">
+        <h2>{r.titulo}</h2>
+        <div data-resultado>
+          <p class="calc-neto" aria-live="polite"><span>{r.netoMes}</span> <strong data-valor="netoMes">{eur(n.netoMes)}</strong></p>
+          <p class="calc-anio">{r.alAnio}</p>
+          <dl class="conf-totales">
+            <div><dt>{r.bruto}</dt><dd data-valor="bruto">{eur(n.bruto)}</dd></div>
+            <div><dt>{rellena(r.cass, v)}</dt><dd data-valor="cass">{eur(n.cass)}</dd></div>
+            <div><dt>{r.irpf}</dt><dd data-valor="irpf">{eur(n.irpf)}</dd></div>
+            <div class="calc-suma"><dt>{r.neto}</dt><dd data-valor="neto">{eur(n.neto)}</dd></div>
+            <div><dt>{rellena(r.cassEmpresa, v)}</dt><dd data-valor="cassEmpresa">{eur(n.cassEmpresa)}</dd></div>
+            <div class="calc-suma"><dt>{r.coste}</dt><dd data-valor="coste">{eur(n.coste)}</dd></div>
+          </dl>
+        </div>
+        <p class="pequeno calc-aviso">{tx.aviso}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloque claro">
+  <div class="contenedor">
+    <h2>{tx.ejemplos.titulo}</h2>
+    <p>{tx.ejemplos.texto}</p>
+    <div class="tabla-envoltura" tabindex="0" role="region" aria-label={tx.ejemplos.titulo}>
+      <table>
+        <thead><tr>{tx.ejemplos.columnas.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+        <tbody>
+          {EJEMPLOS_MES.map((mes) => {
+            const e = calculaNomina(mes * 12, 'general');
+            return <tr><th scope="row">{eur(mes)}</th>{[e.bruto, e.cass, e.irpf, e.netoMes, e.coste].map((x) => <td>{eur(x)}</td>)}</tr>;
+          })}
+        </tbody>
+      </table>
+    </div>
+    <h2 class="calc-pasos">{tx.pasos.titulo}</h2>
+    <ul class="lista-ok">{tx.pasos.lista.map((p) => <li>{rellena(p, v)}</li>)}</ul>
+  </div>
+</section>
+
+<section class="bloque">
+  <div class="contenedor estrecho">
+    <h2>{tx.programa.titulo}</h2>
+    <p>{tx.programa.texto}</p>
+    <div class="botones">
+      <a class="boton boton-oro" href={rutaBusqueda('nominas', idioma)}>{tx.programa.enlace}</a>
+      <a class="boton boton-contorno" href={enlaceDemostracion(idioma)} data-evento="demostracion">{tx.programa.demo}</a>
+    </div>
+  </div>
+</section>
+
+<section class="bloque claro" id="preguntas">
+  <div class="contenedor estrecho">
+    <h2>{tx.preguntas.titulo}</h2>
+    {tx.preguntas.lista.map((q) => <details class="pregunta"><summary>{q.p}</summary><p>{rellena(q.r, v)}</p></details>)}
+    <p class="pequeno calc-fuentes">{tx.fuentes}: <a class="enlace" href="https://www.cass.ad/cotitzacions-recarrecs-sancions" rel="noopener noreferrer">{tx.fuenteCass}</a> · <a class="enlace" href="https://www.govern.ad/documents/d/guest/guia_irpf" rel="noopener noreferrer">{tx.fuenteIrpf}</a></p>
+  </div>
+</section>
+
+<script>
+  import { montaCalculadora } from '../../scripts/calculadora';
+  const raiz = document.getElementById('calculadora');
+  if (raiz) montaCalculadora(raiz, raiz.dataset.idioma === 'ca' ? 'ca' : 'es');
+</script>

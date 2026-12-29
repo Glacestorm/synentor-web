@@ -6,6 +6,7 @@ import { EMPRESA } from '../datos/empresa';
 import { TEXTOS, textos, rellena } from '../i18n/t';
 import { IDIOMAS, NOMBRE_IDIOMA, PAGINAS, ruta, type Idioma } from '../i18n/idiomas';
 import { BUSQUEDAS, TEXTOS_BUSQUEDA, rutaBusqueda } from '../i18n/busquedas';
+import { TEXTOS_CALCULADORA, rutaCalculadora } from '../i18n/calculadora';
 import { filasTarifa } from '../lib/precios/filasTarifa';
 import { euros, porcentaje } from '../lib/formato';
 import { TARIFA } from '../lib/precios/tarifa';
@@ -73,6 +74,7 @@ export function llms(): string {
       (p) => `- ${t.nav[p as 'inicio' | 'servicios' | 'facturacion' | 'precios' | 'contacto']}: ${absoluta(ruta(p, IDIOMA))}`,
     ),
     ...BUSQUEDAS.map((b) => `- ${TEXTOS_BUSQUEDA.es[b].enlace}: ${absoluta(rutaBusqueda(b, 'es'))}`),
+    `- ${TEXTOS_CALCULADORA.es.enlace}: ${absoluta(rutaCalculadora('es'))}`,
     `- ${t.pie.avisoLegal}: ${absoluta(ruta('aviso-legal', IDIOMA))}`,
     `- ${t.pie.privacidad}: ${absoluta(ruta('privacidad', IDIOMA))}`,
     '',
