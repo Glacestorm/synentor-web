@@ -491,3 +491,21 @@ figure { margin: 0; }
 .bloques-busqueda { display: grid; gap: 48px 56px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
 .bloques-busqueda h2 { font-size: clamp(1.5rem, 1.2vw + 1rem, 2rem); }
 .enlaces-busqueda { display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 20px 0 32px; }
+
+/* ---------- Calculadora de la nómina (29/12/2026) ---------- */
+.calculadora { padding-top: 0; }
+.calc-rejilla { display: grid; gap: 32px 48px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); align-items: start; }
+.calc-form { display: grid; gap: 22px; }
+.calc-form [name='sueldo'] { font: 700 1.6rem var(--syn-fuente-titulos); }
+.calc-error { margin: -10px 0 0; color: var(--syn-oro); }
+.calc-resultado h2 { font-size: 1.3rem; margin-top: 0; }
+.calc-neto { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin: 0; }
+.calc-neto strong { font: 800 clamp(2.2rem, 7vw, 3rem)/1.1 var(--syn-fuente-titulos); font-variant-numeric: tabular-nums; color: var(--syn-oro); }
+.calc-anio { margin: 18px 0 4px; font-weight: 700; color: var(--syn-tenue); }
+.calc-resultado dl div { gap: 16px; padding: 8px 0; }
+.calc-resultado dd { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.calc-suma { border-top: 1px solid var(--syn-cristal-borde); font-weight: 700; }
+.calc-suma dd { color: var(--syn-oro); }
+.calc-aviso { margin: 18px 0 0; }
+.calc-pasos { margin-top: 56px; }
+.calc-fuentes { margin-top: 28px; }

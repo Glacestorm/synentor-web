@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { BUSQUEDAS, IDIOMAS_BUSQUEDA } from '../src/i18n/busquedas';
 import { AGENDA } from '../src/datos/agenda';
 import { IDIOMAS_AGENDA } from '../src/i18n/agenda';
+import { IDIOMAS_CALCULADORA } from '../src/i18n/calculadora';
 import { IDIOMAS, PAGINAS } from '../src/i18n/idiomas';
 import { TEXTOS } from '../src/i18n/t';
 
@@ -81,7 +82,7 @@ describe('mapa del sitio, robots y «no existe»', () => {
   it('el mapa del sitio lleva cada página de cada idioma con sus versiones', () => {
     const xml = readFileSync(raiz('dist/sitemap.xml'), 'utf8');
     const idiomas = Object.keys(TEXTOS).length;
-    const paginas = PAGINAS.length * idiomas + BUSQUEDAS.length * IDIOMAS_BUSQUEDA.length + (AGENDA.activa ? IDIOMAS_AGENDA.length : 0);
+    const paginas = PAGINAS.length * idiomas + BUSQUEDAS.length * IDIOMAS_BUSQUEDA.length + (AGENDA.activa ? IDIOMAS_AGENDA.length : 0) + IDIOMAS_CALCULADORA.length;
     expect(xml.match(/<url>/g)?.length).toBe(paginas);
     expect(xml.match(/hreflang="x-default"/g)?.length).toBe(paginas);
     expect(xml).toContain('<loc>https://synentor.com/ca/preus/</loc>');

@@ -15,6 +15,7 @@ import { TEXTOS, textos } from '../i18n/t';
 import { enlaceDemostracion, IDIOMAS_AGENDA, rutaAgenda, tieneAgenda } from '../i18n/agenda';
 import { AGENDA } from '../datos/agenda';
 import { BUSQUEDAS, TEXTOS_BUSQUEDA, rutaBusqueda, tieneBusquedas, IDIOMAS_BUSQUEDA, type Busqueda } from '../i18n/busquedas';
+import { IDIOMAS_CALCULADORA, TEXTOS_CALCULADORA, rutaCalculadora, tieneCalculadora } from '../i18n/calculadora';
 
 interface Props {
   idioma: Idioma;
@@ -25,18 +26,26 @@ interface Props {
   busqueda?: Busqueda;
   /** La agenda de demostraciones (src/i18n/agenda.ts): solo en catalán y castellano; en los demás idiomas, `pagina`. */
   agenda?: boolean;
+  /** La calculadora de la nómina (src/i18n/calculadora.ts): solo en catalán y castellano; en los demás idiomas, `pagina`. */
+  calculadora?: boolean;
 }
 
-const { idioma, pagina, titulo, descripcion, busqueda, agenda } = Astro.props;
+const { idioma, pagina, titulo, descripcion, busqueda, agenda, calculadora } = Astro.props;
 const tx = textos(idioma);
 /** Esta misma página en otro idioma; una página por búsqueda sin versión en ese idioma lleva a `pagina`. */
 const rutaEn = (i: Idioma) =>
-  busqueda && tieneBusquedas(i) ? rutaBusqueda(busqueda, i) : agenda && tieneAgenda(i) ? rutaAgenda(i) : ruta(pagina, i);
+  busqueda && tieneBusquedas(i)
+    ? rutaBusqueda(busqueda, i)
+    : agenda && tieneAgenda(i)
+      ? rutaAgenda(i)
+      : calculadora && tieneCalculadora(i)
+        ? rutaCalculadora(i)
+        : ruta(pagina, i);
 const urlEn = (i: Idioma) => new URL(rutaEn(i), EMPRESA.dominio).toString();
 /** Solo los idiomas que ya tienen sus textos se ofrecen y se anuncian a Google. */
 const idiomasConTextos = IDIOMAS.filter((i) => TEXTOS[i]);
-const idiomasAlternos: readonly Idioma[] = busqueda ? IDIOMAS_BUSQUEDA : agenda ? IDIOMAS_AGENDA : idiomasConTextos;
-const actual = (p: Pagina) => (p === pagina && !busqueda && !agenda ? 'page' : undefined);
+const idiomasAlternos: readonly Idioma[] = busqueda ? IDIOMAS_BUSQUEDA : agenda ? IDIOMAS_AGENDA : calculadora ? IDIOMAS_CALCULADORA : idiomasConTextos;
+const actual = (p: Pagina) => (p === pagina && !busqueda && !agenda && !calculadora ? 'page' : undefined);
 // El botón de la cabecera: a Contacto, sin marcar el asunto, mientras la agenda esté apagada.
 const demo = AGENDA.activa ? enlaceDemostracion(idioma) : ruta('contacto', idioma);
 const anio = new Date().getFullYear();
@@ -51,7 +60,7 @@ const nombreMenu: Record<string, string> = {
 // Aviso de cookies (diseño §17): solo si hay alguna herramienta con su identificador.
 const hayCookies = categoriasConHerramientas(HERRAMIENTAS).length > 0;
 // Datos estructurados (schema.org): quién somos, qué página es y, donde se enseñan, servicios, precios y preguntas.
-const datosEstructurados = jsonParaScript(grafoPagina({ idioma, pagina, titulo, descripcion, busqueda, agenda }));
+const datosEstructurados = jsonParaScript(grafoPagina({ idioma, pagina, titulo, descripcion, busqueda, agenda, calculadora }));
 const opcionesCookies = hayCookies
   ? JSON.stringify({ herramientas: HERRAMIENTAS, version: VERSION_POLITICA_COOKIES, politica: ruta('cookies', idioma), textos: tx.cookiesAviso })
   : '';
@@ -165,6 +174,7 @@ const opcionesCookies = hayCookies
           <ul>
             {menu.map((p) => <li><a href={ruta(p, idioma)}>{nombreMenu[p]}</a></li>)}
             {tieneBusquedas(idioma) && BUSQUEDAS.map((b) => <li><a href={rutaBusqueda(b, idioma)}>{TEXTOS_BUSQUEDA[idioma][b].enlace}</a></li>)}
+            {tieneCalculadora(idioma) && <li><a href={rutaCalculadora(idioma)}>{TEXTOS_CALCULADORA[idioma].enlace}</a></li>}
           </ul>
         </div>
         <div>

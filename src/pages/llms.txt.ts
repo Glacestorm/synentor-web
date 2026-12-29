@@ -9,6 +9,7 @@ import { BUSQUEDAS, TEXTOS_BUSQUEDA, rutaBusqueda } from '../i18n/busquedas';
 import { filasTarifa } from '../lib/precios/filasTarifa';
 import { euros, porcentaje } from '../lib/formato';
 import { TARIFA } from '../lib/precios/tarifa';
+import { TEXTOS_CALCULADORA, rutaCalculadora } from '../i18n/calculadora';
 
 const IDIOMA: Idioma = 'es';
 const absoluta = (camino: string) => new URL(camino, EMPRESA.dominio).toString();
@@ -73,6 +74,7 @@ export function llms(): string {
       (p) => `- ${t.nav[p as 'inicio' | 'servicios' | 'facturacion' | 'precios' | 'contacto']}: ${absoluta(ruta(p, IDIOMA))}`,
     ),
     ...BUSQUEDAS.map((b) => `- ${TEXTOS_BUSQUEDA.es[b].enlace}: ${absoluta(rutaBusqueda(b, 'es'))}`),
+    `- ${TEXTOS_CALCULADORA.es.enlace}: ${absoluta(rutaCalculadora('es'))}`,
     `- ${t.pie.avisoLegal}: ${absoluta(ruta('aviso-legal', IDIOMA))}`,
     `- ${t.pie.privacidad}: ${absoluta(ruta('privacidad', IDIOMA))}`,
     '',

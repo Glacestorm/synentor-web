@@ -6,7 +6,9 @@ import { TEXTOS, textos } from '../i18n/t';
 import { IDIOMAS, ruta, type Idioma, type Pagina } from '../i18n/idiomas';
 import { TEXTOS_BUSQUEDA, rutaBusqueda, tieneBusquedas, type Busqueda } from '../i18n/busquedas';
 import { rutaAgenda, tieneAgenda } from '../i18n/agenda';
+import { TEXTOS_CALCULADORA, rutaCalculadora, tieneCalculadora, valoresCalculadora } from '../i18n/calculadora';
 import { rellena } from '../i18n/rellena';
+import { fechaConsulta } from './calculadoraPagina';
 import { preguntasServicios } from '../i18n/preguntasServicios';
 import { valoresBusqueda } from './precios/valoresBusqueda';
 import { PAISES } from './precios/disponibilidad';
@@ -21,6 +23,8 @@ interface Entrada {
   busqueda?: Busqueda;
   /** La agenda de demostraciones (src/i18n/agenda.ts). */
   agenda?: boolean;
+  /** La calculadora de la nómina (src/i18n/calculadora.ts). */
+  calculadora?: boolean;
 }
 
 type Nodo = Record<string, unknown>;
@@ -42,10 +46,16 @@ const alMes = (nombre: string, precio: number): Nodo => ({
   },
 });
 
-export function grafoPagina({ idioma, pagina, titulo, descripcion, busqueda, agenda }: Entrada): { '@context': string; '@graph': Nodo[] } {
+export function grafoPagina({ idioma, pagina, titulo, descripcion, busqueda, agenda, calculadora }: Entrada): { '@context': string; '@graph': Nodo[] } {
   const todo = textos(idioma);
   const url = absoluta(
-    busqueda && tieneBusquedas(idioma) ? rutaBusqueda(busqueda, idioma) : agenda && tieneAgenda(idioma) ? rutaAgenda(idioma) : ruta(pagina, idioma),
+    busqueda && tieneBusquedas(idioma)
+      ? rutaBusqueda(busqueda, idioma)
+      : agenda && tieneAgenda(idioma)
+        ? rutaAgenda(idioma)
+        : calculadora && tieneCalculadora(idioma)
+          ? rutaCalculadora(idioma)
+          : ruta(pagina, idioma),
   );
   const paises = PAISES.filter((p) => p !== 'OTRO' && p !== 'UE').map((p) => ({ '@type': 'Country', name: todo.precios.configurador.paises[p] }));
 
@@ -119,6 +129,34 @@ export function grafoPagina({ idioma, pagina, titulo, descripcion, busqueda, age
     areaServed: paises,
     ...extra,
   });
+
+  if (calculadora && tieneCalculadora(idioma)) {
+    const c = TEXTOS_CALCULADORA[idioma];
+    const valores = { ...valoresCalculadora(idioma), fecha: fechaConsulta(idioma) };
+    grafo.push(
+      {
+        '@type': 'WebApplication',
+        name: c.enlace,
+        description: c.descripcion,
+        url,
+        applicationCategory: 'FinanceApplication',
+        operatingSystem: 'Web',
+        inLanguage: idioma,
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' },
+        provider: { '@id': ID_EMPRESA },
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: c.preguntas.lista.map((q) => ({
+          '@type': 'Question',
+          name: q.p,
+          acceptedAnswer: { '@type': 'Answer', text: rellena(q.r, valores) },
+        })),
+      },
+    );
+    return { '@context': 'https://schema.org', '@graph': grafo };
+  }
 
   if (busqueda && tieneBusquedas(idioma)) {
     const b = TEXTOS_BUSQUEDA[idioma][busqueda];

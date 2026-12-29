@@ -1,0 +1,16 @@
+---
+// La calculadora de la nómina andorrana, en catalán y castellano.
+import Base from '../../layouts/Base.astro';
+import Calculadora from '../../components/calculadora/Calculadora.astro';
+import { IDIOMAS_CALCULADORA, TEXTOS_CALCULADORA, TRAMO_CALCULADORA, type IdiomaCalculadora } from '../../i18n/calculadora';
+
+export function getStaticPaths() {
+  return IDIOMAS_CALCULADORA.map((idioma) => ({ params: { idioma, calculadora: TRAMO_CALCULADORA[idioma] } }));
+}
+const idioma = Astro.params.idioma as IdiomaCalculadora;
+const tx = TEXTOS_CALCULADORA[idioma];
+---
+
+<Base idioma={idioma} pagina="servicios" calculadora titulo={tx.titulo} descripcion={tx.descripcion}>
+  <Calculadora idioma={idioma} />
+</Base>

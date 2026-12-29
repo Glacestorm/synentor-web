@@ -14,6 +14,9 @@ import catalogo from '../src/datos/consultoria.json';
 import { calcula, cuotaGestoria } from '../src/lib/precios/calcula';
 import { EJEMPLO_GESTORIA } from '../src/lib/precios/ejemplos';
 import { conIgiAndorra } from '../src/lib/precios/filasTarifa';
+import { rutaCalculadora, IDIOMAS_CALCULADORA } from '../src/i18n/calculadora';
+import { EJEMPLOS_MES } from '../src/lib/calculadoraPagina';
+import { calculaNomina, REGLAS_NOMINA } from '../src/lib/nominaAndorra';
 import { cifras, preciosBase } from '../src/lib/precios/facturacion';
 
 const DIST = fileURLToPath(new URL('../dist', import.meta.url));
@@ -73,6 +76,17 @@ function importesPermitidos(): Set<string> {
   return new Set([...n].map((x) => (Number.isInteger(x) ? String(x) : x.toFixed(2).replace('.', ''))));
 }
 
+/** En la calculadora de la nómina, además, los importes de la ley y los de sus ejemplos, calculados con su propio motor. */
+function importesCalculadora(): Set<string> {
+  const n = new Set<number>();
+  numerosDe(REGLAS_NOMINA, n);
+  for (const mes of EJEMPLOS_MES) {
+    n.add(mes);
+    numerosDe(calculaNomina(mes * 12, 'general'), n);
+  }
+  return new Set([...n].map((x) => (Number.isInteger(x) ? String(x) : x.toFixed(2).replace('.', ''))));
+}
+
 /** El texto visible de una página: sin scripts, estilos, atributos data-* ni etiquetas. */
 const visible = (html: string) =>
   html
@@ -121,7 +135,9 @@ describe('comprobación de contenido', () => {
   it('las páginas construidas pasan (si falla aquí: npm run build)', () => {
     expect(existsSync(DIST)).toBe(true);
     const permitidos = importesPermitidos();
-    const fallos = paginas(DIST).flatMap((f) => revisa(readFileSync(f, 'utf8'), permitidos).map((x) => `${f.slice(DIST.length)}: ${x}`));
+    const nomina = new Set([...permitidos, ...importesCalculadora()]);
+    const deCalculadora = IDIOMAS_CALCULADORA.map((i) => join(DIST, rutaCalculadora(i), 'index.html'));
+    const fallos = paginas(DIST).flatMap((f) => revisa(readFileSync(f, 'utf8'), deCalculadora.includes(f) ? nomina : permitidos).map((x) => `${f.slice(DIST.length)}: ${x}`));
     expect(fallos).toEqual([]);
   });
 });
