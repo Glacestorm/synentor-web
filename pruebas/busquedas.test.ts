@@ -149,6 +149,14 @@ describe('páginas por búsqueda', () => {
     expect(cuerpo(lee(rutaBusqueda('talleres', 'ca')))).toContain('Encara no. Està provat amb dades d’exemple');
   });
 
+  it('tesorería: dice lo que no hace y de qué módulo sale cada parte', () => {
+    const v = valoresBusqueda('es');
+    const es = cuerpo(lee(rutaBusqueda('tesoreria', 'es')));
+    for (const x of ['El programa no mueve dinero.', 'La carta la envías tú', 'Cargas el extracto que descargas de tu banca en línea', `van en la Base: ${v.base} al mes`, `pide Ventas y CRM, ${v.ventas}`]) expect(es).toContain(x);
+    const ca = cuerpo(lee(rutaBusqueda('tesoreria', 'ca')));
+    for (const x of ['El programa no mou diners.', 'La carta l’envies tu', 'Carregues l’extracte que descarregues']) expect(ca).toContain(x);
+  });
+
   it('se llega desde el pie de cada página y desde Servicios, solo en catalán y castellano', () => {
     for (const i of IDIOMAS)
       for (const p of PAGINAS) {

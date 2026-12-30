@@ -5,23 +5,27 @@
 // una empresa del país; en los demás idiomas, el selector lleva a Servicios.
 // Talleres (TORKAI; gerencia, 22/12/2026: publicar con precio, buscando taller para empezar): es un programa aparte. Solo lo que
 // está hecho sin depender de terceros, y se dice lo que falta y que ningún taller lo usa todavía.
+// Tesorería (30/12/2026): previsión, cobro de facturas vencidas y cierre del mes, comprobados en el código del ERP 5.17.0
+// (PrevisionTreceSemanas, PlanAccionCaja, ReclamacionCobros, RecobroPanel, CierreMensualPanel). Se dice lo que NO hace: no
+// envía cartas ni burofaxes, no va al juzgado y no mueve dinero. Nada de plazos ni intereses legales: falta el asesor.
 // Consultoría de IA (23/12/2026): los servicios del catálogo del ERP (src/datos/consultoria.json), con sus precios «desde».
 import type { Idioma } from './idiomas';
 import type { NombreIcono } from '../lib/iconos';
 
 export const IDIOMAS_BUSQUEDA = ['ca', 'es'] as const satisfies readonly Idioma[];
 export type IdiomaBusqueda = (typeof IDIOMAS_BUSQUEDA)[number];
-export const BUSQUEDAS = ['nominas', 'contabilidad', 'gestorias', 'talleres', 'consultoria'] as const;
+export const BUSQUEDAS = ['nominas', 'contabilidad', 'tesoreria', 'gestorias', 'talleres', 'consultoria'] as const;
 export type Busqueda = (typeof BUSQUEDAS)[number];
 
 export const TRAMO_BUSQUEDA: Record<Busqueda, Record<IdiomaBusqueda, string>> = {
   nominas: { ca: 'programa-nomines-andorra', es: 'programa-nominas-andorra' },
   contabilidad: { ca: 'programa-comptabilitat-erp-andorra', es: 'programa-contabilidad-erp-andorra' },
+  tesoreria: { ca: 'programa-tresoreria-cobraments-andorra', es: 'programa-tesoreria-cobros-andorra' },
   gestorias: { ca: 'programari-gestories-andorra', es: 'software-gestorias-andorra' },
   talleres: { ca: 'programa-tallers-andorra', es: 'programa-talleres-andorra' },
   consultoria: { ca: 'consultoria-ia-andorra', es: 'consultoria-inteligencia-artificial-andorra' },
 };
-export const ICONO_BUSQUEDA: Record<Busqueda, NombreIcono> = { nominas: 'rrhh', contabilidad: 'base', gestorias: 'multiempresa', talleres: 'implantacion', consultoria: 'consultoria' };
+export const ICONO_BUSQUEDA: Record<Busqueda, NombreIcono> = { nominas: 'rrhh', contabilidad: 'base', tesoreria: 'bancos', gestorias: 'multiempresa', talleres: 'implantacion', consultoria: 'consultoria' };
 /** Lo que se marca en el formulario al pulsar el botón de la página. */
 export const asuntoBusqueda = (b: Busqueda) => (b === 'gestorias' || b === 'consultoria' ? b : 'demostracion');
 export const rutaBusqueda = (b: Busqueda, i: IdiomaBusqueda) => `/${i}/${TRAMO_BUSQUEDA[b][i]}/`;
@@ -181,6 +185,64 @@ export const TEXTOS_BUSQUEDA: Record<IdiomaBusqueda, Record<Busqueda, TextosBusq
         { p: '¿Podéis traer mi contabilidad anterior?', r: 'Sí. Importamos el diario, los mayores y las sumas y saldos de tu programa anterior, comprobados.' },
         { p: '¿Es un programa en la nube?', r: 'Se instala en tu empresa, en un servidor o un NAS, y se usa desde el navegador.' },
         { p: 'Solo quiero hacer facturas. ¿Me sirve?', r: 'Para eso tienes Synentor Facturación, un programa aparte y más sencillo, en línea y con el IGI.' },
+      ],
+    },
+    tesoreria: {
+      enlace: 'Programa de tesorería y cobros para Andorra',
+      titulo: 'Programa de tesorería y cobros para Andorra · Synentor',
+      descripcion: 'Previsión de caja a 13 semanas, reclamación de facturas vencidas y cierre de cada mes, en el programa donde llevas la contabilidad. Para Andorra.',
+      encabezado: 'Programa de tesorería y cobros para empresas de Andorra.',
+      entrada: 'Mira si llegarás a pagar las nóminas, la CASS y los impuestos de las próximas semanas, a qué clientes toca reclamar hoy y qué falta para cerrar el mes. Sale de tu contabilidad y de tus bancos, sin hojas de cálculo aparte.',
+      bloques: [
+        {
+          t: 'La caja de las próximas 13 semanas',
+          p: 'Semana a semana, lo que entra y lo que sale, a partir del saldo de tu extracto.',
+          puntos: [
+            'Facturas de proveedores, nóminas, CASS, impuestos y cobros de clientes.',
+            'Tres escenarios: pesimista, base y optimista, con sus supuestos a la vista.',
+            'Si una semana falta dinero, un plan: qué cobros reclamar, qué pagos aplazar y qué cubrir con una póliza que ya tengas.',
+            'Tú aceptas o descartas cada propuesta. El programa no mueve dinero.',
+          ],
+        },
+        {
+          t: 'Cobrar lo que te deben',
+          p: 'La lista de clientes a los que toca reclamar hoy, con el texto ya preparado.',
+          puntos: [
+            'Avisos por correo según lo que haga que venció la factura, que revisas antes de enviar.',
+            'Después, llamada y carta: el texto sale con todas las facturas vencidas.',
+            'Cada paso queda apuntado: qué se hizo, cuándo y cuánto se debía ese día.',
+            'Un límite de crédito por cliente, que avisa antes de servir otro pedido.',
+          ],
+        },
+        {
+          t: 'Los bancos, casados',
+          p: 'Sin el extracto al día, ninguna previsión sirve.',
+          puntos: [
+            'Extractos de cualquier banco: Norma 43, OFX, MT940, CAMT.053, CSV o Excel.',
+            'El programa propone con qué casa cada movimiento y tú confirmas.',
+            'Fichero SEPA para cobrar recibos domiciliados en tu banco.',
+          ],
+        },
+        {
+          t: 'El mes, cerrado y firmado',
+          p: 'Cada noche se prepara la lista de lo que falta, para no descubrirlo todo el último día.',
+          puntos: [
+            'Cinco comprobaciones: asientos, bancos, amortizaciones, periodificaciones y provisiones.',
+            'Una persona revisa y aprueba cada una.',
+            'Con el mes cerrado, sus asientos no se pueden cambiar.',
+            'Para reabrirlo hay que escribir el motivo, y queda registrado.',
+          ],
+        },
+      ],
+      precio: {
+        t: 'Cuánto cuesta',
+        p: 'La previsión, los bancos y el cierre van en la Base: {base} al mes por empresa y {usuario} por usuario. El cobro a clientes pide Ventas y CRM, {ventas}. La previsión es más completa con las facturas de Compras, {compras}, y con las nóminas de Recursos humanos, desde {rrhh}. Sin impuestos y con pago anual; la implantación va aparte.',
+      },
+      preguntas: [
+        { p: '¿La previsión adivina mis ventas?', r: 'No. Usa las facturas y las obligaciones que ya tienes y el ritmo de ventas de tu extracto. Los escenarios cambian los supuestos, y los ves escritos al lado.' },
+        { p: '¿Se envían reclamaciones sin que yo lo sepa?', r: 'De entrada, no: revisas y apruebas cada correo. Si quieres, gerencia puede permitir que el programa envíe algunas sin esperar tu aprobación, con el límite que elija.' },
+        { p: '¿Synentor envía las cartas o lleva la deuda al juzgado?', r: 'No. Prepara el texto y guarda la prueba de cada paso. La carta la envías tú, y si hace falta ir al juzgado lo decides con tu abogado.' },
+        { p: '¿Se conecta solo con mi banco?', r: 'No. Cargas el extracto que descargas de tu banca en línea, y el programa hace el resto.' },
       ],
     },
     gestorias: {
@@ -461,6 +523,64 @@ export const TEXTOS_BUSQUEDA: Record<IdiomaBusqueda, Record<Busqueda, TextosBusq
         { p: 'Podeu portar la meva comptabilitat anterior?', r: 'Sí. Importem el diari, els majors i les sumes i saldos del teu programa anterior, comprovats.' },
         { p: 'És un programa al núvol?', r: 'S’instal·la a la teva empresa, en un servidor o un NAS, i es fa servir des del navegador.' },
         { p: 'Només vull fer factures. Em serveix?', r: 'Per a això tens Synentor Facturació, un programa a part i més senzill, en línia i amb l’IGI.' },
+      ],
+    },
+    tesoreria: {
+      enlace: 'Programa de tresoreria i cobraments per a Andorra',
+      titulo: 'Programa de tresoreria i cobraments, Andorra · Synentor',
+      descripcion: 'Previsió de caixa a 13 setmanes, reclamació de factures vençudes i tancament de cada mes, al programa on portes la comptabilitat. Per a Andorra.',
+      encabezado: 'Programa de tresoreria i cobraments per a empreses d’Andorra.',
+      entrada: 'Mira si arribaràs a pagar les nòmines, la CASS i els impostos de les pròximes setmanes, a quins clients toca reclamar avui i què falta per tancar el mes. Surt de la teva comptabilitat i dels teus bancs, sense fulls de càlcul a part.',
+      bloques: [
+        {
+          t: 'La caixa de les pròximes 13 setmanes',
+          p: 'Setmana a setmana, el que entra i el que surt, a partir del saldo del teu extracte.',
+          puntos: [
+            'Factures de proveïdors, nòmines, CASS, impostos i cobraments de clients.',
+            'Tres escenaris: pessimista, base i optimista, amb els seus supòsits a la vista.',
+            'Si una setmana falten diners, un pla: quins cobraments reclamar, quins pagaments ajornar i què cobrir amb una pòlissa que ja tinguis.',
+            'Tu acceptes o descartes cada proposta. El programa no mou diners.',
+          ],
+        },
+        {
+          t: 'Cobrar el que et deuen',
+          p: 'La llista de clients a qui toca reclamar avui, amb el text ja preparat.',
+          puntos: [
+            'Avisos per correu segons el temps que fa que va vèncer la factura, que revises abans d’enviar.',
+            'Després, trucada i carta: el text surt amb totes les factures vençudes.',
+            'Cada pas queda apuntat: què es va fer, quan i quant es devia aquell dia.',
+            'Un límit de crèdit per client, que avisa abans de servir una altra comanda.',
+          ],
+        },
+        {
+          t: 'Els bancs, casats',
+          p: 'Sense l’extracte al dia, cap previsió serveix.',
+          puntos: [
+            'Extractes de qualsevol banc: Norma 43, OFX, MT940, CAMT.053, CSV o Excel.',
+            'El programa proposa amb què casa cada moviment i tu ho confirmes.',
+            'Fitxer SEPA per cobrar rebuts domiciliats al teu banc.',
+          ],
+        },
+        {
+          t: 'El mes, tancat i signat',
+          p: 'Cada nit es prepara la llista del que falta, per no descobrir-ho tot l’últim dia.',
+          puntos: [
+            'Cinc comprovacions: assentaments, bancs, amortitzacions, periodificacions i provisions.',
+            'Una persona revisa i aprova cadascuna.',
+            'Amb el mes tancat, els seus assentaments no es poden canviar.',
+            'Per reobrir-lo cal escriure el motiu, i queda registrat.',
+          ],
+        },
+      ],
+      precio: {
+        t: 'Quant costa',
+        p: 'La previsió, els bancs i el tancament van a la Base: {base} al mes per empresa i {usuario} per usuari. El cobrament a clients demana Vendes i CRM, {ventas}. La previsió és més completa amb les factures de Compres, {compras}, i amb les nòmines de Recursos humans, des de {rrhh}. Sense impostos i amb pagament anual; la implantació va a part.',
+      },
+      preguntas: [
+        { p: 'La previsió endevina les meves vendes?', r: 'No. Fa servir les factures i les obligacions que ja tens i el ritme de vendes del teu extracte. Els escenaris canvien els supòsits, i els veus escrits al costat.' },
+        { p: 'S’envien reclamacions sense que jo ho sàpiga?', r: 'D’entrada, no: revises i aproves cada correu. Si vols, gerència pot permetre que el programa n’enviï algunes sense esperar la teva aprovació, amb el límit que triï.' },
+        { p: 'Synentor envia les cartes o porta el deute al jutjat?', r: 'No. Prepara el text i guarda la prova de cada pas. La carta l’envies tu, i si cal anar al jutjat ho decideixes amb el teu advocat.' },
+        { p: 'Es connecta sol amb el meu banc?', r: 'No. Carregues l’extracte que descarregues de la teva banca en línia, i el programa fa la resta.' },
       ],
     },
     gestorias: {
