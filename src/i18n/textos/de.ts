@@ -47,7 +47,7 @@ export const de: Textos = {
     guardar: 'Auswahl speichern',
     siempre: 'Immer aktiv',
     flotante: 'Cookie-Einstellungen',
-    necesarias: { nombre: 'Notwendig', texto: 'Die gewählte Sprache (Cookie „lang“, 1 Jahr), Ihre Cookie-Auswahl („synentor_consentimiento“, 12 Monate) und die Bot-Prüfung des Kontaktformulars (Cloudflare). Sie lassen sich nicht deaktivieren.' },
+    necesarias: { nombre: 'Notwendig', texto: 'Die gewählte Sprache (Cookie „lang“, 1 Jahr), Ihre Cookie-Auswahl („synentor_consentimiento“, 12 Monate) und die Bot-Prüfung der Formulare (Cloudflare). Sie lassen sich nicht deaktivieren.' },
     estadisticas: { nombre: 'Statistik', texto: 'Welche Seiten besucht werden und wie man sich bewegt, um die Website zu verbessern. Clarity zeichnet die Sitzung auf, Eingaben bleiben verdeckt.', finalidad: 'die Besuche zu messen' },
     publicidad: { nombre: 'Werbung', texto: 'Um Personen, die die Website schon besucht haben, Synentor-Anzeigen zu zeigen und zu messen, ob sie wirken.', finalidad: 'Ihnen Synentor-Anzeigen auf anderen Websites zu zeigen' },
     herramientas: {
@@ -987,13 +987,14 @@ export const de: Textos = {
           ],
           lista: [
             'Kontaktformular. Daten: Name, E-Mail-Adresse, Betreff und Nachricht sowie Unternehmen und Telefonnummer, wenn Sie sie angeben. Zweck: Ihnen zu antworten und, wenn Sie es wünschen, ein Angebot für Sie zu erstellen. Rechtsgrundlage: Ihre Einwilligung, die Sie durch Anklicken des Kästchens erteilen, und, wenn Sie ein Angebot anfordern, vorvertragliche Maßnahmen. Speicherdauer: Die Nachricht erreicht uns per E-Mail und die Website speichert sie nicht; wir bewahren sie {plazoContacto} ab dem letzten Kontakt auf, wenn Sie nicht Kunde werden, und, wenn Sie es werden, für die Dauer der Geschäftsbeziehung und die gesetzlich vorgeschriebenen Fristen.',
-            'Bot-Prüfung des Formulars (Cloudflare Turnstile). Daten: die IP-Adresse und technische Daten des Browsers. Zweck: zu prüfen, dass das Formular von einem Menschen gesendet wird. Rechtsgrundlage: unser berechtigtes Interesse, die Website vor Missbrauch zu schützen. Wir selbst speichern sie nicht.',
+            'Bot-Prüfung der Formulare (Cloudflare Turnstile). Daten: die IP-Adresse und technische Daten des Browsers. Zweck: zu prüfen, dass sie von einem Menschen gesendet werden. Rechtsgrundlage: unser berechtigtes Interesse, die Website vor Missbrauch zu schützen. Wir selbst speichern sie nicht.',
             'Nachweis Ihrer Cookie-Entscheidung. Daten: eine zufällige Kennung, die Sie nicht identifiziert, die Version der Richtlinie, Ihre Entscheidung und das Datum; niemals die IP-Adresse. Zweck: Ihre Einwilligung nachweisen zu können. Rechtsgrundlage: die Pflicht, sie nachweisen zu können. Speicherdauer: 12 Monate.',
             'Technische Protokolle des Hostings (Cloudflare). Daten: die IP-Adresse, Datum und Uhrzeit, die aufgerufene Seite und Fehler. Zweck: die Sicherheit und der reibungslose Betrieb der Website. Rechtsgrundlage: unser berechtigtes Interesse. Speicherdauer: höchstens {plazoRegistros}.',
-            'Besucherstatistik (Cloudflare Web Analytics) und eine eigene Zählung von Aktionen: wie oft eine Demonstration angefragt, der Rechner benutzt, eine Auswahl oder das Formular gesendet wird und über welche Kampagne Sie kommen. Ohne Cookies und ohne Daten, die Sie identifizieren: nur Gesamtzahlen, etwa aufgerufene Seiten, Land oder Browsertyp. Die eigene Zählung speichert weder die IP-Adresse noch den Browser.',
+            'Besucherstatistik (Cloudflare Web Analytics) und eine eigene Zählung von Aktionen: wie oft eine Demonstration angefragt, der Rechner benutzt, eine Auswahl oder das Formular gesendet, eine Website geprüft oder ihr Bericht angefordert wird und über welche Kampagne Sie kommen. Ohne Cookies und ohne Daten, die Sie identifizieren: nur Gesamtzahlen, etwa aufgerufene Seiten, Land oder Browsertyp. Die eigene Zählung speichert weder die IP-Adresse noch den Browser.',
             'Cookies anderer Unternehmen, nur wenn Sie sie akzeptieren: Das erklärt die {cookies}.',
             // Solo con la agenda encendida (src/datos/agenda.ts): la política dice lo que la web hace.
             ...(AGENDA.activa ? ['Buchung einer Demonstration. Daten: Name, E-Mail, das Unternehmen, falls Sie es angeben, und die gewählte Uhrzeit. Zweck: den Termin in unseren Microsoft-365-Kalender einzutragen, Ihnen die Einladung mit dem Link zum Teams-Videoanruf zu senden und uns per E-Mail zu benachrichtigen. Rechtsgrundlage: Ihre Einwilligung, die Sie durch Ankreuzen des Kästchens geben. Speicherdauer: dieselbe wie beim Formular. Die Seite zeigt nur freie Zeiten, niemals die Termine anderer Personen, und nutzt dieselbe Bot-Prüfung.'] : []),
+            'Prüfung einer Website. Daten: die Domain, die Sie eingeben. Zweck: anzusehen, was von außen zu sehen ist, und Ihnen die Note zu zeigen; die Website speichert weder die Domain noch das Ergebnis. Wenn Sie den Bericht anfordern, Ihre E-Mail-Adresse, um ihn Ihnen zu senden; der Dienst, der die E-Mails versendet, bewahrt 30 Tage lang eine Kopie auf. Wenn Sie ankreuzen, dass wir Ihnen schreiben sollen, erhalten wir Ihre E-Mail-Adresse, die Domain und die Note, um Ihnen bei der Behebung zu helfen, mit derselben Speicherdauer wie beim Formular. Rechtsgrundlage: Ihre Einwilligung, die Sie mit der Anforderung der Prüfung und durch Ankreuzen jedes Kästchens geben. Sie nutzt dieselbe Bot-Prüfung.',
             'Wenn Sie uns eine E-Mail schreiben oder uns anrufen: Ihre Kontaktdaten und was Sie uns mitteilen, um Ihnen zu antworten, mit derselben Rechtsgrundlage und derselben Speicherdauer wie beim Formular.',
           ],
         },
@@ -1160,12 +1161,12 @@ export const de: Textos = {
     },
     proveedores: {
       cloudflare: {
-        para: 'Hosting der Website, Bot-Prüfung des Formulars, Nachweis der Einwilligungen, technische Protokolle, Besucherstatistik ohne Cookies und Zählung der Aktionen. Außerdem die verschlüsselte Verbindung zu Synentor Facturación.',
+        para: 'Hosting der Website, Bot-Prüfung der Formulare, Nachweis der Einwilligungen, technische Protokolle, Besucherstatistik ohne Cookies und Zählung der Aktionen. Außerdem die verschlüsselte Verbindung zu Synentor Facturación.',
         donde: 'Das weltweite Netz des Unternehmens, mit Sitz in den Vereinigten Staaten. Die Einwilligungsnachweise werden in der Europäischen Union gespeichert.',
         garantia: 'EU-US-Datenschutzrahmen und Standardvertragsklauseln.',
       },
       resend: {
-        para: 'Die Nachricht aus dem Formular an unser Postfach senden.',
+        para: 'Die Nachricht aus dem Formular an unser Postfach senden und, auf Anforderung, den Bericht über die geprüfte Website an die angegebene Adresse. Bewahrt die gesendeten E-Mails 30 Tage auf.',
         donde: 'Vereinigte Staaten.',
         garantia: 'Standardvertragsklauseln und EU-US-Datenschutzrahmen.',
       },

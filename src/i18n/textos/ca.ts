@@ -49,7 +49,7 @@ export const ca = {
     guardar: 'Desar la tria',
     siempre: 'Sempre actives',
     flotante: 'Configuració de galetes',
-    necesarias: { nombre: 'Necessàries', texto: 'L’idioma que tries (galeta «lang», 1 any), la teva decisió sobre les galetes («synentor_consentimiento», 12 mesos) i la verificació antirobots del formulari de contacte (Cloudflare). No es poden desactivar.' },
+    necesarias: { nombre: 'Necessàries', texto: 'L’idioma que tries (galeta «lang», 1 any), la teva decisió sobre les galetes («synentor_consentimiento», 12 mesos) i la verificació antirobots dels formularis (Cloudflare). No es poden desactivar.' },
     estadisticas: { nombre: 'Estadístiques', texto: 'Quines pàgines es visiten i com s’hi navega, per millorar la web. Clarity grava la sessió amb el que s’escriu tapat.', finalidad: 'mesurar les visites' },
     publicidad: { nombre: 'Publicitat', texto: 'Per mostrar anuncis de Synentor a qui ja ha visitat la web i saber si funcionen.', finalidad: 'mostrar-te anuncis de Synentor en altres webs' },
     herramientas: {
@@ -990,13 +990,14 @@ export const ca = {
           ],
           lista: [
             'Formulari de contacte. Dades: nom, correu, assumpte i missatge, i l’empresa i el telèfon si els escrius. Per a què: respondre’t i, si ho demanes, preparar-te una proposta. Base: el teu consentiment, que dones en marcar la casella, i, si demanes una proposta, les mesures prèvies a un contracte. Termini: el missatge ens arriba per correu i el web no el guarda; el conservem {plazoContacto} des de l’últim contacte si no arribes a ser client i, si ho ets, mentre duri la relació i els terminis que exigeixi la llei.',
-            'Comprovació antirobots del formulari (Cloudflare Turnstile). Dades: l’adreça IP i dades tècniques del navegador. Per a què: comprovar que el formulari l’envia una persona. Base: el nostre interès legítim a protegir el web de l’abús. Nosaltres no les guardem.',
+            'Comprovació antirobots dels formularis (Cloudflare Turnstile). Dades: l’adreça IP i dades tècniques del navegador. Per a què: comprovar que els envia una persona. Base: el nostre interès legítim a protegir el web de l’abús. Nosaltres no les guardem.',
             'Prova de la teva decisió sobre les galetes. Dades: un identificador a l’atzar que no t’identifica, la versió de la política, el que vas decidir i la data; mai la IP. Per a què: poder demostrar el teu consentiment. Base: l’obligació de poder-lo demostrar. Termini: 12 mesos.',
             'Registres tècnics de l’allotjament (Cloudflare). Dades: l’adreça IP, la data i l’hora, la pàgina demanada i els errors. Per a què: la seguretat i el bon funcionament del web. Base: el nostre interès legítim. Termini: fins a {plazoRegistros}.',
-            'Estadístiques de visites (Cloudflare Web Analytics) i un recompte propi d’accions: quantes vegades es demana una demostració, es fa servir la calculadora, s’envia una selecció o el formulari, i des de quina campanya s’arriba. Sense galetes i sense dades que t’identifiquin: només xifres de conjunt, com les pàgines vistes, el país o el tipus de navegador. El recompte propi no guarda la IP ni el navegador.',
+            'Estadístiques de visites (Cloudflare Web Analytics) i un recompte propi d’accions: quantes vegades es demana una demostració, es fa servir la calculadora, s’envia una selecció o el formulari, s’examina un web o se’n demana l’informe, i des de quina campanya s’arriba. Sense galetes i sense dades que t’identifiquin: només xifres de conjunt, com les pàgines vistes, el país o el tipus de navegador. El recompte propi no guarda la IP ni el navegador.',
             'Galetes d’altres empreses, només si les acceptes: ho explica la {cookies}.',
             // Solo con la agenda encendida (src/datos/agenda.ts): la política dice lo que la web hace.
             ...(AGENDA.activa ? ['Reserva d’una demostració. Dades: nom, correu, l’empresa si l’escrius i l’hora triada. Per a què: apuntar la cita al nostre calendari de Microsoft 365, enviar-te la invitació amb l’enllaç de la videotrucada de Teams i avisar-nos per correu. Base: el teu consentiment, que dones en marcar la casella. Termini: el mateix que el formulari. La pàgina només ensenya les hores lliures, mai les cites d’altres persones, i passa la mateixa comprovació antirobots.'] : []),
+            'Examen d’un web. Dades: el domini que escrius. Per a què: mirar el que es veu des de fora i ensenyar-te’n la nota; el web no guarda ni el domini ni el resultat. Si demanes l’informe, el teu correu, per enviar-te’l; el servei que envia els correus en conserva una còpia 30 dies. Si marques que vols que t’escriguem, ens arriben el teu correu, el domini i la nota, per ajudar-te a arreglar-ho, amb el mateix termini que el formulari. Base: el teu consentiment, que dones en demanar l’examen i en marcar cada casella. Passa la mateixa comprovació antirobots.',
             'Si ens escrius per correu o ens truques: les teves dades de contacte i el que ens expliquis, per respondre’t, amb la mateixa base i el mateix termini que el formulari.',
           ],
         },
@@ -1163,12 +1164,12 @@ export const ca = {
     },
     proveedores: {
       cloudflare: {
-        para: 'Allotjament del web, comprovació antirobots del formulari, prova dels consentiments, registres tècnics, estadístiques de visites sense galetes i recompte d’accions. També, la connexió xifrada fins a Synentor Facturació.',
+        para: 'Allotjament del web, comprovació antirobots dels formularis, prova dels consentiments, registres tècnics, estadístiques de visites sense galetes i recompte d’accions. També, la connexió xifrada fins a Synentor Facturació.',
         donde: 'La seva xarxa mundial, amb seu als Estats Units. Les proves de consentiment es guarden a la Unió Europea.',
         garantia: 'Marc de Privadesa de Dades UE-EUA i clàusules contractuals tipus.',
       },
       resend: {
-        para: 'Enviar a la nostra bústia el missatge del formulari.',
+        para: 'Enviar a la nostra bústia el missatge del formulari i, a qui el demana, l’informe de l’examen del seu web. Conserva els enviaments 30 dies.',
         donde: 'Estats Units.',
         garantia: 'Clàusules contractuals tipus i Marc de Privadesa de Dades UE-EUA.',
       },

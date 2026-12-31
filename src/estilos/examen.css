@@ -1,0 +1,33 @@
+/* El examen público de una web (src/components/examen/Examen.astro). */
+.ex-pide { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; margin-top: 28px; }
+.ex-pide .ex-robot, .ex-pide .estado-envio { grid-column: 1 / -1; }
+.ex-robot:empty { display: none; }
+.ex-pide .boton:disabled, .ex-informe .boton:disabled { opacity: 0.5; cursor: default; }
+.ex-resultado { scroll-margin-top: 70px; }
+.ex-resultado [hidden] { display: none; }
+/* A la izquierda, la nota y el informe; a la derecha, los arreglos. En el móvil, uno debajo de otro: nota, arreglos e informe. */
+.ex-rejilla { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; gap: 36px 56px; align-items: start; }
+.ex-arreglos { grid-area: 1 / 2 / span 2; }
+.ex-resumen h2 { margin: 0 0 12px; font-size: 1.6rem; overflow-wrap: anywhere; outline: none; }
+.ex-nota { margin: 0 0 12px; color: var(--syn-gris); font-size: 1.2rem; }
+.ex-nota strong { font: 800 5.5rem/1 var(--syn-fuente-titulos); color: var(--syn-oro); font-variant-numeric: tabular-nums; }
+.ex-sin-nota { font-size: 1.2rem; font-weight: 700; }
+.ex-recuento, .ex-mas { color: var(--syn-gris); }
+.ex-arreglos h3 { margin: 0 0 18px; font-size: 1.35rem; }
+.ex-arreglos ol { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; counter-reset: arreglo; }
+.ex-arreglos li { counter-increment: arreglo; position: relative; padding: 20px 22px 20px 64px; border: 1px solid var(--syn-cristal-borde); border-radius: 18px; background: var(--syn-cristal); overflow-wrap: anywhere; }
+.ex-arreglos li::before { content: counter(arreglo); position: absolute; left: 22px; top: 18px; color: var(--syn-oro); font: 800 1.5rem/1.2 var(--syn-fuente-titulos); }
+.ex-arreglos li p { margin: 8px 0 0; }
+.ex-arreglos li b { color: var(--syn-oro); }
+.ex-urgente { display: inline-block; margin-left: 6px; padding: 2px 10px; border-radius: 999px; background: var(--syn-oro); color: var(--syn-noche); font-size: 0.82rem; }
+.ex-informe > p:not(.estado-envio) { max-width: 70ch; margin: 0; }
+.ex-informe .boton { justify-self: start; }
+.ex-informe .estado-envio { overflow-wrap: anywhere; }
+.ex-informe .estado-envio:empty { display: none; }
+.ex-explica { grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); }
+@media (max-width: 860px) {
+  .ex-pide, .ex-rejilla { grid-template-columns: minmax(0, 1fr); }
+  .ex-arreglos { grid-area: auto; }
+  .ex-arreglos li { padding: 18px 18px 18px 52px; }
+  .ex-arreglos li::before { left: 18px; top: 16px; }
+}

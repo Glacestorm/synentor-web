@@ -47,7 +47,7 @@ export const es: Textos = {
     guardar: 'Guardar mi elección',
     siempre: 'Siempre activas',
     flotante: 'Configuración de cookies',
-    necesarias: { nombre: 'Necesarias', texto: 'El idioma que eliges (cookie «lang», 1 año), tu decisión sobre las cookies («synentor_consentimiento», 12 meses) y la verificación antirrobots del formulario de contacto (Cloudflare). No se pueden desactivar.' },
+    necesarias: { nombre: 'Necesarias', texto: 'El idioma que eliges (cookie «lang», 1 año), tu decisión sobre las cookies («synentor_consentimiento», 12 meses) y la verificación antirrobots de los formularios (Cloudflare). No se pueden desactivar.' },
     estadisticas: { nombre: 'Estadísticas', texto: 'Qué páginas se visitan y cómo se navega, para mejorar la web. Clarity graba la sesión con lo que se escribe tapado.', finalidad: 'medir las visitas' },
     publicidad: { nombre: 'Publicidad', texto: 'Para mostrar anuncios de Synentor a quien ya ha visitado la web y saber si funcionan.', finalidad: 'mostrarte anuncios de Synentor en otras webs' },
     herramientas: {
@@ -987,13 +987,14 @@ export const es: Textos = {
           ],
           lista: [
             'Formulario de contacto. Datos: nombre, correo, asunto y mensaje, y la empresa y el teléfono si los escribes. Para qué: responderte y, si lo pides, prepararte una propuesta. Base: tu consentimiento, que das al marcar la casilla, y, si pides una propuesta, las medidas previas a un contrato. Plazo: el mensaje nos llega por correo y la web no lo guarda; lo conservamos {plazoContacto} desde el último contacto si no llegas a ser cliente y, si lo eres, mientras dure la relación y los plazos que exija la ley.',
-            'Comprobación antirrobot del formulario (Cloudflare Turnstile). Datos: la dirección IP y datos técnicos del navegador. Para qué: comprobar que el formulario lo envía una persona. Base: nuestro interés legítimo en proteger la web del abuso. Nosotros no los guardamos.',
+            'Comprobación antirrobot de los formularios (Cloudflare Turnstile). Datos: la dirección IP y datos técnicos del navegador. Para qué: comprobar que los envía una persona. Base: nuestro interés legítimo en proteger la web del abuso. Nosotros no los guardamos.',
             'Prueba de tu decisión sobre las cookies. Datos: un identificador al azar que no te identifica, la versión de la política, lo que decidiste y la fecha; nunca la IP. Para qué: poder demostrar tu consentimiento. Base: la obligación de poder demostrarlo. Plazo: 12 meses.',
             'Registros técnicos del alojamiento (Cloudflare). Datos: la dirección IP, la fecha y la hora, la página pedida y los errores. Para qué: la seguridad y el buen funcionamiento de la web. Base: nuestro interés legítimo. Plazo: hasta {plazoRegistros}.',
-            'Estadísticas de visitas (Cloudflare Web Analytics) y un recuento propio de acciones: cuántas veces se pide una demostración, se usa la calculadora, se envía una selección o el formulario, y desde qué campaña se llega. Sin cookies y sin datos que te identifiquen: solo cifras de conjunto, como las páginas vistas, el país o el tipo de navegador. El recuento propio no guarda la IP ni el navegador.',
+            'Estadísticas de visitas (Cloudflare Web Analytics) y un recuento propio de acciones: cuántas veces se pide una demostración, se usa la calculadora, se envía una selección o el formulario, se examina una web o se pide su informe, y desde qué campaña se llega. Sin cookies y sin datos que te identifiquen: solo cifras de conjunto, como las páginas vistas, el país o el tipo de navegador. El recuento propio no guarda la IP ni el navegador.',
             'Cookies de otras empresas, solo si las aceptas: lo explica la {cookies}.',
             // Solo con la agenda encendida (src/datos/agenda.ts): la política dice lo que la web hace.
             ...(AGENDA.activa ? ['Reserva de una demostración. Datos: nombre, correo, la empresa si la escribes y la hora elegida. Para qué: apuntar la cita en nuestro calendario de Microsoft 365, mandarte la invitación con el enlace de la videollamada de Teams y avisarnos por correo. Base: tu consentimiento, que das al marcar la casilla. Plazo: el mismo que el formulario. La página solo enseña las horas libres, nunca las citas de otras personas, y pasa la misma comprobación antirrobot.'] : []),
+            'Examen de una web. Datos: el dominio que escribes. Para qué: mirar lo que se ve desde fuera y enseñarte la nota; la web no guarda ni el dominio ni el resultado. Si pides el informe, tu correo, para enviártelo; el servicio que envía los correos conserva una copia 30 días. Si marcas que quieres que te escribamos, nos llegan tu correo, el dominio y la nota, para ayudarte a arreglarlo, con el mismo plazo que el formulario. Base: tu consentimiento, que das al pedir el examen y al marcar cada casilla. Pasa la misma comprobación antirrobot.',
             'Si nos escribes por correo o nos llamas: tus datos de contacto y lo que nos cuentes, para responderte, con la misma base y el mismo plazo que el formulario.',
           ],
         },
@@ -1160,12 +1161,12 @@ export const es: Textos = {
     },
     proveedores: {
       cloudflare: {
-        para: 'Alojamiento de la web, comprobación antirrobot del formulario, prueba de los consentimientos, registros técnicos, estadísticas de visitas sin cookies y recuento de acciones. También, la conexión cifrada hasta Synentor Facturación.',
+        para: 'Alojamiento de la web, comprobación antirrobot de los formularios, prueba de los consentimientos, registros técnicos, estadísticas de visitas sin cookies y recuento de acciones. También, la conexión cifrada hasta Synentor Facturación.',
         donde: 'Su red mundial, con sede en Estados Unidos. Las pruebas de consentimiento se guardan en la Unión Europea.',
         garantia: 'Marco de Privacidad de Datos UE-EE. UU. y cláusulas contractuales tipo.',
       },
       resend: {
-        para: 'Enviar a nuestro buzón el mensaje del formulario.',
+        para: 'Enviar a nuestro buzón el mensaje del formulario y, a quien lo pide, el informe del examen de su web. Conserva los envíos 30 días.',
         donde: 'Estados Unidos.',
         garantia: 'Cláusulas contractuales tipo y Marco de Privacidad de Datos UE-EE. UU.',
       },

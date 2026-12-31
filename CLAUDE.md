@@ -57,6 +57,9 @@ entrada) y `/api/*` (formulario); lo demás lo sirve el almacén de ficheros est
   por gerencia el 24/12/2026 (`AGENDA.activa`); sin los secretos `AGENDA_*` no ofrece horas. Del calendario de Outlook
   solo se lee el principio, el fin y si está libre; nunca sale nada de una cita. «Reservada» solo si Outlook lo confirma, y en la
   invitación no va ningún texto escrito por la persona salvo su nombre. El permiso de Microsoft, solo sobre un buzón.
+- **Examen público de webs** (`worker/examen.ts`, `worker/examina.ts`, `src/lib/examen/`; `docs/EXAMEN-WEB.md`): solo lo que ve
+  cualquier visita, y nunca una dirección interna. El dominio examinado no se guarda ni se escribe en los registros, y las trazas de
+  Workers se quedan apagadas. Lo que no se ha podido mirar se dice; nunca sale como bueno.
 - **Buzón del KYC a distancia** (`worker/buzon.ts`, `src/lib/buzon/`, `/ca/kyc/` y `/es/kyc/`; `docs/BUZON-KYC.md`):
   **apagado** mientras no estén la base `BUZON` y el secreto `BUZON_INSTALACIONES`, y encenderlo pide el sí de gerencia. Solo
   guarda sobres cifrados: la llave está en el ERP del cliente. El testigo y el código van siempre en el cuerpo, nunca en una

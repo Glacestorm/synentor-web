@@ -4,11 +4,12 @@
 // ni la dirección de la página.
 import { DOMINIOS_PRODUCCION } from '../datos/analitica';
 
-export const ACCIONES = ['demostracion', 'calculadora', 'pedido-calculadora', 'contacto-enviado', 'llegada-campana'] as const;
+export const ACCIONES = ['demostracion', 'calculadora', 'pedido-calculadora', 'contacto-enviado', 'llegada-campana', 'examen', 'examen-informe'] as const;
 export type Accion = (typeof ACCIONES)[number];
 
-/** Las que manda la página; «contacto-enviado» la cuenta solo el Worker, cuando el proveedor del correo lo confirma. */
-export const ACCIONES_DE_LA_PAGINA: readonly Accion[] = ACCIONES.filter((a) => a !== 'contacto-enviado');
+/** Las que cuenta solo el Worker, cuando están hechas: el formulario y el informe del examen, con el envío confirmado; el examen, sin el dominio. */
+const DEL_WORKER: readonly Accion[] = ['contacto-enviado', 'examen', 'examen-informe'];
+export const ACCIONES_DE_LA_PAGINA: readonly Accion[] = ACCIONES.filter((a) => !DEL_WORKER.includes(a));
 
 export interface Campana {
   fuente: string;

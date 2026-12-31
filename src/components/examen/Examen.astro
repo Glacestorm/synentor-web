@@ -1,0 +1,101 @@
+---
+// El examen público de una web (docs/EXAMEN-WEB.md): el armazón. El examen, el resultado y el informe, en src/scripts/examen.ts.
+import { textos, rellena } from '../../i18n/t';
+import { ruta, type Idioma } from '../../i18n/idiomas';
+import { TEXTOS_EXAMEN } from '../../i18n/examen/pagina';
+import { TOPE_GRAVE } from '../../lib/examen/nota';
+import { TURNSTILE_SITEKEY } from '../../datos/turnstile';
+import { jsonParaScript } from '../../lib/datosEstructurados';
+import '../../estilos/examen.css';
+
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const tx = TEXTOS_EXAMEN[idioma];
+const sitekey = (import.meta.env.PUBLIC_TURNSTILE_SITEKEY as string | undefined) || TURNSTILE_SITEKEY;
+const politica = `<a href="${ruta('privacidad', idioma)}" target="_blank" rel="noopener">${textos(idioma).contacto.formulario.politica}</a>`;
+const { mira, nota, limites, guarda } = tx.explica;
+---
+
+<div id="examen">
+  <section class="cabecera-pagina">
+    <div class="contenedor estrecho">
+      <h1>{tx.encabezado}</h1>
+      <p class="subtitulo">{tx.entrada}</p>
+      <form class="ex-pide" novalidate>
+        <div class="campo">
+          <input id="ex-dominio" name="dominio" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" required maxlength="300" placeholder=" " />
+          <label for="ex-dominio">{tx.dominio}</label>
+        </div>
+        <button class="boton boton-oro" type="submit">{tx.examinar}</button>
+        <div class="ex-robot"></div>
+        <p class="estado-envio" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="bloque ex-resultado" hidden>
+    <div class="contenedor ex-rejilla">
+      <div class="ex-resumen">
+        <h2 tabindex="-1"></h2>
+        <p class="ex-nota"><strong></strong> <span>{tx.deDiez}</span></p>
+        <p class="ex-sin-nota">{tx.sinNota}</p>
+        <p class="ex-recuento"></p>
+        <p class="ex-aviso"></p>
+        <button type="button" class="boton boton-contorno ex-otro"></button>
+      </div>
+      <div class="ex-arreglos">
+        <h3>{tx.arreglos}</h3>
+        <ol></ol>
+        <p class="ex-nada">{tx.nadaQueArreglar}</p>
+        <p class="ex-mas"></p>
+      </div>
+      <form class="formulario ex-informe" novalidate>
+        <h2>{tx.informe.titulo}</h2>
+        <p>{tx.informe.texto}</p>
+        <div class="campo">
+          <input id="ex-correo" name="correo" type="email" autocomplete="email" required maxlength="200" placeholder=" " />
+          <label for="ex-correo">{tx.informe.correo}</label>
+        </div>
+        <label class="trampa" aria-hidden="true">Web<input name="web" tabindex="-1" autocomplete="off" /></label>
+        <label class="consentimiento">
+          <input name="consentimiento" type="checkbox" required />
+          <span set:html={rellena(tx.informe.consentimiento, { politica })} />
+        </label>
+        <label class="consentimiento">
+          <input name="contactar" type="checkbox" />
+          <span>{tx.informe.contactar}</span>
+        </label>
+        <div class="ex-robot"></div>
+        <button class="boton boton-oro" type="submit">{tx.informe.enviar}</button>
+        <p class="estado-envio" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</div>
+
+<section class="bloque claro">
+  <div class="contenedor">
+    <h2>{tx.explica.titulo}</h2>
+    <div class="rejilla-2 ex-explica">
+      {
+        [mira, { ...nota, texto: rellena(nota.texto, { tope: TOPE_GRAVE }) }, limites, guarda].map((x) => (
+          <article class="tarjeta">
+            <h3>{x.titulo}</h3>
+            <p>{x.texto}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+{sitekey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>}
+<script type="application/json" id="datos-examen" is:inline set:html={jsonParaScript({ idioma, sitekey, textos: tx })} />
+<script>
+  import { montaExamen } from '../../scripts/examen';
+  const raiz = document.getElementById('examen');
+  const datos = document.getElementById('datos-examen')?.textContent;
+  if (raiz && datos) montaExamen(raiz, JSON.parse(datos));
+</script>

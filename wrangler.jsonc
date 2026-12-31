@@ -4,6 +4,9 @@
   "name": "synentor-web",
   "main": "worker/index.ts",
   "compatibility_date": "2026-11-01",
+  // Las peticiones del Worker salen por la puerta pública de internet, también las que van a synentor.com: sin esto, el examen
+  // público (worker/examina.ts) no podría mirar nuestra propia web (Cloudflare contesta 522 a un Worker que se llama a sí mismo).
+  "compatibility_flags": ["global_fetch_strictly_public"],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
@@ -17,7 +20,9 @@
   "vars": {
     "PUBLIC_TURNSTILE_SITEKEY": ""
   },
-  "observability": { "enabled": true },
+  // Solo registros. Las trazas, apagadas a propósito: guardarían la dirección de cada petición del Worker y, con ella, los dominios
+  // que la gente examina (docs/EXAMEN-WEB.md: no se guardan).
+  "observability": { "enabled": true, "traces": { "enabled": false } },
   // La prueba de cada consentimiento de cookies (diseño §17): base D1 creada por gerencia el 14/11/2026 con la
   // jurisdicción de la Unión Europea (confirmado ese día). El identificador no es secreto. La tabla, en migraciones/ (guía, §9.5).
   "d1_databases": [

@@ -47,7 +47,7 @@ export const en: Textos = {
     guardar: 'Save my choice',
     siempre: 'Always on',
     flotante: 'Cookie settings',
-    necesarias: { nombre: 'Necessary', texto: 'The language you choose (cookie “lang”, 1 year), your cookie choice (“synentor_consentimiento”, 12 months) and the anti-bot check on the contact form (Cloudflare). They cannot be switched off.' },
+    necesarias: { nombre: 'Necessary', texto: 'The language you choose (cookie “lang”, 1 year), your cookie choice (“synentor_consentimiento”, 12 months) and the anti-bot check on the forms (Cloudflare). They cannot be switched off.' },
     estadisticas: { nombre: 'Statistics', texto: 'Which pages are visited and how people move around, to improve the site. Clarity records the session with anything typed hidden.', finalidad: 'measure visits' },
     publicidad: { nombre: 'Advertising', texto: 'To show Synentor ads to people who have already visited the site and to know whether they work.', finalidad: 'show you Synentor ads on other websites' },
     herramientas: {
@@ -987,13 +987,14 @@ export const en: Textos = {
           ],
           lista: [
             'Contact form. Data: name, email, subject and message, and your company and telephone if you enter them. Purpose: to reply to you and, if you ask, to prepare a proposal for you. Legal basis: your consent, which you give by ticking the box, and, if you ask for a proposal, steps taken before entering into a contract. Retention: the message reaches us by email and the website does not store it; we keep it for {plazoContacto} from the last contact if you do not become a client and, if you do, for as long as the relationship lasts and for the periods required by law.',
-            'Anti-bot check on the form (Cloudflare Turnstile). Data: your IP address and technical data from your browser. Purpose: to check that the form is sent by a person. Legal basis: our legitimate interest in protecting the website from abuse. We do not keep this data.',
+            'Anti-bot check on the forms (Cloudflare Turnstile). Data: your IP address and technical data from your browser. Purpose: to check that they are sent by a person. Legal basis: our legitimate interest in protecting the website from abuse. We do not keep this data.',
             'Record of your cookie choice. Data: a random identifier that does not identify you, the version of the policy, what you decided and the date; never your IP address. Purpose: to be able to prove your consent. Legal basis: the obligation to be able to prove it. Retention: 12 months.',
             'Technical logs from our hosting (Cloudflare). Data: the IP address, the date and time, the page requested and any errors. Purpose: the security and proper functioning of the website. Legal basis: our legitimate interest. Retention: up to {plazoRegistros}.',
-            'Visit statistics (Cloudflare Web Analytics) and our own count of actions: how many times a demonstration is requested, the calculator is used, a selection or the form is sent, and which campaign brought you here. No cookies and no data that identifies you: only aggregate figures, such as the pages viewed, the country or the type of browser. Our own count does not store the IP address or the browser.',
+            'Visit statistics (Cloudflare Web Analytics) and our own count of actions: how many times a demonstration is requested, the calculator is used, a selection or the form is sent, a website is checked or its report is requested, and which campaign brought you here. No cookies and no data that identifies you: only aggregate figures, such as the pages viewed, the country or the type of browser. Our own count does not store the IP address or the browser.',
             'Cookies from other companies, only if you accept them: these are explained in the {cookies}.',
             // Solo con la agenda encendida (src/datos/agenda.ts): la política dice lo que la web hace.
             ...(AGENDA.activa ? ['Booking a demonstration. Data: name, email, your company if you enter it, and the time you choose. Purpose: to add the appointment to our Microsoft 365 calendar, to send you the invitation with the link to the Teams video call and to notify us by email. Legal basis: your consent, which you give by ticking the box. Retention: the same as for the form. The page only shows free times, never other people’s appointments, and uses the same anti-bot check.'] : []),
+            'Website check. Data: the domain you enter. Purpose: to look at what can be seen from outside and show you the score; the website stores neither the domain nor the result. If you ask for the report, your email address, to send it to you; the service that sends the emails keeps a copy for 30 days. If you tick the box asking us to write to you, we receive your email address, the domain and the score, to help you fix it, with the same retention period as the form. Legal basis: your consent, which you give by requesting the check and by ticking each box. It uses the same anti-bot check.',
             'If you email or call us: your contact details and what you tell us, in order to reply to you, with the same legal basis and retention period as the form.',
           ],
         },
@@ -1160,12 +1161,12 @@ export const en: Textos = {
     },
     proveedores: {
       cloudflare: {
-        para: 'Website hosting, anti-bot check on the form, record of consents, technical logs, cookie-free visit statistics and the count of actions. Also, the encrypted connection to Synentor Facturación.',
+        para: 'Website hosting, anti-bot check on the forms, record of consents, technical logs, cookie-free visit statistics and the count of actions. Also, the encrypted connection to Synentor Facturación.',
         donde: 'Its global network, headquartered in the United States. Consent records are stored in the European Union.',
         garantia: 'EU-U.S. Data Privacy Framework and standard contractual clauses.',
       },
       resend: {
-        para: 'Sending the form message to our mailbox.',
+        para: 'Sending the form message to our mailbox and, to those who ask for it, the report on their website. It keeps the emails sent for 30 days.',
         donde: 'United States.',
         garantia: 'Standard contractual clauses and EU-U.S. Data Privacy Framework.',
       },

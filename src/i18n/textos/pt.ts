@@ -47,7 +47,7 @@ export const pt: Textos = {
     guardar: 'Guardar a minha escolha',
     siempre: 'Sempre ativos',
     flotante: 'Definições de cookies',
-    necesarias: { nombre: 'Necessários', texto: 'A língua que escolhe (cookie «lang», 1 ano), a sua escolha sobre os cookies («synentor_consentimiento», 12 meses) e a verificação antirrobôs do formulário de contacto (Cloudflare). Não podem ser desativados.' },
+    necesarias: { nombre: 'Necessários', texto: 'A língua que escolhe (cookie «lang», 1 ano), a sua escolha sobre os cookies («synentor_consentimiento», 12 meses) e a verificação antirrobôs dos formulários (Cloudflare). Não podem ser desativados.' },
     estadisticas: { nombre: 'Estatísticas', texto: 'Que páginas são visitadas e como se navega, para melhorar o site. O Clarity grava a sessão com o que se escreve ocultado.', finalidad: 'medir as visitas' },
     publicidad: { nombre: 'Publicidade', texto: 'Para mostrar anúncios da Synentor a quem já visitou o site e saber se funcionam.', finalidad: 'mostrar-lhe anúncios da Synentor noutros sites' },
     herramientas: {
@@ -987,13 +987,14 @@ export const pt: Textos = {
           ],
           lista: [
             'Formulário de contacto. Dados: nome, correio eletrónico, assunto e mensagem e, se os indicar, a empresa e o telefone. Para quê: responder-lhe e, se o pedir, preparar-lhe uma proposta. Fundamento: o seu consentimento, que dá ao assinalar a caixa, e, se pedir uma proposta, as diligências pré-contratuais. Prazo: a mensagem chega-nos por correio eletrónico e o site não a guarda; conservamo-la durante {plazoContacto} a contar do último contacto se não chegar a ser cliente e, se o for, enquanto durar a relação e durante os prazos exigidos por lei.',
-            'Verificação antirrobôs do formulário (Cloudflare Turnstile). Dados: o endereço IP e dados técnicos do navegador. Para quê: verificar que o formulário é enviado por uma pessoa. Fundamento: o nosso interesse legítimo em proteger o site contra abusos. Nós não os guardamos.',
+            'Verificação antirrobôs dos formulários (Cloudflare Turnstile). Dados: o endereço IP e dados técnicos do navegador. Para quê: verificar que são enviados por uma pessoa. Fundamento: o nosso interesse legítimo em proteger o site contra abusos. Nós não os guardamos.',
             'Prova da sua decisão sobre os cookies. Dados: um identificador aleatório que não o identifica, a versão da política, o que decidiu e a data; nunca o IP. Para quê: poder demonstrar o seu consentimento. Fundamento: a obrigação de o poder demonstrar. Prazo: 12 meses.',
             'Registos técnicos do alojamento (Cloudflare). Dados: o endereço IP, a data e a hora, a página pedida e os erros. Para quê: a segurança e o bom funcionamento do site. Fundamento: o nosso interesse legítimo. Prazo: até {plazoRegistros}.',
-            'Estatísticas de visitas (Cloudflare Web Analytics) e uma contagem própria de ações: quantas vezes se pede uma demonstração, se usa a calculadora, se envia uma seleção ou o formulário, e de que campanha se chega. Sem cookies e sem dados que o identifiquem: apenas números agregados, como as páginas vistas, o país ou o tipo de navegador. A contagem própria não guarda o IP nem o navegador.',
+            'Estatísticas de visitas (Cloudflare Web Analytics) e uma contagem própria de ações: quantas vezes se pede uma demonstração, se usa a calculadora, se envia uma seleção ou o formulário, se examina um site ou se pede o respetivo relatório, e de que campanha se chega. Sem cookies e sem dados que o identifiquem: apenas números agregados, como as páginas vistas, o país ou o tipo de navegador. A contagem própria não guarda o IP nem o navegador.',
             'Cookies de outras empresas, só se os aceitar: está explicado na {cookies}.',
             // Solo con la agenda encendida (src/datos/agenda.ts): la política dice lo que la web hace.
             ...(AGENDA.activa ? ['Marcação de uma demonstração. Dados: nome, e-mail, a empresa se a indicar e a hora escolhida. Para quê: registar a marcação no nosso calendário do Microsoft 365, enviar-lhe o convite com a ligação da videochamada do Teams e avisar-nos por e-mail. Fundamento: o seu consentimento, que dá ao assinalar a caixa. Prazo: o mesmo que o formulário. A página só mostra as horas livres, nunca as marcações de outras pessoas, e passa pela mesma verificação antirrobôs.'] : []),
+            'Exame de um site. Dados: o domínio que escreve. Para quê: ver o que se vê de fora e mostrar-lhe a nota; o site não guarda nem o domínio nem o resultado. Se pedir o relatório, o seu e-mail, para lho enviar; o serviço que envia os e-mails conserva uma cópia durante 30 dias. Se assinalar que quer que lhe escrevamos, recebemos o seu e-mail, o domínio e a nota, para o ajudar a corrigir, com o mesmo prazo que o formulário. Fundamento: o seu consentimento, que dá ao pedir o exame e ao assinalar cada caixa. Passa pela mesma verificação antirrobôs.',
             'Se nos escrever por correio eletrónico ou nos telefonar: os seus dados de contacto e o que nos contar, para lhe responder, com o mesmo fundamento e o mesmo prazo que o formulário.',
           ],
         },
@@ -1160,12 +1161,12 @@ export const pt: Textos = {
     },
     proveedores: {
       cloudflare: {
-        para: 'Alojamento do site, verificação antirrobôs do formulário, prova dos consentimentos, registos técnicos, estatísticas de visitas sem cookies e contagem de ações. Também, a ligação cifrada até ao Synentor Facturación.',
+        para: 'Alojamento do site, verificação antirrobôs dos formulários, prova dos consentimentos, registos técnicos, estatísticas de visitas sem cookies e contagem de ações. Também, a ligação cifrada até ao Synentor Facturación.',
         donde: 'A sua rede mundial, com sede nos Estados Unidos. As provas de consentimento são guardadas na União Europeia.',
         garantia: 'Quadro de Privacidade de Dados UE-EUA e cláusulas contratuais-tipo.',
       },
       resend: {
-        para: 'Enviar para a nossa caixa de correio a mensagem do formulário.',
+        para: 'Enviar para a nossa caixa de correio a mensagem do formulário e, a quem o pede, o relatório do exame do seu site. Conserva os envios durante 30 dias.',
         donde: 'Estados Unidos.',
         garantia: 'Cláusulas contratuais-tipo e Quadro de Privacidade de Dados UE-EUA.',
       },

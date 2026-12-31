@@ -169,7 +169,8 @@ Dos piezas, las dos sin cookies y sin gasto (plan gratuito). Umami se retiró po
 
 **Contador propio** (acciones en `/api/evento`, que guarda el Worker en Analytics Engine):
 - Acciones: `demostracion`, `calculadora`, `pedido-calculadora`, `contacto-enviado` (solo la cuenta el Worker cuando el
-  proveedor del correo confirma el envío) y `llegada-campana`.
+  proveedor del correo confirma el envío), `llegada-campana`, y `examen` y `examen-informe` (también solo el Worker; sin el
+  dominio).
 - El conjunto de datos `synentor_eventos` se crea solo con el primer punto de datos. Si al desplegar Cloudflare avisa de que
   Analytics Engine no está activado, actívalo (plan gratuito) en el panel de Workers y vuelve a desplegar. No se ha podido
   comprobar si hace falta activarlo antes del primer despliegue.

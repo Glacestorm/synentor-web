@@ -15,8 +15,8 @@ export const NOMBRE_IDIOMA: Record<Idioma, string> = {
   de: 'Deutsch',
 };
 
-export type Pagina = 'inicio' | 'servicios' | 'facturacion' | 'precios' | 'contacto' | 'aviso-legal' | 'privacidad' | 'cookies';
-export const PAGINAS: readonly Pagina[] = ['inicio', 'servicios', 'facturacion', 'precios', 'contacto', 'aviso-legal', 'privacidad', 'cookies'];
+export type Pagina = 'inicio' | 'servicios' | 'facturacion' | 'precios' | 'examen' | 'contacto' | 'aviso-legal' | 'privacidad' | 'cookies';
+export const PAGINAS: readonly Pagina[] = ['inicio', 'servicios', 'facturacion', 'precios', 'examen', 'contacto', 'aviso-legal', 'privacidad', 'cookies'];
 
 /** El tramo de la dirección de cada página en cada idioma ('' = la portada del idioma). */
 export const RUTAS: Record<Pagina, Record<Idioma, string>> = {
@@ -32,6 +32,8 @@ export const RUTAS: Record<Pagina, Record<Idioma, string>> = {
     de: 'rechnungen',
   },
   precios: { ca: 'preus', es: 'precios', en: 'pricing', fr: 'tarifs', pt: 'precos', it: 'prezzi', de: 'preise' },
+  // El examen público de una web (docs/EXAMEN-WEB.md). Fuera del menú: se llega desde Servicios y desde el pie.
+  examen: { ca: 'examina-el-teu-web', es: 'examina-tu-web', en: 'check-your-website', fr: 'examinez-votre-site', pt: 'examine-o-seu-site', it: 'esamina-il-tuo-sito', de: 'website-pruefen' },
   contacto: { ca: 'contacte', es: 'contacto', en: 'contact', fr: 'contact', pt: 'contacto', it: 'contatti', de: 'kontakt' },
   'aviso-legal': {
     ca: 'avis-legal',

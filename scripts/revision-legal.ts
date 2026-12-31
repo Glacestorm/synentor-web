@@ -148,6 +148,7 @@ activar esa herramienta hasta comprobarlas.
   https://developers.cloudflare.com/workers/observability/logs/workers-logs/ · https://developers.cloudflare.com/observability/pricing/
 - Resend guarda todos los datos en Estados Unidos (aunque envíe desde Irlanda): https://resend.com/docs/dashboard/domains/regions ·
   https://resend.com/security/gdpr
+- Resend conserva los correos enviados y sus registros 30 días (planes Free, Pro y Scale; comprobado el 28/12/2026): https://resend.com/security/gdpr
 
 **Sin comprobar en la página oficial** (no se comprobó el 14/11/2026; abrirlas antes de activar):
 - Cloudflare Web Analytics (que no usa cookies): https://developers.cloudflare.com/web-analytics/ · https://www.cloudflare.com/privacypolicy/

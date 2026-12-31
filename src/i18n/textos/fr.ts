@@ -47,7 +47,7 @@ export const fr: Textos = {
     guardar: 'Enregistrer mon choix',
     siempre: 'Toujours actifs',
     flotante: 'Paramètres des cookies',
-    necesarias: { nombre: 'Nécessaires', texto: 'La langue que vous choisissez (cookie « lang », 1 an), votre choix sur les cookies (« synentor_consentimiento », 12 mois) et la vérification anti-robots du formulaire de contact (Cloudflare). Ils ne peuvent pas être désactivés.' },
+    necesarias: { nombre: 'Nécessaires', texto: 'La langue que vous choisissez (cookie « lang », 1 an), votre choix sur les cookies (« synentor_consentimiento », 12 mois) et la vérification anti-robots des formulaires (Cloudflare). Ils ne peuvent pas être désactivés.' },
     estadisticas: { nombre: 'Statistiques', texto: 'Les pages visitées et la navigation, pour améliorer le site. Clarity enregistre la session en masquant ce qui est saisi.', finalidad: 'mesurer les visites' },
     publicidad: { nombre: 'Publicité', texto: 'Pour montrer des annonces de Synentor aux personnes qui ont déjà visité le site et savoir si elles fonctionnent.', finalidad: 'vous montrer des annonces de Synentor sur d’autres sites' },
     herramientas: {
@@ -987,13 +987,14 @@ export const fr: Textos = {
           ],
           lista: [
             'Formulaire de contact. Données : nom, e-mail, objet et message, ainsi que l’entreprise et le téléphone si vous les indiquez. Finalité : vous répondre et, si vous le demandez, vous préparer une proposition. Base légale : votre consentement, que vous donnez en cochant la case, et, si vous demandez une proposition, les mesures précontractuelles. Durée : le message nous parvient par e-mail et le site ne le conserve pas ; nous le conservons {plazoContacto} à compter du dernier contact si vous ne devenez pas client et, si vous le devenez, pendant toute la durée de la relation et les délais exigés par la loi.',
-            'Vérification anti-robots du formulaire (Cloudflare Turnstile). Données : l’adresse IP et des données techniques du navigateur. Finalité : vérifier que le formulaire est envoyé par une personne. Base légale : notre intérêt légitime à protéger le site contre les abus. Nous ne les conservons pas.',
+            'Vérification anti-robots des formulaires (Cloudflare Turnstile). Données : l’adresse IP et des données techniques du navigateur. Finalité : vérifier qu’ils sont envoyés par une personne. Base légale : notre intérêt légitime à protéger le site contre les abus. Nous ne les conservons pas.',
             'Preuve de votre choix concernant les cookies. Données : un identifiant aléatoire qui ne vous identifie pas, la version de la politique, ce que vous avez décidé et la date ; jamais l’adresse IP. Finalité : pouvoir prouver votre consentement. Base légale : l’obligation de pouvoir le prouver. Durée : 12 mois.',
             'Journaux techniques de l’hébergement (Cloudflare). Données : l’adresse IP, la date et l’heure, la page demandée et les erreurs. Finalité : la sécurité et le bon fonctionnement du site. Base légale : notre intérêt légitime. Durée : jusqu’à {plazoRegistros}.',
-            'Statistiques de visites (Cloudflare Web Analytics) et un comptage propre des actions : combien de fois une démonstration est demandée, le calculateur est utilisé, une sélection ou le formulaire est envoyé, et de quelle campagne vous venez. Sans cookies et sans données qui vous identifient : uniquement des chiffres globaux, comme les pages vues, le pays ou le type de navigateur. Le comptage propre ne conserve ni l’IP ni le navigateur.',
+            'Statistiques de visites (Cloudflare Web Analytics) et un comptage propre des actions : combien de fois une démonstration est demandée, le calculateur est utilisé, une sélection ou le formulaire est envoyé, un site est examiné ou son rapport est demandé, et de quelle campagne vous venez. Sans cookies et sans données qui vous identifient : uniquement des chiffres globaux, comme les pages vues, le pays ou le type de navigateur. Le comptage propre ne conserve ni l’IP ni le navigateur.',
             'Cookies d’autres entreprises, uniquement si vous les acceptez : tout est expliqué dans la {cookies}.',
             // Solo con la agenda encendida (src/datos/agenda.ts): la política dice lo que la web hace.
             ...(AGENDA.activa ? ['Réservation d’une démonstration. Données : nom, e-mail, l’entreprise si vous l’indiquez et l’heure choisie. Finalité : inscrire le rendez-vous dans notre calendrier Microsoft 365, vous envoyer l’invitation avec le lien de l’appel vidéo Teams et nous prévenir par e-mail. Base légale : votre consentement, que vous donnez en cochant la case. Durée : la même que pour le formulaire. La page ne montre que les heures libres, jamais les rendez-vous d’autres personnes, et applique la même vérification anti-robots.'] : []),
+            'Examen d’un site. Données : le domaine que vous saisissez. Finalité : regarder ce qui se voit de l’extérieur et vous montrer la note ; le site ne conserve ni le domaine ni le résultat. Si vous demandez le rapport, votre e-mail, pour vous l’envoyer ; le service qui envoie les e-mails en conserve une copie 30 jours. Si vous cochez la case pour que nous vous écrivions, nous recevons votre e-mail, le domaine et la note, pour vous aider à corriger, avec la même durée que pour le formulaire. Base légale : votre consentement, que vous donnez en demandant l’examen et en cochant chaque case. La même vérification anti-robots s’applique.',
             'Si vous nous écrivez par e-mail ou nous appelez : vos coordonnées et ce que vous nous dites, pour vous répondre, avec la même base légale et la même durée que pour le formulaire.',
           ],
         },
@@ -1160,12 +1161,12 @@ export const fr: Textos = {
     },
     proveedores: {
       cloudflare: {
-        para: 'Hébergement du site, vérification anti-robots du formulaire, preuve des consentements, journaux techniques, statistiques de visites sans cookies et comptage des actions. Aussi, la connexion chiffrée vers Synentor Facturación.',
+        para: 'Hébergement du site, vérification anti-robots des formulaires, preuve des consentements, journaux techniques, statistiques de visites sans cookies et comptage des actions. Aussi, la connexion chiffrée vers Synentor Facturación.',
         donde: 'Son réseau mondial, avec un siège aux États-Unis. Les preuves de consentement sont conservées dans l’Union européenne.',
         garantia: 'Cadre de protection des données UE-États-Unis et clauses contractuelles types.',
       },
       resend: {
-        para: 'Envoyer le message du formulaire à notre boîte de réception.',
+        para: 'Envoyer le message du formulaire à notre boîte de réception et, à qui le demande, le rapport de l’examen de son site. Conserve les envois 30 jours.',
         donde: 'États-Unis.',
         garantia: 'Clauses contractuelles types et cadre de protection des données UE-États-Unis.',
       },
