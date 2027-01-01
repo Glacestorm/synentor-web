@@ -1,9 +1,9 @@
 // La cuenta de la calculadora de la nómina andorrana: CASS, IRPF y neto de un año entero trabajado para una empresa.
-// Son las mismas reglas que usa Synentor. Fuentes, consultadas el 29/12/2026 (docs/CALCULADORA-NOMINA.md):
+// Son las mismas reglas que usa Synentor. Fuentes, consultadas el 01/01/2027 (docs/CALCULADORA-NOMINA.md):
 //  · CASS: cass.ad/cotitzacions-recarrecs-sancions (persona asalariada en general).
 //  · IRPF: Llei 5/2014, arts. 13.2, 35.1, 43 y 46, y la guía del impuesto del Govern.
 // Un cambio de ley se cambia aquí, con su prueba y la fecha de NOMINA_CONSULTADA.
-export const NOMINA_CONSULTADA = '2026-12-29';
+export const NOMINA_CONSULTADA = '2027-01-01';
 export const REGLAS_NOMINA = {
   cass: { trabajador: 0.065, empresa: 0.155 },
   irpf: { tipo: 0.1, gastos: 0.03, gastosMaximo: 2500, bonificacion: 0.5, bonificacionMaxima: 800, minimo: 24000, incapacidad: 30000, conyuge: 40000 },
