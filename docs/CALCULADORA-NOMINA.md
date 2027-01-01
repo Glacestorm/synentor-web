@@ -5,7 +5,7 @@ guarda ni envía lo que se escribe, y el formulario y el resultado van tapados p
 
 ## Las reglas (`src/lib/nominaAndorra.ts`)
 
-Son las mismas que usa Synentor en sus nóminas. Fuentes consultadas el 29/12/2026.
+Son las mismas que usa Synentor en sus nóminas. Fuentes consultadas el 01/01/2027.
 
 | Regla | Valor | Fuente |
 | --- | --- | --- |
@@ -28,3 +28,8 @@ autónomos y quien ya cobra una jubilación. La retención mensual de una nómin
 1. Mirar la página de cotizaciones de la CASS y la guía del IRPF.
 2. Si algo cambia, cambiarlo en `src/lib/nominaAndorra.ts` con su prueba (`pruebas/calculadora.test.ts`).
 3. Poner al día `NOMINA_CONSULTADA`, que es la fecha que enseña la página, y la tabla de arriba.
+
+## Revisión del 1/1/2027
+
+Sin cambios en las cifras. El presupuesto de 2027 aún no está aprobado (la prensa sitúa la votación el 14 o el 21 de enero). Su
+proyecto permite pagar el IRPF en tres plazos y no toca el mínimo. Al aprobarse: volver a mirar y cambiar la pregunta «¿Vale para 2027?».
